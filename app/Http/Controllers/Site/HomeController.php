@@ -11,12 +11,14 @@ use App\Models\Course;
 use App\Models\CourseBatch;
 use App\Models\Faq;
 use App\Models\LearningVideo;
+use App\Models\OlympiadQuestion;
 use App\Models\Program;
 use App\Models\Teacher;
 use App\Models\Testimonial;
 use App\Services\HomePageContent;
 use App\Services\SiteSettings;
 use App\Support\Localization;
+use App\Support\OlympiadConcepts;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\View\View;
 
@@ -39,6 +41,13 @@ class HomeController extends Controller
 
     private const HIGHLIGHT_COURSE_LIMIT = 12;
 
+    private const STAGE_BOOK_LIMIT = 4;
+
+    /**
+     * The book shop shows the whole shelf on the homepage.
+     */
+    private const BOOK_SHOP_BOOK_LIMIT = 12;
+
     public function __invoke(SiteSettings $settings, HomePageContent $homePage): View
     {
         $sections = $homePage->visibleSections();
@@ -48,19 +57,23 @@ class HomeController extends Controller
         $campaigns = Campaign::query()->running()->get();
 
         $hero = $homePage->hero();
+        $isBookShop = $homePage->isBookShop();
 
         return view('site.home', [
             'hero' => $hero,
+            'isBookShop' => $isBookShop,
+            'stageBooks' => $isBookShop ? $this->stageBooks() : new Collection,
+            'olympiadStats' => $shows('olympiad') ? $this->olympiadStats() : null,
             'heroBanner' => $this->heroBanner($hero, $campaigns),
             'nextBatch' => $this->nextBatch(),
             'heroCampaigns' => $campaigns->filter(fn (Campaign $campaign) => $campaign->show_in_hero && $campaign->image_url)->values(),
             'sections' => $sections,
             'stats' => $homePage->stats(),
-            'highlightLinks' => $shows('highlights') ? $this->highlightLinks() : [],
+            'highlightLinks' => $shows('highlights') ? ($isBookShop ? $this->bookLinks() : $this->highlightLinks()) : [],
             'campaigns' => $campaigns,
             'programs' => $shows('programs') ? $this->programs() : new Collection,
             'courses' => $shows('courses') ? $this->courses() : new Collection,
-            'books' => $shows('books') ? $this->books() : new Collection,
+            'books' => $shows('books') ? $this->books($isBookShop) : new Collection,
             'featuredVideos' => $shows('videos')
                 ? LearningVideo::query()->published()->where('is_featured', true)->with(['subject', 'topic'])->orderBy('sort_order')->limit(LearningVideo::MAX_FEATURED)->get()
                 : new Collection,
@@ -145,6 +158,61 @@ class HomeController extends Controller
     }
 
     /**
+     * Covers fanned out in the book-shop hero: single volumes with a cover.
+     *
+     * @return Collection<int, Book>
+     */
+    private function stageBooks(): Collection
+    {
+        return Book::query()
+            ->published()
+            ->where('is_bundle', false)
+            ->whereNotNull('cover_url')
+            ->orderByDesc('is_featured')
+            ->orderBy('sort_order')
+            ->limit(self::STAGE_BOOK_LIMIT)
+            ->get();
+    }
+
+    /**
+     * Headline numbers for the Math Olympiad guide section.
+     *
+     * @return array{questions: int, years: int, topics: int, popular: list<string>}
+     */
+    private function olympiadStats(): array
+    {
+        return [
+            'questions' => OlympiadQuestion::query()->count(),
+            'years' => OlympiadQuestion::query()->distinct()->count('year'),
+            'topics' => count(OlympiadConcepts::CONCEPTS),
+            'popular' => OlympiadQuestion::query()
+                ->where('category', 'primary')
+                ->selectRaw('main_concept, count(*) as total')
+                ->groupBy('main_concept')
+                ->orderByDesc('total')
+                ->limit(8)
+                ->pluck('main_concept')
+                ->all(),
+        ];
+    }
+
+    /**
+     * Every published book, for the moving lane of the book shop.
+     *
+     * @return list<array{label: string, url: string}>
+     */
+    private function bookLinks(): array
+    {
+        return Book::query()->published()->orderBy('sort_order')->get(['id', 'slug', 'title', 'subtitle'])
+            ->map(fn (Book $book): array => [
+                'label' => $book->translate('title'),
+                'url' => Localization::route('books.show', ['book' => $book]),
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
      * Every published program and course, for the moving highlight lane.
      *
      * @return list<array{label: string, url: string}>
@@ -183,14 +251,14 @@ class HomeController extends Controller
     /**
      * @return Collection<int, Book>
      */
-    private function books(): Collection
+    private function books(bool $isBookShop): Collection
     {
         return Book::query()
             ->published()
-            ->with('authors')
+            ->with(['authors', 'bundleItems'])
             ->orderByDesc('is_featured')
             ->orderBy('sort_order')
-            ->limit(self::FEATURED_BOOK_LIMIT)
+            ->limit($isBookShop ? self::BOOK_SHOP_BOOK_LIMIT : self::FEATURED_BOOK_LIMIT)
             ->get();
     }
 

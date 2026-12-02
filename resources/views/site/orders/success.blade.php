@@ -15,9 +15,13 @@
                 @foreach ($order->items as $item)
                     <li class="flex justify-between gap-4"><span class="text-ink">{{ $item->title_snapshot }} × {{ Localization::digits($item->quantity) }}</span><span class="font-medium">{{ Money::taka($item->line_total) }}</span></li>
                 @endforeach
-                <li class="flex justify-between gap-4"><span class="text-ink-subtle">{{ __('site.checkout.delivery') }}</span><span>{{ Money::taka($order->delivery_charge) }}</span></li>
+                @if ($order->needsShipping())
+                    <li class="flex justify-between gap-4"><span class="text-ink-subtle">{{ __('site.checkout.delivery') }}</span><span>{{ Money::taka($order->delivery_charge) }}</span></li>
+                @endif
                 <li class="flex justify-between gap-4 border-t border-line pt-2"><span class="text-ink-subtle">{{ __('site.checkout.total') }}</span><span class="font-bold text-accent-ink">{{ Money::taka($order->total) }}</span></li>
             </ul>
+
+            @include('site.orders.partials.ebook-access')
 
             <x-button :href="Localization::route('orders.track', ['reference' => $order->reference])" variant="secondary" class="mt-5 w-full">{{ __('site.checkout.track_link') }}</x-button>
         </div>

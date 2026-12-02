@@ -34,6 +34,24 @@ class BookFactory extends Factory
         ];
     }
 
+    /**
+     * Also sold as an e-book (the test must put the files on the faked local disk).
+     */
+    public function withEbook(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'ebook_regular_price' => 288,
+            'ebook_discounted_price' => 240,
+            'ebook_pdf_path' => 'ebooks/test/book.pdf',
+            'ebook_reader_path' => 'ebooks/test/reader.html',
+        ]);
+    }
+
+    public function bundle(): static
+    {
+        return $this->state(fn (array $attributes) => ['is_bundle' => true, 'stock_quantity' => 0]);
+    }
+
     public function outOfStock(): static
     {
         return $this->state(fn (array $attributes) => ['stock_quantity' => 0]);

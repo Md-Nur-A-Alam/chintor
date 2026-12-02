@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Campaign;
 use App\Models\Program;
 use App\Models\User;
+use App\Services\SiteFeatures;
 use App\Services\SiteSettings;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -24,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(SiteSettings::class);
+        $this->app->singleton(SiteFeatures::class);
     }
 
     /**
@@ -77,6 +79,7 @@ class AppServiceProvider extends ServiceProvider
                 $view->with([
                     'siteContact' => $settings->contact(),
                     'siteLegal' => $settings->legal(),
+                    'siteFeatures' => app(SiteFeatures::class),
                 ]);
             },
         );

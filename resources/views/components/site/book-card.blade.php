@@ -1,4 +1,6 @@
+@use('App\Enums\BookFormat')
 @use('App\Support\Localization')
+@use('App\Support\Money')
 
 @props([
     'book',
@@ -18,16 +20,28 @@
             </div>
         @endif
 
-        @unless ($book->isInStock())
+        @if ($book->is_bundle)
+            <span class="absolute top-3 left-3 rounded-full bg-accent px-2.5 py-1 text-xs font-bold text-on-accent shadow-glow">{{ __('site.book.bundle_badge') }}</span>
+        @elseif ($book->availableFormats() === [])
             <span class="absolute top-3 left-3 rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-accent-ink">{{ __('site.book.out_of_stock') }}</span>
-        @endunless
+        @endif
     </a>
 
     <div class="mt-4 flex flex-1 flex-col gap-1">
         <h3 class="font-bold text-ink"><a href="{{ $url }}" class="hover:text-accent-ink">{{ $book->translate('title') }}</a></h3>
+        @if ($book->translate('subtitle'))
+            <p class="text-sm text-ink-muted">{{ $book->translate('subtitle') }}</p>
+        @endif
         @if ($book->authors->isNotEmpty())
             <p class="text-sm text-ink-subtle">{{ $book->authors->map->translate('name')->join(', ') }}</p>
         @endif
-        <x-price class="mt-2" :regular="$book->regular_price" :discounted="$book->discounted_price" size="sm" />
+        <div class="mt-auto pt-2">
+            @if ($book->sells_print)
+                <x-price :regular="$book->regular_price" :discounted="$book->discounted_price" size="sm" />
+            @endif
+            @if ($book->sellsEbook())
+                <p class="mt-1 text-xs font-semibold text-brand">{{ __('site.book.ebook_from', ['price' => Money::taka($book->priceFor(BookFormat::Ebook))]) }}</p>
+            @endif
+        </div>
     </div>
 </article>

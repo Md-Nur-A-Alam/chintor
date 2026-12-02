@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Site;
 
+use App\Enums\BookFormat;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\StoreOrderRequest;
 use App\Models\Book;
@@ -17,12 +18,23 @@ use Illuminate\View\View;
 
 class OrderController extends Controller
 {
-    public function create(Book $book): View
+    /**
+     * Checkout for one book in one format (?format=print|ebook); the first
+     * format on sale is preselected.
+     */
+    public function create(Request $request, Book $book): View
     {
-        abort_unless($book->isPublished() && $book->isInStock(), 404);
+        $book->load(['authors', 'bundleItems']);
+        $formats = $book->availableFormats();
+
+        abort_unless($book->isPublished() && $formats !== [], 404);
+
+        $format = BookFormat::tryFrom($request->string('format')->toString());
 
         return view('site.orders.create', [
-            'book' => $book->load('authors'),
+            'book' => $book,
+            'formats' => $formats,
+            'format' => in_array($format, $formats, true) ? $format : $formats[0],
             'deliveryZones' => DeliveryZone::query()->active()->get(),
             'paymentAccounts' => PaymentAccount::query()->active()->get(),
         ]);
@@ -30,13 +42,14 @@ class OrderController extends Controller
 
     public function store(StoreOrderRequest $request, Book $book, OrderPlacement $orders): RedirectResponse
     {
-        abort_unless($book->isPublished() && $book->isInStock(), 404);
+        abort_unless($book->isPublished() && in_array($request->bookFormat(), $book->availableFormats(), true), 404);
 
         $order = $orders->place(
             $book,
-            $request->integer('quantity'),
-            $request->safe()->except(['quantity', 'website']),
+            $request->integer('quantity') ?: 1,
+            $request->safe()->except(['quantity', 'website', 'format']),
             $request,
+            $request->bookFormat(),
         );
 
         return redirect(Localization::route('orders.success', ['order' => $order->ulid]));
@@ -44,7 +57,7 @@ class OrderController extends Controller
 
     public function success(Order $order): View
     {
-        $order->load(['items', 'payments']);
+        $order->load(['items.book.bundleItems', 'payments']);
 
         return view('site.orders.success', compact('order'));
     }
@@ -60,7 +73,7 @@ class OrderController extends Controller
 
         if ($reference !== '' && $phone !== null) {
             $order = Order::query()
-                ->with(['items', 'payments'])
+                ->with(['items.book.bundleItems', 'payments'])
                 ->where('reference', $reference)
                 ->where('phone', $phone)
                 ->first();

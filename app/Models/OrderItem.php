@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\BookFormat;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -17,6 +18,7 @@ class OrderItem extends Model
     protected $fillable = [
         'order_id',
         'book_id',
+        'format',
         'title_snapshot',
         'unit_price',
         'quantity',
@@ -37,5 +39,12 @@ class OrderItem extends Model
     public function book(): BelongsTo
     {
         return $this->belongsTo(Book::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'format' => BookFormat::class,
+        ];
     }
 }

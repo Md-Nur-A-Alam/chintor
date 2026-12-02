@@ -37,13 +37,16 @@ use App\Http\Controllers\Admin\SalesSettingsController;
 use App\Http\Controllers\Admin\TeacherController as AdminTeacherController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\WebsiteSectionsController;
 use App\Http\Controllers\Site\ArenaController;
 use App\Http\Controllers\Site\BookController;
 use App\Http\Controllers\Site\CourseController;
+use App\Http\Controllers\Site\EbookController;
 use App\Http\Controllers\Site\EnrollmentController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\LeadController;
 use App\Http\Controllers\Site\LearnController;
+use App\Http\Controllers\Site\OlympiadController;
 use App\Http\Controllers\Site\OrderController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\ProgramController;
@@ -66,16 +69,24 @@ use Illuminate\Support\Facades\Route;
 $publicRoutes = function (): void {
     Route::get('/', HomeController::class)->name('home');
 
-    Route::get('/programs', [ProgramController::class, 'index'])->name('programs.index');
-    Route::get('/programs/{program}', [ProgramController::class, 'show'])->name('programs.show');
+    // Course selling (switchable in admin → Settings → Website sections)
+    Route::middleware('feature:courses')->group(function (): void {
+        Route::get('/programs', [ProgramController::class, 'index'])->name('programs.index');
+        Route::get('/programs/{program}', [ProgramController::class, 'show'])->name('programs.show');
 
-    Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
-    Route::get('/courses/{course}', [CourseController::class, 'show'])->name('courses.show');
-    Route::get('/courses/{course}/enroll', [EnrollmentController::class, 'create'])->name('enrollments.create');
-    Route::post('/courses/{course}/enroll', [EnrollmentController::class, 'store'])
-        ->middleware('throttle:public-forms')
-        ->name('enrollments.store');
-    Route::get('/enrollments/{enrollment:ulid}', [EnrollmentController::class, 'success'])->name('enrollments.success');
+        Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
+        Route::get('/courses/{course}', [CourseController::class, 'show'])->name('courses.show');
+        Route::get('/courses/{course}/enroll', [EnrollmentController::class, 'create'])->name('enrollments.create');
+        Route::post('/courses/{course}/enroll', [EnrollmentController::class, 'store'])
+            ->middleware('throttle:public-forms')
+            ->name('enrollments.store');
+        Route::get('/enrollments/{enrollment:ulid}', [EnrollmentController::class, 'success'])->name('enrollments.success');
+
+        Route::get('/teachers', [TeacherController::class, 'index'])->name('teachers.index');
+        Route::get('/teachers/{teacher}', [TeacherController::class, 'show'])->name('teachers.show');
+
+        Route::get('/start', [LeadController::class, 'create'])->name('start');
+    });
 
     Route::get('/books', [BookController::class, 'index'])->name('books.index');
     Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
@@ -84,14 +95,12 @@ $publicRoutes = function (): void {
         ->middleware('throttle:public-forms')
         ->name('orders.store');
     Route::get('/orders/{order:ulid}', [OrderController::class, 'success'])->name('orders.success');
+    Route::get('/orders/{order:ulid}/ebooks/{book}', [EbookController::class, 'read'])->name('ebooks.read');
+    Route::get('/orders/{order:ulid}/ebooks/{book}/pdf', [EbookController::class, 'download'])->name('ebooks.download');
     Route::get('/track-order', [OrderController::class, 'track'])
         ->middleware('throttle:public-forms')
         ->name('orders.track');
 
-    Route::get('/teachers', [TeacherController::class, 'index'])->name('teachers.index');
-    Route::get('/teachers/{teacher}', [TeacherController::class, 'show'])->name('teachers.show');
-
-    Route::get('/start', [LeadController::class, 'create'])->name('start');
     Route::post('/leads', [LeadController::class, 'store'])
         ->middleware('throttle:public-forms')
         ->name('leads.store');
@@ -99,21 +108,30 @@ $publicRoutes = function (): void {
 
     Route::get('/info/{page}', [PageController::class, 'show'])->name('pages.show');
 
+    // Math Olympiad guide (past BdMO papers, analysis, topics)
+    Route::get('/math-olympiad', [OlympiadController::class, 'index'])->name('olympiad.index');
+    Route::get('/math-olympiad/analysis', [OlympiadController::class, 'analysis'])->name('olympiad.analysis');
+    Route::get('/math-olympiad/questions', [OlympiadController::class, 'questions'])->name('olympiad.questions');
+    Route::get('/math-olympiad/topics/{concept}', [OlympiadController::class, 'topic'])->name('olympiad.topics.show');
+
     // Free learning: video library and Exam Arena (MCQ practice, no login)
-    Route::get('/learn', [LearnController::class, 'index'])->name('learn.index');
-    Route::get('/arena', [ArenaController::class, 'index'])->name('arena.index');
-    Route::post('/arena/practice', [ArenaController::class, 'startPractice'])
-        ->middleware('throttle:public-forms')
-        ->name('arena.practice');
-    Route::get('/arena/exams/{exam}', [ArenaController::class, 'showExam'])->name('arena.exams.show');
-    Route::post('/arena/exams/{exam}/start', [ArenaController::class, 'startExam'])
-        ->middleware('throttle:public-forms')
-        ->name('arena.exams.start');
-    Route::get('/arena/attempts/{attempt}', [ArenaController::class, 'show'])->name('arena.attempts.show');
-    Route::post('/arena/attempts/{attempt}', [ArenaController::class, 'submit'])
-        ->middleware('throttle:public-forms')
-        ->name('arena.attempts.submit');
-    Route::get('/arena/attempts/{attempt}/result', [ArenaController::class, 'result'])->name('arena.attempts.result');
+    Route::get('/learn', [LearnController::class, 'index'])->middleware('feature:videos')->name('learn.index');
+
+    Route::middleware('feature:arena')->group(function (): void {
+        Route::get('/arena', [ArenaController::class, 'index'])->name('arena.index');
+        Route::post('/arena/practice', [ArenaController::class, 'startPractice'])
+            ->middleware('throttle:public-forms')
+            ->name('arena.practice');
+        Route::get('/arena/exams/{exam}', [ArenaController::class, 'showExam'])->name('arena.exams.show');
+        Route::post('/arena/exams/{exam}/start', [ArenaController::class, 'startExam'])
+            ->middleware('throttle:public-forms')
+            ->name('arena.exams.start');
+        Route::get('/arena/attempts/{attempt}', [ArenaController::class, 'show'])->name('arena.attempts.show');
+        Route::post('/arena/attempts/{attempt}', [ArenaController::class, 'submit'])
+            ->middleware('throttle:public-forms')
+            ->name('arena.attempts.submit');
+        Route::get('/arena/attempts/{attempt}/result', [ArenaController::class, 'result'])->name('arena.attempts.result');
+    });
 
     if (! app()->isProduction()) {
         Route::view('/design-system', 'pages.design-system')->name('design-system');
@@ -181,6 +199,8 @@ Route::prefix('admin')->name('admin.')->middleware('locale:bn')->group(function 
             Route::post('/media/test', [MediaSettingsController::class, 'test'])->name('media.test');
             Route::get('/sales', [SalesSettingsController::class, 'edit'])->name('sales.edit');
             Route::put('/sales', [SalesSettingsController::class, 'update'])->name('sales.update');
+            Route::get('/website-sections', [WebsiteSectionsController::class, 'edit'])->name('website-sections.edit');
+            Route::put('/website-sections', [WebsiteSectionsController::class, 'update'])->name('website-sections.update');
         });
 
         Route::middleware('can:settings.manage')->group(function (): void {

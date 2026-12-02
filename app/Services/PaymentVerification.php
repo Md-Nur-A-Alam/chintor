@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\BookFormat;
 use App\Enums\EnrollmentStatus;
 use App\Enums\LeadStatus;
 use App\Enums\OrderStatus;
@@ -74,8 +75,17 @@ class PaymentVerification
 
         $order->update(['status' => OrderStatus::Confirmed]);
 
-        foreach ($order->items()->with('book')->get() as $item) {
-            $item->book?->decrement('stock_quantity', min($item->quantity, $item->book->stock_quantity));
+        // Only printed copies leave stock; a bundle takes one of each of its volumes.
+        foreach ($order->items()->with('book.bundleItems')->get() as $item) {
+            if ($item->format !== BookFormat::Print || $item->book === null) {
+                continue;
+            }
+
+            $books = $item->book->is_bundle ? $item->book->bundleItems : collect([$item->book]);
+
+            foreach ($books as $book) {
+                $book->decrement('stock_quantity', min($item->quantity, $book->stock_quantity));
+            }
         }
     }
 

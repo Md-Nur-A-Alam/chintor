@@ -4,19 +4,32 @@
 @php
     $hotline = $siteContact['hotline'];
 
-    $navigation = [
-        ['label' => __('site.nav.courses'), 'url' => Localization::route('courses.index'), 'active' => 'courses.*'],
-        ['label' => __('site.nav.learn'), 'url' => Localization::route('learn.index'), 'active' => 'learn.*'],
-        ['label' => __('site.nav.arena'), 'url' => Localization::route('arena.index'), 'active' => 'arena.*'],
+    // Menu items follow admin → Settings → Website sections: switched-off parts never appear.
+    $sellsCourses = $siteFeatures->enabled('courses');
+
+    $freeLearning = array_values(array_filter([
+        $siteFeatures->enabled('videos') ? ['label' => __('site.nav.learn'), 'url' => Localization::route('learn.index'), 'active' => 'learn.*', 'icon' => 'play'] : null,
+        $siteFeatures->enabled('arena') ? ['label' => __('site.nav.arena'), 'url' => Localization::route('arena.index'), 'active' => 'arena.*', 'icon' => 'target'] : null,
+    ]));
+
+    $navigation = array_values(array_filter([
+        $sellsCourses ? ['label' => __('site.nav.courses'), 'url' => Localization::route('courses.index'), 'active' => 'courses.*'] : null,
+        ['label' => __('site.nav.olympiad'), 'url' => Localization::route('olympiad.index'), 'active' => 'olympiad.*'],
         ['label' => __('site.nav.books'), 'url' => Localization::route('books.index'), 'active' => 'books.*'],
-        ['label' => __('site.nav.teachers'), 'url' => Localization::route('teachers.index'), 'active' => 'teachers.*'],
-        ['label' => __('site.nav.about'), 'url' => Localization::route('pages.show', ['page' => 'about']), 'active' => null],
-    ];
+        count($freeLearning) === 1 ? $freeLearning[0] : null,
+        $sellsCourses ? ['label' => __('site.nav.teachers'), 'url' => Localization::route('teachers.index'), 'active' => 'teachers.*'] : null,
+    ]));
+
+    // "About us" always comes last, after the free-learning dropdown.
+    $aboutLink = ['label' => __('site.nav.about'), 'url' => Localization::route('pages.show', ['page' => 'about']), 'active' => null];
 
     $isActive = fn (?string $pattern): bool => $pattern !== null
         && (request()->routeIs($pattern) || request()->routeIs("en.{$pattern}"));
 
-    $startUrl = Localization::route('start');
+    // Main call to action: start learning (course site) or buy books (book shop).
+    $primaryCta = $sellsCourses
+        ? ['label' => __('site.cta.start_learning'), 'url' => Localization::route('start')]
+        : ['label' => __('site.cta.buy_books'), 'url' => Localization::route('books.index')];
 @endphp
 
 <header
@@ -33,6 +46,7 @@
         <nav aria-label="{{ __('site.nav.label') }}" class="hidden xl:block">
             <ul class="flex items-center gap-1">
                 {{-- Programs dropdown, built from the database --}}
+                @if ($sellsCourses)
                 <li x-data="{ open: false }" x-on:click.outside="open = false" class="relative">
                     <button
                         type="button"
@@ -64,6 +78,7 @@
                         </a>
                     </div>
                 </li>
+                @endif
 
                 @foreach ($navigation as $item)
                     <li>
@@ -78,6 +93,26 @@
                         >{{ $item['label'] }}</a>
                     </li>
                 @endforeach
+
+                {{-- Free learning dropdown (videos + Exam Arena) when both are on --}}
+                @if (count($freeLearning) > 1)
+                    <li x-data="{ open: false }" x-on:click.outside="open = false" class="relative">
+                        <button type="button" x-on:click="open = ! open" x-bind:aria-expanded="open" class="inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-2 text-[0.95rem] font-medium whitespace-nowrap text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink">
+                            {{ __('site.nav.free_learning') }}
+                            <x-icon name="chevron-down" class="size-4" />
+                        </button>
+                        <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="absolute top-full right-0 mt-2 w-60 rounded-2xl bg-surface-raised p-2 shadow-card ring-1 ring-line">
+                            @foreach ($freeLearning as $item)
+                                <a href="{{ $item['url'] }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface-muted">
+                                    <span class="grid size-8 place-items-center rounded-lg bg-brand-soft text-brand"><x-icon :name="$item['icon']" class="size-4" /></span>
+                                    {{ $item['label'] }}
+                                </a>
+                            @endforeach
+                        </div>
+                    </li>
+                @endif
+
+                <li><a href="{{ $aboutLink['url'] }}" class="rounded-full px-3 py-2 text-[0.95rem] font-medium whitespace-nowrap text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink">{{ $aboutLink['label'] }}</a></li>
             </ul>
         </nav>
 
@@ -99,8 +134,8 @@
             <div class="hidden sm:block"><x-locale-switcher /></div>
 
             <div class="hidden md:block">
-                <x-button :href="$startUrl" size="sm">
-                    {{ __('site.cta.start_learning') }}
+                <x-button :href="$primaryCta['url']" size="sm">
+                    {{ $primaryCta['label'] }}
                     <x-icon name="arrow-right" class="size-4" />
                 </x-button>
             </div>
@@ -122,28 +157,30 @@
     {{-- Mobile menu --}}
     <div id="mobile-menu" x-show="menuOpen" x-cloak x-transition.opacity.duration.150ms class="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-canvas xl:hidden">
         <nav aria-label="{{ __('site.nav.label') }}" class="container-page py-4">
-            <p class="px-3 pb-1 text-xs font-semibold tracking-wide text-ink-subtle">{{ __('site.nav.programs') }}</p>
-            <ul class="grid gap-1">
-                @foreach ($navPrograms as $program)
-                    <li>
-                        <a href="{{ Localization::route('programs.show', ['program' => $program]) }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium text-ink hover:bg-surface-muted">
-                            <x-icon :name="$program->icon ?: 'layers'" class="size-4 text-brand" />
-                            {{ $program->translate('name') }}
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
+            @if ($sellsCourses)
+                <p class="px-3 pb-1 text-xs font-semibold tracking-wide text-ink-subtle">{{ __('site.nav.programs') }}</p>
+                <ul class="mb-3 grid gap-1 border-b border-line pb-3">
+                    @foreach ($navPrograms as $program)
+                        <li>
+                            <a href="{{ Localization::route('programs.show', ['program' => $program]) }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium text-ink hover:bg-surface-muted">
+                                <x-icon :name="$program->icon ?: 'layers'" class="size-4 text-brand" />
+                                {{ $program->translate('name') }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
 
-            <ul class="mt-3 grid gap-1 border-t border-line pt-3">
-                @foreach ($navigation as $item)
+            <ul class="grid gap-1">
+                @foreach (count($freeLearning) > 1 ? [...$navigation, ...$freeLearning, $aboutLink] : [...$navigation, $aboutLink] as $item)
                     <li><a href="{{ $item['url'] }}" class="block rounded-xl px-3 py-3 text-lg font-medium text-ink hover:bg-surface-muted">{{ $item['label'] }}</a></li>
                 @endforeach
                 <li><a href="{{ Localization::route('orders.track') }}" class="block rounded-xl px-3 py-3 text-lg font-medium text-ink hover:bg-surface-muted">{{ __('site.nav.track_order') }}</a></li>
             </ul>
 
             <div class="mt-4 grid gap-4 border-t border-line pt-4">
-                <x-button :href="$startUrl" size="lg" class="w-full">
-                    {{ __('site.cta.start_learning') }}
+                <x-button :href="$primaryCta['url']" size="lg" class="w-full">
+                    {{ $primaryCta['label'] }}
                     <x-icon name="arrow-right" class="size-5" />
                 </x-button>
 

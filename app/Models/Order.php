@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\BookFormat;
 use App\Enums\OrderStatus;
 use App\Models\Concerns\HasReference;
 use Illuminate\Database\Eloquent\Model;
@@ -9,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Collection;
 
 /**
  * A book order placed without logging in; delivered by courier.
@@ -91,6 +93,34 @@ class Order extends Model
     public function payments(): MorphMany
     {
         return $this->morphMany(Payment::class, 'payable')->latest();
+    }
+
+    public function needsShipping(): bool
+    {
+        return $this->items->contains(fn (OrderItem $item): bool => $item->format->needsShipping());
+    }
+
+    /**
+     * E-books open once the payment is verified, and stay open unless the
+     * order is cancelled or returned.
+     */
+    public function ebooksAreUnlocked(): bool
+    {
+        return ! in_array($this->status, [OrderStatus::PendingVerification, OrderStatus::Cancelled, OrderStatus::Returned], true);
+    }
+
+    /**
+     * Every book whose e-book this order bought (bundles opened into volumes).
+     *
+     * @return Collection<int, Book>
+     */
+    public function ebookBooks(): Collection
+    {
+        return $this->items
+            ->filter(fn (OrderItem $item): bool => $item->format === BookFormat::Ebook && $item->book !== null)
+            ->flatMap(fn (OrderItem $item) => $item->book->ebookVolumes())
+            ->unique('id')
+            ->values();
     }
 
     protected function casts(): array

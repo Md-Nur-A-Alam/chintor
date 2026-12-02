@@ -114,6 +114,13 @@ Read this before changing code. Product decisions live in `public/assets/require
 - An attempt with a phone creates a lead through `LeadCapture` (`LeadType::ExamArena`).
 - Permission: `learning.manage`.
 
+## 9c. Book shop mode, e-books and the Math Olympiad guide
+
+- `App\Services\SiteFeatures` stores on/off switches (`courses`, `videos`, `arena`) in `settings`. Routes use the `feature:<name>` middleware (404 when off); views get `$siteFeatures`; `HomePageContent` hides sections and drops hero buttons into switched-off paths, and with courses off uses the `site.home.book_shop.*` wording and puts books and the olympiad guide first.
+- Books: `BookFormat` (print / ebook) per order line (`order_items.format`). `Book::availableFormats()`, `priceFor()`, `availableStock()` (a bundle's stock is its scarcest volume) and `ebookVolumes()`. Bundles use `book_bundle_items`. E-book files live on the `local` disk (`storage/app/private/ebooks/<id>/`) and are served by `EbookController` only for verified orders that bought them, with `private, no-store`.
+- `php artisan chintor:import-tutul-books "<Final books folder>"` adds the four volumes and the set (idempotent; `--reset` rewrites prices and texts).
+- Olympiad: `olympiad_questions` + `olympiad_question_concepts`, imported by `php artisan chintor:import-olympiad` from `database/data/bdmo-questions.json`. `App\Support\OlympiadConcepts` (65 concepts, 6 areas, area → book volume) is generated from `bdmo-db/tools/concepts.py`. `App\Support\OlympiadAnalysis` renders `resources/docs/olympiad/bdmo-analysis.md`.
+
 ## 10. Useful commands
 
 ```bash

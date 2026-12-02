@@ -122,10 +122,14 @@
         <div class="flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-teal-900 p-8 text-white shadow-card sm:flex-row sm:items-center sm:p-10">
             <div>
                 <h2 class="text-2xl font-bold sm:text-3xl">{{ __('site.arena.cta_title') }}</h2>
-                <p class="mt-2 max-w-xl text-teal-100">{{ __('site.arena.cta_body') }}</p>
+                <p class="mt-2 max-w-xl text-teal-100">{{ $siteFeatures->enabled('courses') ? __('site.arena.cta_body') : __('site.arena.cta_books_body') }}</p>
             </div>
             <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
-                <x-button :href="Localization::route('start', ['assessment' => 1])" size="lg">{{ __('site.cta.free_assessment') }}</x-button>
+                @if ($siteFeatures->enabled('courses'))
+                    <x-button :href="Localization::route('start', ['assessment' => 1])" size="lg">{{ __('site.cta.free_assessment') }}</x-button>
+                @else
+                    <x-button :href="Localization::route('books.index')" size="lg">{{ __('site.cta.explore_books') }}</x-button>
+                @endif
                 <x-button :href="Localization::route('arena.index')" variant="secondary" size="lg">{{ __('site.arena.try_again') }}</x-button>
             </div>
         </div>

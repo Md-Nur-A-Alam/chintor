@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureActiveStaff;
+use App\Http\Middleware\EnsureFeatureEnabled;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -16,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'locale' => SetLocale::class,
             'staff' => EnsureActiveStaff::class,
+            'feature' => EnsureFeatureEnabled::class,
         ]);
 
         $middleware->redirectGuestsTo(fn () => route('admin.login'));

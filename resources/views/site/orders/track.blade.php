@@ -55,6 +55,8 @@
                     @endforeach
                     <li class="flex justify-between font-bold"><span>{{ __('site.checkout.total') }}</span><span class="text-accent-ink">{{ Money::taka($order->total) }}</span></li>
                 </ul>
+
+                @include('site.orders.partials.ebook-access')
             </div>
         @endif
     </div>

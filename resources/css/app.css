@@ -357,6 +357,35 @@
         }
     }
 
+    /* Long reports (Math Olympiad analysis): wide tables scroll in their own box. */
+    .prose-report {
+        & h2,
+        & h3 {
+            @apply scroll-mt-28;
+        }
+
+        & h2 {
+            @apply border-t border-line pt-8 first:border-t-0 first:pt-0;
+        }
+
+        & blockquote {
+            @apply mb-4 rounded-xl border-l-4 border-accent bg-surface-muted px-4 py-3 text-sm;
+        }
+
+        & .table-scroll {
+            @apply mb-6 overflow-x-auto rounded-xl ring-1 ring-line;
+
+            & table {
+                @apply mb-0 min-w-full;
+            }
+
+            & th,
+            & td {
+                @apply border-0 border-b whitespace-nowrap;
+            }
+        }
+    }
+
     /* Ambient brand light behind hero sections (CSS only — no image requests). */
     .bg-aurora {
         background:

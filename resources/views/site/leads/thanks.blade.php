@@ -21,7 +21,11 @@
             @if ($telNumber)
                 <x-button :href="'tel:'.$telNumber" variant="secondary"><x-icon name="phone" class="size-4" /> {{ __('site.cta.talk_to_us') }}</x-button>
             @endif
-            <x-button :href="\App\Support\Localization::route('courses.index')" variant="ghost">{{ __('site.cta.explore_courses') }}</x-button>
+            @if ($siteFeatures->enabled('courses'))
+                <x-button :href="\App\Support\Localization::route('courses.index')" variant="ghost">{{ __('site.cta.explore_courses') }}</x-button>
+            @else
+                <x-button :href="\App\Support\Localization::route('books.index')" variant="ghost">{{ __('site.cta.explore_books') }}</x-button>
+            @endif
         </div>
     </div>
 </x-layouts.app>

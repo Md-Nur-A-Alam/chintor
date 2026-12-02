@@ -7,22 +7,26 @@
 
     $page = fn (string $slug): string => Localization::route('pages.show', ['page' => $slug]);
 
+    $sellsCourses = $siteFeatures->enabled('courses');
+
     // Policy and about pages are created and edited in the admin panel (Content → Pages).
+    // Links to switched-off website parts are left out (admin → Settings → Website sections).
     $columns = [
-        __('site.footer.explore') => [
-            __('site.nav.programs') => Localization::route('programs.index'),
-            __('site.nav.courses') => Localization::route('courses.index'),
+        __('site.footer.explore') => array_filter([
             __('site.nav.books') => Localization::route('books.index'),
-            __('site.nav.learn') => Localization::route('learn.index'),
-            __('site.nav.arena') => Localization::route('arena.index'),
-            __('site.cta.free_assessment') => Localization::route('start', ['assessment' => 1]),
+            __('site.nav.olympiad') => Localization::route('olympiad.index'),
+            __('site.nav.programs') => $sellsCourses ? Localization::route('programs.index') : null,
+            __('site.nav.courses') => $sellsCourses ? Localization::route('courses.index') : null,
+            __('site.nav.learn') => $siteFeatures->enabled('videos') ? Localization::route('learn.index') : null,
+            __('site.nav.arena') => $siteFeatures->enabled('arena') ? Localization::route('arena.index') : null,
+            __('site.cta.free_assessment') => $sellsCourses ? Localization::route('start', ['assessment' => 1]) : null,
             __('site.nav.track_order') => Localization::route('orders.track'),
-        ],
-        __('site.footer.company') => [
+        ]),
+        __('site.footer.company') => array_filter([
             __('site.nav.about') => $page('about'),
-            __('site.nav.teachers') => Localization::route('teachers.index'),
+            __('site.nav.teachers') => $sellsCourses ? Localization::route('teachers.index') : null,
             __('site.nav.contact') => $page('contact'),
-        ],
+        ]),
         __('site.footer.policies') => [
             __('site.footer.refund_policy') => $page('refund-policy'),
             __('site.footer.privacy_policy') => $page('privacy-policy'),
@@ -38,7 +42,7 @@
     <div class="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.2fr]">
         <div class="max-w-sm">
             <x-logo class="h-11 w-auto" />
-            <p class="mt-4 text-sm leading-relaxed text-ink-muted">{{ __('site.footer.about') }}</p>
+            <p class="mt-4 text-sm leading-relaxed text-ink-muted">{{ $sellsCourses ? __('site.footer.about') : __('site.footer.about_books') }}</p>
 
             @php($socialLinks = array_filter(['facebook' => $contact['facebook_url'], 'youtube' => $contact['youtube_url'], 'instagram' => $contact['instagram_url']]))
             @if ($socialLinks !== [])

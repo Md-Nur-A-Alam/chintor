@@ -5,7 +5,9 @@
     $contact = $siteContact;
     $telNumber = PhoneNumber::forTelLink($contact['hotline']);
     $whatsappUrl = PhoneNumber::whatsappUrl($contact['whatsapp'], __('site.cta.whatsapp_message'));
-    $startUrl = Localization::route('start');
+    $primaryCta = $siteFeatures->enabled('courses')
+        ? ['label' => __('site.cta.start_learning'), 'url' => Localization::route('start')]
+        : ['label' => __('site.cta.buy_books'), 'url' => Localization::route('books.index')];
 @endphp
 
 {{-- Mobile: always-visible action bar (call · WhatsApp · primary CTA). --}}
@@ -23,8 +25,8 @@
                 <span class="sr-only">{{ __('site.cta.chat_on_whatsapp') }}</span>
             </a>
         @endif
-        <x-button :href="$startUrl" size="lg" class="flex-1">
-            {{ __('site.cta.start_learning') }}
+        <x-button :href="$primaryCta['url']" size="lg" class="flex-1">
+            {{ $primaryCta['label'] }}
         </x-button>
     </div>
 </div>

@@ -32,7 +32,7 @@
                         </x-button>
                     @endif
                     @if (! $siteContact['hotline'] && ! $whatsappUrl)
-                        <x-button :href="Localization::route('start')">{{ __('site.cta.request_callback') }}</x-button>
+                        <x-button :href="$siteFeatures->enabled('courses') ? Localization::route('start') : Localization::route('pages.show', ['page' => 'contact'])">{{ __('site.cta.request_callback') }}</x-button>
                     @endif
                 </div>
             </aside>

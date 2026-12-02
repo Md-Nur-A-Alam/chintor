@@ -23,6 +23,8 @@ class SaveBookRequest extends FormRequest
         $this->merge([
             'slug' => Str::slug($this->input('slug') ?: $this->input('title.en', '')),
             'is_featured' => $this->boolean('is_featured'),
+            'is_bundle' => $this->boolean('is_bundle'),
+            'sells_print' => $this->boolean('sells_print'),
         ]);
     }
 
@@ -50,6 +52,16 @@ class SaveBookRequest extends FormRequest
             'regular_price' => ['required', 'integer', 'min:0', 'max:1000000'],
             'discounted_price' => ['nullable', 'integer', 'min:0', 'lt:regular_price'],
             'stock_quantity' => ['required', 'integer', 'min:0', 'max:1000000'],
+            'sells_print' => ['boolean'],
+            'ebook_regular_price' => ['nullable', 'integer', 'min:0', 'max:1000000'],
+            'ebook_discounted_price' => ['nullable', 'integer', 'min:0', 'lt:ebook_regular_price'],
+            'ebook_pdf_file' => ['nullable', 'file', 'extensions:pdf', 'max:102400'],
+            'ebook_reader_file' => ['nullable', 'file', 'extensions:html,htm', 'max:51200'],
+            'ebook_pdf_remove' => ['nullable', 'boolean'],
+            'ebook_reader_remove' => ['nullable', 'boolean'],
+            'is_bundle' => ['boolean'],
+            'bundle_book_ids' => ['nullable', 'array'],
+            'bundle_book_ids.*' => ['integer', Rule::exists('books', 'id')->where('is_bundle', false)->whereNull('deleted_at')],
             'status' => ['required', Rule::enum(PublishStatus::class)],
             'is_featured' => ['boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
@@ -66,6 +78,9 @@ class SaveBookRequest extends FormRequest
     {
         return [
             'discounted_price.lt' => 'ডিসকাউন্টেড প্রাইস অবশ্যই মেইন প্রাইসের চেয়ে কম হতে হবে।',
+            'ebook_discounted_price.lt' => 'ই-বুকের ডিসকাউন্টেড প্রাইস অবশ্যই মেইন প্রাইসের চেয়ে কম হতে হবে।',
+            'ebook_pdf_file.extensions' => 'ই-বুকের জন্য PDF ফাইল দিন।',
+            'ebook_reader_file.extensions' => 'অনলাইন রিডারের জন্য HTML ফাইল দিন।',
         ];
     }
 
@@ -77,7 +92,7 @@ class SaveBookRequest extends FormRequest
         $status = PublishStatus::from($this->validated('status'));
 
         return [
-            ...$this->safe()->only(['slug', 'program_id', 'isbn', 'pages', 'edition', 'published_year', 'class_from', 'class_to', 'regular_price', 'discounted_price', 'stock_quantity', 'is_featured']),
+            ...$this->safe()->only(['slug', 'program_id', 'isbn', 'pages', 'edition', 'published_year', 'class_from', 'class_to', 'regular_price', 'discounted_price', 'stock_quantity', 'is_featured', 'is_bundle', 'sells_print', 'ebook_regular_price', 'ebook_discounted_price']),
             'title' => TranslatableInput::text($this->validated('title')),
             'subtitle' => TranslatableInput::text($this->validated('subtitle')),
             'description' => TranslatableInput::text($this->validated('description')),
@@ -88,6 +103,25 @@ class SaveBookRequest extends FormRequest
             'status' => $status,
             'sort_order' => (int) $this->validated('sort_order'),
         ];
+    }
+
+    /**
+     * Volumes inside a bundle, in the order ticked (a bundle never contains itself).
+     *
+     * @return list<int>
+     */
+    public function bundleBookIds(): array
+    {
+        if (! $this->boolean('is_bundle')) {
+            return [];
+        }
+
+        $self = $this->route('book')?->id;
+
+        return array_values(array_filter(
+            array_unique(array_map('intval', $this->validated('bundle_book_ids') ?? [])),
+            fn (int $id): bool => $id !== $self,
+        ));
     }
 
     /**

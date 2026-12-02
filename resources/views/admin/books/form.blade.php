@@ -3,6 +3,7 @@
 @php
     $isEditing = $book->exists;
     $samplePagesText = implode("\n", $book->sample_pages ?? []);
+    $bundleIds = array_map('intval', old('bundle_book_ids', $book->bundleItems?->pluck('id')->all() ?? []));
 @endphp
 
 <x-layouts.admin :title="$isEditing ? 'বই এডিট' : 'নতুন বই'">
@@ -28,11 +29,68 @@
             </div>
         </x-card>
 
-        <x-card title="দাম ও স্টক">
-            <div class="grid gap-4 sm:grid-cols-3">
-                <x-form.field name="regular_price" type="number" label="মেইন প্রাইস (৳)" :value="$book->regular_price" required />
-                <x-form.field name="discounted_price" type="number" label="ডিসকাউন্টেড প্রাইস (৳)" :value="$book->discounted_price" />
-                <x-form.field name="stock_quantity" type="number" label="স্টক" :value="$book->stock_quantity" required help="পেমেন্ট যাচাই হলে স্টক নিজে থেকে কমবে।" />
+        <x-card title="হার্ড কপি (ছাপা বই)" description="কুরিয়ারে পাঠানো হয়; ডেলিভারি চার্জ জেলা অনুযায়ী যোগ হয়।">
+            <div class="grid gap-4">
+                <x-form.checkbox name="sells_print" label="হার্ড কপি বিক্রি চালু" :checked="$book->sells_print" />
+                <div class="grid gap-4 sm:grid-cols-3">
+                    <x-form.field name="regular_price" type="number" label="মেইন প্রাইস (৳)" :value="$book->regular_price" required />
+                    <x-form.field name="discounted_price" type="number" label="ডিসকাউন্টেড প্রাইস (৳)" :value="$book->discounted_price" />
+                    <x-form.field name="stock_quantity" type="number" label="স্টক" :value="$book->stock_quantity" required help="পেমেন্ট যাচাই হলে স্টক নিজে থেকে কমবে। সেটের ক্ষেত্রে প্রতিটি খণ্ডের স্টক কমে; সেটের নিজের স্টক লাগে না।" />
+                </div>
+            </div>
+        </x-card>
+
+        <x-card title="ই-বুক" description="মেইন প্রাইস দিলে ই-বুক বিক্রি চালু হয় (ফাইলও থাকতে হবে)। পেমেন্ট যাচাই হলে ক্রেতা অর্ডারের গোপন লিংকে অনলাইনে পড়তে ও PDF নামাতে পারেন। ফাইলগুলো ওয়েবসাইটের সার্ভারে লুকানো জায়গায় থাকে — সরাসরি লিংকে পাওয়া যায় না।">
+            <div class="grid gap-4">
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <x-form.field name="ebook_regular_price" type="number" label="মেইন প্রাইস (৳)" :value="$book->ebook_regular_price" help="ফাঁকা = ই-বুক বিক্রি বন্ধ।" />
+                    <x-form.field name="ebook_discounted_price" type="number" label="ডিসকাউন্টেড প্রাইস (৳)" :value="$book->ebook_discounted_price" />
+                </div>
+                @unless ($book->is_bundle)
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div class="grid gap-2 rounded-2xl p-4 ring-1 ring-line ring-inset">
+                            <label for="ebook-pdf" class="text-sm font-semibold text-ink">PDF ফাইল (ডাউনলোডের জন্য)</label>
+                            <input id="ebook-pdf" type="file" name="ebook_pdf_file" accept="application/pdf" class="text-sm text-ink-muted">
+                            @if ($book->ebook_pdf_path)
+                                <p class="text-xs text-brand">আপলোড করা আছে: {{ basename($book->ebook_pdf_path) }}</p>
+                                <x-form.checkbox name="ebook_pdf_remove" label="PDF সরিয়ে দিন" />
+                            @endif
+                            @error('ebook_pdf_file') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
+                        </div>
+                        <div class="grid gap-2 rounded-2xl p-4 ring-1 ring-line ring-inset">
+                            <label for="ebook-reader" class="text-sm font-semibold text-ink">অনলাইন রিডার (HTML ফাইল)</label>
+                            <input id="ebook-reader" type="file" name="ebook_reader_file" accept=".html,.htm,text/html" class="text-sm text-ink-muted">
+                            @if ($book->ebook_reader_path)
+                                <p class="text-xs text-brand">আপলোড করা আছে: {{ basename($book->ebook_reader_path) }}</p>
+                                <x-form.checkbox name="ebook_reader_remove" label="রিডার সরিয়ে দিন" />
+                            @endif
+                            @error('ebook_reader_file') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+                @else
+                    <p class="text-sm text-ink-muted">সেটের ই-বুক কিনলে ভেতরের প্রতিটি খণ্ডের ই-বুক খুলে যায় — তাই প্রতিটি খণ্ডে ফাইল থাকতে হবে।</p>
+                @endunless
+            </div>
+        </x-card>
+
+        <x-card title="সেট (একাধিক খণ্ড একসাথে)" description="যেমন “৪ খণ্ডের সম্পূর্ণ সেট”। সেটের নিজস্ব দাম থাকে; ভেতরের খণ্ডগুলো নিচে বাছুন।">
+            <div x-data="{ bundle: @js((bool) old('is_bundle', $book->is_bundle)) }" class="grid gap-4">
+                <label class="inline-flex items-center gap-2.5 text-sm font-medium text-ink">
+                    <input type="hidden" name="is_bundle" value="0">
+                    <input type="checkbox" name="is_bundle" value="1" x-model="bundle" @checked(old('is_bundle', $book->is_bundle)) class="size-4 accent-[var(--accent)]">
+                    এটি একটি সেট
+                </label>
+                <div x-show="bundle" x-cloak class="grid gap-2 sm:grid-cols-2">
+                    @forelse ($volumes as $volumeId => $volumeTitle)
+                        <label class="flex cursor-pointer items-center gap-3 rounded-xl bg-surface-muted p-3 text-sm ring-1 ring-line has-[:checked]:bg-brand-soft has-[:checked]:ring-brand">
+                            <input type="checkbox" name="bundle_book_ids[]" value="{{ $volumeId }}" @checked(in_array($volumeId, $bundleIds, true)) class="size-4 accent-[var(--brand)]">
+                            {{ $volumeTitle }}
+                        </label>
+                    @empty
+                        <p class="text-sm text-ink-subtle">আগে আলাদা খণ্ডগুলো যোগ করুন।</p>
+                    @endforelse
+                    @error('bundle_book_ids') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
+                </div>
             </div>
         </x-card>
 

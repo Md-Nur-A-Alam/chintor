@@ -10,6 +10,7 @@ use App\Models\Author;
 use App\Models\Book;
 use App\Models\Program;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -27,8 +28,9 @@ class BookController extends Controller
     public function create(): View
     {
         return view('admin.books.form', [
-            'book' => new Book(['status' => PublishStatus::Draft, 'stock_quantity' => 0, 'language' => 'bn']),
+            'book' => new Book(['status' => PublishStatus::Draft, 'stock_quantity' => 0, 'language' => 'bn', 'sells_print' => true]),
             'programs' => Program::orderBy('sort_order')->get(),
+            'volumes' => $this->volumeOptions(),
         ]);
     }
 
@@ -41,6 +43,8 @@ class BookController extends Controller
         ]);
 
         $this->syncAuthors($book, $request->authorNames());
+        $this->syncBundle($book, $request->bundleBookIds());
+        $book->update($this->ebookFiles($request, $book));
 
         return to_route('admin.books.index')->with('status', 'বই যোগ হয়েছে।');
     }
@@ -48,8 +52,9 @@ class BookController extends Controller
     public function edit(Book $book): View
     {
         return view('admin.books.form', [
-            'book' => $book->load('authors'),
+            'book' => $book->load(['authors', 'bundleItems']),
             'programs' => Program::orderBy('sort_order')->get(),
+            'volumes' => $this->volumeOptions($book),
         ]);
     }
 
@@ -62,6 +67,8 @@ class BookController extends Controller
         ]);
 
         $this->syncAuthors($book, $request->authorNames());
+        $this->syncBundle($book, $request->bundleBookIds());
+        $book->update($this->ebookFiles($request, $book));
 
         return back()->with('status', 'বইয়ের তথ্য আপডেট হয়েছে।');
     }
@@ -71,6 +78,55 @@ class BookController extends Controller
         $book->delete();
 
         return to_route('admin.books.index')->with('status', 'বইটি মুছে ফেলা হয়েছে।');
+    }
+
+    /**
+     * @param  list<int>  $bookIds
+     */
+    private function syncBundle(Book $book, array $bookIds): void
+    {
+        $book->bundleItems()->sync(collect($bookIds)->mapWithKeys(fn (int $id, int $index) => [$id => ['sort_order' => $index]])->all());
+    }
+
+    /**
+     * E-book files go to the private disk (storage/app/private/ebooks/<slug>/),
+     * never under public/; buyers get them through EbookController.
+     *
+     * @return array{ebook_pdf_path: ?string, ebook_reader_path: ?string}
+     */
+    private function ebookFiles(SaveBookRequest $request, Book $book): array
+    {
+        $paths = ['ebook_pdf_path' => $book->ebook_pdf_path, 'ebook_reader_path' => $book->ebook_reader_path];
+        $files = ['ebook_pdf_path' => ['ebook_pdf', 'book.pdf'], 'ebook_reader_path' => ['ebook_reader', 'reader.html']];
+
+        foreach ($files as $column => [$field, $name]) {
+            if ($request->boolean("{$field}_remove") && $paths[$column] !== null) {
+                Storage::disk('local')->delete($paths[$column]);
+                $paths[$column] = null;
+            }
+
+            if ($request->hasFile("{$field}_file")) {
+                $paths[$column] = $request->file("{$field}_file")->storeAs("ebooks/{$book->id}", $name, 'local');
+            }
+        }
+
+        return $paths;
+    }
+
+    /**
+     * Books that can go inside a bundle (single volumes, not this book).
+     *
+     * @return array<int, string>
+     */
+    private function volumeOptions(?Book $book = null): array
+    {
+        return Book::query()
+            ->where('is_bundle', false)
+            ->when($book, fn ($query) => $query->whereKeyNot($book->id))
+            ->orderBy('sort_order')
+            ->get()
+            ->mapWithKeys(fn (Book $volume) => [$volume->id => trim($volume->translate('title', 'bn').' — '.$volume->translate('subtitle', 'bn'), ' —')])
+            ->all();
     }
 
     /**

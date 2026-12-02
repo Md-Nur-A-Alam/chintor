@@ -89,7 +89,7 @@
             @endif
 
             {{-- Policy chips; the brand stage already shows them as floating cards. --}}
-            @if ($hero['show_trust_chips'] && ! $showsStage)
+            @if ($hero['show_trust_chips'] && ! $showsStage && ! $isBookShop)
                 <ul class="mt-8 flex flex-wrap justify-center gap-2 text-sm font-semibold lg:justify-start">
                     @foreach (['live' => 'users', 'assessment' => 'target'] as $chip => $icon)
                         <li class="animate-rise flex items-center gap-2 rounded-full bg-surface-raised px-3 py-2 text-ink shadow-card ring-1 ring-line" style="--delay: {{ 5 + $loop->index }}">
@@ -111,7 +111,11 @@
                     <x-mascot mood="wave" class="animate-float absolute -bottom-10 -left-6 h-24 w-auto text-ink drop-shadow-xl sm:h-28" />
                 </div>
             @else
-                @include('site.home.partials.hero-stage')
+                @if ($isBookShop && $stageBooks->isNotEmpty())
+                    @include('site.home.partials.book-stage')
+                @else
+                    @include('site.home.partials.hero-stage')
+                @endif
             @endif
         </div>
     </div>

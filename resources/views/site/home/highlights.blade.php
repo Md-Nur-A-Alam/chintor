@@ -10,7 +10,7 @@
     // list is repeated; the repeats are hidden from screen readers and Tab.
     $linkCopies = $highlightLinks === [] ? 0 : (int) ceil(8 / count($highlightLinks));
 
-    $promises = __('site.home.highlights', [
+    $promises = __($isBookShop ? 'site.home.highlights_books' : 'site.home.highlights', [
         'percent' => Localization::digits($refundPolicy['percent']),
         'window' => Localization::digits($refundPolicy['window']),
     ]);

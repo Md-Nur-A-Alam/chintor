@@ -12,7 +12,7 @@ class BookController extends Controller
     {
         $books = Book::query()
             ->published()
-            ->with('authors')
+            ->with(['authors', 'bundleItems'])
             ->orderByDesc('is_featured')
             ->orderBy('sort_order')
             ->get();
@@ -24,7 +24,7 @@ class BookController extends Controller
     {
         abort_unless($book->isPublished(), 404);
 
-        $book->load(['authors', 'program']);
+        $book->load(['authors', 'program', 'bundleItems']);
 
         return view('site.books.show', compact('book'));
     }

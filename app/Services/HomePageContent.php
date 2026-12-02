@@ -23,6 +23,11 @@ use Illuminate\Support\Facades\Cache;
  *
  * Empty texts fall back to the built-in wording in lang/{locale}/site.php,
  * so a fresh install shows a complete homepage.
+ *
+ * Switched-off website parts (App\Services\SiteFeatures) hide their
+ * sections and hero buttons. With course selling off the page becomes a
+ * book shop: book-shop hero wording, and the books and Math Olympiad
+ * guide sections move to the top.
  */
 class HomePageContent
 {
@@ -48,6 +53,7 @@ class HomePageContent
         'campaigns' => 'চলমান ক্যাম্পেইন ও ইভেন্ট',
         'programs' => 'প্রোগ্রাম',
         'courses' => 'জনপ্রিয় কোর্স',
+        'olympiad' => 'ম্যাথ অলিম্পিয়াড গাইড',
         'videos' => 'ফ্রি শেখার ভিডিও (ফিচার্ড)',
         'steps' => 'কীভাবে শুরু করবেন',
         'why' => 'কেন চিন্তর (রিফান্ড গ্যারান্টিসহ)',
@@ -61,7 +67,38 @@ class HomePageContent
         'cta' => 'কল ব্যাক ফর্ম',
     ];
 
+    /**
+     * Sections that only make sense while courses are sold, and the
+     * features other sections depend on.
+     *
+     * @var array<string, string>
+     */
+    private const SECTION_FEATURES = [
+        'programs' => 'courses',
+        'courses' => 'courses',
+        'steps' => 'courses',
+        'why' => 'courses',
+        'teachers' => 'courses',
+        'videos' => 'videos',
+        'arena' => 'arena',
+    ];
+
+    /**
+     * Shown first, in this order, when the site is a book shop.
+     */
+    private const BOOK_SHOP_LEAD_SECTIONS = ['books', 'olympiad'];
+
     private const CACHE_KEY = 'settings.homepage';
+
+    public function __construct(private readonly SiteFeatures $features) {}
+
+    /**
+     * Course selling is off: the site presents itself as a book shop.
+     */
+    public function isBookShop(): bool
+    {
+        return ! $this->features->enabled('courses');
+    }
 
     /**
      * Stored content merged over the defaults.
@@ -108,17 +145,28 @@ class HomePageContent
     {
         $hero = $this->all()['hero'];
         $words = $hero['rotating_words'] ?? [];
+        $wording = $this->isBookShop() ? 'site.home.book_shop' : 'site.home';
+
+        // Buttons into switched-off parts are dropped; with none left, the mode's defaults show.
+        $buttons = array_values(array_filter(
+            $hero['buttons'],
+            fn (array $button): bool => $this->features->linkIsAvailable($button['url'] ?? ''),
+        ));
+
+        if ($buttons === []) {
+            $buttons = $this->defaultButtons();
+        }
 
         return [
-            'eyebrow' => $this->text($hero['eyebrow'], 'site.home.eyebrow'),
-            'title' => $this->text($hero['title'], 'site.home.headline'),
+            'eyebrow' => $this->text($hero['eyebrow'], "{$wording}.eyebrow"),
+            'title' => $this->text($hero['title'], "{$wording}.headline"),
             'rotating_words' => array_values(($words[app()->getLocale()] ?? []) ?: ($words[Localization::defaultLocale()] ?? [])),
-            'subtitle' => $this->text($hero['subtitle'], 'site.home.subheadline'),
-            'buttons' => array_values(array_map(fn (array $button): array => [
+            'subtitle' => $this->text($hero['subtitle'], "{$wording}.subheadline"),
+            'buttons' => array_map(fn (array $button): array => [
                 'label' => $this->text($button['label'] ?? null, ''),
                 'url' => Localization::path($button['url']),
                 'style' => $button['style'] ?? 'primary',
-            ], $hero['buttons'])),
+            ], $buttons),
             'video_url' => $hero['video_url'],
             'show_trust_chips' => (bool) $hero['show_trust_chips'],
             'banner' => $hero['layout'] === 'banner' && $hero['banner_url']
@@ -182,21 +230,60 @@ class HomePageContent
         $sections = [];
 
         foreach ($this->all()['sections'] as $section) {
-            if (! $section['visible']) {
+            $feature = self::SECTION_FEATURES[$section['key']] ?? null;
+
+            if (! $section['visible'] || ($feature !== null && ! $this->features->enabled($feature))) {
                 continue;
             }
 
-            $subtitle = $this->text($section['subtitle'], "site.home.sections.{$section['key']}.subtitle");
+            // The call-back band speaks about courses or books depending on the mode.
+            $wordingKey = $section['key'] === 'cta' && $this->isBookShop() ? 'cta_books' : $section['key'];
+            $subtitle = $this->text($section['subtitle'], "site.home.sections.{$wordingKey}.subtitle");
 
             $sections[] = [
                 'key' => $section['key'],
-                'eyebrow' => $this->text(null, "site.home.sections.{$section['key']}.eyebrow"),
-                'title' => $this->text($section['title'], "site.home.sections.{$section['key']}.title"),
+                'eyebrow' => $this->text(null, "site.home.sections.{$wordingKey}.eyebrow"),
+                'title' => $this->text($section['title'], "site.home.sections.{$wordingKey}.title"),
                 'subtitle' => $subtitle === '' ? null : $subtitle,
             ];
         }
 
+        if ($this->isBookShop()) {
+            usort($sections, fn (array $first, array $second): int => $this->bookShopRank($first['key']) <=> $this->bookShopRank($second['key']));
+        }
+
         return $sections;
+    }
+
+    /**
+     * Book-shop order: books and the olympiad guide first, the rest as saved
+     * (usort is stable, so equal ranks keep their saved order).
+     */
+    private function bookShopRank(string $key): int
+    {
+        $position = array_search($key, self::BOOK_SHOP_LEAD_SECTIONS, true);
+
+        return $position === false ? count(self::BOOK_SHOP_LEAD_SECTIONS) : $position;
+    }
+
+    /**
+     * Hero buttons when none are saved (or all point into switched-off parts).
+     *
+     * @return list<array{label: array<string, string>, url: string, style: string}>
+     */
+    private function defaultButtons(): array
+    {
+        if ($this->isBookShop()) {
+            return [
+                ['label' => $this->bothLocales('site.cta.buy_books'), 'url' => '/books', 'style' => 'primary'],
+                ['label' => $this->bothLocales('site.nav.olympiad'), 'url' => '/math-olympiad', 'style' => 'secondary'],
+            ];
+        }
+
+        return [
+            ['label' => $this->bothLocales('site.cta.start_learning'), 'url' => '/start', 'style' => 'primary'],
+            ['label' => $this->bothLocales('site.cta.free_assessment'), 'url' => '/start?assessment=1', 'style' => 'secondary'],
+        ];
     }
 
     /**

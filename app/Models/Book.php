@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\BookFormat;
 use App\Enums\PublishStatus;
 use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\Publishable;
@@ -11,10 +12,17 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 
 /**
- * A printed book written by Chintor's own authors (delivered by courier;
- * no soft copies are sold).
+ * A book written by Chintor's own authors, sold as a printed copy
+ * (couriered) and/or an e-book (read online or downloaded once the payment
+ * is verified; the files stay on the private disk).
+ *
+ * A bundle (is_bundle, e.g. all four volumes of a series) is a book of its
+ * own whose printed stock is that of its scarcest volume and whose e-book
+ * opens every volume.
  */
 class Book extends Model
 {
@@ -22,10 +30,21 @@ class Book extends Model
     use HasFactory, HasTranslations, Publishable, SoftDeletes;
 
     /**
+     * Defaults matching the database, so a new model is right before it is reloaded.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'is_bundle' => false,
+        'sells_print' => true,
+    ];
+
+    /**
      * @var list<string>
      */
     protected $fillable = [
         'slug',
+        'is_bundle',
         'isbn',
         'program_id',
         'title',
@@ -43,6 +62,11 @@ class Book extends Model
         'regular_price',
         'discounted_price',
         'stock_quantity',
+        'sells_print',
+        'ebook_regular_price',
+        'ebook_discounted_price',
+        'ebook_pdf_path',
+        'ebook_reader_path',
         'seo_title',
         'seo_description',
         'status',
@@ -67,16 +91,104 @@ class Book extends Model
         return $this->belongsToMany(Author::class);
     }
 
+    /**
+     * The volumes inside a bundle.
+     *
+     * @return BelongsToMany<Book, $this>
+     */
+    public function bundleItems(): BelongsToMany
+    {
+        return $this->belongsToMany(self::class, 'book_bundle_items', 'bundle_id', 'book_id')
+            ->withPivot('sort_order')
+            ->orderByPivot('sort_order');
+    }
+
+    /**
+     * Printed price actually charged (the discounted one when lower).
+     */
     public function payablePrice(): int
     {
-        return $this->discounted_price !== null && $this->discounted_price < $this->regular_price
-            ? $this->discounted_price
-            : $this->regular_price;
+        return $this->priceFor(BookFormat::Print);
+    }
+
+    public function priceFor(BookFormat $format): int
+    {
+        [$regular, $discounted] = $format === BookFormat::Ebook
+            ? [(int) $this->ebook_regular_price, $this->ebook_discounted_price]
+            : [$this->regular_price, $this->discounted_price];
+
+        return $discounted !== null && $discounted < $regular ? $discounted : $regular;
+    }
+
+    /**
+     * @return array{regular: int, discounted: ?int}
+     */
+    public function pricesFor(BookFormat $format): array
+    {
+        return $format === BookFormat::Ebook
+            ? ['regular' => (int) $this->ebook_regular_price, 'discounted' => $this->ebook_discounted_price]
+            : ['regular' => $this->regular_price, 'discounted' => $this->discounted_price];
+    }
+
+    /**
+     * Formats on sale right now, printed first.
+     *
+     * @return list<BookFormat>
+     */
+    public function availableFormats(): array
+    {
+        return array_values(array_filter([
+            $this->sells_print && $this->isInStock() ? BookFormat::Print : null,
+            $this->sellsEbook() ? BookFormat::Ebook : null,
+        ]));
+    }
+
+    /**
+     * Printed copies on hand; for a bundle, the stock of its scarcest volume.
+     */
+    public function availableStock(): int
+    {
+        if (! $this->is_bundle) {
+            return $this->stock_quantity;
+        }
+
+        return (int) ($this->bundleItems->min('stock_quantity') ?? 0);
     }
 
     public function isInStock(): bool
     {
-        return $this->stock_quantity > 0;
+        return $this->availableStock() > 0;
+    }
+
+    /**
+     * An e-book is on sale when it has a price and every volume it opens has a file.
+     */
+    public function sellsEbook(): bool
+    {
+        if ($this->ebook_regular_price === null) {
+            return false;
+        }
+
+        $volumes = $this->ebookVolumes();
+
+        return $volumes->isNotEmpty() && $volumes->every(fn (Book $volume): bool => $volume->hasEbookFile());
+    }
+
+    /**
+     * The books a purchase of this e-book opens: itself, or a bundle's volumes.
+     *
+     * @return Collection<int, Book>
+     */
+    public function ebookVolumes(): Collection
+    {
+        return $this->is_bundle ? $this->bundleItems->values()->toBase() : collect([$this]);
+    }
+
+    public function hasEbookFile(): bool
+    {
+        return collect([$this->ebook_pdf_path, $this->ebook_reader_path])
+            ->filter()
+            ->contains(fn (string $path): bool => Storage::disk('local')->exists($path));
     }
 
     public function getRouteKeyName(): string
@@ -97,6 +209,10 @@ class Book extends Model
             'status' => PublishStatus::class,
             'published_at' => 'datetime',
             'is_featured' => 'boolean',
+            'is_bundle' => 'boolean',
+            'sells_print' => 'boolean',
+            'ebook_regular_price' => 'integer',
+            'ebook_discounted_price' => 'integer',
             'regular_price' => 'integer',
             'discounted_price' => 'integer',
             'stock_quantity' => 'integer',
