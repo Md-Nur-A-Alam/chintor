@@ -1,0 +1,10 @@
+{
+  "_about": "Hand fixes for 2020, checked against the page images.",
+  "all": [["র ্য", "র‍্য"]],
+  "set": {
+    "junior|regional|all|32": {"text_bn": "যদি x + 1/x = 2 হয়, তাহলে (x²⁰²⁰ + 1/x²⁰¹⁹)(x²⁰¹⁹ + 1/x²⁰²⁰) এর মান কত হবে?", "text_en": "If x + 1/x = 2, then what is the value of (x²⁰²⁰ + 1/x²⁰¹⁹)(x²⁰¹⁹ + 1/x²⁰²⁰)?"},
+    "primary|regional|all|23": {"note": "A repeat of question 13; the figure is printed there."},
+    "primary|regional|all|24": {"note": "A repeat of question 14; the figure is printed there."},
+    "primary|selection|preliminary|2": {"note": "The compilation mentions a figure but does not print one."}
+  }
+}

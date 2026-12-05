@@ -1,0 +1,121 @@
+{
+  "_about": "Hand fixes for 2024, checked against the page images. Regional sets share problems, so most fixes are global.",
+  "all": [
+    [
+      "a+c যদি a < b < c < d, b = এবং d = c + 5 হয়, 2 তাহলে",
+      "যদি a < b < c < d, b = (a+c)/2 এবং d = c + 5 হয়, তাহলে"
+    ],
+    [
+      "If a < a+c b < c < d, b = and d = c + 5, then find the 2 value of d.",
+      "If a < b < c < d, b = (a+c)/2 and d = c + 5, then find the value of d."
+    ],
+    [
+      "^(a)₂ − bπ",
+      "a/2 − bπ"
+    ],
+    [
+      "2^x − 2^y",
+      "2^x − 2^y"
+    ],
+    [
+      "B/BC^R",
+      "BR/BC"
+    ],
+    [
+      "a³ − a/b^(π) + √b",
+      "a³ − aπ/b + √b"
+    ],
+    [
+      "^(∠)₂^A",
+      "∠A/2"
+    ],
+    [
+      "one- day",
+      "one-day"
+    ],
+    [
+      "cross- road",
+      "cross-road"
+    ],
+    [
+      "এক- চতুর্থাংশ",
+      "এক-চতুর্থাংশ"
+    ],
+    [
+      "one- fourth",
+      "one-fourth"
+    ],
+    [
+      "right- angled",
+      "right-angled"
+    ],
+    [
+      "from 5 to15",
+      "from 5 to 15"
+    ],
+    [
+      "^a₂",
+      "a/2"
+    ]
+  ],
+  "set": {
+    "junior|dinajpur|5": {
+      "text_bn": "f(x+1) = f(x) + x² + x + 1; f(1) = 1; f(55) = ?",
+      "text_en": "f(x+1) = f(x) + x² + x + 1; f(1) = 1; f(55) = ?"
+    },
+    "junior|gazipur|5": {
+      "text_bn": "f(x+1) = f(x) + x² + x + 1; f(1) = 1; f(55) = ?",
+      "text_en": "f(x+1) = f(x) + x² + x + 1; f(1) = 1; f(55) = ?"
+    },
+    "junior|cumilla|4": {
+      "text_bn": "(2^2024 − 2^2020)/(2^2020 − 2^2016) এর মান নির্ণয় করো।",
+      "text_en": "Find the value of (2^2024 − 2^2020)/(2^2020 − 2^2016)."
+    },
+    "junior|khulna|4": {
+      "text_bn": "(2^2024 − 2^2020)/(2^2020 − 2^2016) এর মান নির্ণয় করো।",
+      "text_en": "Find the value of (2^2024 − 2^2020)/(2^2020 − 2^2016)."
+    },
+    "junior|barishal|8": {
+      "text_bn": "n = 3! + 5! + 7! + ... + 2023!, n কে 11 দিয়ে ভাগ করলে ভাগশেষ কত হবে? এখানে, k! হলো 1 থেকে k পর্যন্ত সকল পূর্ণসংখ্যার গুণফল; অর্থাৎ, k! = 1 × 2 × 3 × … × (k − 1) × k",
+      "text_en": "n = 3! + 5! + 7! + ... + 2023!, what is the remainder when n is divided by 11? Here, k! means the product of all integers from 1 to k; in other words, k! = 1 × 2 × 3 × … × (k − 1) × k"
+    },
+    "junior|sylhet|5": {
+      "text_bn": "(2 + 1)(2² + 1)(2^(2²) + 1) … (2^(2^10) + 1) + 1 = 2^n হলে, n এর মান নির্ণয় করো।",
+      "text_en": "If (2 + 1)(2² + 1)(2^(2²) + 1) … (2^(2^10) + 1) + 1 = 2^n, then find the value of n.",
+      "drop_figures": true
+    },
+    "primary|barishal|2": {
+      "text_bn": "নিচের অনুক্রমটির শূন্যস্থানে কত বসবে? B,3,E,2,G,9,P,__,V,4,Z",
+      "text_en": "What will be there in the gap of the following sequence? B,3,E,2,G,9,P,__,V,4,Z"
+    },
+    "primary|kushtia|1": {
+      "text_bn": "নিচের প্যাটার্নটির পরবর্তী সংখ্যাটি বের করো। 50, 49, 46, 41, ……",
+      "text_en": "Find the next number of the pattern. 50, 49, 46, 41, ……"
+    },
+    "primary|rangpur|1": {
+      "text_bn": "নিচের প্যাটার্নটির পরবর্তী সংখ্যাটি বের করো। 50, 49, 46, 41, ……",
+      "text_en": "Find the next number of the pattern. 50, 49, 46, 41, ……"
+    },
+    "primary|national|6": {
+      "text_en": "P = 2⁹ × 3⁸ × 4⁷ × 5⁶ × 6⁵. a) In how many ways can P be written as the product of two positive integers? (Here a × b and b × a are considered as the same pair.) b) How many factors of P are there which are perfect square numbers?"
+    },
+    "primary|jashore|5": {
+      "note": "The paper itself disagrees: Bangla says 9 days, English says 12 days."
+    },
+    "primary|narsingdi|5": {
+      "note": "The paper itself disagrees: Bangla says 9 days, English says 12 days."
+    },
+    "junior|bogura|8": {
+      "text_bn": "নিলয় চিত্রের মতো প্যাটার্ন আঁকলে M বিন্দু এবং N বিন্দুর মাঝে পাশাপাশি দূরত্ব a এবং উপরে নিচে দূরত্ব b পায়। এই প্যাটার্নে 1 থেকে 2024 পর্যন্ত আঁকা হলো এবং a, b এর মান বের করা হলো। পরবর্তী ক্ষেত্রে b/a এর মান নির্ণয় করো।",
+      "text_en": "Niloy drew a pattern similar to that shown in the figure, the horizontal distance between the points M and N is ‘a’ and the vertical distance between the points M and N is ‘b’. This pattern is drawn from 1 to 2024 and the value of a, b is extracted. Find the value of b/a in the latter case."
+    },
+    "junior|feni|8": {
+      "text_bn": "নিলয় চিত্রের মতো প্যাটার্ন আঁকলে M বিন্দু এবং N বিন্দুর মাঝে পাশাপাশি দূরত্ব a এবং উপরে নিচে দূরত্ব b পায়। এই প্যাটার্নে 1 থেকে 2024 পর্যন্ত আঁকা হলো এবং a, b এর মান বের করা হলো। পরবর্তী ক্ষেত্রে b/a এর মান নির্ণয় করো।",
+      "text_en": "Niloy drew a pattern similar to that shown in the figure, the horizontal distance between the points M and N is ‘a’ and the vertical distance between the points M and N is ‘b’. This pattern is drawn from 1 to 2024 and the value of a, b is extracted. Find the value of b/a in the latter case."
+    },
+    "junior|rajshahi|8": {
+      "text_bn": "নিলয় চিত্রের মতো প্যাটার্ন আঁকলে M বিন্দু এবং N বিন্দুর মাঝে পাশাপাশি দূরত্ব a এবং উপরে নিচে দূরত্ব b পায়। এই প্যাটার্নে 1 থেকে 2024 পর্যন্ত আঁকা হলো এবং a, b এর মান বের করা হলো। পরবর্তী ক্ষেত্রে b/a এর মান নির্ণয় করো।",
+      "text_en": "Niloy drew a pattern similar to that shown in the figure, the horizontal distance between the points M and N is ‘a’ and the vertical distance between the points M and N is ‘b’. This pattern is drawn from 1 to 2024 and the value of a, b is extracted. Find the value of b/a in the latter case."
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "_about": "Hand corrections checked against the rendered booklet pages. key = category|set|problem. bn/en = list of [find, replace]; each find must exist in the extracted text. split_en_at moves Bangla-side text starting at that phrase into the English text.",
+  "junior|khulna-sirajganj|7": {
+    "bn": [["তা_(√a)কে Area=R²(1 + _(b))", "তাকে Area = R²(1 + √a/b)"]],
+    "en": [["Area=R²(1 + √a/b)", "Area = R²(1 + √a/b)"]]
+  },
+  "primary|chattogram-cumilla|8": {
+    "bn": [["P _(√)ও Q", "P ও Q"], ["^(a) b−c/d", "(a√b − c)/d"]],
+    "en": [["R, _(√)S", "R, S"], ["^(a) b−c/d", "(a√b − c)/d"]]
+  },
+  "junior|dhaka|1": {
+    "bn": [["_(m)¹ + ¹_(n) = 3/4 এবং 9^(m) = 3ⁿ", "1/m + 1/n = 3/4 এবং 9^m = 3^n"]],
+    "en": [["_(m)¹ + ¹_(n) = 3/4 and 9^(m) = 3ⁿ", "1/m + 1/n = 3/4 and 9^m = 3^n"]]
+  },
+  "junior|dhaka|3": {
+    "bn": [["যদি এই √ দুটি", "যদি এই দুটি"], ["(^(aπ)₃ + b)", "(aπ/3 + √b)"]],
+    "en": [["union of √ both", "union of both"], ["(^(aπ)₃ + b)", "(aπ/3 + √b)"]]
+  },
+  "junior|dhaka|6": {
+    "split_en_at": "The archaeological department"
+  },
+  "junior|dhaka|8": {
+    "bn": [["₁1/4 = ¹_(a) + ¹_(b) + ¹_(c) + ¹_(d) + ²_(e)", "1/14 = 1/a + 1/b + 1/c + 1/d + 2/e"]],
+    "en": [["₁1/4 = ¹_(a) + ¹_(b) + ¹_(c) + ¹_(d) + ²_(e)", "1/14 = 1/a + 1/b + 1/c + 1/d + 2/e"]]
+  },
+  "junior|sylhet|4": {
+    "bn": [["√ সেই বর্গের কর্ণের দৈর্ঘ্য যদি a b হয়, যেখানে a, b পূর্ণসংখ্যা। √ √ √ তবে", "সেই বর্গের কর্ণের দৈর্ঘ্য যদি a√b হয়, যেখানে a, b পূর্ণসংখ্যা। তবে"],
+           ["(36 = 6 × 6 = 6² = 6)", "(√36 = √(6 × 6) = √6² = 6)"]],
+    "en": [["triangle √ ABC is a b, where a, b are integers. √ √ √ What", "triangle ABC is a√b, where a, b are integers. What"],
+           ["(36 = 6 × 6 = 6² = 6)", "(√36 = √(6 × 6) = √6² = 6)"]]
+  },
+  "junior|sylhet|5": {
+    "bn": [["√x + y = 7 x + √y = 11 √ √ √ (x + y)", "√x + y = 7, x + √y = 11। (x + y)"], ["(36 = 6 × 6 = 6² = 6)", "(√36 = √(6 × 6) = √6² = 6)"]],
+    "en": [["y ∶ √x + y = 7 x + √y = 11 √ √ √ Find", "y: √x + y = 7, x + √y = 11. Find"], ["(36 = 6 × 6 = 6² = 6)", "(√36 = √(6 × 6) = √6² = 6)"]]
+  },
+  "junior|kushtia-rajshahi-rangpur|8": {
+    "bn": [["a − √ b√c আকারে", "a − b√c আকারে"], ["নির্ণয় কর। (36 =", "নির্ণয় কর। (√36 = √(6 × 6) = √6² = 6)"]],
+    "en": [["√ √ 6 × 6 = 6² = 6) In the figure", "In the figure"], ["(a + b − c). √ √ √ (36 = 6 × 6 = 6² = 6)", "(a + b − c). (√36 = √(6 × 6) = √6² = 6)"]]
+  },
+  "junior|mymensingh-barishal|2": {
+    "bn": [["a^(b) = b^(a)", "a^b = b^a"]],
+    "en": [["a^(b) = b^(a)", "a^b = b^a"]]
+  },
+  "junior|mymensingh-barishal|5": {
+    "bn": [["√ একটি বৃত্তের", "একটি বৃত্তের"], ["AB = 2 3।", "AB = 2√3।"], ["অঞ্চলের √ ক্ষেত্রফলকে", "অঞ্চলের ক্ষেত্রফলকে"], ["Aπ + B 3 আকারে", "Aπ + B√3 আকারে"]],
+    "en": [["√ A circle", "A circle"], ["AB = 2 3.", "AB = 2√3."], ["bounded √ by", "bounded by"], ["Aπ + B 3.", "Aπ + B√3."]]
+  },
+  "primary|dinajpur|3": {
+    "bn": [["₅2027/550 এই", "2027/5550 এই"]]
+  },
+  "primary|national|4": {
+    "bn": [["BP = 1/4BC", "BP = (1/4)BC"], ["CQ = 1/4CD", "CQ = (1/4)CD"]],
+    "en": [["BP = 1/4BC", "BP = (1/4)BC"], ["CQ = 1/4CD", "CQ = (1/4)CD"]]
+  },
+  "junior|national|1": {
+    "bn": [["_(b+)a/c = 1/2, _(c+)b/a = 1/3", "a/(b + c) = 1/2, b/(c + a) = 1/3"]],
+    "en": [["_(b+)a/c = 1/2, _(c+)b/a = 1/3", "a/(b + c) = 1/2, b/(c + a) = 1/3"]]
+  },
+  "junior|national|7": {
+    "bn": [["মেনে চলে: _(b)a2+b/2−a = c এবং", "মেনে চলে: (a² + b)/(b² − a) = c এবং a + b + c = 10।"]],
+    "en": [["a + b + c = 10। Find all", "Find all"], ["_(b)a2+b/2−a = c", "(a² + b)/(b² − a) = c"]]
+  }
+}

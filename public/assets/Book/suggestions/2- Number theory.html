@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মজারু · সংখ্যাতত্ত্ব — সংখ্যার জগৎ</title>
+<link rel="icon" id="fav" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--plum:#552d85;--plum-2:#6b3aa6;--deep:#24103f;--night:#170a2b;--sun:#fcca3c;--sun-2:#e0a800;--coral:#ff7a59;--mint:#16a97e;
+--cream:#fffaf2;--paper:#fff;--ink:#1f1233;--mut:#6b5f7a;--line:#ebe3f3;--soft:#f5effa;--sunsoft:#fff4d2;--mintsoft:#dcf5ec;--coralsoft:#ffe9e3;
+--title:clamp(2.3rem,5.4vw,4.8rem);--h2:clamp(1.8rem,3.5vw,3.1rem);--body:clamp(1rem,1.2vw,1.2rem);--label:clamp(.8rem,.95vw,.92rem);
+--pad:clamp(1.2rem,5vw,5rem);--gap:clamp(.8rem,2vw,1.8rem);
+--expo:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y mandatory;overflow-y:scroll;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 var(--body)/1.6 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Anek Bangla","Hind Siliguri",sans-serif;margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:var(--title);font-weight:800}h2{font-size:var(--h2);font-weight:800}h3{font-size:clamp(1.15rem,1.6vw,1.45rem);font-weight:700}
+p{margin:.35em 0}a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+/* bilingual */
+.m-bn .en,.m-en .bn{display:none}
+.m-both .en{display:block;font-size:.84em;opacity:.72;font-weight:400;line-height:1.45}
+.m-both .inl .en,.m-both button .en{display:inline;font-size:.82em}
+.m-both .inl .en::before,.m-both button .en::before{content:" · "}
+.m-both h1 .en,.m-both h2 .en{font-family:"Hind Siliguri";font-size:.42em;letter-spacing:0;margin-top:.5em;font-weight:500;opacity:.75}
+.term{font-weight:700;color:var(--plum)}
+.dark .term{color:var(--sun)}
+/* slides */
+.slide{position:relative;height:100vh;height:100dvh;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column}
+.inner{flex:1;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--pad) + 18px) var(--pad) calc(var(--pad) + 26px);max-width:1320px;width:100%;margin:0 auto;gap:var(--gap);min-height:0}
+.dark{background:radial-gradient(1200px 700px at 85% -10%,rgba(252,202,60,.16),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(255,122,89,.14),transparent 60%),var(--deep);color:#fff}
+.dark .mut,.dark .lead{color:rgba(255,255,255,.72)}
+.warm{background:var(--cream)}.white{background:var(--paper)}
+.lilac{background:linear-gradient(180deg,#f7f1fc,#fffaf2)}
+.label{display:inline-flex;align-items:center;gap:10px;font:700 var(--label)/1 "Anek Bangla";color:var(--plum);text-transform:none}
+.label i{width:26px;height:2px;background:currentColor;display:inline-block}
+.dark .label{color:var(--sun)}
+.lead{color:var(--mut);max-width:62ch;font-size:clamp(1rem,1.35vw,1.28rem)}
+.mut{color:var(--mut)}
+.sf{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(10px,2vh,22px);display:flex;justify-content:space-between;align-items:center;font:600 13px "Anek Bangla";color:var(--mut);pointer-events:none}
+.dark .sf{color:rgba(255,255,255,.55)}
+.sf img{height:18px;opacity:.9}
+/* chrome */
+.prog{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(85,45,133,.12);z-index:60}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--coral));transition:width .4s var(--expo)}
+.top{position:fixed;top:12px;left:var(--pad);right:var(--pad);z-index:55;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:8px 14px;border-radius:14px;box-shadow:0 6px 24px rgba(36,16,63,.10);transition:opacity .3s}
+.brand img{height:26px;display:block}
+.tools{display:flex;gap:8px;align-items:center}
+.pill{display:flex;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:999px;padding:4px;box-shadow:0 6px 24px rgba(36,16,63,.10)}
+.pill button{border:0;background:none;color:var(--ink);font:600 14px "Hind Siliguri";padding:6px 12px;min-height:38px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.pill button[aria-pressed=true]{background:var(--plum);color:#fff}
+.xp{display:flex;align-items:center;gap:6px;background:var(--sun);color:#2b1d00;font:800 14px "Anek Bangla";padding:9px 14px;border-radius:999px;box-shadow:0 6px 24px rgba(36,16,63,.10);white-space:nowrap}
+.fsb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 6px 24px rgba(36,16,63,.10);cursor:pointer;display:grid;place-items:center;color:var(--plum)}
+.dots{position:fixed;right:clamp(8px,1.4vw,22px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:55}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--plum);opacity:.22;cursor:pointer;transition:all .35s var(--spring);position:relative}
+.dots button.on{opacity:1;transform:scale(1.5);background:var(--coral)}
+.dots button::after{content:attr(data-t);position:absolute;right:20px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;background:var(--ink);color:#fff;font:600 12px "Hind Siliguri";padding:4px 9px;border-radius:8px;opacity:0;pointer-events:none;transition:all .2s}
+.dots button:hover::after,.dots button:focus-visible::after{opacity:1;transform:translateY(-50%)}
+.on-dark .dots button{background:#fff}
+.hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:55;font:600 13px "Hind Siliguri";color:var(--mut);background:rgba(255,255,255,.9);padding:6px 14px;border-radius:999px;transition:opacity .5s}
+.hint kbd{font:700 12px "Anek Bangla";border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:#fff}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--expo),transform .7s var(--expo)}
+.rv-s{opacity:0;transform:scale(.93);transition:opacity .7s var(--expo),transform .8s var(--spring)}
+.rv-b{opacity:0;filter:blur(10px);transition:opacity 1s var(--expo),filter 1s var(--expo)}
+.visible .rv,.visible .rv-s{opacity:1;transform:none}.visible .rv-b{opacity:1;filter:none}
+.d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}.d3{transition-delay:.24s!important}.d4{transition-delay:.32s!important}.d5{transition-delay:.4s!important}
+.words .w{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .5s var(--expo),transform .6s var(--expo)}
+.visible .words .w{opacity:1;transform:none}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:16px;border:0;font:700 clamp(15px,1.1vw,17px) "Hind Siliguri";cursor:pointer;text-decoration:none;transition:transform .25s var(--spring),box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.b-sun{background:var(--sun);color:#2b1d00;box-shadow:0 10px 30px -10px rgba(224,168,0,.8)}
+.b-plum{background:var(--plum);color:#fff;box-shadow:0 10px 30px -12px rgba(85,45,133,.9)}
+.b-ghost{background:transparent;color:inherit;border:1.5px solid currentColor;opacity:.9}
+.b-mint{background:var(--mint);color:#fff}
+.sm{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px "Hind Siliguri";cursor:pointer;transition:border-color .2s}
+.sm:hover{border-color:var(--plum)}
+.sm[disabled]{opacity:.4;cursor:default}
+/* title slide */
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 10s ease-in-out infinite alternate;pointer-events:none}
+@keyframes float{to{transform:translate(40px,-30px) scale(1.12)}}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--gap);align-items:center}
+.hero-logo{background:#fff;border-radius:22px;padding:18px 22px;display:inline-block;box-shadow:0 20px 60px -20px rgba(0,0,0,.5)}
+.hero-logo img{height:clamp(38px,4.5vw,60px);display:block}
+.chip{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:999px;padding:8px 16px;font-weight:600;text-decoration:none;font-size:15px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 0 rgba(252,202,60,.7);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(252,202,60,0)}}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.orbitwrap{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin-left:auto}
+.ring{position:absolute;inset:0;border:1px dashed rgba(255,255,255,.18);border-radius:50%;animation:rot 60s linear infinite}
+.ring.r2{inset:14%;animation-duration:40s;animation-direction:reverse}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ring b{position:absolute;font:800 clamp(18px,2vw,26px) "Anek Bangla";color:var(--sun);transform:translate(-50%,-50%)}
+.core{position:absolute;inset:30%;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,255,255,.06),0 30px 80px -20px rgba(0,0,0,.6)}
+.core img{width:72%}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.orbitwrap{max-width:260px;margin:0 auto}}
+/* agenda */
+.agenda{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.ag{position:relative;text-align:left;border:0;cursor:pointer;border-radius:24px;padding:clamp(18px,2vw,28px);min-height:clamp(180px,30vh,300px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;transition:transform .4s var(--spring)}
+.ag:hover{transform:translateY(-6px) rotate(-.6deg)}
+.ag .n{font:800 clamp(48px,6vw,84px)/.9 "Anek Bangla";opacity:.95}
+.ag b{font:800 clamp(22px,2.2vw,32px)/1.1 "Anek Bangla"}
+.ag small{opacity:.85;font-size:15px}
+@media(max-width:820px){.agenda{grid-template-columns:1fr 1fr}}
+/* divider */
+.divider .big{font:800 clamp(120px,22vw,300px)/.8 "Anek Bangla";color:var(--sun);opacity:.95}
+.divider h2{font-size:clamp(2.6rem,6vw,5.4rem)}
+.dv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+@media(max-width:820px){.dv{grid-template-columns:1fr}}
+/* cards */
+.grid{display:grid;gap:var(--gap)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,1.8vw,24px);box-shadow:0 1px 0 rgba(36,16,63,.04),0 18px 40px -28px rgba(36,16,63,.35)}
+.stat b{display:block;font:800 clamp(34px,4.4vw,64px)/1 "Anek Bangla";color:var(--plum);font-variant-numeric:tabular-nums}
+.stat span.u{font:700 clamp(18px,2vw,26px) "Anek Bangla";color:var(--coral)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.org{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.org:first-child{border-top:0}
+.org i{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;font:800 18px "Anek Bangla";font-style:normal;color:#fff}
+/* category */
+.classes{display:flex;flex-wrap:wrap;gap:10px}
+.classes button{width:clamp(48px,5vw,62px);height:clamp(48px,5vw,62px);border-radius:16px;border:1.5px solid var(--line);background:var(--paper);font:800 clamp(18px,2vw,24px) "Anek Bangla";color:var(--ink);cursor:pointer;transition:all .3s var(--spring)}
+.classes button:hover{transform:translateY(-3px)}
+.classes button.on{background:var(--plum);border-color:var(--plum);color:#fff;transform:scale(1.08)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.cats{grid-template-columns:1fr 1fr}}
+.cat{border-radius:20px;padding:18px;border:1.5px dashed #d8cde6;transition:all .45s var(--spring);background:transparent}
+.cat b{font:800 clamp(18px,1.8vw,24px) "Anek Bangla";display:block}
+.cat.hit{border:1.5px solid var(--plum);background:var(--plum);color:#fff;transform:translateY(-8px);box-shadow:0 24px 40px -20px rgba(85,45,133,.8)}
+.cat.hit .en{color:#fff}
+/* stages */
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;margin-bottom:6px}
+.track::before{content:"";position:absolute;left:16.6%;right:16.6%;top:27px;height:3px;background:repeating-linear-gradient(90deg,var(--plum) 0 10px,transparent 10px 18px);opacity:.35}
+.track button{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);font:700 15px "Hind Siliguri";position:relative}
+.track .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 24px "Anek Bangla";background:var(--paper);border:2px solid var(--line);transition:all .4s var(--spring)}
+.track button[aria-selected=true] .n{background:var(--coral);border-color:var(--coral);color:#fff;transform:scale(1.15);box-shadow:0 12px 24px -10px var(--coral)}
+.stagecard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--gap);animation:in .5s var(--expo)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:820px){.stagecard{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:var(--soft);border-radius:16px;padding:12px 14px}
+.fact small{display:block;color:var(--mut);font-size:13px}
+.fact b{font:700 clamp(15px,1.3vw,18px) "Anek Bangla"}
+.rule{border-left:4px solid var(--coral);background:var(--coralsoft);border-radius:12px;padding:12px 14px;margin-top:12px}
+/* timeline rail */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.rail>*{flex:0 0 clamp(240px,24vw,300px);scroll-snap-align:start}
+.ev{position:relative;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:20px;color:#fff;cursor:pointer;transition:background .3s,transform .4s var(--spring);display:flex;flex-direction:column;gap:8px;min-height:clamp(220px,34vh,300px)}
+.ev:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.ev .yr{font:800 clamp(38px,4vw,54px)/1 "Anek Bangla";color:var(--sun)}
+.ev b{font:700 18px "Anek Bangla"}
+.ev .more{font-size:15px;opacity:.82;display:none}
+.ev.open .more{display:block;animation:in .4s var(--expo)}
+.ev .tap{font-size:13px;opacity:.6;margin-top:auto}
+.ev.open .tap{display:none}
+.ev.gold{background:linear-gradient(160deg,rgba(252,202,60,.28),rgba(252,202,60,.06));border-color:rgba(252,202,60,.5)}
+.ev.now{background:var(--sun);color:#2b1d00;border-color:var(--sun)}
+.ev.now .yr{color:var(--plum)}
+.railnav{display:flex;gap:8px}
+.railnav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+/* medals */
+.tally{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.tally{grid-template-columns:repeat(3,1fr)}}
+.medal{background:var(--paper);border-radius:20px;padding:16px;text-align:center;border:1px solid var(--line)}
+.medal .disc{width:clamp(44px,4vw,58px);aspect-ratio:1;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font:800 18px "Anek Bangla";color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 8px 18px -8px rgba(0,0,0,.4)}
+.medal b{display:block;font:800 clamp(28px,3vw,42px)/1 "Anek Bangla";font-variant-numeric:tabular-nums}
+.ladder{display:flex;gap:10px;align-items:flex-end}
+.ladder div{flex:1;border-radius:16px 16px 8px 8px;background:rgba(255,255,255,.1);padding:12px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;transition:height 1s var(--expo)}
+.ladder b{font:800 clamp(20px,2vw,28px) "Anek Bangla";color:var(--sun)}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.people{grid-template-columns:1fr 1fr}}
+.person{display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px}
+.person i{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 15px "Anek Bangla";font-style:normal;color:#fff}
+.person b{font:700 14px "Anek Bangla";display:block}
+.person small{font-size:12px;color:var(--mut)}
+/* why */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--gap);align-items:stretch}
+.vs .side{border-radius:26px;padding:clamp(20px,2.6vw,36px)}
+.vs .school{background:var(--paper);border:1px solid var(--line)}
+.vs .olymp{background:var(--plum);color:#fff;box-shadow:0 30px 60px -30px rgba(85,45,133,.9)}
+.vs .olymp .en{color:#fff}
+.vs .mid{align-self:center;font:800 clamp(30px,3.4vw,48px) "Anek Bangla";color:var(--coral)}
+.vs ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.vs li{display:flex;gap:12px;align-items:flex-start;font-size:clamp(16px,1.3vw,19px)}
+.vs li::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--line);margin-top:.55em;flex:none}
+.vs .olymp li::before{background:var(--sun)}
+@media(max-width:820px){.vs{grid-template-columns:1fr}.vs .mid{text-align:center}}
+.gauss{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.gauss{grid-template-columns:1fr}}
+.clock{font:800 clamp(56px,7vw,104px)/1 "Anek Bangla";color:var(--coral);font-variant-numeric:tabular-nums}
+.sumvis{display:flex;flex-wrap:wrap;gap:3px;max-width:420px}
+.sumvis i{width:calc((100% - 27px)/10);aspect-ratio:1;border-radius:4px;background:var(--line);display:grid;place-items:center;font:700 10px "Anek Bangla";color:var(--mut);font-style:normal;transition:background .3s,color .3s}
+.sumvis i.pa{background:var(--sun);color:#2b1d00}.sumvis i.pb{background:var(--plum);color:#fff}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1;min-width:120px;font:600 18px "Hind Siliguri";padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);min-height:50px}
+.ans input:focus{border-color:var(--plum);outline:none;box-shadow:0 0 0 4px rgba(85,45,133,.12)}
+.fb{font-weight:700;min-height:1.4em}.fb.ok{color:var(--mint)}.fb.no{color:var(--coral)}
+.reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);perspective:1200px}
+@media(max-width:820px){.reasons{grid-template-columns:1fr 1fr}}
+.rs{position:relative;height:clamp(150px,24vh,220px);background:none;border:0;padding:0;cursor:pointer;color:inherit;text-align:left;transform-style:preserve-3d;transition:transform .2s}
+.rs .in{position:absolute;inset:0;transition:transform .7s var(--expo);transform-style:preserve-3d}
+.rs.on .in{transform:rotateY(180deg)}
+.rs .f,.rs .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;justify-content:space-between}
+.rs .f{color:#fff;overflow:hidden}
+.rs .f .no{font:800 clamp(36px,3.6vw,52px)/1 "Anek Bangla";opacity:.35}
+.rs .f b{font:800 clamp(19px,1.8vw,25px)/1.15 "Anek Bangla"}
+.rs .f .en{color:#fff}
+.rs .b{background:var(--paper);border:1px solid var(--line);transform:rotateY(180deg);font-size:clamp(14px,1.1vw,16px);overflow:auto}
+.pledge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.pledge{grid-template-columns:1fr}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pick button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font:600 15px "Hind Siliguri";cursor:pointer;transition:all .3s var(--spring)}
+.pick button.on{background:var(--plum);border-color:var(--plum);color:#fff;transform:scale(1.04)}
+.certi{background:linear-gradient(150deg,var(--plum),var(--deep));color:#fff;border-radius:28px;padding:clamp(22px,3vw,36px);position:relative;overflow:hidden;min-height:clamp(260px,46vh,400px);box-shadow:0 40px 80px -40px rgba(36,16,63,.9)}
+.certi::before{content:"";position:absolute;inset:12px;border:1px solid rgba(252,202,60,.35);border-radius:20px;pointer-events:none}
+.certi .seal{position:absolute;right:22px;bottom:22px;width:90px;height:90px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(252,202,60,.4)}
+.certi .seal img{width:66%}
+.certi h3{font-size:clamp(26px,3vw,40px);color:var(--sun);margin-top:10px}
+.certi ul{padding-left:20px;margin:10px 0;max-width:80%}
+.certi .en{color:#fff}
+.nameIn{font:600 18px "Hind Siliguri";padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);min-height:52px;width:100%}
+/* how */
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);counter-reset:s}
+@media(max-width:820px){.steps4{grid-template-columns:1fr 1fr}}
+.st{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2vw,26px);padding-top:clamp(58px,6vw,74px)}
+.st::before{counter-increment:s;content:"0" counter(s);position:absolute;top:16px;left:clamp(18px,2vw,26px);font:800 clamp(30px,3vw,40px)/1 "Anek Bangla";color:var(--sun-2)}
+.st b{font:700 clamp(16px,1.4vw,19px)/1.3 "Anek Bangla";display:block}
+.team{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--sunsoft);border-radius:22px;padding:clamp(16px,2vw,24px)}
+.team img{height:40px}
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.areas{grid-template-columns:1fr 1fr}}
+.area{border-radius:20px;padding:18px;color:#fff;position:relative;overflow:hidden;min-height:110px}
+.area .sym{position:absolute;right:12px;bottom:-18px;font:800 90px "Anek Bangla";opacity:.18}
+.area b{font:800 clamp(18px,1.8vw,22px) "Anek Bangla";display:block}
+.area .en,.area .bn{color:#fff}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchips button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;min-height:44px;font:600 15px "Hind Siliguri";color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center;transition:all .25s}
+.tchips button:hover{border-color:var(--plum);transform:translateY(-2px)}
+.tchips button i{font-style:normal;font:800 12px "Anek Bangla";background:var(--soft);color:var(--plum);border-radius:999px;padding:2px 8px}
+.tchips button.new i{background:var(--coral);color:#fff}
+/* workspace */
+.ws{display:grid;grid-template-columns:clamp(220px,24vw,300px) minmax(0,1fr);gap:var(--gap);flex:1;min-height:0}
+.levels{display:flex;flex-direction:column;gap:6px;overflow:auto;padding:4px 6px 4px 2px;min-height:0}
+.lv{display:flex;align-items:center;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:all .25s var(--expo);flex:none}
+.lv:hover{border-color:#cdb9e3}
+.lv .ic{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;font:800 14px "Anek Bangla";background:var(--soft);color:var(--plum)}
+.lv b{font:700 14px/1.2 "Anek Bangla";display:block}
+.lv small{font-size:12px;color:var(--mut)}
+.lv .pips{display:flex;gap:3px;margin-top:4px}
+.lv .pips i{width:14px;height:4px;border-radius:2px;background:var(--line)}
+.lv .pips i.on{background:var(--mint)}
+.lv.cur{border-color:var(--plum);background:var(--plum);color:#fff;transform:translateX(4px)}
+.lv.cur small{color:rgba(255,255,255,.75)}.lv.cur .ic{background:var(--sun);color:#2b1d00}
+.lv.done .ic{background:var(--mint);color:#fff}
+.lv.lock{opacity:.5}
+.lv.lock .ic{background:var(--line)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:26px;display:flex;flex-direction:column;min-height:0;overflow:hidden;box-shadow:0 30px 60px -40px rgba(36,16,63,.5)}
+.ph{padding:16px 20px 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.ph h3{font-size:clamp(20px,2vw,28px)}
+.seg{position:relative;display:flex;background:var(--soft);border-radius:14px;padding:4px}
+.seg button{position:relative;z-index:1;border:0;background:none;padding:8px 14px;min-height:40px;font:700 14px "Hind Siliguri";color:var(--mut);cursor:pointer;border-radius:10px;transition:color .3s}
+.seg button[aria-selected=true]{color:#fff}
+.seg .pillbg{position:absolute;top:4px;bottom:4px;border-radius:10px;background:var(--plum);transition:left .45s var(--spring),width .45s var(--spring)}
+.pb{flex:1;overflow:auto;padding:18px 20px 20px;min-height:0}
+.learn{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.learn li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--cream);animation:in .5s var(--expo) backwards}
+.learn li i{font-style:normal;font:800 14px "Anek Bangla";width:28px;height:28px;border-radius:9px;background:var(--plum);color:#fff;display:grid;place-items:center;flex:none}
+.formula{margin-top:12px;background:var(--deep);color:var(--sun);border-radius:14px;padding:14px 18px;font:700 clamp(16px,1.4vw,20px) "Anek Bangla";text-align:center}
+.exq{border-left:4px solid var(--sun);background:var(--sunsoft);border-radius:12px;padding:12px 16px;margin-bottom:12px}
+.exs{display:grid;gap:8px;margin-bottom:12px}
+.exs div{background:var(--mintsoft);border-radius:12px;padding:10px 14px;animation:in .4s var(--expo)}
+.qcard{display:grid;gap:12px;animation:in .45s var(--expo)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qdots{display:flex;gap:6px}
+.qdots button{width:30px;height:30px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font:700 13px "Anek Bangla";cursor:pointer;color:var(--ink)}
+.qdots button.cur{border-color:var(--plum);background:var(--soft)}
+.qdots button.ok{background:var(--mint);border-color:var(--mint);color:#fff}
+.badge{display:inline-block;font:700 12px "Hind Siliguri";padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--plum)}
+.badge.past{background:var(--sunsoft);color:#7a5600}
+.qtext{font-size:clamp(17px,1.4vw,20px)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:10px;min-height:48px;font:600 16px "Hind Siliguri";cursor:pointer}
+.opt.right{background:var(--mint);border-color:var(--mint);color:#fff}.opt.wrong{background:var(--coralsoft);border-color:var(--coral)}
+.sol{background:var(--sunsoft);border-radius:12px;padding:12px 14px;animation:in .35s var(--expo)}
+.crypt{display:flex;gap:42px;justify-content:center;font:800 24px/1.25 "Anek Bangla";letter-spacing:6px;flex-wrap:wrap}
+.crypt div{text-align:right}.crypt u{display:block;text-decoration:none;border-top:3px solid currentColor}
+.win{display:flex;gap:16px;align-items:center;background:var(--mintsoft);border-radius:18px;padding:14px 18px;margin-bottom:14px;animation:in .5s var(--expo)}
+.win img{width:70px}
+.lockmsg{display:grid;place-items:center;text-align:center;height:100%;color:var(--mut);gap:10px}
+@media(max-width:820px){.ws{grid-template-columns:1fr}.levels{flex-direction:row;overflow-x:auto;padding-bottom:8px}.lv{min-width:200px}.lv.cur{transform:none}}
+/* labs */
+.lab{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px}
+.lab h4{margin:0 0 8px;font:800 17px "Anek Bangla"}
+.lab svg{width:100%;height:auto;display:block;touch-action:none;background:var(--paper);border-radius:14px;max-height:280px}
+.lab .drag{cursor:grab}.lab .drag:active{cursor:grabbing}
+.readout{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.readout span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:700;font-variant-numeric:tabular-nums}
+.readout span.hi{background:var(--mint);border-color:var(--mint);color:#fff}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0}
+.ctrl label{display:flex;gap:8px;align-items:center;font-weight:600}
+.ctrl input[type=range]{accent-color:var(--plum);width:140px}
+.holes{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;margin-top:10px}
+.hole{min-height:72px;border:2px solid var(--line);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;justify-content:center;transition:all .3s;background:var(--paper)}
+.hole.full{border-color:var(--coral);background:var(--coralsoft)}
+.hole i{width:18px;height:18px;border-radius:50% 50% 50% 10%;background:var(--plum);animation:drop .45s var(--spring) backwards}
+@keyframes drop{from{transform:translateY(-30px) scale(.4);opacity:0}}
+.bars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:140px;margin-top:12px}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:13px;font-weight:700}
+.bars i{width:100%;background:linear-gradient(var(--sun),var(--coral));border-radius:8px 8px 3px 3px;transition:height .4s;min-height:2px}
+.die{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:14px;background:#fff;font:800 28px "Anek Bangla";box-shadow:0 5px 0 var(--line);border:1.5px solid var(--line)}
+.die.roll{animation:spin .5s}
+@keyframes spin{50%{transform:rotate(180deg) scale(.8)}}
+.fig{display:block;max-width:300px;width:100%;margin:4px auto;color:var(--ink)}
+.gtabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.gtabs button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;min-height:40px;font:600 14px "Hind Siliguri";cursor:pointer;color:var(--ink)}
+.gtabs button[aria-selected=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+/* plan, books, mock */
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.weeks{grid-template-columns:1fr 1fr}}
+.wk{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px;position:relative;overflow:hidden;min-height:clamp(110px,16vh,150px)}
+.wk .w{font:800 13px "Anek Bangla";color:#fff;background:var(--plum);display:inline-block;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.wk .g{position:absolute;right:14px;bottom:6px;font:800 34px "Anek Bangla";color:var(--plum);opacity:.12}
+.wk.final{background:var(--sun);border-color:var(--sun)}
+.wk p{font-weight:600;font-size:clamp(14px,1.15vw,16px)}
+.book{display:flex;gap:14px;align-items:stretch;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px;transition:transform .4s var(--spring)}
+.book:hover{transform:translateY(-4px) rotate(-.4deg)}
+.spine{width:16px;border-radius:5px;flex:none;box-shadow:inset -3px 0 0 rgba(0,0,0,.12)}
+.book b{font:700 clamp(15px,1.3vw,18px)/1.25 "Anek Bangla";display:block}
+.book small{color:var(--mut)}
+.mock{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,22vw,280px);gap:var(--gap);align-items:start}
+@media(max-width:820px){.mock{grid-template-columns:1fr}}
+.timer{font:800 clamp(44px,5vw,68px)/1 "Anek Bangla";color:var(--sun);font-variant-numeric:tabular-nums}
+.qnav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.qnav button{aspect-ratio:1;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:700 15px "Anek Bangla";cursor:pointer}
+.qnav button.cur{border-color:var(--sun);color:var(--sun)}.qnav button.has{background:rgba(255,255,255,.14)}
+.mbox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:clamp(18px,2.4vw,30px)}
+.mbox .qtext{color:#fff}.mbox .en{color:#fff}
+.mbox input{background:rgba(255,255,255,.95)}
+.res{display:grid;gap:8px;max-height:46vh;overflow:auto}
+.res div{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;font-size:14px}
+.res .r{color:#7ee8c3;font-weight:800}.res .w{color:#ffb3a1;font-weight:800}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:700 clamp(16px,1.35vw,19px) "Anek Bangla";padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:800 26px/1 "Anek Bangla";color:var(--coral);transition:transform .35s var(--spring)}
+details[open] summary::after{transform:rotate(45deg)}
+details>div{padding:0 0 14px;color:var(--mut);animation:in .35s var(--expo)}
+.close-logo{background:#fff;border-radius:26px;padding:22px 30px;display:inline-block;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.close-logo img{height:clamp(44px,5vw,72px);display:block}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:99;pointer-events:none;animation:fall 1.7s ease-in forwards;border-radius:2px}
+@keyframes fall{to{transform:translateY(105vh) rotate(760deg)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;z-index:98;transition:transform .5s var(--spring);text-align:center;max-width:90vw}
+.toast.show{transform:translateX(-50%)}
+.toast .en{color:#fff}
+/* small screens: natural scrolling */
+@media(max-width:820px),(max-height:640px){
+ html{scroll-snap-type:none}
+ .slide{height:auto;min-height:100dvh;overflow:visible}
+ .inner{padding-top:84px}
+ .dots,.hint{display:none}
+ .ws{min-height:80vh}
+ .panel{max-height:none}.pb{overflow:visible}
+}
+@media(max-width:560px){.brand img{height:20px}.xp span{display:none}.pill button{padding:6px 9px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv,.rv-s,.rv-b,.words .w{opacity:1;transform:none;filter:none}}
+@media print{html{scroll-snap-type:none}.slide{height:auto;min-height:100vh;page-break-after:always}.prog,.dots,.top,.hint{display:none}.rv,.rv-s,.rv-b,.words .w{opacity:1!important;transform:none!important;filter:none!important}}
+
+/* ===== topic-class additions ===== */
+[hidden]{display:none!important}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.defn{font:700 clamp(1.15rem,1.9vw,1.7rem)/1.35 "Anek Bangla";max-width:30ch}
+.defn mark{background:linear-gradient(transparent 58%,var(--sun) 58%);color:inherit;padding:0 .1em}
+.dark .defn mark{background:none;color:var(--sun)}
+.note{border-left:4px solid var(--plum);background:var(--soft);border-radius:12px;padding:12px 16px}
+.note.sun{border-color:var(--sun-2);background:var(--sunsoft)}
+.note.mint{border-color:var(--mint);background:var(--mintsoft)}
+.note.coral{border-color:var(--coral);background:var(--coralsoft)}
+.dark .note{background:rgba(255,255,255,.07);border-color:var(--sun);color:#fff}
+.bigq{font:800 clamp(1.6rem,3.4vw,3rem)/1.2 "Anek Bangla";max-width:22ch}
+.ex{display:flex;flex-wrap:wrap;gap:8px}
+.ex span{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 14px;font:700 clamp(16px,1.4vw,20px) "Anek Bangla";font-variant-numeric:tabular-nums}
+.dark .ex span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.eqline{font:700 clamp(18px,1.8vw,26px)/1.5 "Anek Bangla";font-variant-numeric:tabular-nums}
+/* digit tiles */
+.tiles{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.tile{display:flex;flex-direction:column;align-items:center;gap:4px;animation:in .45s var(--spring) backwards}
+.tile b{min-width:clamp(44px,4.4vw,60px);height:clamp(54px,5.6vw,74px);border-radius:14px;background:var(--paper);border:1.5px solid var(--line);display:grid;place-items:center;font:800 clamp(24px,2.6vw,36px) "Anek Bangla";color:var(--ink);transition:all .35s var(--spring)}
+.tile small{font:600 12px "Hind Siliguri";color:var(--mut);white-space:nowrap}
+.tile.hi b{background:var(--sun);border-color:var(--sun);color:#2b1d00}
+.tile.pl b{background:var(--plum);border-color:var(--plum);color:#fff}
+.tile.co b{background:var(--coral);border-color:var(--coral);color:#fff}
+.tile.dim b{opacity:.35}
+.op{font:800 clamp(22px,2.2vw,30px) "Anek Bangla";color:var(--mut);align-self:center;padding:0 2px}
+.numIn{font:700 clamp(20px,2vw,26px) "Anek Bangla";padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);min-height:54px;width:100%;max-width:340px;letter-spacing:.04em}
+.numIn:focus{border-color:var(--plum);outline:none;box-shadow:0 0 0 4px rgba(85,45,133,.12)}
+.verdict{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;font:800 16px "Anek Bangla"}
+.verdict.y{background:var(--mint);color:#fff}.verdict.n{background:var(--coralsoft);color:#a33a1f}
+/* number grid */
+.ngrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:560px;width:100%}
+.ngrid i{aspect-ratio:1;border-radius:10px;background:var(--paper);border:1.5px solid var(--line);display:grid;place-items:center;font:700 clamp(12px,1.2vw,17px) "Anek Bangla";font-style:normal;color:var(--ink);transition:background .35s,color .35s,transform .35s var(--spring),opacity .35s;position:relative}
+.ngrid i.n-ev{background:var(--plum);border-color:var(--plum);color:#fff}
+.ngrid i.n-od{background:var(--sun);border-color:var(--sun);color:#2b1d00}
+.ngrid i.n-x{opacity:.28;text-decoration:line-through}
+.ngrid i.n-cur{background:var(--coral);border-color:var(--coral);color:#fff;transform:scale(1.1)}
+.ngrid i.n-pr{background:var(--mint);border-color:var(--mint);color:#fff}
+.ngrid i.n-one{background:var(--line);color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mut)}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+/* tap quizzes */
+.tqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.tq{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .3s,background .3s}
+.tq .tqn{font:800 clamp(20px,2vw,28px)/1.15 "Anek Bangla";font-variant-numeric:tabular-nums;word-break:break-all}
+.tq .tqo{display:flex;gap:6px;flex-wrap:wrap}
+.tq .tqo button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);font:700 15px "Hind Siliguri";cursor:pointer;transition:all .25s var(--spring);padding:6px 10px}
+.tq .tqo button:hover{border-color:var(--plum)}
+.tq .tqo button.right{background:var(--mint);border-color:var(--mint);color:#fff}
+.tq .tqo button.wrong{background:var(--coralsoft);border-color:var(--coral)}
+.tq .why{display:none;font-size:14px;color:var(--mut);line-height:1.45}
+.tq.ok{border-color:var(--mint);background:linear-gradient(var(--paper),var(--mintsoft))}
+.tq.ok .why{display:block;animation:in .4s var(--expo)}
+.dark .tq{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
+.dark .tq .tqo button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.dark .tq .why{color:rgba(255,255,255,.75)}
+.dark .tq.ok{background:rgba(22,169,126,.18);border-color:var(--mint)}
+/* inline answer card */
+.qa{display:flex;flex-direction:column;gap:12px}
+.qa .qtext b{font-variant-numeric:tabular-nums}
+.qa.solved{border-color:var(--mint)}
+.qa .ans input{max-width:220px}
+.qa .ans label{display:flex;align-items:center;gap:8px;font-weight:700}
+.dark .qa{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
+.dark .qa .sol{background:rgba(252,202,60,.14);color:#fff}
+.dark .qa .sm{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.dark .fb.ok{color:#7ee8c3}.dark .fb.no{color:#ffb3a1}
+/* parity table */
+.ptable{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:8px;max-width:560px}
+.ptable .h{font:800 16px "Anek Bangla";display:grid;place-items:center;padding:8px;border-radius:12px;background:var(--soft);color:var(--plum)}
+.ptable .h.op{background:var(--plum);color:#fff;font-size:22px}
+.ptable button{min-height:72px;border-radius:14px;border:1.5px dashed #cdb9e3;background:var(--paper);font:700 15px "Hind Siliguri";color:var(--mut);cursor:pointer;transition:all .4s var(--spring);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.ptable button b{font:800 18px "Anek Bangla"}
+.ptable button.e{background:var(--plum);border:1.5px solid var(--plum);color:#fff}
+.ptable button.o{background:var(--sun);border:1.5px solid var(--sun);color:#2b1d00}
+.ptable button small{font-size:12px;opacity:.85}
+/* number line */
+.nl{position:relative;padding:34px 0 10px}
+.nl .axis{position:absolute;left:0;right:0;top:56px;height:3px;background:var(--ink);border-radius:2px}
+.nl .axis::before,.nl .axis::after{content:"";position:absolute;top:-6px;border:7px solid transparent}
+.nl .axis::before{left:-8px;border-right-color:var(--ink)}.nl .axis::after{right:-8px;border-left-color:var(--ink)}
+.nl .ticks{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));position:relative}
+.nl .ticks button{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:800 clamp(14px,1.5vw,20px) "Anek Bangla";color:var(--ink);padding:0}
+.nl .ticks button i{width:clamp(18px,2vw,26px);height:clamp(18px,2vw,26px);border-radius:50%;background:var(--paper);border:3px solid var(--ink);transition:all .3s var(--spring);margin-top:10px}
+.nl .ticks button.neg i{background:var(--coral);border-color:var(--coral)}
+.nl .ticks button.pos i{background:var(--mint);border-color:var(--mint)}
+.nl .ticks button.zer i{background:var(--sun);border-color:var(--sun-2);transform:scale(1.3)}
+.nl .ticks button:hover i{transform:scale(1.25)}
+.nlinfo{min-height:3.2em}
+.zones{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;text-align:center;font:700 14px "Anek Bangla"}
+.zones span{border-radius:10px;padding:6px}
+.zones .n{background:var(--coralsoft);color:#a33a1f}.zones .z{background:var(--sunsoft);color:#7a5600}.zones .p{background:var(--mintsoft);color:#0d6b50}
+/* poll */
+.poll{display:flex;gap:12px;flex-wrap:wrap}
+.poll button{min-width:140px;min-height:58px;border-radius:18px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font:800 20px "Anek Bangla";cursor:pointer;transition:all .35s var(--spring)}
+.poll button:hover{transform:translateY(-3px);border-color:var(--sun)}
+.poll button.pick{background:var(--sun);border-color:var(--sun);color:#2b1d00}
+.answerbox{border-radius:22px;padding:clamp(16px,2vw,26px);background:rgba(255,255,255,.08);border:1px solid rgba(252,202,60,.45);animation:in .5s var(--expo)}
+/* square dots */
+.sqv{display:grid;gap:4px;width:min(100%,320px);aspect-ratio:1}
+.sqv i{border-radius:50%;background:var(--plum);animation:drop .4s var(--spring) backwards}
+.sqv i.new{background:var(--coral)}
+.slider{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.slider input{accent-color:var(--plum);width:min(260px,100%)}
+.sqbig{font:800 clamp(40px,5vw,72px)/1 "Anek Bangla";color:var(--plum);font-variant-numeric:tabular-nums}
+/* steps animation */
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chain span{font:800 clamp(18px,1.8vw,24px) "Anek Bangla";padding:6px 12px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);animation:in .35s var(--spring) backwards}
+.chain span.ok{background:var(--mintsoft);border-color:var(--mint)}
+.chain span.bad{background:var(--coralsoft);border-color:var(--coral);text-decoration:line-through}
+.chain em{font-style:normal;color:var(--mut);font-size:14px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.pairs span{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font:700 16px "Anek Bangla";animation:in .4s var(--spring) backwards}
+.pairs span.two{background:var(--sunsoft);border-color:var(--sun)}
+/* sort cards */
+.sortbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.bin{border-radius:20px;padding:14px;min-height:140px;border:2px dashed var(--line)}
+.bin h4{font:800 18px "Anek Bangla";margin-bottom:8px}
+.bin.r{background:var(--mintsoft);border-color:var(--mint)}.bin.i{background:var(--coralsoft);border-color:var(--coral)}
+.bin .ex span{animation:in .4s var(--spring) backwards}
+.deal{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.deal .cardn{font:800 clamp(26px,3vw,40px) "Anek Bangla";background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:12px 22px;min-width:120px;text-align:center;box-shadow:0 18px 30px -22px rgba(36,16,63,.6);animation:in .4s var(--spring)}
+/* rule cards */
+.rulebig{background:var(--plum);color:#fff;border-radius:26px;padding:clamp(18px,2.4vw,30px);position:relative;overflow:hidden}
+.rulebig .k{position:absolute;right:16px;bottom:-30px;font:800 clamp(110px,14vw,190px)/1 "Anek Bangla";color:var(--sun);opacity:.22}
+.rulebig .en{color:#fff}
+.rulebig .defn{color:#fff;position:relative}
+.rulebig .defn mark{background:none;color:var(--sun)}
+.tester{display:flex;flex-direction:column;gap:12px}
+.tester .out{display:flex;flex-direction:column;gap:10px;min-height:120px}
+.ttab{width:100%;border-collapse:separate;border-spacing:0 6px}
+.ttab td{padding:8px 12px;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.ttab td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px;font:800 20px "Anek Bangla";color:var(--plum);width:56px;text-align:center}
+.ttab td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0;width:60px;text-align:center;font:800 18px "Anek Bangla"}
+.ttab tr.y td:last-child{color:var(--mint)}.ttab tr.n td:last-child{color:var(--coral)}
+.ttab tr.y td{background:#f3fbf8}
+.recap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.recap div{border-radius:20px;padding:16px;color:#fff;min-height:110px;display:flex;flex-direction:column;justify-content:space-between}
+.recap b{font:800 clamp(18px,1.7vw,22px)/1.2 "Anek Bangla"}
+.recap .en,.recap .bn{color:#fff}
+.recap i{font:800 30px "Anek Bangla";font-style:normal;opacity:.55}
+.groups{display:flex;flex-wrap:wrap;gap:10px}
+.groups .g{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border-radius:14px;background:var(--soft);border:1.5px solid #dccdee;max-width:150px;animation:in .4s var(--spring) backwards}
+.groups .g.rem{background:var(--coralsoft);border-color:var(--coral)}
+.groups i{width:16px;height:16px;border-radius:50%;background:var(--plum)}
+.groups .g.rem i{background:var(--coral)}
+.split100{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.split100 .blk{border-radius:16px;padding:12px 18px;font:800 clamp(20px,2.2vw,30px) "Anek Bangla"}
+@media(max-width:820px){.sortbox{grid-template-columns:1fr}.nl .ticks button{font-size:12px}}
+.m-both .tq .tqo button .en{display:none}
+.tqs{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.mock.result{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.res{max-height:58vh}
+.nl .ticks button{font-size:clamp(12px,1.1vw,16px)}
+@media(max-width:820px){.mock.result{grid-template-columns:1fr}}
+.nl{padding:10px 0}
+.nl .axis{display:none}
+.nl .ticks::before{content:"";position:absolute;left:-4px;right:-4px;bottom:calc(clamp(18px,2vw,26px)/2 - 1.5px);height:3px;background:var(--ink);border-radius:2px}
+.nl .ticks button{position:relative;z-index:1}
+/* number family tree */
+.treewrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:var(--gap);align-items:stretch;flex:1;min-height:0}
+.treebox{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:12px;overflow-x:auto;overflow-y:hidden;min-height:0}
+.tree{position:relative;min-width:640px;height:100%;min-height:400px}
+.tree svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tree svg line{stroke:#d9cceb;stroke-width:2.5;vector-effect:non-scaling-stroke;transition:stroke .35s}
+.tree svg line.on{stroke:var(--coral);stroke-width:4}
+.tnode{position:absolute;transform:translate(-50%,-50%);border:2px solid transparent;border-radius:16px;padding:7px 12px;min-width:96px;text-align:center;cursor:pointer;font:700 clamp(13px,1.05vw,16px)/1.15 "Anek Bangla";color:#fff;box-shadow:0 10px 22px -14px rgba(36,16,63,.7);transition:transform .35s var(--spring),box-shadow .3s,opacity .3s;z-index:1}
+.tnode small{display:block;font:500 11px "Hind Siliguri";opacity:.85;margin-top:2px}
+.tnode:hover{transform:translate(-50%,-50%) scale(1.07)}
+.tnode.sel{border-color:var(--ink);transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 0 5px rgba(252,202,60,.6),0 14px 28px -12px rgba(36,16,63,.8)}
+.tnode.path{box-shadow:0 0 0 4px var(--coral),0 14px 28px -12px rgba(36,16,63,.8)}
+.tree.finding .tnode:not(.path){opacity:.38}
+.tnode .en{color:inherit}
+.m-both .tnode .en{font-size:11px;opacity:.85}
+.tinfo{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.tinfo .card{animation:in .45s var(--expo)}
+.tinfo h3{font-size:clamp(22px,2.2vw,30px)}
+.tinfo .chipc{display:inline-block;width:14px;height:14px;border-radius:5px;margin-right:8px;vertical-align:-1px}
+.finder .row input{max-width:220px}
+.finder .qk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.finder .qk button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;min-height:36px;font:700 14px "Anek Bangla";cursor:pointer;color:var(--ink)}
+.finder .qk button:hover{border-color:var(--plum)}
+.pathline{font:700 15px/1.6 "Anek Bangla";color:var(--plum)}
+@media(max-width:820px){.treewrap{grid-template-columns:1fr}.tree{min-height:380px}}
+
+.tleft{display:flex;flex-direction:column;gap:10px;min-height:0}
+.tleft .treebox{flex:1}
+.tleft .finder{padding:12px 16px}
+.tree{min-height:300px}
+.tnode{min-width:84px;padding:6px 10px}
+.m-both .tnode .en{display:block;font-size:10.5px}
+.m-both .tnode .en::before{content:none}
+.m-both .tinfo small .en,.m-both #tPath .en{display:none}
+.tinfo .card{padding:16px 18px}
+.tinfo p{font-size:clamp(15px,1.15vw,17px)}
+@media(max-width:820px){.tree{min-height:360px}}
+.treebox{padding:26px 16px}
+.tleft .finder .qk{margin-top:6px}
+.treebox{display:flex;min-height:250px}
+.tree{flex:1;height:auto;min-height:0}
+@media(max-width:820px),(max-height:640px){.treebox{min-height:400px}}
+
+</style>
+</head>
+<body class="m-both">
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <div class="brand" id="brand"><img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Mojaru"></div>
+  <div class="tools">
+    <span class="xp" title="XP"><b id="xp">0</b> XP <span>· <b id="stars">0</b>/<b id="total">0</b></span></span>
+    <div class="pill" role="group" aria-label="Language">
+      <button data-m="bn" aria-pressed="false">বাংলা</button><button data-m="both" aria-pressed="true">দুটোই</button><button data-m="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="fsb" id="fs" aria-label="Fullscreen" title="Fullscreen (F)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</header>
+<nav class="dots" id="dots" aria-label="Slides"></nav>
+<div class="hint" id="hint"><span class="inl"><span class="bn">চালাতে</span><span class="en">Navigate</span></span> <kbd>←</kbd> <kbd>→</kbd> · <kbd>F</kbd> <span class="inl"><span class="bn">পূর্ণ পর্দা</span><span class="en">fullscreen</span></span></div>
+<main>
+<!-- 1 TITLE -->
+<section class="slide dark" data-t="শুরু">
+  <span class="blob" style="width:420px;height:420px;background:#fcca3c;top:-120px;right:-80px"></span>
+  <span class="blob" style="width:360px;height:360px;background:#ff7a59;bottom:-160px;left:-100px;animation-delay:-4s;opacity:.35"></span>
+  <div class="inner"><div class="hero">
+    <div>
+      <span class="chip rv"><i></i><span class="inl"><span class="bn">BdMO প্রাইমারি · ক্লাস ২</span><span class="en">BdMO Primary · Class 2</span></span></span>
+      <h1 style="margin-top:22px"><span class="bn words">সংখ্যাতত্ত্ব —<br><em>সংখ্যার জগৎ</em></span><span class="en rv d3">Number Theory — the world of numbers</span></h1>
+      <p class="lead rv d4" style="margin-top:18px"><span class="bn">অংক, জোড়-বিজোড়, মৌলিক, পূর্ণসংখ্যা, মূলদ-অমূলদ আর বর্গ — সংখ্যার পুরো পরিবারকে আজ চিনে নেব, আর হাতে-কলমে চেষ্টা করব।</span><span class="en">Digits, even and odd, primes, integers, rational and irrational, and squares — today we meet the whole family of numbers and try things hands-on.</span></p>
+      <div class="rv d5" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <button class="btn b-sun" data-go="1"><span class="bn">ক্লাস শুরু করি</span><span class="en">Start the class</span></button>
+        <button class="btn b-ghost" data-go="path"><span class="bn">সোজা চর্চায়</span><span class="en">Jump to practice</span></button>
+      </div>
+    </div>
+    <div class="orbitwrap rv-s d3" aria-hidden="true">
+      <div class="ring"><b style="left:50%;top:0">2</b><b style="left:100%;top:50%">√</b><b style="left:50%;top:100%">π</b><b style="left:0;top:50%">−1</b></div>
+      <div class="ring r2"><b style="left:15%;top:15%;color:#fff">x²</b><b style="left:85%;top:85%;color:var(--coral)">7</b><b style="left:85%;top:15%;color:#fff">½</b><b style="left:15%;top:85%;color:var(--coral)">0</b></div>
+      <div class="core"><img data-icon src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>মজারু · সংখ্যাতত্ত্ব</span><span class="sn"></span></div>
+</section>
+
+<!-- 2 AGENDA -->
+<section class="slide warm" data-t="আজকের ক্লাস">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">আজকের ক্লাস</span><span class="en">Today's class</span></span></span>
+    <div class="row" style="justify-content:space-between"><h2 class="rv d1"><span class="bn">চারটি ধাপে সংখ্যার পরিবার</span><span class="en">The number family in four steps</span></h2><button class="btn b-plum rv d2" data-go="tree"><span class="bn">পুরো গাছটা দেখি</span><span class="en">See the whole tree</span></button></div>
+    <div class="agenda">
+      <button class="ag rv d1" data-go="s1" style="background:var(--plum)"><span class="n">১</span><span><b><span class="bn">অংক ও জোড়-বিজোড়</span><span class="en">Digits, even & odd</span></b><br><small><span class="bn">০–৯, জোড়-বিজোড়ের যোগ-গুণ</span><span class="en">0–9, even/odd in + and ×</span></small></span></button>
+      <button class="ag rv d2" data-go="s2" style="background:var(--coral)"><span class="n">২</span><span><b><span class="bn">মৌলিক ও পূর্ণসংখ্যা</span><span class="en">Primes & integers</span></b><br><small><span class="bn">মৌলিক-যৌগিক, ধনাত্মক-ঋণাত্মক, শূন্যের রহস্য</span><span class="en">Prime vs composite, positive vs negative, the zero puzzle</span></small></span></button>
+      <button class="ag rv d3" data-go="s3" style="background:var(--mint)"><span class="n">৩</span><span><b><span class="bn">মূলদ, অমূলদ ও বর্গ</span><span class="en">Rational, irrational & squares</span></b><br><small><span class="bn">p/q, π, বর্গ ও বর্গমূল</span><span class="en">p/q, π, squares and roots</span></small></span></button>
+      <button class="ag rv d4" data-go="s4" style="background:var(--sun);color:#2b1d00"><span class="n">৪</span><span><b><span class="bn">চর্চা!</span><span class="en">Practice!</span></b><br><small><span class="bn">৬ লেভেলের পাথ, বাড়ির কাজ, চ্যালেঞ্জ</span><span class="en">6-level path, homework, challenge</span></small></span></button>
+    </div>
+  </div>
+  <div class="sf"><span>মজারু · Mojaru</span><span class="sn"></span></div>
+</section>
+
+<!-- 2b TREE -->
+<section class="slide lilac" id="tree" data-t="সংখ্যার পরিবার-গাছ">
+  <div class="inner" style="justify-content:flex-start;gap:12px">
+    <div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div><span class="label rv"><i></i><span class="inl"><span class="bn">সংখ্যাতত্ত্বের গাছ</span><span class="en">The number family tree</span></span></span>
+      <h2 class="rv d1" style="font-size:clamp(1.5rem,2.7vw,2.4rem);margin-top:6px"><span class="bn">কোন সংখ্যা কোন পরিবারের?</span><span class="en">Which family does each number belong to?</span></h2></div>
+      <p class="mut rv d2" style="font-size:15px;max-width:44ch"><span class="bn">যেকোনো ঘরে চাপ দাও — সংজ্ঞা, উদাহরণ আর চেনার উপায় পাশে দেখাবে।</span><span class="en">Tap any box — its definition, examples and how to spot it appear alongside.</span></p>
+    </div>
+    <div class="treewrap rv d2">
+      <div class="tleft">
+        <div class="treebox" data-scroll><div class="tree" id="ntree"><svg id="treeLines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+        <div class="card finder">
+          <div class="row"><b><span class="inl"><span class="bn">তোমার সংখ্যা গাছের কোথায় বসে?</span><span class="en">Where does your number sit?</span></span></b>
+          <form class="row" id="tFind"><input class="numIn" id="tFindIn" aria-label="Number" placeholder="17, −4, 3/4, √2, π" style="min-height:44px;font-size:18px;max-width:200px"><button class="btn b-plum" style="min-height:44px"><span class="bn">খোঁজো</span><span class="en">Find</span></button></form></div>
+          <div class="qk" id="tQuick"></div>
+          <p class="pathline" id="tPath" style="margin-top:6px;min-height:1.6em"></p>
+        </div>
+      </div>
+      <div class="tinfo" data-scroll><div id="tInfo"></div></div>
+    </div>
+  </div>
+  <div class="sf"><span>সংখ্যাতত্ত্ব · মানচিত্র</span><span class="sn"></span></div>
+</section>
+
+<!-- 3 DIVIDER 1 -->
+<section class="slide dark divider" id="s1" data-t="১ অংক ও জোড়-বিজোড়">
+  <div class="inner"><div class="dv"><span class="big rv-s">১</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">প্রথম ধাপ</span><span class="en">Step one</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">অংক আর জোড়-বিজোড়</span><span class="en rv d3">Digits, even and odd</span></h2>
+  </div></div></div>
+  <div class="sf"><span>সংখ্যাতত্ত্ব</span><span class="sn"></span></div>
+</section>
+
+<!-- 4 DIGITS -->
+<section class="slide white" data-t="অংক">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">অংক</span><span class="en term">Digit</span></span></span>
+      <p class="defn rv d1" style="margin-top:12px"><span class="bn">অংক হলো সংখ্যা গঠনের <mark>ক্ষুদ্রতম একক</mark>।</span><span class="en">A digit is the smallest building block of a number.</span></p>
+      <p class="rv d2" style="margin-top:12px"><span class="bn">30 লিখতে দুটি অংক লাগে — 3 আর 0। আমরা মোট <b>দশটি</b> অংক ব্যবহার করি:</span><span class="en">Writing 30 uses two digits — 3 and 0. We use <b>ten</b> digits in all:</span></p>
+      <div class="ex rv d3" style="margin-top:8px"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+      <div class="note sun rv d4" style="margin-top:14px"><span class="bn">দশটি অংক থেকেই নাম <b>দশমিক সংখ্যাপদ্ধতি</b> (<span class="term">Decimal system</span>)।</span><span class="en">Ten digits — that's why it is called the decimal number system.</span></div>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">অংক দিয়ে সংখ্যা বানাও</span><span class="en">Build a number from digits</span></h3>
+      <p class="mut" style="font-size:15px"><span class="bn">নিচের বোতাম চাপো বা লেখো — প্রতিটি অংকের স্থান দেখো।</span><span class="en">Tap the keys or type — see each digit's place.</span></p>
+      <div class="row" style="margin:10px 0"><input class="numIn" id="digIn" value="30" inputmode="numeric" aria-label="Number"></div>
+      <div class="row" id="digPad" style="margin-bottom:14px"><button class="sm" data-k="1">1</button><button class="sm" data-k="2">2</button><button class="sm" data-k="3">3</button><button class="sm" data-k="4">4</button><button class="sm" data-k="5">5</button><button class="sm" data-k="6">6</button><button class="sm" data-k="7">7</button><button class="sm" data-k="8">8</button><button class="sm" data-k="9">9</button><button class="sm" data-k="0">0</button><button class="sm" data-k="c"><span class="bn">মুছো</span><span class="en">Clear</span></button></div>
+      <div id="digOut"></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>১ · অংক ও জোড়-বিজোড়</span><span class="sn"></span></div>
+</section>
+
+<!-- 5 EVEN ODD -->
+<section class="slide lilac" data-t="জোড় ও বিজোড়">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">জোড় ও বিজোড়</span><span class="en">Even & odd</span></span></span>
+      <h2 class="rv d1" style="margin-top:10px"><span class="bn">2 দিয়ে ভাগ যায় কি না?</span><span class="en">Does it divide by 2?</span></h2>
+      <div class="grid rv d2" style="margin-top:16px;gap:12px">
+        <div class="note"><b><span class="bn">জোড় সংখ্যা</span><span class="en term">Even numbers</span></b><br><span class="bn">2 দিয়ে নিঃশেষে ভাগ যায়: 2, 4, 6, 8, 10 …</span><span class="en">Divisible by 2: 2, 4, 6, 8, 10 …</span></div>
+        <div class="note sun"><b><span class="bn">বিজোড় সংখ্যা</span><span class="en term">Odd numbers</span></b><br><span class="bn">2 দিয়ে ভাগ করলে 1 বাকি থাকে: 1, 3, 5, 7 …</span><span class="en">Leaves 1 when divided by 2: 1, 3, 5, 7 …</span></div>
+        <div class="note mint"><span class="bn"><b>মজার তথ্য:</b> 0 কেও 2 দিয়ে ভাগ করা যায় (0 ÷ 2 = 0) — তাই <b>0 জোড়</b>!</span><span class="en"><b>Fun fact:</b> 0 ÷ 2 = 0 with nothing left — so <b>0 is even</b>!</span></div>
+      </div>
+    </div>
+    <div class="card rv-s d2">
+      <div class="row" id="eoBtns" style="margin-bottom:12px"><button class="sm" data-m="e"><span class="bn">জোড় দেখাও</span><span class="en">Show even</span></button><button class="sm" data-m="o"><span class="bn">বিজোড় দেখাও</span><span class="en">Show odd</span></button><button class="sm" data-m="b"><span class="bn">দুটোই</span><span class="en">Both</span></button><button class="sm" data-m="x"><span class="bn">মুছো</span><span class="en">Clear</span></button></div>
+      <div class="ngrid" id="eoGrid"></div>
+      <p id="eoCount" style="margin-top:12px;min-height:1.6em"></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>১ · অংক ও জোড়-বিজোড়</span><span class="sn"></span></div>
+</section>
+
+<!-- 6 EVERYONE TRY -->
+<section class="slide white" data-t="সবাই করো">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">সবাই করো</span><span class="en">Everyone try</span></span></span>
+    <h2 class="rv d1"><span class="bn">দুটি প্রশ্ন — উত্তর লিখে যাচাই করো</span><span class="en">Two problems — type and check</span></h2>
+    <div class="grid g2">
+      <div class="qa rv d2" data-q="even10" data-n="১"></div>
+      <div class="qa rv d3" data-q="prod" data-n="২"></div>
+    </div>
+  </div>
+  <div class="sf"><span>১ · অংক ও জোড়-বিজোড়</span><span class="sn"></span></div>
+</section>
+
+<!-- 7 PARITY TABLE -->
+<section class="slide warm" data-t="যোগ-গুণে জোড়-বিজোড়">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">জোড়-বিজোড়ের যোগ ও গুণ</span><span class="en">Even & odd in + and ×</span></span></span>
+      <h2 class="rv d1" style="margin-top:10px"><span class="bn">মুখস্থ নয়, একটা ছোট্ট কৌশল</span><span class="en">No memorising — one small trick</span></h2>
+      <div class="rulebig rv d2" style="margin-top:16px"><span class="k">4·5</span><p class="defn"><span class="bn">"জোড়" শুনলে মনে মনে <mark>4</mark> ধরো,<br>"বিজোড়" শুনলে <mark>5</mark>।</span><span class="en">Hear "even"? Think 4. Hear "odd"? Think 5.</span></p></div>
+      <p class="rv d3" style="margin-top:14px"><span class="bn">যেমন: জোড় + জোড় → 4 + 4 = 8 → <b>জোড়</b>।</span><span class="en">e.g. even + even → 4 + 4 = 8 → <b>even</b>.</span></p>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">ঘরে চাপ দিয়ে উত্তর খোলো</span><span class="en">Tap each box to reveal</span></h3>
+      <div class="grid g2" style="margin-top:12px">
+        <div class="ptable"><span class="h op">+</span><span class="h"><span class="bn">জোড়</span><span class="en">E</span></span><span class="h"><span class="bn">বিজোড়</span><span class="en">O</span></span>
+          <span class="h"><span class="bn">জোড়</span><span class="en">E</span></span><button data-p="e+e">?</button><button data-p="e+o">?</button>
+          <span class="h"><span class="bn">বিজোড়</span><span class="en">O</span></span><button data-p="o+e">?</button><button data-p="o+o">?</button></div>
+        <div class="ptable"><span class="h op">×</span><span class="h"><span class="bn">জোড়</span><span class="en">E</span></span><span class="h"><span class="bn">বিজোড়</span><span class="en">O</span></span>
+          <span class="h"><span class="bn">জোড়</span><span class="en">E</span></span><button data-p="e*e">?</button><button data-p="e*o">?</button>
+          <span class="h"><span class="bn">বিজোড়</span><span class="en">O</span></span><button data-p="o*e">?</button><button data-p="o*o">?</button></div>
+      </div>
+      <p class="mut" style="margin-top:12px;font-size:15px"><span class="bn">লক্ষ করো: গুণে একটা জোড় থাকলেই ফল জোড়।</span><span class="en">Notice: one even factor makes the product even.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>১ · অংক ও জোড়-বিজোড়</span><span class="sn"></span></div>
+</section>
+
+<!-- 8 PARITY PRACTICE -->
+<section class="slide white" data-t="নিজে করো: জোড়-বিজোড়">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো</span><span class="en">Try it yourself</span></span></span>
+    <h2 class="rv d1"><span class="bn">ফলাফল জোড় নাকি বিজোড়?</span><span class="en">Is the result even or odd?</span></h2>
+    <div class="rv d2" data-set="par"></div>
+  </div>
+  <div class="sf"><span>১ · অংক ও জোড়-বিজোড়</span><span class="sn"></span></div>
+</section>
+
+<!-- 9 DIVIDER 2 -->
+<section class="slide dark divider" id="s2" data-t="২ মৌলিক ও পূর্ণসংখ্যা">
+  <div class="inner"><div class="dv"><span class="big rv-s">২</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">দ্বিতীয় ধাপ</span><span class="en">Step two</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">মৌলিক, পূর্ণসংখ্যা আর শূন্যের রহস্য</span><span class="en rv d3">Primes, integers and the zero puzzle</span></h2>
+  </div></div></div>
+  <div class="sf"><span>সংখ্যাতত্ত্ব</span><span class="sn"></span></div>
+</section>
+
+<!-- 10 PRIME -->
+<section class="slide white" id="prime" data-t="মৌলিক ও যৌগিক">
+  <div class="inner">
+    <div class="split" style="align-items:start">
+      <div>
+        <span class="label rv"><i></i><span class="inl"><span class="bn">মৌলিক ও যৌগিক</span><span class="en">Prime & composite</span></span></span>
+        <p class="defn rv d1" style="margin-top:12px"><span class="bn">যে সংখ্যাকে <mark>1 আর সংখ্যাটি নিজে</mark> ছাড়া আর কেউ ভাগ করতে পারে না, সেটি মৌলিক।</span><span class="en">A prime can be divided only by 1 and itself.</span></p>
+      </div>
+      <div class="grid rv d2" style="gap:10px">
+        <div class="note"><span class="bn"><b>যৌগিক</b> (<span class="term">Composite</span>): মৌলিক ছাড়া 1-এর বড় বাকি সব সংখ্যা। যেমন 9 কে 3 দিয়েও ভাগ যায়।</span><span class="en"><b>Composite</b>: every number above 1 that isn't prime. e.g. 9 is also divisible by 3.</span></div>
+        <div class="note coral"><span class="bn"><b>সাবধান:</b> 1 মৌলিকও নয়, যৌগিকও নয়!</span><span class="en"><b>Careful:</b> 1 is neither prime nor composite!</span></div>
+      </div>
+    </div>
+    <h3 class="rv d3"><span class="bn">প্রতিটি সংখ্যা কোন দলে?</span><span class="en">Which group is each number in?</span></h3>
+    <div class="rv d3" data-set="pc"></div>
+  </div>
+  <div class="sf"><span>২ · মৌলিক ও পূর্ণসংখ্যা</span><span class="sn"></span></div>
+</section>
+
+<!-- 11 SIEVE -->
+<section class="slide lilac" data-t="মৌলিক খোঁজার ছাঁকনি">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">ইরাটোস্থেনিসের ছাঁকনি</span><span class="en term">Sieve of Eratosthenes</span></span></span>
+      <h2 class="rv d1" style="margin-top:10px"><span class="bn">1 থেকে 50-এর সব মৌলিক — ছেঁকে বের করি</span><span class="en">Sift out every prime from 1 to 50</span></h2>
+      <p class="lead rv d2" style="margin-top:12px" id="sieveCap"><span class="bn">"পরের ধাপ" চাপো।</span><span class="en">Press "Next step".</span></p>
+      <div class="row rv d3" style="margin-top:14px"><button class="btn b-plum" id="sieveNext"><span class="bn">পরের ধাপ</span><span class="en">Next step</span></button><button class="sm" id="sieveReset"><span class="bn">আবার শুরু</span><span class="en">Restart</span></button></div>
+      <div class="legend rv d4" style="margin-top:14px"><span><b style="background:var(--mint)"></b><span class="inl"><span class="bn">মৌলিক</span><span class="en">prime</span></span></span><span><b style="background:var(--line)"></b><span class="inl"><span class="bn">কাটা = যৌগিক</span><span class="en">crossed = composite</span></span></span></div>
+    </div>
+    <div class="card rv-s d2"><div class="ngrid" id="sieve" style="max-width:none"></div></div>
+  </div></div>
+  <div class="sf"><span>২ · মৌলিক ও পূর্ণসংখ্যা</span><span class="sn"></span></div>
+</section>
+
+<!-- 12 INTEGERS + ZERO -->
+<section class="slide dark" id="int" data-t="পূর্ণসংখ্যা ও শূন্য">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">পূর্ণসংখ্যা</span><span class="en term">Integer</span></span></span>
+      <p class="defn rv d1" style="margin-top:12px"><span class="bn">"পূর্ণ" মানে পুরোপুরি — যে সংখ্যায় <mark>ভগ্নাংশ বা দশমিক অংশ নেই</mark>, সেটিই পূর্ণসংখ্যা।</span><span class="en">"Whole" means complete — a number with no fraction or decimal part is an integer.</span></p>
+      <div class="ex rv d2" style="margin-top:14px"><span>… −3</span><span>−2</span><span>−1</span><span style="background:var(--sun);color:#2b1d00">0</span><span>1</span><span>2</span><span>3 …</span></div>
+      <p class="rv d3" style="margin-top:12px;opacity:.8"><span class="bn">½, 2.5, 0.4 — এরা পূর্ণসংখ্যা নয়।</span><span class="en">½, 2.5, 0.4 — these are not integers.</span></p>
+    </div>
+    <div class="rv-s d2">
+      <p class="bigq" style="margin-bottom:14px"><span class="bn">বলো তো, শূন্য কি পূর্ণসংখ্যা?</span><span class="en">So — is zero an integer?</span></p>
+      <div data-set="zint"></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>২ · মৌলিক ও পূর্ণসংখ্যা</span><span class="sn"></span></div>
+</section>
+
+<!-- 13 POSITIVE NEGATIVE -->
+<section class="slide white" id="posneg" data-t="ধনাত্মক ও ঋণাত্মক">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div class="grid" style="gap:12px">
+      <span class="label rv"><i></i><span class="inl"><span class="bn">ধনাত্মক ও ঋণাত্মক সংখ্যা</span><span class="en">Positive & negative numbers</span></span></span>
+      <div class="note mint rv d1"><span class="bn"><b>ধনাত্মক</b>: শূন্যের চেয়ে বড় — 1, 2, 3, 10, 110, 1100</span><span class="en"><b>Positive</b>: greater than zero — 1, 2, 3, 10, 110, 1100</span></div>
+      <div class="note coral rv d2"><span class="bn"><b>ঋণাত্মক</b>: শূন্যের চেয়ে ছোট — −1, −10, −25</span><span class="en"><b>Negative</b>: less than zero — −1, −10, −25</span></div>
+      <div class="rv d3" data-set="zsign"></div>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">সংখ্যারেখা</span><span class="en">Number line</span></h3>
+      <p class="mut" style="font-size:15px"><span class="bn">যেকোনো বিন্দুতে চাপ দাও:</span><span class="en">Tap any point:</span></p>
+      <div class="nl"><div class="axis"></div><div class="ticks" id="nlTicks"></div></div>
+      <div class="zones"><span class="n"><span class="bn">ঋণাত্মক</span><span class="en">negative</span></span><span class="z">0</span><span class="p"><span class="bn">ধনাত্মক</span><span class="en">positive</span></span></div>
+      <p class="nlinfo" id="nlInfo" style="margin-top:10px"></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>২ · মৌলিক ও পূর্ণসংখ্যা</span><span class="sn"></span></div>
+</section>
+
+<!-- 14 EVERYONE TRY 2a -->
+<section class="slide warm" data-t="সবাই করো: ৫ বিয়োগ">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">সবাই করো</span><span class="en">Everyone try</span></span></span>
+    <div class="split" style="align-items:start">
+      <div class="qa rv d1" data-q="sub5" data-n="১"></div>
+      <div class="card rv-s d2"><h3><span class="bn">দেখে দেখে বিয়োগ করি</span><span class="en">Subtract and watch</span></h3><div class="row" style="margin-top:10px"><button class="btn b-plum" id="chainBtn">− 5</button><button class="sm" id="chainReset"><span class="bn">আবার</span><span class="en">Again</span></button></div><div class="chain" id="chain" style="margin-top:14px"><span>30</span></div><p id="chainCap" style="margin-top:10px;min-height:1.5em;font-weight:600"></p></div>
+    </div>
+  </div>
+  <div class="sf"><span>২ · মৌলিক ও পূর্ণসংখ্যা</span><span class="sn"></span></div>
+</section>
+
+<!-- 14b EVERYONE TRY 2b -->
+<section class="slide white" data-t="সবাই করো: মৌলিক জোড়া">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">সবাই করো</span><span class="en">Everyone try</span></span></span>
+    <div class="split" style="align-items:start">
+      <div class="qa rv d1" data-q="pairs" data-n="২"></div>
+      <div class="card rv-s d2"><button class="sm" data-reveal="#pairBox"><span class="bn">সব জোড়া দেখাও</span><span class="en">Show all pairs</span></button><div id="pairBox" hidden style="margin-top:12px"><div class="pairs" id="pairList"></div><p class="mut" style="font-size:14px;margin-top:8px"><span class="bn">সাদা: ব্যবধান 2 · হলুদ: একটি সংখ্যা 2 — মোট 16টি</span><span class="en">White: gap of 2 · Yellow: one of them is 2 — 16 in all</span></p></div></div>
+    </div>
+  </div>
+  <div class="sf"><span>২ · মৌলিক ও পূর্ণসংখ্যা</span><span class="sn"></span></div>
+</section>
+
+<!-- 15 DIVIDER 3 -->
+<section class="slide dark divider" id="s3" data-t="৩ মূলদ, অমূলদ ও বর্গ">
+  <div class="inner"><div class="dv"><span class="big rv-s">৩</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">তৃতীয় ধাপ</span><span class="en">Step three</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">মূলদ, অমূলদ আর বর্গ</span><span class="en rv d3">Rational, irrational and squares</span></h2>
+  </div></div></div>
+  <div class="sf"><span>সংখ্যাতত্ত্ব</span><span class="sn"></span></div>
+</section>
+
+<!-- 16 RATIONAL -->
+<section class="slide white" id="rat" data-t="মূলদ সংখ্যা">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">মূলদ সংখ্যা</span><span class="en term">Rational number</span></span></span>
+      <p class="defn rv d1" style="margin-top:12px"><span class="bn">যে সংখ্যাকে <mark>ভগ্নাংশ (p/q)</mark> আকারে লেখা যায়, সেটি মূলদ।</span><span class="en">A number that can be written as a fraction p/q is rational.</span></p>
+      <p class="rv d2" style="margin-top:12px"><span class="bn">সব পূর্ণসংখ্যা, ভগ্নাংশ, শেষ-হওয়া দশমিক আর পৌনঃপুনিক দশমিক — সবাই মূলদ। (q কখনো 0 হবে না।)</span><span class="en">All integers, fractions, ending decimals and repeating decimals are rational. (q is never 0.)</span></p>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">চাপ দিয়ে ভগ্নাংশ রূপ দেখো</span><span class="en">Tap to see the fraction form</span></h3>
+      <div class="tiles" style="margin-top:14px">
+        <button class="tile flipn" data-v="1" data-f="1/1" style="border:0;background:none;cursor:pointer"><b>1</b></button>
+        <button class="tile flipn" data-v="0.4" data-f="2/5" style="border:0;background:none;cursor:pointer"><b>0.4</b></button>
+        <button class="tile flipn" data-v="12" data-f="12/1" style="border:0;background:none;cursor:pointer"><b>12</b></button>
+        <button class="tile flipn" data-v="0.333…" data-f="1/3" style="border:0;background:none;cursor:pointer"><b>0.333…</b></button>
+        <button class="tile flipn" data-v="−3" data-f="−3/1" style="border:0;background:none;cursor:pointer"><b>−3</b></button>
+        <button class="tile flipn" data-v="2.5" data-f="5/2" style="border:0;background:none;cursor:pointer"><b>2.5</b></button>
+      </div>
+      <p class="mut" style="margin-top:14px;font-size:15px"><span class="bn">সবগুলোকে p/q লেখা গেল — তাই সবাই মূলদ।</span><span class="en">Every one fits p/q — so they are all rational.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>৩ · মূলদ, অমূলদ ও বর্গ</span><span class="sn"></span></div>
+</section>
+
+<!-- 17 IRRATIONAL + SORT -->
+<section class="slide lilac" id="irr" data-t="অমূলদ সংখ্যা">
+  <div class="inner">
+    <div class="split" style="align-items:start">
+      <div>
+        <span class="label rv"><i></i><span class="inl"><span class="bn">অমূলদ সংখ্যা</span><span class="en term">Irrational number</span></span></span>
+        <p class="defn rv d1" style="margin-top:12px"><span class="bn">যে সংখ্যাকে <mark>ভগ্নাংশে লেখা যায় না</mark> — দশমিকের পর অংক চলতেই থাকে, পুনরাবৃত্তিও হয় না।</span><span class="en">It cannot be written as a fraction — the decimals go on forever without repeating.</span></p>
+        <div class="ex rv d2" style="margin-top:12px"><span>π = 3.14159…</span><span>e = 2.71828…</span><span>√2 = 1.41421…</span></div>
+        <p class="mut rv d3" style="margin-top:8px;font-size:15px"><span class="bn">পূর্ণবর্গ নয় এমন সংখ্যার বর্গমূল (√2, √3, √5 …) অমূলদ। e কে বলে অয়লারের সংখ্যা।</span><span class="en">Square roots of non-squares (√2, √3, √5 …) are irrational. e is Euler's number.</span></p>
+      </div>
+      <div class="card rv-s d2">
+        <div class="row" style="justify-content:space-between"><h3><span class="bn">কার্ড সাজাও</span><span class="en">Sort the cards</span></h3><button class="sm" id="sortReset"><span class="bn">আবার</span><span class="en">Again</span></button></div>
+        <div class="deal" style="margin:12px 0"><div id="sortCard"></div><div class="row" id="sortBtns"><button class="btn b-mint" data-v="r"><span class="bn">মূলদ</span><span class="en">Rational</span></button><button class="btn" style="background:var(--coral);color:#fff" data-v="i"><span class="bn">অমূলদ</span><span class="en">Irrational</span></button></div></div>
+        <div class="sortbox"><div class="bin r" id="binr"><h4><span class="bn">মূলদ</span><span class="en">Rational</span></h4><div class="ex"></div></div><div class="bin i" id="bini"><h4><span class="bn">অমূলদ</span><span class="en">Irrational</span></h4><div class="ex"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span>৩ · মূলদ, অমূলদ ও বর্গ</span><span class="sn"></span></div>
+</section>
+
+<!-- 18 SQUARE -->
+<section class="slide white" data-t="বর্গ সংখ্যা">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">বর্গ সংখ্যা</span><span class="en term">Square number</span></span></span>
+      <p class="defn rv d1" style="margin-top:12px"><span class="bn">একই সংখ্যাকে <mark>দুবার গুণ</mark> করলে যা পাই, সেটি বর্গ।</span><span class="en">A number multiplied by itself gives its square.</span></p>
+      <p class="eqline rv d2" style="margin-top:12px">2 × 2 = 4 → 2² = 4</p>
+      <p class="rv d2 mut"><span class="bn">2 কে দুবার গুণ করে 4 পেলাম, তাই 2-এর বর্গ 4।</span><span class="en">2 times 2 is 4, so the square of 2 is 4.</span></p>
+      <div class="slider rv d3" style="margin-top:16px"><label for="sqR"><b><span class="inl"><span class="bn">বাহু</span><span class="en">Side</span></span></b></label><input type="range" id="sqR" min="1" max="12" value="4"><span class="eqline" id="sqEq"></span></div>
+      <p id="sqNew" class="rv d4" style="margin-top:10px;min-height:3em"></p>
+    </div>
+    <div class="card rv-s d2" style="display:grid;place-items:center"><div class="sqv" id="sqV"></div></div>
+  </div></div>
+  <div class="sf"><span>৩ · মূলদ, অমূলদ ও বর্গ</span><span class="sn"></span></div>
+</section>
+
+<!-- 19 SQUARE PRACTICE -->
+<section class="slide warm" data-t="বর্গ নির্ণয়">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো</span><span class="en">Try it yourself</span></span></span>
+    <h2 class="rv d1"><span class="bn">তাহলে এগুলোর বর্গ বলো তো!</span><span class="en">Now find these squares!</span></h2>
+    <div class="qa rv d2" data-q="sqs"></div>
+  </div>
+  <div class="sf"><span>৩ · মূলদ, অমূলদ ও বর্গ</span><span class="sn"></span></div>
+</section>
+
+<!-- 20 SQUARE ROOT -->
+<section class="slide white" data-t="বর্গমূল">
+  <div class="inner">
+    <div class="split" style="align-items:start">
+      <div>
+        <span class="label rv"><i></i><span class="inl"><span class="bn">বর্গমূল</span><span class="en term">Square root</span></span></span>
+        <p class="defn rv d1" style="margin-top:12px"><span class="bn">যে সংখ্যাকে দুবার গুণ করে বর্গটি পাওয়া যায়, সেটি ঐ বর্গের <mark>বর্গমূল</mark>।</span><span class="en">The number you multiply by itself to get a square is its square root.</span></p>
+      </div>
+      <div class="rulebig rv d2"><span class="k">√</span><p class="eqline" style="color:#fff;position:relative">3 × 3 = 9<br><span class="bn">3-এর বর্গ 9, আর 9-এর বর্গমূল 3</span><span class="en">9 is the square of 3, and 3 is the square root of 9</span><br>√9 = 3</p></div>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d3" data-q="rts"></div>
+      <div class="qa rv d4" data-q="four"></div>
+    </div>
+  </div>
+  <div class="sf"><span>৩ · মূলদ, অমূলদ ও বর্গ</span><span class="sn"></span></div>
+</section>
+
+<!-- 21 PAST PROBLEM -->
+<section class="slide dark" data-t="বিগত প্রশ্ন">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">বিগত প্রশ্ন</span><span class="en">Past problem</span></span></span>
+      <h2 class="rv d1" style="margin-top:10px"><span class="bn">পূর্ণবর্গ বানাও</span><span class="en">Make a perfect square</span></h2>
+      <p class="rv d2" style="margin-top:12px;opacity:.85"><span class="bn"><b>পূর্ণবর্গ</b> হলো এমন ধনাত্মক পূর্ণসংখ্যা, যাকে একটি পূর্ণসংখ্যা × সেই পূর্ণসংখ্যা আকারে লেখা যায়। যেমন 25 = 5 × 5, 36 = 6 × 6।</span><span class="en">A <b>perfect square</b> is a positive integer that equals an integer times itself, e.g. 25 = 5 × 5, 36 = 6 × 6.</span></p>
+      <button class="btn b-ghost rv d3" style="margin-top:16px" data-reveal="#sqLine"><span class="bn">350-এর আশপাশের বর্গ দেখাও</span><span class="en">Show squares near 350</span></button>
+      <div id="sqLine" hidden class="answerbox" style="margin-top:14px"><div class="tiles"><span class="tile pl"><b>324</b><small style="color:#fff">18²</small></span><span class="op">&lt;</span><span class="tile co"><b>350</b><small style="color:#fff">?</small></span><span class="op">&lt;</span><span class="tile hi"><b>361</b><small style="color:#fff">19²</small></span></div></div>
+    </div>
+    <div class="qa rv-s d2" data-q="sq350"></div>
+  </div></div>
+  <div class="sf"><span>৩ · মূলদ, অমূলদ ও বর্গ</span><span class="sn"></span></div>
+</section>
+
+<!-- 22 DIVIDER 4 -->
+<section class="slide dark divider" id="s4" data-t="৪ চর্চা">
+  <div class="inner"><div class="dv"><span class="big rv-s">৪</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">চতুর্থ ধাপ</span><span class="en">Step four</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">এবার চর্চার পালা!</span><span class="en rv d3">Now it's practice time!</span></h2>
+  </div></div></div>
+  <div class="sf"><span>সংখ্যাতত্ত্ব</span><span class="sn"></span></div>
+</section>
+
+<!-- 23 PATH -->
+<section class="slide lilac" id="path" data-t="লার্নিং পাথ">
+  <div class="inner" style="justify-content:flex-start;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div><span class="label"><i></i><span class="inl"><span class="bn">৬ লেভেলের লার্নিং পাথ</span><span class="en">6-level learning path</span></span></span>
+      <h2 style="font-size:clamp(1.5rem,2.6vw,2.3rem);margin-top:6px"><span class="bn">শেখো → উদাহরণ → চর্চা</span><span class="en">Learn → Example → Practice</span></h2></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sm" id="unlockAll"><span class="bn">শিক্ষক মোড: সব খোলো</span><span class="en">Teacher mode: unlock all</span></button><button class="sm" id="reset"><span class="bn">রিসেট</span><span class="en">Reset</span></button></div>
+    </div>
+    <div class="ws"><nav class="levels" id="levels" data-scroll aria-label="Levels"></nav><div class="panel" id="panel"></div></div>
+  </div>
+</section>
+
+<!-- 24 HOMEWORK -->
+<section class="slide white" data-t="বাড়ির কাজ">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বাড়ির কাজ</span><span class="en">Homework</span></span></span>
+    <h2 class="rv d1"><span class="bn">বাসায় চেষ্টা করো — পরের ক্লাসে আলোচনা</span><span class="en">Try at home — we'll discuss next class</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="div22" data-n="১"></div>
+      <div class="qa rv d3" data-q="avg100" data-n="২"></div>
+    </div>
+    <p class="mut rv d4" style="font-size:15px"><span class="bn">প্রথমটির জন্য পরের ক্লাসের "বিভাজ্যতা" কাজে লাগবে!</span><span class="en">Next class, "Divisibility", will help with the first one!</span></p>
+  </div>
+  <div class="sf"><span>৪ · চর্চা</span><span class="sn"></span></div>
+</section>
+
+<!-- 25 CHALLENGE -->
+<section class="slide dark" id="mock" data-t="চ্যালেঞ্জ">
+  <div class="inner" id="mockbox"></div>
+  <div class="sf"><span>৪ · চর্চা</span><span class="sn"></span></div>
+</section>
+
+<!-- 26 CLOSE -->
+<section class="slide dark" data-t="ধন্যবাদ">
+  <span class="blob" style="width:480px;height:480px;background:#fcca3c;top:-160px;left:30%;opacity:.3"></span>
+  <div class="inner" style="align-items:center;text-align:center">
+    <div class="close-logo rv-s"><img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Mojaru"></div>
+    <h2 style="margin-top:24px"><span class="bn words">কোনো প্রশ্ন? ধন্যবাদ!</span><span class="en rv d3">Any questions? Thank you!</span></h2>
+    <p class="lead rv d4" style="margin:0 auto"><span class="bn">পরের ক্লাস: <b style="color:var(--sun)">বিভাজ্যতা</b> — কোন সংখ্যাকে কে ভাগ করে, ভাগ না করেই চিনে ফেলার কৌশল।</span><span class="en">Next class: <b style="color:var(--sun)">Divisibility</b> — spotting what divides a number without dividing.</span></p>
+    <p class="rv d5" style="font-size:13px;opacity:.6;max-width:70ch;margin:18px auto 0"><span class="bn">প্রশ্নসূত্র: বিগত BdMO প্রাইমারি প্রশ্ন ও মজারু অনুশীলন। · মজায় শিখি গণিত।</span><span class="en">Problems: past BdMO Primary papers and Mojaru practice. · Learn maths with fun.</span></p>
+  </div>
+  <div class="sf"><span>মজারু · Mojaru</span><span class="sn"></span></div>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const T=(bn,en)=>`<span class="bn">${bn}</span><span class="en">${en}</span>`;
+window.DECK={id:'mj-nt2',mockN:10,mockMin:10,mockBn:'১০ মিনিটের চ্যালেঞ্জ',mockEn:'10-minute challenge'};
+const PS=T('BdMO · বাছাই পর্ব','BdMO · Selection'),PR=T('BdMO · আঞ্চলিক পর্ব','BdMO · Regional'),PW=T('BdMO ওয়ার্ম-আপ','BdMO warm-up'),OS=T('অলিম্পিয়াড ধাঁচ','Olympiad style'),NW=T('মজারু অনুশীলন','Mojaru practice');
+const EO=[T('জোড়','Even'),T('বিজোড়','Odd')],RI=[T('মূলদ','Rational'),T('অমূলদ','Irrational')];
+window.Q={
+ even10:{src:PW,past:1,a:5,q:T('1 থেকে 10 পর্যন্ত সংখ্যাগুলোর মধ্যে কতগুলো জোড় সংখ্যা আছে?','How many even numbers are there from 1 to 10?'),h:T('জোড় মানে 2 দিয়ে নিঃশেষে ভাগ যায়।','Even means divisible by 2.'),s:T('2, 4, 6, 8, 10 → <b>5</b>টি','2, 4, 6, 8, 10 → <b>5</b>')},
+ prod:{src:OS,a:0,q:T('(2050 − 2022) × (2049 − 2022) × (2048 − 2022) × ⋯ × (2001 − 2022) এর মান কত?','What is (2050 − 2022) × (2049 − 2022) × (2048 − 2022) × ⋯ × (2001 − 2022)?'),h:T('গুণফলের ভেতরে কি (2022 − 2022) আছে?','Is (2022 − 2022) one of the factors?'),s:T('2050 থেকে 2001 পর্যন্ত গেলে পথে 2022 আসে, তাই একটি গুণনীয়ক 2022 − 2022 = 0। কোনো কিছুকে 0 দিয়ে গুণ করলে 0 → <b>0</b>','Going from 2050 down to 2001 we pass 2022, so one factor is 2022 − 2022 = 0. Anything times 0 is 0 → <b>0</b>')},
+ dg20:{src:NW,a:31,q:T('1 থেকে 20 পর্যন্ত সব সংখ্যা লিখতে মোট কয়টি অংক লাগবে?','How many digits do you write in total to write all numbers from 1 to 20?'),h:T('এক অংকের সংখ্যা কয়টি? দুই অংকের কয়টি?','How many one-digit numbers? How many two-digit?'),s:T('1–9: 9টি × 1 = 9; 10–20: 11টি × 2 = 22 → 9 + 22 = <b>31</b>','1–9: 9 × 1 = 9; 10–20: 11 × 2 = 22 → 9 + 22 = <b>31</b>')},
+ odd25:{src:NW,a:13,q:T('1 থেকে 25 পর্যন্ত কয়টি বিজোড় সংখ্যা আছে?','How many odd numbers are there from 1 to 25?'),h:T('1, 3, 5, … 25 — শুরু আর শেষ দুটোই বিজোড়।','1, 3, 5, … 25 — both ends are odd.'),s:T('জোড় 12টি (2 থেকে 24), তাই বিজোড় 25 − 12 = <b>13</b>','There are 12 evens (2 to 24), so odds = 25 − 12 = <b>13</b>')},
+ ev1030:{src:NW,a:11,q:T('10 থেকে 30 পর্যন্ত (দুটোসহ) কয়টি জোড় সংখ্যা আছে?','How many even numbers are there from 10 to 30, both included?'),h:T('10, 12, 14 … 30 — প্রতিবার 2 বাড়ে।','10, 12, 14 … 30 — up by 2 each time.'),s:T('(30 − 10) ÷ 2 + 1 = 10 + 1 = <b>11</b>','(30 − 10) ÷ 2 + 1 = 10 + 1 = <b>11</b>')},
+ p3odd:{src:NW,opts:EO,a:1,q:T('তিনটি বিজোড় সংখ্যার যোগফল জোড় নাকি বিজোড়?','Is the sum of three odd numbers even or odd?'),h:T('বিজোড় মানে 5 ধরো: 5 + 5 + 5','Think of odd as 5: 5 + 5 + 5'),s:T('5 + 5 + 5 = 15 → <b>বিজোড়</b>। (বিজোড় + বিজোড় = জোড়, জোড় + বিজোড় = বিজোড়)','5 + 5 + 5 = 15 → <b>odd</b>. (odd + odd = even, even + odd = odd)')},
+ p55:{src:NW,opts:EO,a:1,q:T('1 + 2 + 3 + ⋯ + 10 এর যোগফল জোড় নাকি বিজোড়?','Is 1 + 2 + 3 + ⋯ + 10 even or odd?'),h:T('এখানে কয়টি বিজোড় সংখ্যা যোগ হচ্ছে?','How many odd numbers are being added?'),s:T('বিজোড় আছে 5টি (1, 3, 5, 7, 9) — বিজোড় সংখ্যক বিজোড় যোগ করলে ফল বিজোড়। যাচাই: যোগফল 55 → <b>বিজোড়</b>','There are 5 odd numbers (1, 3, 5, 7, 9) — adding an odd count of odds gives odd. Check: the sum is 55 → <b>odd</b>')},
+ pnn:{src:NW,opts:EO,a:0,q:T('n যেকোনো পূর্ণসংখ্যা হলে n × (n + 1) সবসময় কী হবে?','For any integer n, what is n × (n + 1) always?'),h:T('n আর n + 1 পাশাপাশি দুটি সংখ্যা — এদের একটি অবশ্যই …','n and n + 1 are neighbours — one of them must be …'),s:T('পাশাপাশি দুটি সংখ্যার একটি জোড়, আর জোড় × যেকোনো = জোড় → <b>জোড়</b> (যেমন 4 × 5 = 20, 7 × 8 = 56)','One of two neighbours is even, and even × anything = even → <b>even</b> (e.g. 4 × 5 = 20, 7 × 8 = 56)')},
+ pr20:{src:NW,a:8,q:T('1 থেকে 20 পর্যন্ত কয়টি মৌলিক সংখ্যা আছে?','How many prime numbers are there from 1 to 20?'),h:T('1 মৌলিক নয়। 2 থেকে শুরু করো।','1 is not prime. Start from 2.'),s:T('2, 3, 5, 7, 11, 13, 17, 19 → <b>8</b>টি','2, 3, 5, 7, 11, 13, 17, 19 → <b>8</b>')},
+ prsum:{src:NW,a:17,q:T('10-এর চেয়ে ছোট সব মৌলিক সংখ্যার যোগফল কত?','What is the sum of all primes less than 10?'),h:T('10-এর ছোট মৌলিক: চারটি আছে।','There are four primes below 10.'),s:T('2 + 3 + 5 + 7 = <b>17</b>','2 + 3 + 5 + 7 = <b>17</b>')},
+ prEven:{src:NW,a:1,q:T('কয়টি জোড় মৌলিক সংখ্যা আছে?','How many even prime numbers are there?'),h:T('2-এর পরের প্রতিটি জোড় সংখ্যা 2 দিয়েও ভাগ যায়।','Every even number after 2 is also divisible by 2.'),s:T('শুধু 2। 4, 6, 8 … সবাইকে 2 দিয়ে ভাগ করা যায়, তাই যৌগিক → <b>1</b>টি','Only 2. 4, 6, 8 … are all divisible by 2, so composite → <b>1</b>')},
+ int7:{src:NW,a:7,q:T('−3 থেকে 3 পর্যন্ত (দুটোসহ) মোট কয়টি পূর্ণসংখ্যা আছে?','How many integers are there from −3 to 3, both included?'),h:T('শূন্যকে ভুলে যেও না!','Don\'t forget zero!'),s:T('−3, −2, −1, 0, 1, 2, 3 → <b>7</b>টি','−3, −2, −1, 0, 1, 2, 3 → <b>7</b>')},
+ int4:{src:NW,a:4,q:T('−5 আর 4-এর মাঝখানে (−5 ও 4 বাদে) কয়টি ঋণাত্মক পূর্ণসংখ্যা আছে?','How many negative integers lie strictly between −5 and 4?'),h:T('0 ঋণাত্মক নয়।','0 is not negative.'),s:T('−4, −3, −2, −1 → <b>4</b>টি','−4, −3, −2, −1 → <b>4</b>')},
+ int0:{src:NW,neg:1,a:-7,q:T('0 থেকে 7 বিয়োগ করলে কত হয়? (ঋণাত্মক হলে − চিহ্ন দাও)','What is 0 − 7? (use − for a negative answer)'),h:T('সংখ্যারেখায় 0 থেকে 7 ঘর বাঁয়ে যাও।','On the number line, move 7 steps left from 0.'),s:T('0 − 7 = <b>−7</b> — শূন্যের চেয়ে ছোট, তাই ঋণাত্মক।','0 − 7 = <b>−7</b> — smaller than zero, so negative.')},
+ r16:{src:NW,opts:RI,a:0,q:T('√16 মূলদ নাকি অমূলদ?','Is √16 rational or irrational?'),h:T('আগে √16 এর মান বের করো।','First find the value of √16.'),s:T('√16 = 4 = 4/1 → <b>মূলদ</b>','√16 = 4 = 4/1 → <b>rational</b>')},
+ r7:{src:NW,opts:RI,a:1,q:T('√7 মূলদ নাকি অমূলদ?','Is √7 rational or irrational?'),h:T('7 কি কোনো পূর্ণসংখ্যার বর্গ?','Is 7 the square of a whole number?'),s:T('2² = 4, 3² = 9 — 7 পূর্ণবর্গ নয়, তাই √7 = 2.6457… কখনো শেষ হয় না, পুনরাবৃত্তও হয় না → <b>অমূলদ</b>','2² = 4, 3² = 9 — 7 is not a perfect square, so √7 = 2.6457… never ends or repeats → <b>irrational</b>')},
+ r075:{src:NW,frac:1,a:3/4,ad:'3/4',q:T('0.75 কে লঘিষ্ঠ আকারের ভগ্নাংশে লেখো। (যেমন 1/2)','Write 0.75 as a fraction in lowest terms. (e.g. 1/2)'),h:T('0.75 = 75/100। এবার উপর-নিচ 25 দিয়ে ভাগ করো।','0.75 = 75/100. Now divide top and bottom by 25.'),s:T('75/100 = <b>3/4</b>','75/100 = <b>3/4</b>')},
+ sq15:{src:NW,a:225,q:T('15-এর বর্গ কত?','What is the square of 15?'),h:T('15 × 15 = 15 × 10 + 15 × 5','15 × 15 = 15 × 10 + 15 × 5'),s:T('150 + 75 = <b>225</b>','150 + 75 = <b>225</b>')},
+ rt144:{src:NW,a:12,q:T('√144 = কত?','√144 = ?'),h:T('কোন সংখ্যাকে সেই সংখ্যা দিয়েই গুণ করলে 144 হয়?','Which number times itself gives 144?'),s:T('12 × 12 = 144 → <b>12</b>','12 × 12 = 144 → <b>12</b>')},
+ sq50:{src:NW,a:7,q:T('1 থেকে 50 পর্যন্ত কয়টি পূর্ণবর্গ সংখ্যা আছে?','How many perfect squares are there from 1 to 50?'),h:T('1², 2², 3² … লিখতে থাকো যতক্ষণ 50 না পেরোয়।','Write 1², 2², 3² … until you pass 50.'),s:T('1, 4, 9, 16, 25, 36, 49 (8² = 64 &gt; 50) → <b>7</b>টি','1, 4, 9, 16, 25, 36, 49 (8² = 64 &gt; 50) → <b>7</b>')},
+ sub5:{src:PS,past:1,a:5,q:T('30 থেকে কতবার 5 বিয়োগ করা যায় যাতে সর্বশেষ বিয়োগফল ধনাত্মক পূর্ণসংখ্যা হয়?','How many times can you subtract 5 from 30 so that the last result is a positive integer?'),h:T('ফলগুলো লিখে দেখো। 0 কিন্তু ধনাত্মক নয়!','Write the results. Remember 0 is not positive!'),s:T('25, 20, 15, 10, 5 — পাঁচবার। ছয়বারে 0 হয়, যা ধনাত্মক নয় → <b>5</b>','25, 20, 15, 10, 5 — five times. The sixth gives 0, which is not positive → <b>5</b>')},
+ pairs:{src:OS,a:16,q:T('100-এর চেয়ে ছোট এমন কয়টি মৌলিক সংখ্যাজোড় আছে, যাদের বিয়োগফলও একটি মৌলিক সংখ্যা?','How many pairs of primes below 100 have a difference that is also prime?'),h:T('দুটি বিজোড় মৌলিকের বিয়োগফল জোড় — তাহলে সেটা মৌলিক হতে পারে শুধু 2 হলে। আর একটি সংখ্যা 2 হলে?','The difference of two odd primes is even — so it can only be the prime 2. And what if one of them is 2?'),s:T('ব্যবধান 2: (3,5) (5,7) (11,13) (17,19) (29,31) (41,43) (59,61) (71,73) = 8টি। একটি সংখ্যা 2: (2,5) (2,7) (2,13) (2,19) (2,31) (2,43) (2,61) (2,73) = 8টি → <b>16</b>','Gap 2: (3,5) (5,7) (11,13) (17,19) (29,31) (41,43) (59,61) (71,73) = 8. One of them is 2: (2,5) (2,7) (2,13) (2,19) (2,31) (2,43) (2,61) (2,73) = 8 → <b>16</b>')},
+ sq350:{src:PR,past:1,a:11,q:T('350-এর সাথে ন্যূনতম কোন ধনাত্মক পূর্ণসংখ্যা যোগ করলে সংখ্যাটি একটি পূর্ণবর্গ হবে?','What is the smallest positive integer to add to 350 to make a perfect square?'),h:T('18² আর 19² কত?','What are 18² and 19²?'),s:T('18² = 324 &lt; 350 &lt; 361 = 19² → 361 − 350 = <b>11</b>','18² = 324 &lt; 350 &lt; 361 = 19² → 361 − 350 = <b>11</b>')},
+ div22:{src:PS,past:1,a:92,q:T('1 থেকে 2045 পর্যন্ত এমন কয়টি সংখ্যা আছে যারা 22 দ্বারা সম্পূর্ণরূপে বিভাজ্য?','How many numbers from 1 to 2045 are divisible by 22?'),h:T('2045 ÷ 22-এর ভাগফলই উত্তর।','The quotient of 2045 ÷ 22 is the answer.'),s:T('22 × 92 = 2024, 22 × 93 = 2046 &gt; 2045 → <b>92</b>টি','22 × 92 = 2024, 22 × 93 = 2046 &gt; 2045 → <b>92</b>')},
+ avg100:{src:PS,past:1,a:496,q:T('5টি ধনাত্মক পূর্ণসংখ্যার গড় 100 হলে, এদের মধ্যে বড় সংখ্যাটি সর্বোচ্চ কত হতে পারে?','If 5 positive integers average 100, what is the largest possible value of the biggest one?'),h:T('যোগফল = গড় × সংখ্যা = 500। বাকি চারটিকে যত ছোট সম্ভব করো।','Sum = average × count = 500. Make the other four as small as possible.'),s:T('বাকি চারটি = 1 করে → 500 − 4 = <b>496</b>','The other four are 1 each → 500 − 4 = <b>496</b>')}
+};
+window.L=[
+ {ic:'2n',t:T('অংক ও জোড়-বিজোড়','Digits, even & odd'),term:'Digits · Even & Odd',
+  learn:[T('অংক (<span class="term">Digit</span>) 10টি: 0, 1, 2 … 9। এদের দিয়েই সব সংখ্যা লেখা হয় — তাই এটা <b>দশমিক</b> পদ্ধতি।','There are 10 digits: 0 to 9. Every number is written with them — that\'s why it\'s the <b>decimal</b> system.'),T('<span class="term">Even</span> (জোড়): 2 দিয়ে নিঃশেষে ভাগ যায় — শেষ অংক 0, 2, 4, 6 বা 8।','Even: divisible by 2 — the last digit is 0, 2, 4, 6 or 8.'),T('<span class="term">Odd</span> (বিজোড়): 2 দিয়ে ভাগ করলে 1 বাকি থাকে — শেষ অংক 1, 3, 5, 7 বা 9।','Odd: leaves remainder 1 when divided by 2 — the last digit is 1, 3, 5, 7 or 9.'),T('a থেকে b পর্যন্ত জোড় গোনার সূত্র: (শেষ জোড় − প্রথম জোড়) ÷ 2 + 1','To count evens from a to b: (last even − first even) ÷ 2 + 1')],
+  f:'0 ✓ জোড় · 2, 4, 6 … জোড় · 1, 3, 5 … বিজোড়',
+  ex:{q:T('1 থেকে 100 পর্যন্ত কয়টি জোড় সংখ্যা?','How many even numbers are there from 1 to 100?'),steps:[T('প্রথম জোড় 2, শেষ জোড় 100','First even is 2, last even is 100'),T('(100 − 2) ÷ 2 + 1 = 49 + 1 = 50','(100 − 2) ÷ 2 + 1 = 49 + 1 = 50'),T('অথবা সহজে: অর্ধেক জোড়, অর্ধেক বিজোড় → <b>50</b>','Or simply: half are even, half are odd → <b>50</b>')]},
+  qs:['dg20','odd25','ev1030']},
+ {ic:'E+O',t:T('যোগ-গুণে জোড়-বিজোড়','Even & odd in + and ×'),term:'Parity',
+  learn:[T('মুখস্থ নয় — জোড় মানে <b>4</b>, বিজোড় মানে <b>5</b> ধরে হিসাব করো।','Don\'t memorise — use <b>4</b> for even and <b>5</b> for odd.'),T('জোড় + জোড় = জোড় (4 + 4 = 8) · বিজোড় + বিজোড় = জোড় (5 + 5 = 10) · জোড় + বিজোড় = বিজোড় (4 + 5 = 9)','even + even = even · odd + odd = even · even + odd = odd'),T('গুণে একটিও জোড় থাকলে ফল জোড়। সব বিজোড় হলে তবেই ফল বিজোড় (5 × 5 = 25)।','In a product, one even factor makes it even. Only all-odd factors give odd (5 × 5 = 25).')],
+  f:'E + E = E · O + O = E · E + O = O · E × ? = E · O × O = O',
+  ex:{q:T('জোড় × বিজোড় + বিজোড় = ?','even × odd + odd = ?'),steps:[T('4 × 5 + 5','4 × 5 + 5'),T('= 20 + 5 = 25','= 20 + 5 = 25'),T('25 বিজোড় → উত্তর <b>বিজোড়</b>','25 is odd → <b>odd</b>')]},
+  qs:['p3odd','p55','pnn']},
+ {ic:'p',t:T('মৌলিক ও যৌগিক','Prime & composite'),term:'Prime Numbers',
+  learn:[T('<span class="term">Prime</span> (মৌলিক): ঠিক দুটি গুণনীয়ক — 1 আর সংখ্যাটি নিজে। যেমন 2, 3, 5, 7, 11।','Prime: exactly two factors — 1 and itself. e.g. 2, 3, 5, 7, 11.'),T('<span class="term">Composite</span> (যৌগিক): দুইয়ের বেশি গুণনীয়ক। যেমন 9 = 3 × 3, 210 = 2 × 3 × 5 × 7।','Composite: more than two factors. e.g. 9 = 3 × 3, 210 = 2 × 3 × 5 × 7.'),T('<b>1</b> মৌলিকও নয়, যৌগিকও নয় (গুণনীয়ক মাত্র একটি)। <b>2</b> একমাত্র জোড় মৌলিক।','<b>1</b> is neither prime nor composite (only one factor). <b>2</b> is the only even prime.')],
+  f:'2, 3, 5, 7, 11, 13, 17, 19, 23, 29 …',
+  ex:{q:T('91 কি মৌলিক?','Is 91 prime?'),steps:[T('2, 3, 5 দিয়ে ভাগ যায় না','Not divisible by 2, 3 or 5'),T('7 দিয়ে চেষ্টা: 7 × 13 = 91','Try 7: 7 × 13 = 91'),T('তাই 91 <b>যৌগিক</b> — দেখতে মৌলিক লাগলেও!','So 91 is <b>composite</b> — even though it looks prime!')]},
+  qs:['pr20','prsum','prEven']},
+ {ic:'±',t:T('পূর্ণসংখ্যা ও ধনাত্মক-ঋণাত্মক','Integers, positive & negative'),term:'Integers',
+  learn:[T('<span class="term">Integer</span> (পূর্ণসংখ্যা): … −3, −2, −1, 0, 1, 2, 3 … — ভগ্নাংশ বা দশমিক অংশ নেই।','Integers: … −3, −2, −1, 0, 1, 2, 3 … — no fraction or decimal part.'),T('0-এর চেয়ে বড় → ধনাত্মক; 0-এর চেয়ে ছোট → ঋণাত্মক।','Greater than 0 → positive; less than 0 → negative.'),T('<b>0</b> একটি পূর্ণসংখ্যা, কিন্তু ধনাত্মকও নয়, ঋণাত্মকও নয়। তাই "ধনাত্মক পূর্ণসংখ্যা" বললে 0 পড়ে না।','<b>0</b> is an integer but neither positive nor negative. So "positive integer" never includes 0.')],
+  f:'… −3 −2 −1 [0] 1 2 3 …',
+  ex:{q:T('−2 থেকে 2 পর্যন্ত কয়টি ধনাত্মক পূর্ণসংখ্যা?','How many positive integers from −2 to 2?'),steps:[T('পূর্ণসংখ্যাগুলো: −2, −1, 0, 1, 2','Integers: −2, −1, 0, 1, 2'),T('ধনাত্মক শুধু 1 ও 2 (0 নয়!) → <b>2</b>টি','Only 1 and 2 are positive (not 0!) → <b>2</b>')]},
+  qs:['int7','int4','int0']},
+ {ic:'p/q',t:T('মূলদ ও অমূলদ','Rational & irrational'),term:'Rational Numbers',
+  learn:[T('<span class="term">Rational</span> (মূলদ): p/q আকারে লেখা যায় (p, q পূর্ণসংখ্যা, q ≠ 0)। যেমন 5 = 5/1, 0.4 = 2/5, 0.333… = 1/3।','Rational: can be written as p/q (p, q integers, q ≠ 0). e.g. 5 = 5/1, 0.4 = 2/5, 0.333… = 1/3.'),T('<span class="term">Irrational</span> (অমূলদ): ভগ্নাংশে লেখা যায় না — দশমিকের পর অংক কখনো শেষ হয় না, পুনরাবৃত্তও হয় না।','Irrational: cannot be a fraction — the decimals never end and never repeat.'),T('উদাহরণ: π = 3.14159…, e = 2.71828…, আর পূর্ণবর্গ নয় এমন সংখ্যার বর্গমূল: √2, √3, √5।','Examples: π, e, and square roots of non-squares: √2, √3, √5.')],
+  f:'√4 = 2 → মূলদ · √2 = 1.41421… → অমূলদ',
+  ex:{q:T('0.6 কে ভগ্নাংশে লেখো।','Write 0.6 as a fraction.'),steps:[T('0.6 = 6/10','0.6 = 6/10'),T('উপর-নিচ 2 দিয়ে ভাগ: <b>3/5</b> → তাই 0.6 মূলদ','Divide by 2: <b>3/5</b> → so 0.6 is rational')]},
+  qs:['r16','r7','r075']},
+ {ic:'x²',t:T('বর্গ ও বর্গমূল','Squares & square roots'),term:'Square Numbers',
+  learn:[T('বর্গ (<span class="term">Square</span>): একই সংখ্যাকে দুবার গুণ — 4² = 4 × 4 = 16।','Square: a number times itself — 4² = 4 × 4 = 16.'),T('বর্গমূল (<span class="term">Square Root</span>): উল্টো কাজ — √16 = 4, কারণ 4 × 4 = 16।','Square root: the reverse — √16 = 4, because 4 × 4 = 16.'),T('প্রথম কয়টি মুখস্থ রাখো: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225।','Know the first few by heart: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225.')],
+  f:'n² = n × n · √(n²) = n',
+  ex:{q:T('200-এর সবচেয়ে কাছের পূর্ণবর্গ কোনটি?','Which perfect square is closest to 200?'),steps:[T('14² = 196, 15² = 225','14² = 196, 15² = 225'),T('200 − 196 = 4, 225 − 200 = 25','200 − 196 = 4, 225 − 200 = 25'),T('সবচেয়ে কাছে <b>196</b>','Closest is <b>196</b>')]},
+  qs:['sq15','rt144','sq50']}
+];
+window.SETS={
+ par:{opts:[['e',T('জোড়','Even')],['o',T('বিজোড়','Odd')]],items:[
+  [T('বিজোড় + বিজোড়','odd + odd'),'e',T('5 + 5 = 10','5 + 5 = 10')],
+  [T('জোড় + বিজোড়','even + odd'),'o',T('4 + 5 = 9','4 + 5 = 9')],
+  [T('জোড় × জোড়','even × even'),'e',T('4 × 4 = 16','4 × 4 = 16')],
+  [T('বিজোড় × জোড়','odd × even'),'e',T('5 × 4 = 20','5 × 4 = 20')],
+  [T('বিজোড় × বিজোড়','odd × odd'),'o',T('5 × 5 = 25','5 × 5 = 25')],
+  [T('জোড় × বিজোড় + বিজোড়','even × odd + odd'),'o',T('4 × 5 + 5 = 25','4 × 5 + 5 = 25')],
+  [T('জোড় × (বিজোড় + বিজোড়)','even × (odd + odd)'),'e',T('4 × (5 + 5) = 40','4 × (5 + 5) = 40')],
+  [T('জোড় × বিজোড় + জোড়','even × odd + even'),'e',T('4 × 5 + 4 = 24','4 × 5 + 4 = 24')]]},
+ pc:{opts:[['p',T('মৌলিক','Prime')],['c',T('যৌগিক','Composite')],['x',T('কোনোটিই না','Neither')]],items:[
+  ['3','p',T('গুণনীয়ক শুধু 1 ও 3','Factors: only 1 and 3')],
+  ['9','c',T('1, 3, 9 — 3 দিয়েও ভাগ যায়','1, 3, 9 — also divisible by 3')],
+  ['17','p',T('গুণনীয়ক শুধু 1 ও 17','Factors: only 1 and 17')],
+  ['210','c',T('210 = 2 × 3 × 5 × 7','210 = 2 × 3 × 5 × 7')],
+  ['179','p',T('√179 ≈ 13.4; 2, 3, 5, 7, 11, 13 — কেউই ভাগ করে না','√179 ≈ 13.4; none of 2, 3, 5, 7, 11, 13 divides it')],
+  ['1','x',T('গুণনীয়ক মাত্র একটি (1) — তাই মৌলিকও নয়, যৌগিকও নয়','Only one factor (1) — neither prime nor composite')]]},
+ zint:{opts:[['y',T('হ্যাঁ','Yes')],['n',T('না','No')],['?',T('বলা কঠিন','Hard to say')]],items:[
+  [T('শূন্য (0) কি পূর্ণসংখ্যা?','Is zero (0) an integer?'),'y',T('হ্যাঁ! পূর্ণসংখ্যা মানে … −2, −1, 0, 1, 2 …। 0-এর কোনো ভগ্নাংশ বা দশমিক অংশ নেই, তাই 0 পূর্ণসংখ্যা। তবে 0 <b>ধনাত্মক পূর্ণসংখ্যা</b> নয়।','Yes! Integers are … −2, −1, 0, 1, 2 …. Zero has no fraction or decimal part, so it is an integer — but it is not a <b>positive</b> integer.')]]},
+ zsign:{opts:[['p',T('ধনাত্মক','Positive')],['n',T('ঋণাত্মক','Negative')],['x',T('কোনোটিই না','Neither')]],items:[
+  [T('শূন্য (0) কি ধনাত্মক নাকি ঋণাত্মক?','Is zero (0) positive or negative?'),'x',T('কোনোটিই না। 0 ধনাত্মক আর ঋণাত্মক সংখ্যার ঠিক সীমানায় বসে আছে — তাই একে বলি অঋণাত্মক (ঋণাত্মক নয়) এবং অধনাত্মক (ধনাত্মক নয়)।','Neither. 0 sits exactly on the border — it is non-negative and non-positive at the same time.')]]}
+};
+window.WIDGETS=function(M){const{T,bn,$,$$,toast,confetti,shake,digitsOf,award,reduce}=M;
+ /* digit explorer */
+ const PL=[['একক','Ones'],['দশক','Tens'],['শতক','Hundreds'],['হাজার','Thousands'],['অযুত','Ten-thousands'],['লক্ষ','Lakhs'],['নিযুত','Ten-lakhs'],['কোটি','Crores']];
+ const dx=$('#digIn'),dOut=$('#digOut');
+ const drawDig=()=>{let d=digitsOf(dx.value).replace(/^0+(?=\d)/,'').slice(0,8);if(!d){dOut.innerHTML=`<p class="mut">${T('একটা সংখ্যা লেখো','Type a number')}</p>`;return}
+  const ds=[...d];dOut.innerHTML=`<div class="tiles">${ds.map((c,i)=>{const p=PL[ds.length-1-i];return `<span class="tile ${c==='0'?'':'pl'}" style="animation-delay:${i*.05}s"><b>${c}</b><small>${T(p[0],p[1])}</small></span>`}).join('')}</div>
+  <p style="margin-top:10px">${T('মোট অংক: <b>'+bn(ds.length)+'</b>টি · ভিন্ন অংক: <b>'+bn(new Set(ds).size)+'</b>টি','Digits used: <b>'+ds.length+'</b> · different digits: <b>'+new Set(ds).size+'</b>')}</p>`};
+ dx.addEventListener('input',drawDig);$('#digPad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='c')dx.value='';else if(digitsOf(dx.value).length<8)dx.value=digitsOf(dx.value)+b.dataset.k;drawDig()});drawDig();
+ /* even / odd grid */
+ const eg=$('#eoGrid');eg.innerHTML=Array.from({length:30},(_,i)=>`<i>${i+1}</i>`).join('');
+ $('#eoBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;let n=0;
+  [...eg.children].forEach((c,i)=>{const v=i+1,ev=v%2===0;c.className='';c.style.transitionDelay=(reduce?0:i*18)+'ms';if((m==='e'||m==='b')&&ev){c.classList.add('n-ev');if(m==='e')n++}if((m==='o'||m==='b')&&!ev){c.classList.add('n-od');if(m==='o')n++}});
+  $('#eoCount').innerHTML=m==='e'?T('জোড় সংখ্যা: <b>'+bn(n)+'</b>টি — প্রতি দ্বিতীয় ঘর!','Even numbers: <b>'+n+'</b> — every second square!'):m==='o'?T('বিজোড় সংখ্যা: <b>'+bn(n)+'</b>টি','Odd numbers: <b>'+n+'</b>'):m==='b'?T('জোড় আর বিজোড় পালা করে আসে: বিজোড়, জোড়, বিজোড়, জোড় …','Odd and even take turns: odd, even, odd, even …'):''});
+ 
+ /* parity tables */
+ $$('.ptable button').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('e')||b.classList.contains('o'))return;const[a,op,c]=b.dataset.p.split(''),x=a==='e'?4:5,y=c==='e'?4:5,r=op==='+'?x+y:x*y,ev=r%2===0;
+  b.classList.add(ev?'e':'o');b.innerHTML=`<b>${T(ev?'জোড়':'বিজোড়',ev?'Even':'Odd')}</b><small>${x} ${op==='+'?'+':'×'} ${y} = ${r}</small>`;
+  if($$('.ptable button').every(z=>z.classList.contains('e')||z.classList.contains('o'))){confetti(40);toast(T('টেবিল সম্পূর্ণ!','Table complete!'))}}));
+ /* sieve */
+ const sg=$('#sieve');sg.innerHTML=Array.from({length:50},(_,i)=>`<i>${i+1}</i>`).join('');const cells=[...sg.children];let ss=0;
+ const SC=[T('প্রথমে 1 কে আলাদা করি — 1 মৌলিকও নয়, যৌগিকও নয়।','First set 1 aside — it is neither prime nor composite.'),T('2 মৌলিক! 2-এর বাকি সব গুণিতক (4, 6, 8 …) কেটে দিই।','2 is prime! Cross out its other multiples (4, 6, 8 …).'),T('পরের না-কাটা সংখ্যা 3 মৌলিক। 3-এর গুণিতক কাটি।','The next uncrossed number, 3, is prime. Cross out multiples of 3.'),T('4 আগেই কাটা। 5 মৌলিক — 5-এর গুণিতক কাটি।','4 is already crossed. 5 is prime — cross out multiples of 5.'),T('7 মৌলিক — 7-এর গুণিতক কাটি (49 = 7 × 7)।','7 is prime — cross out multiples of 7 (49 = 7 × 7).'),T('8 × 8 = 64 &gt; 50, তাই আর কাটার দরকার নেই। বাকি সবগুলোই মৌলিক — মোট <b>15</b>টি!','8 × 8 = 64 &gt; 50, so we can stop. Everything left is prime — <b>15</b> in all!')];
+ const PRI=[2,3,5,7];
+ const sieveStep=()=>{if(ss>5)return;if(ss===0)cells[0].className='n-one';else if(ss<=4){const p=PRI[ss-1];cells.forEach((c,i)=>{const v=i+1;c.classList.remove('n-cur');if(v===p){c.classList.add('n-pr')}else if(v%p===0&&!c.classList.contains('n-x')){c.style.transitionDelay=(reduce?0:(v/p)*30)+'ms';c.classList.add('n-x')}})}else{cells.forEach((c,i)=>{if(i>0&&!c.classList.contains('n-x'))c.classList.add('n-pr')});confetti(50)}
+  $('#sieveCap').innerHTML=SC[ss];ss++;$('#sieveNext').disabled=ss>5};
+ $('#sieveNext').addEventListener('click',sieveStep);$('#sieveReset').addEventListener('click',()=>{ss=0;cells.forEach(c=>{c.className='';c.style.transitionDelay='0ms'});$('#sieveCap').innerHTML=T('"পরের ধাপ" চাপো।','Press "Next step".');$('#sieveNext').disabled=false});
+ /* number line */
+ const tk=$('#nlTicks');tk.innerHTML=Array.from({length:13},(_,i)=>{const v=i-6;return `<button data-v="${v}" class="${v<0?'neg':v>0?'pos':'zer'}"><span>${v<0?'−'+(-v):v}</span><i></i></button>`}).join('');
+ tk.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v,s=v<0?'−'+(-v):String(v);
+  $('#nlInfo').innerHTML=v<0?T(`<b>${s}</b> শূন্যের বাঁয়ে → <b style="color:var(--coral)">ঋণাত্মক</b> পূর্ণসংখ্যা। যত বাঁয়ে, তত ছোট।`,`<b>${s}</b> is left of zero → a <b style="color:var(--coral)">negative</b> integer. Further left means smaller.`):v>0?T(`<b>${s}</b> শূন্যের ডানে → <b style="color:var(--mint)">ধনাত্মক</b> পূর্ণসংখ্যা।`,`<b>${s}</b> is right of zero → a <b style="color:var(--mint)">positive</b> integer.`):T('<b>0</b> ঠিক মাঝখানে — নিচের প্রশ্নটার উত্তর দাও!','<b>0</b> sits right in the middle — answer the question below!')});
+ /* subtract chain */
+ let cv=30;const ch=$('#chain');
+ $('#chainBtn').addEventListener('click',()=>{if(cv<=0)return;cv-=5;const n=(30-cv)/5;ch.insertAdjacentHTML('beforeend',`<em>−5 →</em><span class="${cv>0?'ok':'bad'}">${cv}</span>`);
+  $('#chainCap').innerHTML=cv>0?T(bn(n)+' বার বিয়োগ: ফল '+bn(cv)+' ধনাত্মক ✓',n+' subtraction(s): result '+cv+' is positive ✓'):T('৬ষ্ঠ বারে ফল 0 — 0 ধনাত্মক নয়! তাই উত্তর ৫।','The 6th time gives 0 — and 0 is not positive! So the answer is 5.');if(cv<=0)$('#chainBtn').disabled=true});
+ $('#chainReset').addEventListener('click',()=>{cv=30;ch.innerHTML='<span>30</span>';$('#chainCap').innerHTML='';$('#chainBtn').disabled=false});
+ /* prime pairs list */
+ const PP=[[3,5],[5,7],[11,13],[17,19],[29,31],[41,43],[59,61],[71,73]];
+ $('#pairList').innerHTML=PP.map((p,i)=>`<span style="animation-delay:${i*.05}s">(${p[0]}, ${p[1]})</span>`).join('')+PP.map((p,i)=>`<span class="two" style="animation-delay:${(i+8)*.05}s">(2, ${p[1]})</span>`).join('');
+ /* rational flip tiles */
+ $$('.flipn').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('pl');b.querySelector('b').textContent=on?b.dataset.f:b.dataset.v}));
+ /* sort game */
+ const DECK2=[['1/2','r',T('এটা তো ভগ্নাংশই!','It already is a fraction!')],['√2','i',T('1.41421… শেষ হয় না','1.41421… never ends')],['0.4','r','= 2/5'],['π','i',T('3.14159… শেষ হয় না, পুনরাবৃত্তও না','3.14159… never ends or repeats')],['√9','r','= 3 = 3/1'],['7','r','= 7/1'],['0.333…','r','= 1/3'],['√5','i',T('5 পূর্ণবর্গ নয়','5 is not a perfect square')],['−3','r','= −3/1'],['e','i',T('2.71828… — অয়লারের সংখ্যা','2.71828… — Euler\'s number')]];
+ let si=0;const drawSort=()=>{const c=DECK2[si];$('#sortCard').innerHTML=c?`<span class="cardn">${c[0]}</span>`:`<span class="verdict y">✓ ${T('সব কার্ড সাজানো শেষ!','All cards sorted!')}</span>`;$('#sortBtns').hidden=!c};
+ $('#sortBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=DECK2[si];if(!c)return;
+  if(b.dataset.v===c[1]){$('#bin'+c[1]).querySelector('.ex').insertAdjacentHTML('beforeend',`<span title="">${c[0]} <small class="mut" style="font:500 12px Hind Siliguri">${c[2]}</small></span>`);si++;drawSort();if(si===DECK2.length){confetti(80);if(award('sort-ri',20))toast(T('+২০ XP','+20 XP'))}}
+  else{shake($('#sortCard'));toast(c[1]==='r'?T('আবার ভাবো — একে কি p/q আকারে লেখা যায়?','Think again — can it be written as p/q?'):T('আবার ভাবো — দশমিক কি কখনো শেষ হয়?','Think again — do the decimals ever end?'))}});
+ $('#sortReset').addEventListener('click',()=>{si=0;$$('#binr .ex,#bini .ex').forEach(x=>x.innerHTML='');drawSort()});drawSort();
+ /* square dots */
+ const sr=$('#sqR'),sv=$('#sqV');const drawSq=()=>{const n=+sr.value;sv.style.gridTemplateColumns=`repeat(${n},1fr)`;let h='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)h+=`<i class="${n>1&&(r===n-1||c===n-1)?'new':''}" style="animation-delay:${reduce?0:(r+c)*12}ms"></i>`;sv.innerHTML=h;
+  $('#sqEq').innerHTML=`${n} × ${n} = <span class="sqbig">${n*n}</span>`;$('#sqNew').innerHTML=n>1?T('নতুন যোগ হলো (কমলা) <b>'+bn(2*n-1)+'</b>টি — একটা বিজোড় সংখ্যা! প্রতিটি বর্গ = আগের বর্গ + একটি বিজোড়।','New dots (coral): <b>'+(2*n-1)+'</b> — an odd number! Each square = the previous square + an odd number.'):T('স্লাইডার টেনে বর্গ বড় করো।','Drag the slider to grow the square.')};
+ sr.addEventListener('input',drawSq);drawSq();
+ window.TREEWIDGET(M);
+};
+Object.assign(window.Q,{
+ sqs:{src:NW,parts:[['1²',1],['0²',0],['3²',9],['5²',25],['10²',100],['12²',144],['11²',121]],q:T('নিচের সংখ্যাগুলোর বর্গ নির্ণয় করো।','Find the square of each number.'),h:T('বর্গ = সংখ্যা × সেই সংখ্যা। 0 × 0 কত?','Square = number × itself. What is 0 × 0?'),s:T('1, 0, 9, 25, 100, 144, 121','1, 0, 9, 25, 100, 144, 121')},
+ rts:{src:NW,parts:[['√121',11],['√64',8],['√100',10],['√400',20],['√1',1]],q:T('নিচের সংখ্যাগুলোর বর্গমূল নির্ণয় করো।','Find the square root of each number.'),h:T('কোন সংখ্যাকে নিজের সাথে গুণ করলে সংখ্যাটা পাওয়া যায়? 400 = 4 × 100','Which number times itself gives it? 400 = 4 × 100'),s:T('11, 8, 10, 20, 1 (যেমন 20 × 20 = 400)','11, 8, 10, 20, 1 (e.g. 20 × 20 = 400)')},
+ four:{src:NW,parts:[[T('4-এর বর্গ','square of 4'),16],[T('4-এর বর্গমূল','square root of 4'),2]],q:T('4-এর বর্গ ও বর্গমূল বের করো।','Find the square and the square root of 4.'),h:T('বর্গ: 4 × 4। বর্গমূল: কোন সংখ্যা × সেই সংখ্যা = 4?','Square: 4 × 4. Root: which number times itself is 4?'),s:T('4² = 16 এবং √4 = 2 (কারণ 2 × 2 = 4)','4² = 16 and √4 = 2 (because 2 × 2 = 4)')}
+});
+
+/* ---------- number family tree ---------- */
+window.TREE=[
+ {id:'real',p:null,x:55,y:8,c:'#24103f',t:['বাস্তব সংখ্যা','Real numbers'],d:['সংখ্যারেখার উপর যত সংখ্যা বসানো যায়, সবাই বাস্তব সংখ্যা। এরা দুই বড় দলে ভাগ হয়: মূলদ আর অমূলদ।','Every number you can place on the number line is real. They split into two big families: rational and irrational.'],ex:['−3','0','½','√2','π','17'],tip:['সংখ্যারেখায় দেখানো যায়? তাহলে বাস্তব।','Can you mark it on the number line? Then it is real.']},
+ {id:'rat',p:'real',x:40,y:28,c:'#16a97e',t:['মূলদ','Rational'],d:['যে সংখ্যাকে p/q আকারে লেখা যায় (p, q পূর্ণসংখ্যা, q ≠ 0)।','Can be written as p/q (p, q integers, q ≠ 0).'],ex:['5 = 5/1','0.4 = 2/5','0.333… = 1/3','−3'],tip:['দশমিক শেষ হয়, বা একই অংশ বারবার ঘুরে আসে।','The decimal ends, or repeats the same block.'],go:'rat'},
+ {id:'irr',p:'real',x:82,y:28,c:'#ff7a59',t:['অমূলদ','Irrational'],d:['ভগ্নাংশে লেখা যায় না — দশমিকের পর অংক কখনো শেষ হয় না, পুনরাবৃত্তও হয় না।','Cannot be a fraction — the decimals never end and never repeat.'],ex:['√2 = 1.414…','√3','π = 3.14159…','e = 2.718…'],tip:['পূর্ণবর্গ নয় এমন সংখ্যার বর্গমূল, π, e।','Square roots of non-squares, π, e.'],go:'irr'},
+ {id:'int',p:'rat',x:24,y:50,c:'#552d85',t:['পূর্ণসংখ্যা','Integers'],d:['ভগ্নাংশ বা দশমিক অংশ নেই এমন সংখ্যা: … −2, −1, 0, 1, 2 …। প্রতিটি পূর্ণসংখ্যা হয় জোড়, নয় বিজোড়।','Numbers with no fraction or decimal part: … −2, −1, 0, 1, 2 …. Every integer is either even or odd.'],ex:['−2','0','7','100'],tip:['শূন্যও পূর্ণসংখ্যা!','Zero is an integer too!'],go:'int'},
+ {id:'frac',p:'rat',x:64,y:50,c:'#c98f00',t:['ভগ্নাংশ ও দশমিক','Fractions & decimals'],d:['পূর্ণসংখ্যা নয় এমন মূলদ সংখ্যা — দুটি পূর্ণসংখ্যার মাঝখানে বসে।','Rational numbers that are not integers — they sit between two integers.'],ex:['½','3/4','0.4','2.5','0.333…'],tip:['p/q-তে ভাগ মেলে না, কিছু বাকি থাকে।','In p/q the division does not come out even.'],go:'rat'},
+ {id:'neg',p:'int',x:8,y:72,c:'#c4502f',t:['ঋণাত্মক','Negative'],d:['শূন্যের চেয়ে ছোট পূর্ণসংখ্যা — সংখ্যারেখায় 0-এর বাঁয়ে।','Integers less than zero — left of 0 on the number line.'],ex:['−1','−10','−25'],tip:['সামনে − চিহ্ন থাকে।','They carry a − sign.'],go:'posneg'},
+ {id:'zero',p:'int',x:23,y:72,c:'#7a5600',t:['শূন্য','Zero'],d:['একমাত্র পূর্ণসংখ্যা যা ধনাত্মকও নয়, ঋণাত্মকও নয়। 0 জোড় সংখ্যা।','The only integer that is neither positive nor negative. 0 is even.'],ex:['0'],tip:['"ধনাত্মক পূর্ণসংখ্যা" বললে 0 ধরা হয় না।','"Positive integer" never includes 0.'],go:'int'},
+ {id:'pos',p:'int',x:40,y:72,c:'#0f8a66',t:['ধনাত্মক','Positive'],d:['শূন্যের চেয়ে বড় পূর্ণসংখ্যা: 1, 2, 3 … (স্বাভাবিক সংখ্যা)। এদের আবার তিন ভাগ: 1, মৌলিক, যৌগিক।','Integers greater than zero: 1, 2, 3 … (natural numbers). Split again into 1, primes and composites.'],ex:['1','2','10','1100'],tip:['গুনতে যে সংখ্যা লাগে।','The counting numbers.'],go:'posneg'},
+ {id:'one',p:'pos',x:25,y:92,c:'#6b5f7a',t:['1 (একক)','1 (unit)'],d:['1-এর গুণনীয়ক মাত্র একটি (1 নিজেই) — তাই 1 মৌলিকও নয়, যৌগিকও নয়।','1 has only one factor (itself) — so it is neither prime nor composite.'],ex:['1'],tip:['আলাদা করে মনে রাখো!','Remember it on its own!'],go:'prime'},
+ {id:'prime',p:'pos',x:42,y:92,c:'#552d85',t:['মৌলিক','Prime'],d:['ঠিক দুটি গুণনীয়ক: 1 আর সংখ্যাটি নিজে। 2 একমাত্র জোড় মৌলিক।','Exactly two factors: 1 and itself. 2 is the only even prime.'],ex:['2','3','5','7','11','17','179'],tip:['√n পর্যন্ত কোনো মৌলিক ভাগ না করলে মৌলিক।','If no prime up to √n divides it, it is prime.'],go:'prime'},
+ {id:'comp',p:'pos',x:59,y:92,c:'#ff7a59',t:['যৌগিক','Composite'],d:['দুইয়ের বেশি গুণনীয়ক আছে — দুটি ছোট সংখ্যার গুণফল হিসেবে লেখা যায়।','More than two factors — can be written as a product of smaller numbers.'],ex:['4 = 2 × 2','9 = 3 × 3','210'],tip:['1 আর নিজে ছাড়াও কেউ ভাগ করে।','Something besides 1 and itself divides it.'],go:'prime'}
+];
+window.TREEWIDGET=function(M){const{T,$,toast,confetti,shake,reduce,esc}=M;const N=window.TREE,byId=Object.fromEntries(N.map(n=>[n.id,n]));
+ const tree=$('#ntree');if(!tree)return;
+ $('#treeLines').innerHTML=N.filter(n=>n.p).map(n=>{const p=byId[n.p];return `<line data-l="${n.id}" x1="${p.x}" y1="${p.y}" x2="${n.x}" y2="${n.y}"/>`}).join('');
+ tree.insertAdjacentHTML('beforeend',N.map(n=>`<button class="tnode" data-n="${n.id}" style="left:${n.x}%;top:${n.y}%;background:${n.c}"><span class="bn">${n.t[0]}</span><span class="en">${n.t[1]}</span></button>`).join(''));
+ const pathOf=id=>{const a=[];let c=byId[id];while(c){a.unshift(c.id);c=c.p?byId[c.p]:null}return a};
+ const info=(id,extra)=>{const n=byId[id];tree.querySelectorAll('.tnode').forEach(b=>b.classList.toggle('sel',b.dataset.n===id));
+  $('#tInfo').innerHTML=`<div class="card"><small class="mut">${pathOf(id).map(k=>T(byId[k].t[0],byId[k].t[1])).join(' → ')}</small><h3 style="margin-top:6px"><span class="chipc" style="background:${n.c}"></span>${T(n.t[0],n.t[1])}</h3><p style="margin-top:8px">${T(n.d[0],n.d[1])}</p>
+  <div class="ex" style="margin-top:10px">${n.ex.map(e=>`<span>${e}</span>`).join('')}</div>
+  <div class="note sun" style="margin-top:12px"><b class="inl">${T('চেনার উপায়','How to spot it')}:</b> ${T(n.tip[0],n.tip[1])}</div>${extra||''}
+  ${n.go?`<button class="sm" style="margin-top:12px" data-go="${n.go}">${T('এই টপিকের স্লাইডে যাও','Go to this topic\'s slide')} →</button>`:''}</div>`};
+ const clearPath=()=>{tree.classList.remove('finding');tree.querySelectorAll('.path').forEach(x=>x.classList.remove('path'));tree.querySelectorAll('line.on').forEach(x=>x.classList.remove('on'));$('#tPath').innerHTML=''};
+ tree.addEventListener('click',e=>{const b=e.target.closest('.tnode');if(!b)return;clearPath();info(b.dataset.n)});
+ const isPrime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+ const classify=raw=>{const v=String(raw).trim().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/−/g,'-').replace(/\s+/g,'').toLowerCase();if(!v)return null;
+  if(v==='π'||v==='pi')return{leaf:'irr',note:T('π = 3.14159… শেষ হয় না, পুনরাবৃত্তও হয় না।','π = 3.14159… never ends or repeats.')};
+  if(v==='e')return{leaf:'irr',note:T('e = 2.71828… (অয়লারের সংখ্যা)','e = 2.71828… (Euler\'s number)')};
+  let m=v.match(/^(?:√|sqrt)\(?(\d+)\)?$/);if(m){const n=+m[1],r=Math.round(Math.sqrt(n));if(r*r===n){const c=classify(String(r));c.note=T(`√${n} = ${r}, কারণ ${r} × ${r} = ${n}। `,`√${n} = ${r}, because ${r} × ${r} = ${n}. `)+c.note;return c}return{leaf:'irr',note:T(`${n} পূর্ণবর্গ নয়, তাই √${n} অমূলদ।`,`${n} is not a perfect square, so √${n} is irrational.`)}}
+  if(/^-?\d*\.\d*(…|\.\.\.)$/.test(v))return{leaf:'frac',note:T('পৌনঃপুনিক দশমিক — ভগ্নাংশে লেখা যায়, যেমন 0.333… = 1/3।','A repeating decimal — it is a fraction, e.g. 0.333… = 1/3.')};
+  m=v.match(/^(-?\d+)\/(-?\d+)$/);if(m){const a=+m[1],b=+m[2];if(b===0)return{bad:1};if(a%b===0){const c=classify(String(a/b));c.note=T(`${a}/${b} = ${a/b}। `,`${a}/${b} = ${a/b}. `)+c.note;return c}return{leaf:'frac',note:T(`${a} কে ${b} দিয়ে নিঃশেষে ভাগ করা যায় না — তাই এটি ভগ্নাংশ (মূলদ)।`,`${a} does not divide evenly by ${b} — so it is a fraction (rational).`)}}
+  if(!/^-?\d+(\.\d+)?$/.test(v))return{bad:1};
+  const x=+v;if(!Number.isInteger(x))return{leaf:'frac',note:T(`${v} দশমিকটি শেষ হয়েছে, তাই মূলদ।`,`${v} is an ending decimal, so rational.`)};
+  if(Math.abs(x)>1e12)return{bad:1};
+  const par=x%2===0?T('জোড়','even'):T('বিজোড়','odd');const sq=x>1&&Number.isInteger(Math.sqrt(x))?T(` · পূর্ণবর্গ (${Math.sqrt(x)}²)`,` · perfect square (${Math.sqrt(x)}²)`):'';
+  if(x<0)return{leaf:'neg',note:T('শূন্যের বাঁয়ে · ','left of zero · ')+par};
+  if(x===0)return{leaf:'zero',note:T('ধনাত্মকও নয়, ঋণাত্মকও নয় · জোড়','neither positive nor negative · even')};
+  if(x===1)return{leaf:'one',note:T('গুণনীয়ক একটি · বিজোড় · পূর্ণবর্গ','one factor · odd · perfect square')};
+  if(isPrime(x))return{leaf:'prime',note:T('গুণনীয়ক শুধু 1 ও '+x+' · ','factors only 1 and '+x+' · ')+par};
+  let f=2;while(x%f)f++;return{leaf:'comp',note:T(`${x} = ${f} × ${x/f} · `,`${x} = ${f} × ${x/f} · `)+par+sq};
+ };
+ const find=raw=>{const c=classify(raw);clearPath();if(!c)return;if(c.bad){toast(T('এভাবে লেখো: 17, −4, 3/4, 0.5, √2, π','Try: 17, −4, 3/4, 0.5, √2, π'));shake($('#tFind'));return}
+  const p=pathOf(c.leaf);tree.classList.add('finding');p.forEach((id,i)=>{const b=tree.querySelector(`[data-n="${id}"]`);setTimeout(()=>{b.classList.add('path');const l=tree.querySelector(`line[data-l="${id}"]`);if(l)l.classList.add('on')},reduce?0:i*180)});
+  $('#tPath').innerHTML=`<b>${esc(raw)}</b> → `+p.map(k=>T(byId[k].t[0],byId[k].t[1])).join(' → ');
+  info(c.leaf,`<div class="note mint" style="margin-top:10px"><b>${esc(raw)}:</b> ${c.note}</div>`);if(!reduce)setTimeout(()=>confetti(14),p.length*180)};
+ $('#tFind').addEventListener('submit',e=>{e.preventDefault();find($('#tFindIn').value)});
+ $('#tQuick').innerHTML=['17','−4','0','1','9','3/4','0.5','0.333…','√2','√16','π'].map(q=>`<button type="button">${q}</button>`).join('');
+ $('#tQuick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#tFindIn').value=b.textContent;find(b.textContent)});
+ info('real');
+};
+
+</script>
+<script>
+{
+const LOGO='data:image/webp;base64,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',ICON='data:image/webp;base64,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';
+document.querySelectorAll('img[data-logo]').forEach(i=>i.src=LOGO);document.querySelectorAll('img[data-icon]').forEach(i=>i.src=ICON);document.getElementById('fav').href=ICON;
+
+const DK=window.DECK;
+const T=(bn,en)=>`<span class="bn">${bn}</span><span class="en">${en}</span>`;
+const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const BD='০১২৩৪৫৬৭৮৯',bn=n=>String(n).replace(/\d/g,d=>BD[d]);
+const norm=v=>String(v).replace(/[০-৯]/g,d=>BD.indexOf(d)).replace(/[^\d.\-]/g,'');
+const parseAns=v=>{v=String(v).replace(/[০-৯]/g,d=>BD.indexOf(d)).replace(/\s/g,'').replace(/−/g,'-');const m=v.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);if(m)return +m[1]/+m[2];v=v.replace(/[^\d.\-]/g,'');return v===''||v==='-'?NaN:+v};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=html=>{const t=$('#toast');t.innerHTML=html;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2400)};
+const confetti=(n=40)=>{if(reduce)return;const c=['#552d85','#fcca3c','#ff7a59','#16a97e'];for(let k=0;k<n;k++){const s=document.createElement('span');s.className='confetti';s.style.left=Math.random()*100+'vw';s.style.background=c[k%4];s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2300)}};
+const shake=el=>{if(reduce||!el.animate)return;el.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:300})};
+const digitsOf=v=>norm(v).replace(/[^\d]/g,'');
+window.MJ={T,S,bn,norm,parseAns,$,$$,esc,reduce,toast,confetti,shake,digitsOf};
+
+/* language */
+const setMode=m=>{document.body.className='m-'+m;document.documentElement.lang=m==='en'?'en':'bn';$$('.pill button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));S.set('mj-lang',m);segPill()};
+$$('.pill button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+
+/* word split */
+$$('.words').forEach(el=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const s=document.createElement('span');s.className='w';s.style.transitionDelay=(i++*70)+'ms';s.textContent=p;f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el)});
+
+/* slide controller */
+class SlidePresentation{
+ constructor(){this.slides=$$('.slide');this.cur=0;this.dotsUI();this.observe();this.keys();
+  $$('.sn').forEach(s=>{const idx=this.slides.indexOf(s.closest('.slide'));s.textContent=bn(String(idx+1).padStart(2,'0'))+' / '+bn(this.slides.length)});
+  $('#fs').addEventListener('click',()=>this.fullscreen());
+  document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const v=g.dataset.go;if(/^\d+$/.test(v))this.go(+v);else{const el=document.getElementById(v);el&&el.scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+  setTimeout(()=>{const h=$('#hint');if(h)h.style.opacity=0},7000)}
+ observe(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');this.cur=this.slides.indexOf(e.target);this.update();e.target.dispatchEvent(new Event('enter'))}}),{threshold:.55});this.slides.forEach(s=>io.observe(s))}
+ dotsUI(){const nav=$('#dots');nav.innerHTML=this.slides.map((s,i)=>`<button aria-label="Slide ${i+1}: ${esc(s.dataset.t||'')}" data-t="${esc(s.dataset.t||'')}"></button>`).join('');this.dots=[...nav.children];this.dots.forEach((d,i)=>d.addEventListener('click',()=>this.go(i)))}
+ update(){$('#prog').style.width=((this.cur+1)/this.slides.length*100)+'%';this.dots.forEach((d,i)=>d.classList.toggle('on',i===this.cur));document.body.classList.toggle('on-dark',this.slides[this.cur].classList.contains('dark'))}
+ keys(){document.addEventListener('keydown',e=>{const t=e.target;if(t.closest('input,textarea,select,[contenteditable]'))return;if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=e.key;if(['ArrowDown','ArrowRight','PageDown'].includes(k)||(k===' '&&!t.closest('button,a,summary'))){e.preventDefault();this.go(this.cur+1)}
+  else if(['ArrowUp','ArrowLeft','PageUp'].includes(k)){e.preventDefault();this.go(this.cur-1)}else if(k==='Home'){e.preventDefault();this.go(0)}else if(k==='End'){e.preventDefault();this.go(this.slides.length-1)}else if(k==='f'||k==='F')this.fullscreen()})}
+ go(i){if(i<0||i>=this.slides.length)return;this.slides[i].scrollIntoView({behavior:reduce?'auto':'smooth'})}
+ fullscreen(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>toast(T('এখানে পূর্ণ পর্দা চালু করা যায়নি','Fullscreen is not available here')));else document.exitFullscreen()}catch(e){toast(T('এখানে পূর্ণ পর্দা চালু করা যায়নি','Fullscreen is not available here'))}}
+}
+const deck=new SlidePresentation();
+
+/* progress state */
+const L=window.L,Q=window.Q;for(const k in Q)Q[k].id=k;
+let st=S.get(DK.id+'-state',{solved:[],xp:0,all:false});
+const isSolved=id=>st.solved.includes(id);
+const lvlDone=i=>L[i].qs.every(isSolved);
+const lvlOpen=i=>st.all||i===0||lvlDone(i-1);
+const doneCount=()=>L.filter((_,i)=>lvlDone(i)).length;
+const hud=()=>{$('#xp').textContent=bn(st.xp);$('#stars').textContent=bn(doneCount());$('#total').textContent=bn(L.length)};
+const save=()=>{S.set(DK.id+'-state',st);hud()};
+const award=(id,xp)=>{if(isSolved(id))return false;st.solved.push(id);st.xp+=xp;save();return true};
+MJ.award=award;MJ.isSolved=isSolved;
+
+/* reveal toggles */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-reveal]');if(!b)return;const el=document.querySelector(b.dataset.reveal);if(!el)return;el.hidden=!el.hidden;b.setAttribute('aria-expanded',String(!el.hidden));if(!el.hidden&&b.dataset.fx)confetti(+b.dataset.fx)});
+
+/* inline answer cards: data-a="5" or "16|2" (one input each) */
+$$('.qa[data-q]').forEach(card=>{const q=Q[card.dataset.q];card.dataset.id=q.id;card.classList.add('card');
+ card.dataset.a=q.parts?q.parts.map(p=>p[1]).join('|'):String(q.ad||q.a);
+ const im=q.frac||q.neg?'text':'numeric';
+ card.innerHTML=`<div class="row" style="justify-content:space-between"><span class="badge ${q.past?'past':''}">${q.src}</span>${card.dataset.n?`<b style="font:800 22px 'Anek Bangla';opacity:.35">${card.dataset.n}</b>`:''}</div>
+ <div class="qtext">${q.q}</div>
+ <form class="ans">${q.parts?q.parts.map(p=>`<label>${p[0]} → <input inputmode="${im}" aria-label="${esc(String(p[0]).replace(/<[^>]+>/g,''))}" placeholder="?" style="max-width:110px;min-width:80px"></label>`).join(''):`<input inputmode="${im}" aria-label="Answer" placeholder="${q.frac?'1/2':'?'}">`}<button class="btn b-plum">${T('যাচাই','Check')}</button></form>
+ <div class="fb" aria-live="polite"></div>
+ <div class="row"><button type="button" class="sm" data-rv="h">${T('হিন্ট','Hint')}</button><button type="button" class="sm" data-rv="s">${T('সমাধান','Solution')}</button></div>
+ <div class="sol" data-pane="h" hidden><b>${T('হিন্ট','Hint')}:</b> ${q.h}</div><div class="sol" data-pane="s" hidden><b>${T('সমাধান','Solution')}:</b> ${q.s}</div>`});
+$$('.qa').forEach(card=>{const id='qa-'+card.dataset.id,f=card.querySelector('form'),fb=card.querySelector('.fb'),ins=[...f.querySelectorAll('input')],ans=card.dataset.a.split('|');
+ const ok=()=>{card.classList.add('solved');fb.className='fb ok';fb.innerHTML=T('দারুণ! সঠিক উত্তর।','Brilliant! Correct.')};
+ if(isSolved(id)){ins.forEach((x,k)=>x.value=ans[k]);ok()}
+ f.addEventListener('submit',e=>{e.preventDefault();if(ins.some(x=>!x.value.trim())){fb.className='fb no';fb.innerHTML=T('আগে উত্তর লেখো','Type an answer first');return}
+  const right=ins.every((x,k)=>Math.abs(parseAns(x.value)-parseAns(ans[k]))<1e-9);
+  if(right){ok();if(award(id,10)){confetti(30);toast(T('+১০ XP','+10 XP'))}}else{fb.className='fb no';fb.innerHTML=T('হয়নি — আবার চেষ্টা করো, বা হিন্ট দেখো।','Not quite — try again or open the hint.');shake(card)}});
+ card.addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(!b)return;const k=b.dataset.rv;card.querySelectorAll('[data-pane]').forEach(p=>{p.hidden=p.dataset.pane!==k?true:!p.hidden})})});
+
+/* tap quizzes: SETS[name]={opts:[[v,label]],items:[[label,answer,why]]} */
+const SETS=window.SETS||{};
+$$('[data-set]').forEach(box=>{const name=box.dataset.set,s=SETS[name];if(!s)return;box.classList.add('tqs');
+ box.innerHTML=s.items.map((it,i)=>`<div class="tq" data-i="${i}"><b class="tqn">${it[0]}</b><div class="tqo">${s.opts.map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('')}</div><div class="why">${it[2]||''}</div></div>`).join('');
+ const mark=(q,v)=>{q.classList.add('ok');q.querySelector(`[data-v="${v}"]`).classList.add('right')};
+ box.querySelectorAll('.tq').forEach(q=>{const i=+q.dataset.i;if(isSolved('tq-'+name+'-'+i))mark(q,s.items[i][1])});
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const q=b.closest('.tq'),i=+q.dataset.i,it=s.items[i];if(q.classList.contains('ok'))return;
+  if(b.dataset.v===String(it[1])){mark(q,it[1]);const fresh=award('tq-'+name+'-'+i,5);const all=[...box.querySelectorAll('.tq')].every(x=>x.classList.contains('ok'));if(all&&fresh){confetti(70);toast(T('সবগুলো ঠিক! দারুণ!','All correct! Brilliant!'))}else if(fresh)confetti(10)}
+  else{b.classList.add('wrong');shake(q);setTimeout(()=>b.classList.remove('wrong'),800)}})});
+
+/* ---------- learning path ---------- */
+let cur=S.get(DK.id+'-cur',0),tab=0,exStep=0,qi=0;if(cur>=L.length)cur=0;
+const firstUnsolved=i=>{const k=L[i].qs.findIndex(id=>!isSolved(id));return k<0?0:k};
+const lockSvg='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const drawLevels=()=>{$('#levels').innerHTML=L.map((l,i)=>{const d=lvlDone(i),o=lvlOpen(i),n=l.qs.filter(isSolved).length;
+  return `<button class="lv ${i===cur?'cur':''} ${d?'done':''} ${o?'':'lock'}" data-l="${i}" aria-current="${i===cur}"><span class="ic">${d?'✓':o?esc(l.ic):lockSvg}</span><span><small>${T('লেভেল '+bn(i+1),'Level '+(i+1))}</small><b>${l.t}</b><span class="pips">${l.qs.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</span></span></button>`}).join('')+
+  `<button class="lv" data-go="mock" style="border-style:dashed"><span class="ic" style="background:var(--coral);color:#fff">★</span><span><small>${T('বস লেভেল','Boss level')}</small><b>${T(DK.mockBn,DK.mockEn)}</b></span></button>`;
+  const c=$('#levels .lv.cur'),box=$('#levels');if(c){if(box.scrollHeight>box.clientHeight)box.scrollTop=c.offsetTop-box.offsetTop-box.clientHeight/2+c.offsetHeight/2;if(box.scrollWidth>box.clientWidth)box.scrollLeft=c.offsetLeft-box.offsetLeft-12}};
+const openLevel=(i,force)=>{if(!lvlOpen(i)&&!force){toast(T('আগের লেভেলের সব চর্চা শেষ করো','Finish all practice in the previous level first'));return}
+  cur=i;S.set(DK.id+'-cur',i);tab=lvlDone(i)?2:0;exStep=0;qi=firstUnsolved(i);drawLevels();drawPanel()};
+$('#levels').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)openLevel(+b.dataset.l)});
+function segPill(){const sg=document.querySelector('#panel .seg');if(!sg)return;const a=sg.querySelector('[aria-selected=true]'),p=sg.querySelector('.pillbg');if(a&&p){p.style.left=a.offsetLeft+'px';p.style.width=a.offsetWidth+'px'}}
+const drawPanel=()=>{const l=L[cur],P=$('#panel');
+  if(!lvlOpen(cur)){P.innerHTML=`<div class="lockmsg"><div><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3 style="margin-top:8px">${l.t}</h3><p>${T('আগের লেভেলের সব চর্চা প্রশ্ন শেষ হলে এটি খুলবে।','Unlocks when every practice problem in the previous level is solved.')}</p><button class="sm" data-l2="${cur-1}">${T('আগের লেভেলে যাও','Go to previous level')}</button></div></div>`;return}
+  const tabs=[T('শেখো','Learn'),T('উদাহরণ','Example'),T('চর্চা','Practice')];let body='';
+  if(tab===0)body=`<ul class="learn">${l.learn.map((x,k)=>`<li style="animation-delay:${k*.07}s"><i>${bn(k+1)}</i><div>${x}</div></li>`).join('')}</ul><div class="formula">${l.f}</div><p style="text-align:right;margin-top:16px"><button class="btn b-sun" data-tab="1">${T('উদাহরণ দেখি','See an example')} →</button></p>`;
+  if(tab===1)body=`<div class="exq"><b>${T('উদাহরণ','Example')}:</b> ${l.ex.q}</div><div class="exs">${l.ex.steps.slice(0,exStep).map((s,k)=>`<div><b>${T('ধাপ '+bn(k+1),'Step '+(k+1))}:</b> ${s}</div>`).join('')}</div>${exStep<l.ex.steps.length?`<button class="btn b-plum" data-step>${T(exStep?'পরের ধাপ':'সমাধান শুরু',exStep?'Next step':'Start solution')}</button>`:`<p style="text-align:right"><button class="btn b-sun" data-tab="2">${T('এবার নিজে চেষ্টা করো','Now try yourself')} →</button></p>`}`;
+  if(tab===2){const q=Q[l.qs[qi]],ok=isSolved(q.id);
+   body=(lvlDone(cur)?`<div class="win"><img src="${ICON}" alt=""><div><h3>${T('লেভেল সম্পন্ন! দারুণ!','Level complete! Brilliant!')}</h3>${cur<L.length-1?`<button class="btn b-mint" style="margin-top:8px" data-l2="${cur+1}">${T('পরের লেভেল','Next level')} →</button>`:`<button class="btn b-mint" style="margin-top:8px" data-go="mock">${T('চ্যালেঞ্জে চলো','On to the challenge')} →</button>`}</div></div>`:'')+
+   `<div class="qcard" data-q="${q.id}"><div class="qtop"><div class="qdots">${l.qs.map((id,k)=>`<button data-qi="${k}" class="${k===qi?'cur':''} ${isSolved(id)?'ok':''}" aria-label="Problem ${k+1}">${bn(k+1)}</button>`).join('')}</div><span class="badge ${q.past?'past':''}">${q.src}</span></div>
+   <div class="qtext">${q.q}</div>
+   ${q.opts?`<div class="opts">${q.opts.map((o,k)=>`<button class="opt ${ok&&k===q.a?'right':''}" data-k="${k}">${o}</button>`).join('')}</div>`:`<form class="ans"><input inputmode="${q.frac||q.neg?'text':'numeric'}" aria-label="Answer" placeholder="${q.frac?'1/2':'?'}" value="${ok?(q.ad||q.a):''}"><button class="btn b-plum">${T('যাচাই','Check')}</button></form>`}
+   <div class="fb ${ok?'ok':''}" aria-live="polite">${ok?T('সঠিক!','Correct!'):''}</div>
+   <div class="ans" style="justify-content:space-between"><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sm" data-x="h">${T('হিন্ট','Hint')}</button><button type="button" class="sm" data-x="s">${T('সমাধান','Solution')}</button></div>
+   <div style="display:flex;gap:8px"><button type="button" class="sm" data-qn="-1" ${qi?'':'disabled'} aria-label="Previous">←</button><button type="button" class="sm" data-qn="1" ${qi<l.qs.length-1?'':'disabled'} aria-label="Next">→</button></div></div><div class="slot"></div></div>`}
+  P.innerHTML=`<div class="ph"><div><small class="mut">${T('লেভেল '+bn(cur+1)+' · '+l.term,'Level '+(cur+1)+' · '+l.term)}</small><h3>${l.t}</h3></div><div class="seg" role="tablist"><span class="pillbg"></span>${tabs.map((t,k)=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${t}</button>`).join('')}</div></div><div class="pb" data-scroll>${body}</div>`;
+  requestAnimationFrame(segPill)};
+const markRight=(card,q)=>{const fb=card.querySelector('.fb');fb.className='fb ok';fb.innerHTML=T('দারুণ! সঠিক উত্তর।','Brilliant! Correct.');
+  if(!isSolved(q.id)){st.solved.push(q.id);st.xp+=10;const lvDone=lvlDone(cur);if(lvDone)st.xp+=20;save();confetti(lvDone?90:30);toast(lvDone?T('লেভেল সম্পন্ন! +৩০ XP','Level complete! +30 XP'):T('+১০ XP','+10 XP'));
+   setTimeout(()=>{if(!lvDone)qi=firstUnsolved(cur);drawLevels();drawPanel()},lvDone?600:900)}};
+const markWrong=card=>{const fb=card.querySelector('.fb');fb.className='fb no';fb.innerHTML=T('হয়নি — আবার চেষ্টা করো, বা হিন্ট দেখো।','Not quite — try again or open the hint.');shake(card)};
+const PN=$('#panel');
+PN.addEventListener('click',e=>{const t=e.target;
+  const tb=t.closest('[data-tab]');if(tb){tab=+tb.dataset.tab;drawPanel();return}
+  if(t.closest('[data-step]')){exStep++;drawPanel();return}
+  const l2=t.closest('[data-l2]');if(l2){openLevel(+l2.dataset.l2);return}
+  const qd=t.closest('[data-qi]');if(qd){qi=+qd.dataset.qi;drawPanel();return}
+  const qn=t.closest('[data-qn]');if(qn){qi+=+qn.dataset.qn;drawPanel();return}
+  const card=t.closest('.qcard');if(!card)return;const q=Q[card.dataset.q];
+  const o=t.closest('.opt');if(o){if(+o.dataset.k===q.a){o.classList.add('right');markRight(card,q)}else{o.classList.add('wrong');markWrong(card)}return}
+  const x=t.closest('[data-x]');if(x){const slot=card.querySelector('.slot');const html=x.dataset.x==='h'?`<div class="sol"><b>${T('হিন্ট','Hint')}:</b> ${q.h}</div>`:`<div class="sol"><b>${T('সমাধান','Solution')}:</b> ${q.s}</div>`;slot.innerHTML=slot.dataset.x===x.dataset.x?'':html;slot.dataset.x=slot.innerHTML?x.dataset.x:''}});
+PN.addEventListener('submit',e=>{e.preventDefault();const card=e.target.closest('.qcard'),q=Q[card.dataset.q],raw=e.target.querySelector('input').value;if(!raw.trim()){const fb=card.querySelector('.fb');fb.className='fb no';fb.innerHTML=T('আগে একটা উত্তর লেখো','Type an answer first');return}
+  Math.abs(parseAns(raw)-q.a)<1e-9?markRight(card,q):markWrong(card)});
+addEventListener('resize',segPill);
+$('#unlockAll').addEventListener('click',()=>{st.all=!st.all;save();drawLevels();drawPanel();toast(st.all?T('সব লেভেল খোলা হলো','All levels unlocked'):T('লক আবার চালু','Locks back on'))});
+$('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.innerHTML=T('নিশ্চিত? আবার চাপো','Sure? Tap again');setTimeout(()=>{delete b.dataset.sure;b.innerHTML=T('রিসেট','Reset')},3000);return}
+  st={solved:[],xp:0,all:false};cur=0;save();delete b.dataset.sure;b.innerHTML=T('রিসেট','Reset');toast(T('নতুন করে শুরু! স্লাইডের উত্তরগুলোও মুছে গেছে।','Fresh start! Slide answers were cleared too.'));setTimeout(()=>location.reload(),900)});
+if(!lvlOpen(cur))cur=0;hud();drawLevels();drawPanel();
+
+/* ---------- timed challenge ---------- */
+const mb=$('#mockbox');let mk=null;const MN=DK.mockN,MM=DK.mockMin;
+const mockIntro=()=>{const best=S.get(DK.id+'-best',null);
+ mb.innerHTML=`<div class="split"><div><span class="label"><i></i>${T('বস লেভেল','Boss level')}</span><h2 style="margin-top:10px">${T(DK.mockBn,DK.mockEn)}</h2>
+  <p class="lead">${T('আজকের সব টপিক থেকে এলোমেলো '+bn(MN)+'টি প্রশ্ন, '+bn(MM)+' মিনিট, সংক্ষিপ্ত উত্তর। সময় শেষ হলে নিজে থেকেই জমা হবে।','Random '+MN+' problems from today\'s topics, '+MM+' minutes, short answers. It submits itself when time runs out.')}</p>
+  ${best!==null?`<p style="margin-top:8px"><b style="color:var(--sun)">${T('তোমার সেরা স্কোর: '+bn(best)+'/'+bn(MN),'Your best score: '+best+'/'+MN)}</b></p>`:''}
+  <button class="btn b-sun" id="mstart" style="margin-top:16px">${T('শুরু করো','Start')} →</button></div>
+  <div class="grid g2">${[[bn(MN),T('প্রশ্ন','problems')],[bn(MM),T('মিনিট','minutes')],['+৫',T('XP প্রতি সঠিক উত্তরে','XP per correct answer')],['⇄',T('আগে-পিছে যাওয়া যাবে','free navigation')]].map(x=>`<div class="mbox"><div class="timer" style="font-size:clamp(30px,3vw,44px)">${x[0]}</div><span>${x[1]}</span></div>`).join('')}</div></div>`};
+const POOL=Object.values(Q).filter(q=>!q.opts&&!q.parts&&!q.noMock);
+const mockStart=()=>{const pool=[...POOL].sort(()=>Math.random()-.5).slice(0,MN);mk={pool,ans:Array(pool.length).fill(''),cur:0,end:Date.now()+MM*60e3};mk.iv=setInterval(tick,1000);mockRender()};
+const tick=()=>{if(!mk)return;const left=Math.max(0,mk.end-Date.now()),m=Math.floor(left/60e3),s=Math.floor(left/1e3)%60,el=$('#mtime');if(el)el.textContent=bn(String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'));if(!left)mockFinish()};
+const mockRender=()=>{const q=mk.pool[mk.cur],n=mk.pool.length;
+ mb.innerHTML=`<div class="mock"><div class="mbox"><div class="qtop" style="margin-bottom:12px"><span class="badge" style="background:rgba(255,255,255,.12);color:#fff">${T('প্রশ্ন '+bn(mk.cur+1)+'/'+bn(n),'Problem '+(mk.cur+1)+'/'+n)}</span><span class="badge ${q.past?'past':''}">${q.src}</span></div>
+  <div class="qtext">${q.q}</div>
+  <div class="ans" style="margin-top:16px"><input id="mans" inputmode="${q.frac||q.neg?'text':'numeric'}" aria-label="Answer" placeholder="?" value="${esc(mk.ans[mk.cur])}"></div>
+  <div class="ans" style="margin-top:14px;justify-content:space-between"><button class="sm" data-m="-1" ${mk.cur?'':'disabled'}>← ${T('আগের','Prev')}</button><button class="btn b-sun" data-m="1">${mk.cur<n-1?T('পরের','Next')+' →':T('জমা দাও','Submit')}</button></div></div>
+  <div class="mbox" style="text-align:center"><div class="timer" id="mtime">--:--</div><small style="opacity:.7">${T('বাকি সময়','Time left')}</small>
+  <div class="qnav">${mk.pool.map((_,k)=>`<button data-j="${k}" class="${k===mk.cur?'cur':''} ${mk.ans[k]?'has':''}">${bn(k+1)}</button>`).join('')}</div>
+  <button class="sm" id="msub" style="margin-top:14px;width:100%">${T('এখনই জমা দাও','Submit now')}</button></div></div>`;tick();
+ const inp=$('#mans');inp.focus({preventScroll:true});inp.addEventListener('input',()=>{mk.ans[mk.cur]=inp.value});inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();mb.querySelector('[data-m="1"]').click()}})};
+const mockFinish=()=>{clearInterval(mk.iv);const n=mk.pool.length;const res=mk.pool.map((q,k)=>{const v=mk.ans[k].trim();return{q,v,ok:v!==''&&Math.abs(parseAns(v)-q.a)<1e-9}});const sc=res.filter(r=>r.ok).length;
+ const best=S.get(DK.id+'-best',null);if(best===null||sc>best)S.set(DK.id+'-best',sc);st.xp+=sc*5;save();if(sc>=n*.7)confetti(120);
+ const msg=sc>=n*.8?T('অসাধারণ! আজকের ক্লাস তুমি জয় করেছ!','Outstanding! You\'ve mastered today\'s class!'):sc>=n/2?T('ভালো হয়েছে! ভুলগুলোর লেভেল আবার দেখো।','Good job! Revisit the levels you missed.'):T('চিন্তা নেই — লার্নিং পাথ আবার করো, তারপর আবার চেষ্টা!','No worries — redo the path, then try again!');
+ mb.innerHTML=`<div class="mock result"><div><span class="label"><i></i>${T('ফলাফল','Result')}</span><div class="timer" style="font-size:clamp(70px,9vw,120px);margin-top:8px">${bn(sc)}/${bn(n)}</div><h3 style="margin-top:8px">${msg}</h3><p style="opacity:.7">${T('+'+bn(sc*5)+' XP','+'+sc*5+' XP')}</p><button class="btn b-sun" id="mstart" style="margin-top:16px">${T('আবার চেষ্টা (নতুন প্রশ্ন)','Try again (new set)')}</button></div>
+  <div class="res" data-scroll>${res.map((r,k)=>`<div><b>${bn(k+1)}</b><span>${r.q.q}</span><span class="${r.ok?'r':'w'}">${r.ok?'✓':'✗'} ${bn(r.q.ad||r.q.a)}${r.ok?'':`<br><small style="opacity:.7">${T('তোমার: '+(r.v?bn(esc(r.v)):'—'),'Yours: '+(r.v?esc(r.v):'—'))}</small>`}</span></div>`).join('')}</div></div>`;mk=null};
+mb.addEventListener('click',e=>{const t=e.target;if(t.closest('#mstart'))return mockStart();if(!mk)return;
+ const m=t.closest('[data-m]');if(m){const d=+m.dataset.m;if(d>0&&mk.cur===mk.pool.length-1)return mockFinish();mk.cur+=d;mockRender();return}
+ const j=t.closest('[data-j]');if(j){mk.cur=+j.dataset.j;mockRender();return}
+ if(t.closest('#msub'))mockFinish()});
+mockIntro();
+
+/* deck widgets */
+if(window.WIDGETS)window.WIDGETS(MJ);
+setMode(S.get('mj-lang','both'));
+
+}
+</script>
+</body>
+</html>

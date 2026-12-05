@@ -1,0 +1,234 @@
+{
+  "_about": "Hand fixes for 2019, checked against the page images.",
+  "all": [
+    [
+      "A/ED^(D)",
+      "AD/ED"
+    ],
+    [
+      "^(n!(n)₂^(+1)!)",
+      "n!(n + 1)!/2"
+    ],
+    [
+      "^(n!(n)₂^(−1)!)",
+      "n!(n − 1)!/2"
+    ],
+    [
+      "^(n!(n−)₂^(1)!)",
+      "n!(n − 1)!/2"
+    ],
+    [
+      "M ² −N ² +MN",
+      "M² − N² + MN"
+    ],
+    [
+      "M ² − N ² + MN",
+      "M² − N² + MN"
+    ],
+    [
+      "a√/c^(b)",
+      "a√b/c"
+    ],
+    [
+      "_(√)²_(√)0/3",
+      "20/√(√3)"
+    ],
+    [
+      "1/2¹",
+      "11/2"
+    ],
+    [
+      "A/ED^D",
+      "AD/ED"
+    ],
+    [
+      "^(n!(n−)₂^1!)",
+      "n!(n − 1)!/2"
+    ],
+    [
+      "a√/c^b",
+      "a√b/c"
+    ]
+  ],
+  "set": {
+    "primary|selection|dhaka|7": {
+      "text_bn": "17/110 কে যদি দশমিক এ প্রকাশ করা হয় তাহলে এর দশমিকের পর 100 তম অঙ্কটি কত?",
+      "text_en": "What is the 100 th digit to the right of the decimal point in the decimal representation of 17/110?",
+      "drop_figures": true
+    },
+    "junior|selection|dhaka|6": {
+      "text_bn": "2019/5550 কে যদি দশমিক এ প্রকাশ করা হয় তাহলে এর দশমিকের পর 100 তম অঙ্কটি কত?",
+      "text_en": "What is the 100 th digit to the right of the decimal point in the decimal representation of 2019/5550?",
+      "drop_figures": true
+    },
+    "junior|selection|dinajpur|7": {
+      "text_bn": "f(3n) = 3f(n) f(3n + 1) = 3f(n) − 1 f(3n + 2) = 3f(n) − 2 f(1) = f(2) = 1 f(1111) =?",
+      "text_en": "f(3n) = 3f(n) f(3n + 1) = 3f(n) − 1 f(3n + 2) = 3f(n) − 2 f(1) = f(2) = 1 f(1111) =?"
+    },
+    "primary|selection|thakurgaon|3": {
+      "text_bn": "1+2+3+…+99+100=?",
+      "text_en": "1+2+3+…+99+100=?"
+    },
+    "primary|selection|thakurgaon|7": {
+      "text_en": "This is a 4x3 grid shown by dots. In how many ways you can pick 4 dots so that they form a square?",
+      "text_bn": "এটি একটি 4 x 3 গ্রিড যা ডট দিয়ে দেখানো হয়েছে। কত ভাবে তুমি 4 টি ডট বাছাই করতে পারো, যেন তারা একটি বর্গক্ষেত্র তৈরি করে?"
+    },
+    "junior|selection|thakurgaon|3": {
+      "text_en": "This is a 4x3 grid shown by dots. In how many ways you can pick 4 dots so that they form a square?",
+      "text_bn": "এটি একটি 4 x 3 গ্রিড যা ডট দিয়ে দেখানো হয়েছে। কত ভাবে তুমি 4 টি ডট বাছাই করতে পারো, যেন তারা একটি বর্গক্ষেত্র তৈরি করে?"
+    },
+    "junior|selection|sample-2|6": {
+      "text_bn": "37/5500 এর দশমিক প্রকাশে দশমিকের পর 1000 তম অঙ্কটি কত?",
+      "text_en": "What is the 1000 th digit to the right of the decimal point in the decimal representation of 37/5500?",
+      "drop_figures": true
+    },
+    "primary|selection|sample-5|3": {
+      "text_bn": "1+2+3+…+99+100=?",
+      "text_en": "1+2+3+…+99+100=?"
+    },
+    "junior|selection|sample-5|3": {
+      "text_en": "This is a 4x3 grid shown by dots. In how many ways you can pick 4 dots so that they form a square?",
+      "text_bn": "এটি একটি 4 x 3 গ্রিড যা ডট দিয়ে দেখানো হয়েছে। কত ভাবে তুমি 4 টি ডট বাছাই করতে পারো, যেন তারা একটি বর্গক্ষেত্র তৈরি করে?"
+    },
+    "junior|selection|sample-5|6": {
+      "text_bn": "37/5500 এর দশমিক প্রকাশে দশমিকের পর 1000 তম অঙ্কটি কত?",
+      "text_en": "What is the 1000 th digit to the right of the decimal point in the decimal representation of 37/5500?",
+      "drop_figures": true
+    },
+    "primary|selection|sample-6|3": {
+      "text_bn": "2+4+…+198+200=?",
+      "text_en": "2+4+…+198+200=?"
+    },
+    "junior|selection|sample-6|5": {
+      "text_bn": "1+3+…+199+201=?",
+      "text_en": "1+3+…+199+201=?"
+    },
+    "junior|regional|kushtia|10": {
+      "text_en": "x⁸ − 5x⁷ + 8x⁶ + 13x⁵ + 24x⁴ + 8x³ + 32x² − 12 = 0. How many solution are there in the equation, where x is negative?"
+    },
+    "primary|regional|bagerhat|6": {
+      "text_bn": "পাশের চিত্রে AC = 32, AE = 20। B ও F যথাক্রমে AC এবং AE এর মধ্যবিন্দু। চতুর্ভুজ ABFD এর ক্ষেত্রফল কত?",
+      "text_en": "In this rectangle AC = 32, AE = 20, and B and F are midpoints of AC and AE, respectively. The area of quadrilateral ABFD = ?"
+    },
+    "junior|regional|bagerhat|3": {
+      "text_bn": "O কেন্দ্রবিশিষ্ট বৃত্তের পরিধিকে সমান 12 টি ভাগে ভাগ করা হয়েছে। পাশের চিত্রে x = ∠OAE এবং y = ∠OGI, তাহলে x + y এর মান কত?",
+      "text_en": "The circumference of the circle with center O is divided into 12 equal arcs, marked the letters A through L as seen below. x = ∠OAE, y = ∠OGI. What is the number of degrees in the sum of the angles x and y?"
+    },
+    "primary|regional|bogura|6": {
+      "text_bn": "পাশের চিত্রে AC = 32, AE = 20। B ও F যথাক্রমে AC এবং AE এর মধ্যবিন্দু। চতুর্ভুজ ABFD এর ক্ষেত্রফল কত?",
+      "text_en": "In this rectangle AC = 32, AE = 20, and B and F are midpoints of AC and AE, respectively. The area of quadrilateral ABFD = ?"
+    },
+    "junior|regional|bogura|3": {
+      "text_bn": "O কেন্দ্রবিশিষ্ট বৃত্তের পরিধিকে সমান 12 টি ভাগে ভাগ করা হয়েছে। পাশের চিত্রে x = ∠OAE এবং y = ∠OGI, তাহলে x + y এর মান কত?",
+      "text_en": "The circumference of the circle with center O is divided into 12 equal arcs, marked the letters A through L as seen below. x = ∠OAE, y = ∠OGI. What is the number of degrees in the sum of the angles x and y?"
+    },
+    "primary|regional|cumilla|6": {
+      "text_bn": "পাশের চিত্রে AC = 32, AE = 20। B ও F যথাক্রমে AC এবং AE এর মধ্যবিন্দু। চতুর্ভুজ ABFD এর ক্ষেত্রফল কত?",
+      "text_en": "In this rectangle AC = 32, AE = 20, and B and F are midpoints of AC and AE, respectively. The area of quadrilateral ABFD = ?"
+    },
+    "junior|regional|cumilla|3": {
+      "text_bn": "O কেন্দ্রবিশিষ্ট বৃত্তের পরিধিকে সমান 12 টি ভাগে ভাগ করা হয়েছে। পাশের চিত্রে x = ∠OAE এবং y = ∠OGI, তাহলে x + y এর মান কত?",
+      "text_en": "The circumference of the circle with center O is divided into 12 equal arcs, marked the letters A through L as seen below. x = ∠OAE, y = ∠OGI. What is the number of degrees in the sum of the angles x and y?"
+    },
+    "primary|regional|faridpur|6": {
+      "text_bn": "পাশের চিত্রে AC = 32, AE = 20। B ও F যথাক্রমে AC এবং AE এর মধ্যবিন্দু। চতুর্ভুজ ABFD এর ক্ষেত্রফল কত?",
+      "text_en": "In this rectangle AC = 32, AE = 20, and B and F are midpoints of AC and AE, respectively. The area of quadrilateral ABFD = ?"
+    },
+    "junior|regional|faridpur|3": {
+      "text_bn": "O কেন্দ্রবিশিষ্ট বৃত্তের পরিধিকে সমান 12 টি ভাগে ভাগ করা হয়েছে। পাশের চিত্রে x = ∠OAE এবং y = ∠OGI, তাহলে x + y এর মান কত?",
+      "text_en": "The circumference of the circle with center O is divided into 12 equal arcs, marked the letters A through L as seen below. x = ∠OAE, y = ∠OGI. What is the number of degrees in the sum of the angles x and y?"
+    },
+    "primary|regional|sylhet|1": {
+      "text_bn": "5/1 + 5/2 + 5/4 + 5/8 + ⋯ = ?",
+      "text_en": "5/1 + 5/2 + 5/4 + 5/8 + ⋯ = ?"
+    },
+    "primary|regional|sylhet|6": {
+      "note": "The paper prints 'S=22+33+44+…+20192019' with no raised exponents; powers (2², 3³, …) were probably intended."
+    },
+    "junior|regional|sylhet|5": {
+      "note": "The paper prints 'S=22+33+44+…+20192019' with no raised exponents; powers (2², 3³, …) were probably intended."
+    },
+    "junior|regional|sylhet|9": {
+      "text_bn": "2019/2 + 2019/4 + 2019/8 + ⋯ = ?",
+      "text_en": "2019/2 + 2019/4 + 2019/8 + ⋯ = ?"
+    },
+    "junior|regional|chattogram|10": {
+      "text_en": "Quadrilateral ABCD is a trapezoid, AD=15,AB=50,BC=20 and the altitude is 12. What is the area of the ABCD trapezoid?"
+    },
+    "junior|regional|rajshahi|10": {
+      "text_en": "Quadrilateral ABCD is a trapezoid, AD=15,AB=50,BC=20 and the altitude is 12. What is the area of the ABCD trapezoid?"
+    },
+    "junior|regional|rangpur|10": {
+      "text_en": "Quadrilateral ABCD is a trapezoid, AD=15,AB=50,BC=20 and the altitude is 12. What is the area of the ABCD trapezoid?"
+    },
+    "primary|regional|barishal|1": {
+      "text_bn": "5/1 + 5/2 + 5/4 + 5/8 + ⋯ = ?",
+      "text_en": "5/1 + 5/2 + 5/4 + 5/8 + ⋯ = ?"
+    },
+    "primary|regional|barishal|6": {
+      "note": "The paper prints 'S=22+33+44+…+20192019' with no raised exponents; powers (2², 3³, …) were probably intended."
+    },
+    "junior|regional|barishal|5": {
+      "note": "The paper prints 'S=22+33+44+…+20192019' with no raised exponents; powers (2², 3³, …) were probably intended."
+    },
+    "junior|regional|barishal|9": {
+      "text_bn": "2019/2 + 2019/4 + 2019/8 + ⋯ = ?",
+      "text_en": "2019/2 + 2019/4 + 2019/8 + ⋯ = ?"
+    },
+    "primary|regional|dhaka|1": {
+      "text_bn": "5/1 + 5/2 + 5/4 + 5/8 + ⋯ = ?",
+      "text_en": "5/1 + 5/2 + 5/4 + 5/8 + ⋯ = ?"
+    },
+    "primary|regional|dhaka|6": {
+      "note": "The paper prints 'S=22+33+44+…+20192019' with no raised exponents; powers (2², 3³, …) were probably intended."
+    },
+    "junior|regional|dhaka|5": {
+      "note": "The paper prints 'S=22+33+44+…+20192019' with no raised exponents; powers (2², 3³, …) were probably intended."
+    },
+    "junior|selection|thakurgaon|5": {
+      "note": "The paper itself disagrees: the second-last term is 2^2018 in the Bangla line and 2^2019 in the English line."
+    },
+    "primary|selection|sample-1|6": {
+      "note": "The paper itself disagrees: Bangla divides by 9 and 11, English by 5 and 6."
+    },
+    "primary|selection|sample-3|3": {
+      "note": "The paper itself disagrees: the Bangla number is longer than the English one."
+    },
+    "primary|selection|sample-3|4": {
+      "note": "The paper itself disagrees: Bangla says 35, English says 15."
+    },
+    "junior|selection|sample-3|2": {
+      "note": "The paper itself disagrees: the Bangla number is longer than the English one."
+    },
+    "junior|selection|sample-3|3": {
+      "note": "The paper itself disagrees: Bangla says 35, English says 15."
+    },
+    "primary|selection|sample-8|6": {
+      "note": "The paper itself disagrees: Bangla uses divisibility by 3 (5 numbers) and 5 (3 numbers); English uses 4 (5 numbers) and 5 (4 numbers)."
+    },
+    "primary|regional|bagerhat|1": {
+      "note": "The paper itself disagrees: Bangla asks for black squares, English for white ones."
+    },
+    "primary|regional|bogura|1": {
+      "note": "The paper itself disagrees: Bangla asks for black squares, English for white ones."
+    },
+    "primary|regional|cumilla|1": {
+      "note": "The paper itself disagrees: Bangla asks for black squares, English for white ones."
+    },
+    "primary|regional|faridpur|1": {
+      "note": "The paper itself disagrees: Bangla asks for black squares, English for white ones."
+    },
+    "primary|regional|mymensingh|2": {
+      "note": "The paper itself disagrees: Bangla asks for black squares, English for white ones."
+    },
+    "primary|regional|chattogram|9": {
+      "note": "The paper itself disagrees: Bangla says every second, English says every minute."
+    },
+    "primary|regional|rajshahi|9": {
+      "note": "The paper itself disagrees: Bangla says every second, English says every minute."
+    },
+    "primary|regional|rangpur|9": {
+      "note": "The paper itself disagrees: Bangla says every second, English says every minute."
+    }
+  }
+}

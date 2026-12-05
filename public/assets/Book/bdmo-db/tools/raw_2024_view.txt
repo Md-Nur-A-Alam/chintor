@@ -1,0 +1,912 @@
+--- primary bogura Q1 p1 marks=None flags=[] figs=[]
+BN: 5 থেকে 15 পর্যন্ত সকল জোড় সংখ্যার যোগফল নির্ণয় করো।
+EN: Find the sum of all even numbers from 5 to15.
+--- primary bogura Q2 p1 marks=None flags=[] figs=[]
+BN: 350 এর সাথে ন্যূনতম কোন ধনাত্মক পূর্ণসংখ্যা যোগ করলে সংখ্যাটি একটি পূর্ণবর্গ সংখ্যা হবে? (কোনো পূর্ণবর্গ সংখ্যা এমন একটি ধনাত্মক পূর্ণসংখ্যা যাকে কোনো পূর্ণসংখ্যা এবং ঐ একই পূর্ণসংখ্যার গুনফল আকারে প্রকাশ করা যায়। যেমনঃ 25 = 5 × 5,36 = 6 × 6 ইত্যাদি)
+EN: What is the smallest integer that is to be added with 350 so that it becomes a perfect square number? (A perfect square is a number that can be expressed as the product of an integer by itself. Such as: 25 = 5 × 5,36 = 6 × 6 etc)
+--- primary bogura Q3 p1 marks=None flags=[] figs=['2024_regional_bogura_primary_q03_fig1.png']
+BN: জ্যোতি একটি রেস্টুরেন্টে গিয়েছে, যেখানে ওয়াইফাই সুবিধা আছে। সে ওয়েটারকে ওয়াইফাইয়ের পাসওয়ার্ডের ব্যাপারে জিজ্ঞেস করায়, তিনি নিচের চিরকুটটি দিলেন এবং বললেন যে পাসওয়ার্ডটি একটি সংখ্যা। *(স্টার) চিহ্নিত সংখ্যাটি পাসওয়ার্ড হলে এবং প্রতিটি ইংরেজি বর্ণ একটি করে অঙ্ক নির্দেশ করলে, পাসওয়ার্ডের সংখ্যাটি নির্ণয় করো।
+EN: Juty went to a restaurant, where WiFi service is available. When she asked the waiter about the WiFi password, the waiter gave her the following piece of paper and told her that the password is a number. If the *(star) marked number is the password and each letter represents a digit, then find the number of the password.
+--- primary bogura Q4 p1 marks=None flags=[] figs=[]
+BN: 100 এর চেয়ে ছোট এমন কয়টি মৌলিক সংখ্যাজোড় পাওয়া যাবে, যাদের বিয়োগফল একটি মৌলিক সংখ্যা হবে?
+EN: How many prime-pair smaller than 100 are there, such that their difference is a prime number?
+--- primary bogura Q5 p2 marks=None flags=[] figs=['2024_regional_bogura_primary_q05_fig1.png']
+BN: প্রতিটি লাইন বরাবর চারটি বিন্দুর সংখ্যাগুলোর যোগফল 2024। a+c যদি a < b < c < d, b = এবং d = c + 5 হয়, 2 তাহলে d এর মান নির্ণয় করো।
+EN: The sum of the four dots on each line is 2024. If a < a+c b < c < d, b = and d = c + 5, then find the 2 value of d.
+--- primary bogura Q6 p2 marks=None flags=[] figs=['2024_regional_bogura_primary_q06_fig1.png']
+BN: চিত্রে, DC = 8, CB = 4, BA = 8 হলে, ছায়াকৃত অংশটির ক্ষেত্রফল নির্ণয় করো।
+EN: In the figure, if DC = 8, CB = 4, BA = 8, then find the area of the shadow marked region.
+--- primary bogura Q7 p2 marks=None flags=['script', 'stack'] figs=[]
+BN: একটি ধারার n তম পদ হতে (n − 1) তম পদের বিয়োগফলকে পদ দুইটির গুণফল থেকে বিয়োগ করলে (n + 1) তম পদ পাওয়া যায়। ধারাটির প্রথম দুইটি পদ 1 ও 2 হলে, 999 তম পদ নির্ণয় করো।
+EN: By subtracting the (n − 1)^(th) term of a series from the n^(th) term and then subtracting the result from the product of those two terms, you can find the (n + 1)^(th) term of the series. If the first two terms are 1 and 2, then find the 999th term.
+--- primary bogura Q8 p2 marks=None flags=['script', 'stack'] figs=['2024_regional_bogura_primary_q08_fig1.png']
+BN: OA = 4 এবং OBDF বর্গে OD = 10. কালো অংশটির ক্ষেত্রফলকে ^(a)₂ − bπ আকারে লেখা যায়। a + b এর মান নির্ণয় করো।
+EN: OA = 4 and in the square OBDF, OD = 10. The area of the shadowed region can be written as ^(a)₂ − bπ. Find the value of a + b.
+--- primary barishal Q1 p3 marks=None flags=[] figs=[]
+BN: দুই ভাইয়ের বয়সের পার্থক্য 5 বছর। বর্তমানে বড় ভাইয়ের বয়স 24 বছর হলে, 10 বছর পর ছোট ভাইয়ের বয়স কত হবে?
+EN: The difference between two brothers' ages is 5. At present, if the age of the elder brother is 24, then what will be the age of the younger brother after 10 years?
+--- primary barishal Q2 p3 marks=None flags=[] figs=[]
+BN: নিচের অনুক্রমটির শূন্যস্থানে কত বসবে?
+EN: B,3,E,2,G,9,P,__,V,4,Z What will be there in the gap of the following sequence? B,3,E,2,G,9,P,__,V,4,Z
+--- primary barishal Q3 p3 marks=None flags=[] figs=[]
+BN: 3 টি ক্রমিক পূর্ণসংখ্যার যোগফল 216 হলে, সবচেয়ে ছোট সংখ্যাটি কত?
+EN: If the sum of 3 consecutive integers is 216, then find the smallest number.
+--- primary barishal Q4 p3 marks=None flags=[] figs=[]
+BN: 3a5b7c8d সংখ্যাটি 3 দ্বারা নিঃশেষে বিভাজ্য, যেখানে a,b,c,d চারটি ভিন্ন ভিন্ন অংক। a,b,c ও d এর সর্বনিম্ন যোগফল কত? (উপরের দাগ দ্বারা একটি সম্পূর্ণ সংখ্যা বোঝাচ্ছে)
+EN: The number 3a5b7c8d is completely divisible by 3, where a,b,c,d are four distinct digits. What is the smallest value of the sum of a,b,c and d?(The upper line represents a whole number)
+--- primary barishal Q5 p3 marks=None flags=[] figs=[]
+BN: একটি ত্রিভুজের বৃহত্তম কোণ 70° হলে, ক্ষুদ্রতম কোণের সর্বনিম্ন সম্ভাব্য মান নির্ণয় কর।
+EN: If the largest angle in a triangle is 70°, then find the least possible value of the smallest angle.
+--- primary barishal Q6 p3 marks=None flags=[] figs=[]
+BN: মঙ্গলবার, 22 জুলাই, 2008 সালে নিলয়ের জন্মদিন ছিল। পরের নিকটতম কোন বছরে তার জন্মদিন শনিবারে হবে?
+EN: Niloy’s birthday was on Tuesday, 22 July, 2008. In which nearest upcoming year will his birthday be on Saturday?
+--- primary barishal Q7 p4 marks=None flags=[] figs=[]
+BN: পায়েল একটি সমবাহু ত্রিভুজের তিনটি বাহুর উপরে তিনটি সুষম বহুভুজ আঁকতে চায়। যদি প্রতি দুটি বহুভুজের মধ্যে একটি করে সাধারণ বাহু থাকে, তবে অঙ্কিত প্রতিটি বহুভুজের বাহু সংখ্যা নির্ণয় কর।
+EN: Payel wants to draw three regular polygons on the three sides of an equilateral triangle. If there is one common side between each of the two polygons, then find the number of sides of each polygon drawn?
+--- primary barishal Q8 p4 marks=None flags=['stack'] figs=[]
+BN: একটি ড্রাগন প্রতি 10 তম মিনিটে 5 টা গাছ পুড়িয়ে দেয়। মাজেদ এবং ইমন দুজন যোদ্ধা বন্দুক হাতে দাঁড়িয়ে আছে। মাজেদ প্রতি 3 মিনিটে এবং ইমন প্রতি 13 মিনিটে গুলি করতে পারে। সমস্যা হচ্ছে, দুজন একই সাথে গুলি না করলে ড্রাগন টি আঘাত প্রাপ্ত হয় না। যদি 2 বার আঘাত প্রাপ্ত হয়ে ড্রাগনটি উড়ে যায়, তাহলে ড্রাগনটি মোট কতগুলো গাছ পুড়িয়ে ফেলেছে?
+EN: A dragon burns 5 trees in every 10th minutes.Two warriors- Majed and Emon are standing with guns in their hands. Majed fires at every 3 minutes and Emon fires at every 13 minutes. The problem is, the dragon gets hurt only when both of them fire at the same time. If the dragon flies away after getting hurt 2 times, how many trees have the dragon burnt?
+--- primary chattogram Q1 p5 marks=None flags=['stack'] figs=[]
+BN: একটি ভগ্নাংশের 4 গুণ হলো 8/3। তাহলে ভগ্নাংশটির 3 গুণ কত হবে?
+EN: If a fraction is multiplied by 4, then we get 8/3. What will we get, when that fraction is multiplied by 3?
+--- primary chattogram Q2 p5 marks=None flags=[] figs=[]
+BN: তোমার কাছে 5 টি ধনাত্মক পূর্ণসংখ্যা আছে যাদের গড় 7। তুমি এর মাঝে 3 টি সংখ্যা তোমার প্রথম বন্ধুকে দিলে এবং এই সংখ্যা তিনটির গড় 5। বাকি দুইটি সংখ্যা দ্বিতীয় বন্ধুকে দিলে। দ্বিতীয় বন্ধুর কাছে থাকা সংখ্যা দুইটির গড় কত?
+EN: You have 5 positive integers whose average is 7. You give three integers to your first friend and the average of those three integers is 5. You give the rest of the two integers to your second friend. What is the average of the integers your second friend has?
+--- primary chattogram Q3 p5 marks=None flags=[] figs=[]
+BN: তোমার কাছে কিছু চকলেট আছে, যা তুমি কয়েকজন বন্ধুর মাঝে সমানভাবে ভাগ করে দিতে চাও। তুমি খেয়াল করলে, দুইজনের মাঝে ভাগ করলে 1 টা চকলেট অতিরিক্ত থাকে, চারজনের মাঝে ভাগ করলে 3 টা চকলেট অতিরিক্ত থাকে, ছয়জনের মাঝে ভাগ করলে 5 টা চকলেট অতিরিক্ত থাকে ও আটজনের মাঝে ভাগ করলে 7 টা চকলেট অতিরিক্ত থাকে। তোমার কাছে সর্বনিম্ন কয়টি চকলেট থাকা সম্ভব?
+EN: You have few chocolates that you want to distribute equally among your friends. You observed, if you try to divide them between two of your friends, you have 1 extra chocolate. If you try to divide them among 4 persons, you have 3 extra chocolates. Likewise, for 6 persons, you have 5 extra and for 8 persons, you have 7 extra chocolates. What is the minimum number of chocolates that you can possibly have?
+--- primary chattogram Q4 p5 marks=None flags=[] figs=['2024_regional_chattogram_primary_q04_fig1.png']
+BN: ΔABC এ AB = BC,∠ABC = 40°,∠GAC = 40°. ∠DGC এর মান নির্ণয় করো।
+EN: In ΔABC, AB = BC,∠ABC = 40°,∠GAC = 40°. Find the value of ∠DGC.
+--- primary chattogram Q5 p6 marks=None flags=[] figs=[]
+BN: একদিন তোমার মনে হল, তুমি খেজুরের রস খেতে চাও। কিন্তু তা খাওয়ার জন্য তোমাকে গ্রামে যেতে হবে। তোমার বাসা হতে গ্রামে আসা-যাওয়ার একমাত্র মাধ্যম হলো বাস। একদিন তুমি বেরিয়ে পড়লে এবং সেখানে 4 গ্লাস রস খেয়ে বাসায় ফিরে এসে দেখলে তোমার 132 টাকা খরচ হল। আরেকদিন তুমি তোমার বন্ধুর সাথে গিয়ে দুইজন মিলে 10 গ্লাস রস খেলে এবং ফিরে এসে দেখলে তোমাদের মোট 294 টাকা খরচ হয়েছে। তোমার বাসা হতে গ্রামে যাওয়ার বাসভাড়া কত?
+EN: One day, you wanted to have some date juice. But for that you have to go to your village. The only method of transportation is to take the bus. One day you went to the village, drank 4 glasses of juice and returned home. You calculated that your total expense was 132 taka. Another day you along with your friend went to your village and had a total of 10 glasses of juice and came back to your home. That day your total expense was 294 taka. What is the bus fare from your house to your village?
+--- primary chattogram Q6 p6 marks=None flags=[] figs=[]
+BN: মনীষা একটি 256 পৃষ্ঠার নোটবুক কিনেছে। তুন্না প্রথমদিন প্রতিটি পৃষ্ঠায় পেন্সিল দিয়ে দাগ দেয়, এবং মনীষা প্রতি দ্বিতীয় পৃষ্ঠার দাগ মুছে দেয়। পরেরদিন তুন্না আবার প্রতি তৃতীয় পৃষ্ঠায় দাগ দেয় এবং মনীষা প্রতি চতুর্থ পৃষ্ঠার দাগ মুছে দেয়। এভাবে 128 দিন ধরে তুন্না আর মনীষার দাগ দেয়া আর মোছা চলতে থাকে। 128 দিন শেষে, নোটবুকের কয়টি পৃষ্ঠায় এখনো দাগ থেকে গিয়েছে?
+EN: Monisha bought a notebook of 256 pages. On the first day, Tunna marked each page, and Monisha erased the mark from every second page. On the next day, Tunna marked every third page and Monisha erased the marks from every fourth page. They continued this for 128 days. How many pages will have marks after the end of 128 days?
+--- primary chattogram Q7 p6 marks=None flags=[] figs=[]
+BN: 16 জনের একটি দাবা টুর্নামেন্টে প্রতি রাউন্ডে প্রত্যেকে একে অপরের সাথে 3 বার করে খেলে। যদি প্রতি রাউন্ডে অর্ধেক প্রতিযোগী বাদ পরে যায় তবে টুর্নামেন্টে বিজয়ী নির্বাচনে মোট কতটি ম্যাচ হবে?
+EN: In a chess tournament of 16 contestants, in every round, every contestant plays chess against each other for 3 times. If half of the contestants are eliminated at the end of every round, how many games should be played to decide the winner?
+--- primary chattogram Q8 p6 marks=None flags=[] figs=['2024_regional_chattogram_primary_q08_fig1.png']
+BN: ABCD বর্গে AB = 6, DCF সমবাহু ত্রিভুজ। E,AB এর মধ্যবিন্দু। EF ও AD সমান্তরাল। ছায়াকৃত অংশের ক্ষেত্রফলকে a − b√3 আকারে প্রকাশ করা গেলে a + b এর মান নির্ণয় কর।
+EN: In the square ABCD, AB = 6. DCF is an equilateral triangle. E is the midpoint of AB. And EF is parallel to AD. If the area of the shaded part can be written as a − b√3, then find the value of a + b.
+--- primary cumilla Q1 p7 marks=None flags=[] figs=[]
+BN: দুইটি ধনাত্মক পূর্ণসংখ্যার গুণফল 15, সংখ্যা দুইটির গ.সা.গু 1 হলে, সংখ্যা দুইটির ল.সা.গু নির্ণয় কর।
+EN: The product of two positive integers is 15. GCD of these two integers is 1, find their LCM.
+--- primary cumilla Q2 p7 marks=None flags=['stack'] figs=[]
+BN: পায়েল ও প্রত্যয়ের বাসার দূরত্ব 21 কি.মি.। তারা চাইলো তারা একসঙ্গে দেখা করবে। সেজন্য পায়েল তার বাসা থেকে বেরিয়ে পড়ার কিছু সময় পর প্রত্যয়ও তার বাসা থেকে বেরিয়ে পড়লো। পায়েল তাদের বাসার মধ্যবর্তী মোট দূরত্বের 5/7 অংশ যাবার পর প্রত্যয়ের সঙ্গে দেখা হলো। প্রত্যয় তার বাসা থেকে কত কি.মি. দূরত্ব অতিক্রম করেছে?
+EN: Payel and Pratyya live 21 kilometers apart. They wanted to meet together. For that, Payel departs from his house. After sometime, Pratyya also departs from his house. They meet when Payel has travelled 5/7 of total distance between their house. How many kilometers have Pratyya travelled from his house?
+--- primary cumilla Q3 p7 marks=None flags=[] figs=[]
+BN: একটি বৃত্তাকার পথে, চার বন্ধু - রাইসা, সাদমান, ফারিহা এবং সামিরা - একই স্থান থেকে একই সাথে দৌড়াতে শুরু করে। তাদের প্রত্যেকের দৌড়ানোর গতি ভিন্ন ভিন্ন এবং তারা ছুটতে থাকে যতক্ষণ না তারা সবাই শুরুর বিন্দুতে প্রথমবার মিলিত হয়। বৃত্তাকার পথে একবার ঘুরে আসতে রাইসার 60 সেকেন্ড, সাদমানের 90 সেকেন্ড, ফারিহার 120 সেকেন্ড এবং সামিরার 150 সেকেন্ড সময় লাগে। তাহলে সর্বনিম্ন কত সেকেন্ড পরে তারা সবাই আবার শুরুর স্থানে মিলিত হবে?
+EN: In a circular track, four friends - Raisa, Sadman, Fariha, and Samira start running at the same time from the same point. They each have different speeds of running and they keep running until they all meet for the first time at the starting point. To complete one cycle of the circular track, Raisa takes 60 seconds, Sadman takes 90 seconds, Fariha takes 120 seconds, and Samira takes 150 seconds. What is the minimum amount of time in seconds they will meet again at the starting point?
+--- primary cumilla Q4 p8 marks=None flags=[] figs=[]
+BN: দুইটি ক্রমিক ধনাত্নক পূর্ণসংখ্যার গুণফল 10712 হলে, ছোট সংখ্যাটির উৎপাদক কয়টি?
+EN: If the product of two consecutive positive integers is 10712, then how many factors does the smaller integer have?
+--- primary cumilla Q5 p8 marks=None flags=[] figs=[]
+BN: মাজেদ শুধুমাত্র 7 ও 8 টাকার বেশ কিছু কয়েন নিয়ে একটি দোকানে চকলেট কিনতে গেল। সেখানে তার এক ধরনের চকলেট পছন্দ হলো যার প্রত্যেকটির মূল্য 9 টাকা। তাহলে মাজেদকে সর্বনিম্ন কয়টি চকলেট কিনতে হবে যেন দোকানদারকে কোনো টাকা ফেরত দিতে না হয়?
+EN: Majed went to the shop to buy chocolates with a lot of coins of 7 and 8 taka only. He chose a type of chocolates which costs 9 taka each. Minimum how many chocolates should Majed buy so that the shopkeeper does not have to return any money?
+--- primary cumilla Q6 p8 marks=None flags=[] figs=['2024_regional_cumilla_primary_q06_fig1.png']
+BN: চিত্রে, ∠ EDC = 116°, ∠BCD = 102° এবং BA ও DE রেখা সমান্তরাল। ∠ABC এর মান নির্ণয় কর।
+EN: In the figure, ∠ EDC = 116°, ∠BCD = 102°. BA and DE are parallel lines. Find the value of ∠ABC.
+--- primary cumilla Q7 p8 marks=None flags=[] figs=[]
+BN: একটি ক্লাসরুমে কিছু শিক্ষার্থী আছে। প্রতিটা শিক্ষার্থীর কাছে সমান সংখ্যক একাধিক চকলেট আছে। ক্লাসরুমে মোট চকলেটের সংখ্যা 300 হতে 400 এর মাঝে। তোমাকে যদি মোট চকলেটের সংখ্যা বলে দেয়া হয়, তাহলে তুমি কতজন শিক্ষার্থী আছে এটা বের করতে পারবে এবং সবার কাছে কতটি করে চকলেট আছে এটাও নিশ্চিতভাবে বলতে পারবে। রুমে কতজন শিক্ষার্থী আছে?
+EN: There are some students in a classroom. Each student has more than one and equal number of chocolates. The total number of chocolates lies between 300 and 400. If you know the total number of chocolates, you can definitely determine the number of students in the classroom and also the number of chocolates each student gets. How many students are there in the room?
+--- primary cumilla Q8 p8 marks=None flags=[] figs=[]
+BN: যেকোনো চারটি মৌলিক সংখ্যার মধ্যে, তিনটি মৌলিক সংখ্যার গুণফল থেকে 2 বিয়োগ করলে অপর মৌলিক সংখ্যাটি পাওয়া যায়, যা 100 এর চেয়ে বড়। প্রথম তিনটি মৌলিক সংখ্যার সর্বনিম্ন যোগফল কত হতে পারে?
+EN: Among any four prime numbers, if we subtract 2 from the product of three prime numbers, then we get the other prime number which is greater than 100. What is the minimum possible sum of the first three prime numbers?
+--- primary dhaka Q1 p9 marks=None flags=[] figs=['2024_regional_dhaka_primary_q01_fig1.png']
+BN: চিত্র হতে ∠a + ∠b + ∠c + ∠d এর মান নির্ণয় করো।
+EN: Find the value of ∠a + ∠b + ∠c + ∠d from the figure.
+--- primary dhaka Q2 p9 marks=None flags=['stack'] figs=[]
+BN: 2,5,8,11,… … এই ধারাটির 100 তম পদের মান নির্ণয় করো।
+EN: 2,5,8,11,… … find the value of the 100thterm of the sequence.
+--- primary dhaka Q3 p9 marks=None flags=[] figs=[]
+BN: তাহমিদ দুপুর 12 টায় একটি আপেল খেয়ে ফেলে। এরপর সে 10 মিনিট বিরতি নিয়ে পরবর্তী আপেলটি খায়। তারপর প্রতিটি আপেল খাওয়ার পূর্বে সে আগের বারের দ্বিগুণ সময় বিরতি নেয়। রাত 12 টার মধ্যে সে কয়টি আপেল খেতে পারবে?
+EN: Tahmid eats an apple at 12 pm. Then after resting for 10 minutes, he eats another apple. After that, before eating every apple, he takes rest for double the time of the previous one. How many apples can he eat before 12 am?
+--- primary dhaka Q4 p9 marks=None flags=[] figs=['2024_regional_dhaka_primary_q04_fig1.png']
+BN: ফুয়াদের কাছে একটি বর্গাকার কাগজ ছিল। সে চিত্রের মত করে কাগজটিকে মোট নয়বার ভাঁজ করলো। এরপর সে ভাঁজ করা কাগজটির ঠিক মাঝামাঝি একটি ফুটো করে দিলো। কাগজটির ভাঁজ খোলার পর ফুয়াদ কাগজটিতে মোট কতটি ফুটো দেখতে পাবে? (চিত্রে দুইবার ভাঁজ দিয়ে দেখানো হয়েছে)
+EN: Fuad had a square piece of paper. He folded the paper a total of nine times as shown in the picture. Then he made a hole right in the middle of the folded paper. After opening the fold, how many holes in total will Fuad see on the paper? (In the figure, the paper is folded two times)
+--- primary dhaka Q5 p10 marks=None flags=[] figs=[]
+BN: পায়েল তার ক্ষমতা বৃদ্ধির জন্যে একটি পায়েলরোবট তৈরি করে, যা পায়েলের একদিনের কাজ n দিনে করতে পারে। পায়েলরোবট আবার নিজে পায়েলরোবট-2 তৈরি করে যা পায়েলরোবটের একদিনের কাজ n দিনে করতে পারে। এভাবে প্রত্যেক পায়েলরোবট তার কপি তৈরি করে। পায়েল কখনই চাইবে না পায়েলরোবটরা একত্রিত হয়ে তার চেয়ে দক্ষ হয়ে তার বিরুদ্ধে বিদ্রোহ করে। n এর মান সর্বনিম্ন কত রাখলে তার পরিকল্পনা সফল হবে?
+EN: Payel makes a Payelrobot to increase his power, which can do his one-day worth of work in n days. Payelrobot also makes a Payelrobot-2, which does Payelrobot’s one- day worth of work in n days. Similarly, every version of Payelrobot makes its copy. Payel never wants the Payelrobot’s to unite, become more efficient than him and rebel. Which minimum value of n ensures that his plan will succeed?
+--- primary dhaka Q6 p10 marks=None flags=[] figs=[]
+BN: একটি বাক্সে 100 টি কার্ড আছে। প্রতিটি কার্ডে যথাক্রমে 1 থেকে 100 পর্যন্ত পূর্ণসংখ্যাগুলোর মধ্যে ঠিক একটি করে ভিন্ন পূর্ণসংখ্যা লেখা আছে। বাক্সটি থেকে যেকোনো দুইটি কার্ড উঠানো হল এবং সংখ্যা দুইটি গুণ করে গুণফল একটি পূর্ণ ঘনসংখ্যা পাওয়া গেল। এরকম কতগুলো ভিন্ন গুণফল পাওয়া সম্ভব? (দুইটি কার্ড তোলার পর আবার বাক্সে রেখে দেওয়া হয়)
+EN: In a box, there are 100 cards, each having a different integer from the integers 1 to 100 respectively. Two cards are randomly picked from the box and the product of the two numbers is a perfect cubic number. How many such different products are possible? (The two cards are again placed in the box after picking up)
+--- primary dhaka Q7 p10 marks=None flags=[] figs=[]
+BN: এমন কয়টি ধনাত্মক পূর্ণসংখ্যা রয়েছে যাদের অঙ্কগুলোর যোগফল 12, অঙ্কগুলোর গড় 2 এবং সকল অঙ্ক অশূন্য?
+EN: How many positive integers are there whose sum of the digits is 12, average of the digits is 2 and all digits are non-zero?
+--- primary dhaka Q8 p10 marks=None flags=[] figs=[]
+BN: একটি চার অঙ্কের পূর্ণসংখ্যা 11 দ্বারা নিঃশেষে বিভাজ্য। সংখ্যাটির শেষ দুই অঙ্ক সরিয়ে এর সামনে বসালে তা 4 দ্বারা বিভাজ্য হয়। যেমন, সংখ্যাটি যদি abcd হয় তাহলে cdab, 4 দ্বারা বিভাজ্য হবে। এমন সম্ভাব্য সংখ্যাগুলোর যোগফল নির্ণয় করো, যাদের প্রথম ও শেষ অঙ্কের পার্থক্য 6। (যেমন: এরকম একটি সংখ্যা হলো 7271, যা 11 দিয়ে নিঃশেষে বিভাজ্য। শেষ দুটি অঙ্ককে সরিয়ে এর সামনে বসালে সংখ্যাটি 7172 হয়, যা 4 দ্বারা বিভাজ্য এবং 7271 এর প্রথম ও শেষ অঙ্কদ্বয়ের পার্থক্য 6)
+EN: A four-digit integer is completely divisible by 11.If we move the last two digits of the number and place them it in front of it, then the number is divisible by 4. For example, if the number is abcd, then cdab is divisible by 4. Find the sum of all such possible numbers whose last and first digit's differences is 6. (e.g. 7271 is such a number that is divisible by 11. By moving the last two digits of it and placing it in front, we get 7172, which is divisible by 4 and the difference of the first and last digit of 7271 is 6)
+--- primary dinajpur Q1 p11 marks=None flags=[] figs=[]
+BN: পায়েল ছুটিতে দিনাজপুরে বেড়াতে গেল। সেখানে সে 2 সপ্তাহ 3 দিন অবস্থান করে। তাহলে সে মোট কত দিন দিনাজপুরে অবস্থান করে?
+EN: Payel went to Dinajpur for vacation. He stayed there for 2 weeks and 3 days. Then how many days did he stay there?
+--- primary dinajpur Q2 p11 marks=None flags=[] figs=[]
+BN: তাহমিদের কাছে 295 টাকা আছে। সে 30 টাকা দিয়ে একটি জুস এবং 10 টাকা দিয়ে একটি বিস্কুটের প্যাকেট কিনে। এক প্যাকেট চিপসের দাম 15 টাকা হলে সে বাকি টাকা দিয়ে মোট কত প্যাকেট চিপস কিনতে পারবে?
+EN: Tahmid has 295 taka. He bought a juice for 30 taka and a packet of biscuit for 10 taka. Each packet of chips costs 15 taka. Now how many packets of chips can he buy with the remaining money?
+--- primary dinajpur Q3 p11 marks=None flags=[] figs=[]
+BN: তোমাকে এক জাদুকর প্রথমদিন কিছু সংখ্যক কলম দিলো। এরপর থেকে জাদুকর প্রতিদিন তোমাকে আগের দিন দেওয়া কলম সংখ্যার দ্বিগুণ সংখ্যক কলম দেয়। তুমি চতুর্থ দিন দেখলে যে তোমার কাছে 60 টি কলম আছে, তাহলে প্রথম দিন তোমাকে জাদুকর কতগুলো কলম দিয়েছিল?
+EN: A magician gave you some pens on the first day. After that, every day the magician gave twice as many pens as he gave the previous day. If you have a total of 60 pens on the 4th day, then how many pens did the magician give you on the first day?
+--- primary dinajpur Q4 p12 marks=None flags=[] figs=['2024_regional_dinajpur_primary_q04_fig1.png']
+BN: চিত্রে AB=5 একক, CD=12 একক, ED=3 একক, GH=2 একক, AH=2 একক এবং ABCDEFGH এর ক্ষেত্রফল 70 বর্গ একক হলে, FG বাহুর দৈর্ঘ্য কতো একক?
+EN: In the figure, AB=5 unit, CD=12 unit, ED=3 unit, GH=2 unit, AH=2 unit and the area of ABCDEFGH is 70 square units. Then how many units is the length of the side FG?
+--- primary dinajpur Q5 p12 marks=None flags=[] figs=[]
+BN: শিথিল জুস খুব পছন্দ করে। সে তিনটি গ্লাসে আলাদাভাবে আমের জুস, কমলার জুস এবং লিচুর জুস নিয়ে বসেছে। সে 600 মিলি আমের জুস, 360 মিলি কমলার জুস, 200 মিলি লিচুর জুস নিয়ে একটি মিশ্রণ তৈরি করলো। এখানে মিশ্রণে আমের জুস, কমলার জুস ও লিচুর জুসের অনুপাত 15:9:6 করতে চাইলে কত মিলি অতিরিক্ত লিচুর জুস যোগ করতে হবে?
+EN: Shithil likes juice a lot. He has three separate glasses with Mango juice, Orange juice and Lychee juice. He takes 600 ml Mango juice, 360 ml Orange juice and 200 ml Lychee juice and mixes them. He wants to make a mixture with Mango juice, Orange juice and Lychee juice with the ratio of 15:9:6. Then how much more Lychee juice needs to be added to get the desired ratio?
+--- primary dinajpur Q6 p12 marks=None flags=[] figs=[]
+BN: পঞ্চভূজ হলো পাঁচটি বাহু এবং পাঁচটি কোণ দ্বারা সীমাবদ্ধ একটি জ্যামিতিক আকৃতি। একটি পঞ্চভুজের পাঁচটি কোণের মান ক্রমিক পূর্ণসংখ্যা হলে, পঞ্চভুজটির সর্বোচ্চ কোণের মান কত?
+EN: A Pentagon is a closed geometrical shape which has five sides and five angles. If the angles of a pentagon are consecutive integers, then what is the value of the largest angle of that pentagon.
+--- primary dinajpur Q7 p12 marks=None flags=[] figs=[]
+BN: ইমনের কাছে 5 টি গল্পের বই আছে যাদের গড় পৃষ্ঠা সংখ্যা 485। সে আরো দুইটি বই কিনলো যাদের পৃষ্ঠা সংখ্যা যথাক্রমে 380 ও 665। সে একদিনে সর্বোচ্চ 25 টি পৃষ্ঠা পড়তে পারলে, সবগুলো বই পড়ে শেষ করতে তার সর্বনিম্ন কতদিন সময় লাগবে?
+EN: Emon has 5 story books whose average number of pages is 485. He bought two more books which have 380 and 665 pages respectively. If he can read a maximum of 25 pages a day, then minimum how many days does he need to read all the books?
+--- primary dinajpur Q8 p12 marks=None flags=[] figs=[]
+BN: একটি পূর্ণসংখ্যার অংকগুলো 2, 3, 5 ও 7 এবং এগুলো প্রত্যেকটি কমপক্ষে দুইবার করে আছে। সংখ্যাটি তার নিজের কোনো অংক দ্বারাই বিভাজ্য নয়। সংখ্যাটির সর্বনিম্ন মান কত?
+EN: An integer has digits 2, 3, 5 and 7 and each of them appears at least twice in it. The number is not divisible by any of its digits. What is the minimum value of that number?
+--- primary faridpur Q1 p13 marks=None flags=['stack'] figs=[]
+BN: একটি ভগ্নাংশের 4 গুণ হলো 8/3। তাহলে ভগ্নাংশটির 3 গুণ কত হবে?
+EN: If a fraction is multiplied by 4, then we get 8/3. What will we get, when that fraction is multiplied by 3?
+--- primary faridpur Q2 p13 marks=None flags=[] figs=[]
+BN: তোমার কাছে 5 টি ধনাত্মক পূর্ণসংখ্যা আছে যাদের গড় 7। তুমি এর মাঝে 3 টি সংখ্যা তোমার প্রথম বন্ধুকে দিলে এবং এই সংখ্যা তিনটির গড় 5। বাকি দুইটি সংখ্যা দ্বিতীয় বন্ধুকে দিলে। দ্বিতীয় বন্ধুর কাছে থাকা সংখ্যা দুইটির গড় কত?
+EN: You have 5 positive integers whose average is 7. You give three integers to your first friend and the average of those three integers is 5. You give the rest of the two integers to your second friend. What is the average of the integers your second friend has?
+--- primary faridpur Q3 p13 marks=None flags=[] figs=[]
+BN: তোমার কাছে কিছু চকলেট আছে, যা তুমি কয়েকজন বন্ধুর মাঝে সমানভাবে ভাগ করে দিতে চাও। তুমি খেয়াল করলে, দুইজনের মাঝে ভাগ করলে 1 টা চকলেট অতিরিক্ত থাকে, চারজনের মাঝে ভাগ করলে 3 টা চকলেট অতিরিক্ত থাকে, ছয়জনের মাঝে ভাগ করলে 5 টা চকলেট অতিরিক্ত থাকে ও আটজনের মাঝে ভাগ করলে 7 টা চকলেট অতিরিক্ত থাকে। তোমার কাছে সর্বনিম্ন কয়টি চকলেট থাকা সম্ভব?
+EN: You have few chocolates that you want to distribute equally among your friends. You observed, if you try to divide them between two of your friends, you have 1 extra chocolate. If you try to divide them among 4 persons, you have 3 extra chocolates. Likewise, for 6 persons, you have 5 extra and for 8 persons, you have 7 extra chocolates. What is the minimum number of chocolates that you can possibly have?
+--- primary faridpur Q4 p13 marks=None flags=[] figs=['2024_regional_faridpur_primary_q04_fig1.png']
+BN: ΔABC এ AB = BC,∠ABC = 40°,∠GAC = 40°. ∠DGC এর মান নির্ণয় করো।
+EN: In ΔABC, AB = BC,∠ABC = 40°,∠GAC = 40°. Find the value of ∠DGC.
+--- primary faridpur Q5 p14 marks=None flags=[] figs=[]
+BN: একদিন তোমার মনে হল, তুমি খেজুরের রস খেতে চাও। কিন্তু তা খাওয়ার জন্য তোমাকে গ্রামে যেতে হবে। তোমার বাসা হতে গ্রামে আসা-যাওয়ার একমাত্র মাধ্যম হলো বাস। একদিন তুমি বেরিয়ে পড়লে এবং সেখানে 4 গ্লাস রস খেয়ে বাসায় ফিরে এসে দেখলে তোমার 132 টাকা খরচ হল। আরেকদিন তুমি তোমার বন্ধুর সাথে গিয়ে দুইজন মিলে 10 গ্লাস রস খেলে এবং ফিরে এসে দেখলে তোমাদের মোট 294 টাকা খরচ হয়েছে। তোমার বাসা হতে গ্রামে যাওয়ার বাসভাড়া কত?
+EN: One day, you wanted to have some date juice. But for that you have to go to your village. The only method of transportation is to take the bus. One day you went to the village, drank 4 glasses of juice and returned home. You calculated that your total expense was 132 taka. Another day you along with your friend went to your village and had a total of 10 glasses of juice and came back to your home. That day your total expense was 294 taka. What is the bus fare from your house to your village?
+--- primary faridpur Q6 p14 marks=None flags=[] figs=[]
+BN: মনীষা একটি 256 পৃষ্ঠার নোটবুক কিনেছে। তুন্না প্রথমদিন প্রতিটি পৃষ্ঠায় পেন্সিল দিয়ে দাগ দেয়, এবং মনীষা প্রতি দ্বিতীয় পৃষ্ঠার দাগ মুছে দেয়। পরেরদিন তুন্না আবার প্রতি তৃতীয় পৃষ্ঠায় দাগ দেয় এবং মনীষা প্রতি চতুর্থ পৃষ্ঠার দাগ মুছে দেয়। এভাবে 128 দিন ধরে তুন্না আর মনীষার দাগ দেয়া আর মোছা চলতে থাকে। 128 দিন শেষে, নোটবুকের কয়টি পৃষ্ঠায় এখনো দাগ থেকে গিয়েছে?
+EN: Monisha bought a notebook of 256 pages. On the first day, Tunna marked each page, and Monisha erased the mark from every second page. On the next day, Tunna marked every third page and Monisha erased the marks from every fourth page. They continued this for 128 days. How many pages will have marks after the end of 128 days?
+--- primary faridpur Q7 p14 marks=None flags=[] figs=[]
+BN: 16 জনের একটি দাবা টুর্নামেন্টে প্রতি রাউন্ডে প্রত্যেকে একে অপরের সাথে 3 বার করে খেলে। যদি প্রতি রাউন্ডে অর্ধেক প্রতিযোগী বাদ পরে যায় তবে টুর্নামেন্টে বিজয়ী নির্বাচনে মোট কতটি ম্যাচ হবে?
+EN: In a chess tournament of 16 contestants, in every round, every contestant plays chess against each other for 3 times. If half of the contestants are eliminated at the end of every round, how many games should be played to decide the winner?
+--- primary faridpur Q8 p14 marks=None flags=[] figs=['2024_regional_faridpur_primary_q08_fig1.png']
+BN: ABCD বর্গে AB = 6, DCF সমবাহু ত্রিভুজ। E,AB এর মধ্যবিন্দু। EF ও AD সমান্তরাল। ছায়াকৃত অংশের ক্ষেত্রফলকে a − b√3 আকারে প্রকাশ করা গেলে a + b এর মান নির্ণয় কর।
+EN: In the square ABCD, AB = 6. DCF is an equilateral triangle. E is the midpoint of AB. And EF is parallel to AD. If the area of the shaded part can be written as a − b√3, then find the value of a + b.
+--- primary feni Q1 p15 marks=None flags=[] figs=[]
+BN: 5 থেকে 15 পর্যন্ত সকল জোড় সংখ্যার যোগফল নির্ণয় করো।
+EN: Find the sum of all even numbers from 5 to15.
+--- primary feni Q2 p15 marks=None flags=[] figs=[]
+BN: 350 এর সাথে ন্যূনতম কোন ধনাত্মক পূর্ণসংখ্যা যোগ করলে সংখ্যাটি একটি পূর্ণবর্গ সংখ্যা হবে? (কোনো পূর্ণবর্গ সংখ্যা এমন একটি ধনাত্মক পূর্ণসংখ্যা যাকে কোনো পূর্ণসংখ্যা এবং ঐ একই পূর্ণসংখ্যার গুনফল আকারে প্রকাশ করা যায়। যেমনঃ 25 = 5 × 5,36 = 6 × 6 ইত্যাদি)
+EN: What is the smallest integer that is to be added with 350 so that it becomes a perfect square number? (A perfect square is a number that can be expressed as the product of an integer by itself. Such as: 25 = 5 × 5,36 = 6 × 6 etc)
+--- primary feni Q3 p15 marks=None flags=[] figs=['2024_regional_feni_primary_q03_fig1.png']
+BN: জ্যোতি একটি রেস্টুরেন্টে গিয়েছে, যেখানে ওয়াইফাই সুবিধা আছে। সে ওয়েটারকে ওয়াইফাইয়ের পাসওয়ার্ডের ব্যাপারে জিজ্ঞেস করায়, তিনি নিচের চিরকুটটি দিলেন এবং বললেন যে পাসওয়ার্ডটি একটি সংখ্যা। *(স্টার) চিহ্নিত সংখ্যাটি পাসওয়ার্ড হলে এবং প্রতিটি ইংরেজি বর্ণ একটি করে অঙ্ক নির্দেশ করলে, পাসওয়ার্ডের সংখ্যাটি নির্ণয় করো।
+EN: Juty went to a restaurant, where WiFi service is available. When she asked the waiter about the WiFi password, the waiter gave her the following piece of paper and told her that the password is a number. If the *(star) marked number is the password and each letter represents a digit, then find the number of the password.
+--- primary feni Q4 p15 marks=None flags=[] figs=[]
+BN: 100 এর চেয়ে ছোট এমন কয়টি মৌলিক সংখ্যাজোড় পাওয়া যাবে, যাদের বিয়োগফল একটি মৌলিক সংখ্যা হবে?
+EN: How many prime-pair smaller than 100 are there, such that their difference is a prime number?
+--- primary feni Q5 p16 marks=None flags=[] figs=['2024_regional_feni_primary_q05_fig1.png']
+BN: প্রতিটি লাইন বরাবর চারটি বিন্দুর সংখ্যাগুলোর যোগফল 2024। a+c যদি a < b < c < d, b = এবং d = c + 5 হয়, 2 তাহলে d এর মান নির্ণয় করো।
+EN: The sum of the four dots on each line is 2024. If a < a+c b < c < d, b = and d = c + 5, then find the 2 value of d.
+--- primary feni Q6 p16 marks=None flags=[] figs=['2024_regional_feni_primary_q06_fig1.png']
+BN: চিত্রে, DC = 8, CB = 4, BA = 8 হলে, ছায়াকৃত অংশটির ক্ষেত্রফল নির্ণয় করো।
+EN: In the figure, if DC = 8, CB = 4, BA = 8, then find the area of the shadow marked region.
+--- primary feni Q7 p16 marks=None flags=['script', 'stack'] figs=[]
+BN: একটি ধারার n তম পদ হতে (n − 1) তম পদের বিয়োগফলকে পদ দুইটির গুণফল থেকে বিয়োগ করলে (n + 1) তম পদ পাওয়া যায়। ধারাটির প্রথম দুইটি পদ 1 ও 2 হলে, 999 তম পদ নির্ণয় করো।
+EN: By subtracting the (n − 1)^(th) term of a series from the n^(th) term and then subtracting the result from the product of those two terms, you can find the (n + 1)^(th) term of the series. If the first two terms are 1 and 2, then find the 999th term.
+--- primary feni Q8 p16 marks=None flags=['script', 'stack'] figs=['2024_regional_feni_primary_q08_fig1.png']
+BN: OA = 4 এবং OBDF বর্গে OD = 10. কালো অংশটির ক্ষেত্রফলকে ^(a)₂ − bπ আকারে লেখা যায়। a + b এর মান নির্ণয় করো।
+EN: OA = 4 and in the square OBDF, OD = 10. The area of the shadowed region can be written as ^(a)₂ − bπ. Find the value of a + b.
+--- primary gazipur Q1 p17 marks=None flags=[] figs=[]
+BN: পায়েল ছুটিতে দিনাজপুরে বেড়াতে গেল। সেখানে সে 2 সপ্তাহ 3 দিন অবস্থান করে। তাহলে সে মোট কত দিন দিনাজপুরে অবস্থান করে?
+EN: Payel went to Dinajpur for vacation. He stayed there for 2 weeks and 3 days. Then how many days did he stay there?
+--- primary gazipur Q2 p17 marks=None flags=[] figs=[]
+BN: তাহমিদের কাছে 295 টাকা আছে। সে 30 টাকা দিয়ে একটি জুস এবং 10 টাকা দিয়ে একটি বিস্কুটের প্যাকেট কিনে। এক প্যাকেট চিপসের দাম 15 টাকা হলে সে বাকি টাকা দিয়ে মোট কত প্যাকেট চিপস কিনতে পারবে?
+EN: Tahmid has 295 taka. He bought a juice for 30 taka and a packet of biscuit for 10 taka. Each packet of chips costs 15 taka. Now how many packets of chips can he buy with the remaining money?
+--- primary gazipur Q3 p17 marks=None flags=[] figs=[]
+BN: তোমাকে এক জাদুকর প্রথমদিন কিছু সংখ্যক কলম দিলো। এরপর থেকে জাদুকর প্রতিদিন তোমাকে আগের দিন দেওয়া কলম সংখ্যার দ্বিগুণ সংখ্যক কলম দেয়। তুমি চতুর্থ দিন দেখলে যে তোমার কাছে 60 টি কলম আছে, তাহলে প্রথম দিন তোমাকে জাদুকর কতগুলো কলম দিয়েছিল?
+EN: A magician gave you some pens on the first day. After that, every day the magician gave twice as many pens as he gave the previous day. If you have a total of 60 pens on the 4th day, then how many pens did the magician give you on the first day?
+--- primary gazipur Q4 p18 marks=None flags=[] figs=['2024_regional_gazipur_primary_q04_fig1.png']
+BN: চিত্রে AB=5 একক, CD=12 একক, ED=3 একক, GH=2 একক, AH=2 একক এবং ABCDEFGH এর ক্ষেত্রফল 70 বর্গ একক হলে, FG বাহুর দৈর্ঘ্য কতো একক?
+EN: In the figure, AB=5 unit, CD=12 unit, ED=3 unit, GH=2 unit, AH=2 unit and the area of ABCDEFGH is 70 square units. Then how many units is the length of the side FG?
+--- primary gazipur Q5 p18 marks=None flags=[] figs=[]
+BN: শিথিল জুস খুব পছন্দ করে। সে তিনটি গ্লাসে আলাদাভাবে আমের জুস, কমলার জুস এবং লিচুর জুস নিয়ে বসেছে। সে 600 মিলি আমের জুস, 360 মিলি কমলার জুস, 200 মিলি লিচুর জুস নিয়ে একটি মিশ্রণ তৈরি করলো। এখানে মিশ্রণে আমের জুস, কমলার জুস ও লিচুর জুসের অনুপাত 15:9:6 করতে চাইলে কত মিলি অতিরিক্ত লিচুর জুস যোগ করতে হবে?
+EN: Shithil likes juice a lot. He has three separate glasses with Mango juice, Orange juice and Lychee juice. He takes 600 ml Mango juice, 360 ml Orange juice and 200 ml Lychee juice and mixes them. He wants to make a mixture with Mango juice, Orange juice and Lychee juice with the ratio of 15:9:6. Then how much more Lychee juice needs to be added to get the desired ratio?
+--- primary gazipur Q6 p18 marks=None flags=[] figs=[]
+BN: পঞ্চভূজ হলো পাঁচটি বাহু এবং পাঁচটি কোণ দ্বারা সীমাবদ্ধ একটি জ্যামিতিক আকৃতি। একটি পঞ্চভুজের পাঁচটি কোণের মান ক্রমিক পূর্ণসংখ্যা হলে, পঞ্চভুজটির সর্বোচ্চ কোণের মান কত?
+EN: A Pentagon is a closed geometrical shape which has five sides and five angles. If the angles of a pentagon are consecutive integers, then what is the value of the largest angle of that pentagon.
+--- primary gazipur Q7 p18 marks=None flags=[] figs=[]
+BN: ইমনের কাছে 5 টি গল্পের বই আছে যাদের গড় পৃষ্ঠা সংখ্যা 485। সে আরো দুইটি বই কিনলো যাদের পৃষ্ঠা সংখ্যা যথাক্রমে 380 ও 665। সে একদিনে সর্বোচ্চ 25 টি পৃষ্ঠা পড়তে পারলে, সবগুলো বই পড়ে শেষ করতে তার সর্বনিম্ন কতদিন সময় লাগবে?
+EN: Emon has 5 story books whose average number of pages is 485. He bought two more books which have 380 and 665 pages respectively. If he can read a maximum of 25 pages a day, then minimum how many days does he need to read all the books?
+--- primary gazipur Q8 p18 marks=None flags=[] figs=[]
+BN: একটি পূর্ণসংখ্যার অংকগুলো 2, 3, 5 ও 7 এবং এগুলো প্রত্যেকটি কমপক্ষে দুইবার করে আছে। সংখ্যাটি তার নিজের কোনো অংক দ্বারাই বিভাজ্য নয়। সংখ্যাটির সর্বনিম্ন মান কত?
+EN: An integer has digits 2, 3, 5 and 7 and each of them appears at least twice in it. The number is not divisible by any of its digits. What is the minimum value of that number?
+--- primary jashore Q1 p19 marks=None flags=[] figs=[]
+BN: এক হাজার সাতাত্তর এর সাথে তেত্রিশ যোগ করলে যোগফল কত হবে?
+EN: What number will you get, if you add one thousand seventy-seven with thirty-three?
+--- primary jashore Q2 p19 marks=None flags=[] figs=[]
+BN: 6789 কে 43 দ্বারা ভাগ করলে ভাগফলে দশমিকের চতুর্থ ঘরের অংকটি কত?
+EN: If 6789 is divided by 43, then what is the digit at the fourth decimal place of the quotient?
+--- primary jashore Q3 p19 marks=None flags=[] figs=[]
+BN: একটি ত্রিভুজের তিনটি কোণ যথাক্রমে 4x − 8, 3x − 7 ও 2x + 6 ডিগ্রি। বৃহত্তম ও ক্ষুদ্রতম কোণের পার্থক্য নির্ণয় কর।
+EN: The three angles of a triangle are 4x − 8, 3x − 7 and 2x + 6 degrees respectively. Find the difference between the largest and the smallest angle.
+--- primary jashore Q4 p19 marks=None flags=[] figs=[]
+BN: একটি পরীক্ষায় 12 জন শিক্ষার্থীর প্রাপ্ত নম্বরের গড় 90। একজন শিক্ষার্থীর নম্বরের সংশোধন হওয়ায় গড় 2 নম্বর বৃদ্ধি পেলো। ঐ শিক্ষার্থীর প্রাপ্ত নম্বর কতটুকু বেড়েছিলো?
+EN: The average marks obtained by 12 students in an examination is 90. The average increased by 2 marks when the marks of a student was corrected. How much did the student's marks increase?
+--- primary jashore Q5 p19 marks=None flags=[] figs=[]
+BN: একটি পরিবারে 8 (আট) জন সদস্যের জন্য 9 দিনে 6 কেজি চালের ভাত রান্না করা হয়। যদি ঐ বাড়িতে 4 জন অতিথি 15 দিন থাকে, তাহলে 15 দিনের জন্য মোট কত কেজি চালের প্রয়োজন হবে?
+EN: 6 kg of rice is cooked in 12 days for 8 members in a family. If 4 guests stay in that house for 15 days, how many kg of rice will be required in total for 15 days?
+--- primary jashore Q6 p20 marks=None flags=[] figs=['2024_regional_jashore_primary_q06_fig1.png']
+BN: চিত্রের ABCD চতুর্ভুজের বাহুগুলোর দৈর্ঘ্য AB = 63, BC = 33, CD = 56 এবং AD = 16। যদি কোণ A এবং C সমকোণ হয় তবে চতুর্ভুজটির ক্ষেত্রফল কত?
+EN: The quadrilateral ABCD in this picture has sides with lengths AB = 63, BC = 33, CD = 56 and AD = 16. If angles A and C are right angles, what is the area of the quadrilateral?
+--- primary jashore Q7 p20 marks=None flags=[] figs=[]
+BN: ইমনের কাছে কিছু টাইলস আছে যাদের দৈর্ঘ্য ও প্রস্থ যথাক্রমে 3 ও 2 একক। সে শুধুমাত্র ঐ টাইলসগুলো ব্যবহার করে একটি বর্গ বানাতে চায়। সে বানাতে পারবে এমন ক্ষুদ্রতম বর্গের ক্ষেত্রফল কত বর্গ একক?
+EN: Emon has some tiles with length and width of 3 and 2 units respectively. He wants to make a square only using those tiles. What will be the area in square unit of the smallest square he can make?
+--- primary jashore Q8 p20 marks=None flags=[] figs=[]
+BN: সামিরা বর্ণমালা এবং সংখ্যা ব্যবহার করে মজার কিছু করতে চাচ্ছিলো। তাই সে সমস্ত ইংরেজি বর্ণমালার জন্য 1 থেকে 26 পর্যন্ত সংখ্যা নির্ধারণ করেছে। এভাবে A = 1, B = 2,…,Z = 26। তারপর সে তার নামকে (SAMIRA) সংখ্যায় রূপান্তর করে। রূপান্তরিত সংখ্যার অংকগুলো ব্যবহার করে সে 7 অংকের একটি প্যালিনড্রোম সংখ্যা তৈরি করে। প্যালিনড্রোম সংখ্যাটির সর্বনিম্ন মান কত? [বিঃদ্রঃ- একটি অংক যতবার পাবে সর্বোচ্চ ততবার ই ব্যবহার করতে পারবে। যেমন 6 অংকটি 3 বার পেলে সেটি সর্বোচ্চ 3 বার ই ব্যবহার করতে পারবে। প্রতিটি অংক ব্যবহার করার প্রয়োজন নেই]
+EN: Samira wanted to do something interesting using alphabets and numbers. So she assigned numbers from 1 to 26 for all English alphabets - thus A = 1, B = 2…. Z = 26. Then she converted her name (SAMIRA) into a number. Using the digits of the converted number, she created a palindrome number of 7 digits. What is the minimum value of that palindrome number? [N.B. You can use a digit maximum as many times as you get it. E.g. if you get the number 6, 3 times, you can use it maximum 3 times. It’s not necessary to use each and every number]
+--- primary khulna Q1 p21 marks=None flags=[] figs=[]
+BN: দুইটি ধনাত্মক পূর্ণসংখ্যার গুণফল 15, সংখ্যা দুইটির গ.সা.গু 1 হলে, সংখ্যা দুইটির ল.সা.গু নির্ণয় কর।
+EN: The product of two positive integers is 15. GCD of these two integers is 1, find their LCM.
+--- primary khulna Q2 p21 marks=None flags=['stack'] figs=[]
+BN: পায়েল ও প্রত্যয়ের বাসার দূরত্ব 21 কি.মি.। তারা চাইলো তারা একসঙ্গে দেখা করবে। সেজন্য পায়েল তার বাসা থেকে বেরিয়ে পড়ার কিছু সময় পর প্রত্যয়ও তার বাসা থেকে বেরিয়ে পড়লো। পায়েল তাদের বাসার মধ্যবর্তী মোট দূরত্বের 5/7 অংশ যাবার পর প্রত্যয়ের সঙ্গে দেখা হলো। প্রত্যয় তার বাসা থেকে কত কি.মি. দূরত্ব অতিক্রম করেছে?
+EN: Payel and Pratyya live 21 kilometers apart. They wanted to meet together. For that, Payel departs from his house. After sometime, Pratyya also departs from his house. They meet when Payel has travelled 5/7 of total distance between their house. How many kilometers have Pratyya travelled from his house?
+--- primary khulna Q3 p21 marks=None flags=[] figs=[]
+BN: একটি বৃত্তাকার পথে, চার বন্ধু - রাইসা, সাদমান, ফারিহা এবং সামিরা - একই স্থান থেকে একই সাথে দৌড়াতে শুরু করে। তাদের প্রত্যেকের দৌড়ানোর গতি ভিন্ন ভিন্ন এবং তারা ছুটতে থাকে যতক্ষণ না তারা সবাই শুরুর বিন্দুতে প্রথমবার মিলিত হয়। বৃত্তাকার পথে একবার ঘুরে আসতে রাইসার 60 সেকেন্ড, সাদমানের 90 সেকেন্ড, ফারিহার 120 সেকেন্ড এবং সামিরার 150 সেকেন্ড সময় লাগে। তাহলে সর্বনিম্ন কত সেকেন্ড পরে তারা সবাই আবার শুরুর স্থানে মিলিত হবে?
+EN: In a circular track, four friends - Raisa, Sadman, Fariha, and Samira start running at the same time from the same point. They each have different speeds of running and they keep running until they all meet for the first time at the starting point. To complete one cycle of the circular track, Raisa takes 60 seconds, Sadman takes 90 seconds, Fariha takes 120 seconds, and Samira takes 150 seconds. What is the minimum amount of time in seconds they will meet again at the starting point?
+--- primary khulna Q4 p22 marks=None flags=[] figs=[]
+BN: দুইটি ক্রমিক ধনাত্নক পূর্ণসংখ্যার গুণফল 10712 হলে, ছোট সংখ্যাটির উৎপাদক কয়টি?
+EN: If the product of two consecutive positive integers is 10712, then how many factors does the smaller integer have?
+--- primary khulna Q5 p22 marks=None flags=[] figs=[]
+BN: মাজেদ শুধুমাত্র 7 ও 8 টাকার বেশ কিছু কয়েন নিয়ে একটি দোকানে চকলেট কিনতে গেল। সেখানে তার এক ধরনের চকলেট পছন্দ হলো যার প্রত্যেকটির মূল্য 9 টাকা। তাহলে মাজেদকে সর্বনিম্ন কয়টি চকলেট কিনতে হবে যেন দোকানদারকে কোনো টাকা ফেরত দিতে না হয়?
+EN: Majed went to the shop to buy chocolates with a lot of coins of 7 and 8 taka only. He chose a type of chocolates which costs 9 taka each. Minimum how many chocolates should Majed buy so that the shopkeeper does not have to return any money?
+--- primary khulna Q6 p22 marks=None flags=[] figs=['2024_regional_khulna_primary_q06_fig1.png']
+BN: চিত্রে, ∠ EDC = 116°, ∠BCD = 102° এবং BA ও DE রেখা সমান্তরাল। ∠ABC এর মান নির্ণয় কর।
+EN: In the figure, ∠ EDC = 116°, ∠BCD = 102°. BA and DE are parallel lines. Find the value of ∠ABC.
+--- primary khulna Q7 p22 marks=None flags=[] figs=[]
+BN: একটি ক্লাসরুমে কিছু শিক্ষার্থী আছে। প্রতিটা শিক্ষার্থীর কাছে সমান সংখ্যক একাধিক চকলেট আছে। ক্লাসরুমে মোট চকলেটের সংখ্যা 300 হতে 400 এর মাঝে। তোমাকে যদি মোট চকলেটের সংখ্যা বলে দেয়া হয়, তাহলে তুমি কতজন শিক্ষার্থী আছে এটা বের করতে পারবে এবং সবার কাছে কতটি করে চকলেট আছে এটাও নিশ্চিতভাবে বলতে পারবে। রুমে কতজন শিক্ষার্থী আছে?
+EN: There are some students in a classroom. Each student has more than one and equal number of chocolates. The total number of chocolates lies between 300 and 400. If you know the total number of chocolates, you can definitely determine the number of students in the classroom and also the number of chocolates each student gets. How many students are there in the room?
+--- primary khulna Q8 p22 marks=None flags=[] figs=[]
+BN: যেকোনো চারটি মৌলিক সংখ্যার মধ্যে, তিনটি মৌলিক সংখ্যার গুণফল থেকে 2 বিয়োগ করলে অপর মৌলিক সংখ্যাটি পাওয়া যায়, যা 100 এর চেয়ে বড়। প্রথম তিনটি মৌলিক সংখ্যার সর্বনিম্ন যোগফল কত হতে পারে?
+EN: Among any four prime numbers, if we subtract 2 from the product of three prime numbers, then we get the other prime number which is greater than 100. What is the minimum possible sum of the first three prime numbers?
+--- primary kushtia Q1 p23 marks=None flags=[] figs=[]
+BN: নিচের প্যাটার্নটির পরবর্তী সংখ্যাটি বের করো।
+EN: 50, 49, 46, 41, …… Find the next number of the pattern. 50, 49, 46, 41, ……
+--- primary kushtia Q2 p23 marks=None flags=[] figs=[]
+BN: তাহমিদের কাছে তিনটি হজম ক্যান্ডির জার আছে। প্রথম জারে 12 টি হজম ক্যান্ডি, দ্বিতীয় জারে 18 টি হজম ক্যান্ডি এবং তৃতীয় জারে 24 টি হজম ক্যান্ডি রয়েছে। সে তার বন্ধুদের মধ্যে সবগুলো হজম ক্যান্ডি সমানভাবে বিতরণ করতে চায়। তাহলে তাহমিদের সর্বোচ্চ কতজন বন্ধু থাকতে পারে?
+EN: Tahmid has three jars of Hajam candy. The first jar contains 12Hajam candies, the second jar contains 18 Hajam candies and the third jar contains 24 Hajam candies. He wants to distribute all these Hajam candies equally among his friends. What is the maximum number of friends Tahmid may have?
+--- primary kushtia Q3 p23 marks=None flags=[] figs=[]
+BN: সুবাহ 3 অঙ্কের এমন সংখ্যা নির্বাচন করল যাদের প্রতিটি অংকই ভিন্ন ভিন্ন মৌলিক সংখ্যা। সে এমন বৈশিষ্ট্যের সংখ্যাগুলোর নাম দিল 'চমৎকার সংখ্যা'। দুটি ভিন্ন চমৎকার সংখ্যার সর্বনিম্ন পার্থক্য কত?
+EN: Subah chose 3-digit numbers whose every digit is a different prime number. She named the numbers with this characteristic as 'Fine Numbers'. What is the minimum difference between two different Fine Numbers?
+--- primary kushtia Q4 p23 marks=None flags=[] figs=[]
+BN: 20×14 সংখ্যাটির কিছু সংখ্যক জোড় উৎপাদক এবং কিছু সংখ্যক বিজোড় উৎপাদক রয়েছে। সংখ্যাটির বিজোড় উৎপাদক থেকে কতটি জোড় উৎপাদক বেশি আছে?
+EN: The number 20×14 has some even factors and some odd factors. How many even factors are more than odd factors of this number?
+--- primary kushtia Q5 p24 marks=None flags=[] figs=[]
+BN: একটি গণিত ক্লাব একটি গণিত উৎসবের আয়োজন করছে। গণিত উৎসবে 15 টি স্কুলের প্রতিটি স্কুল থেকে 16 জন করে শিক্ষার্থীকে আমন্ত্রণ জানানো হয়। গণিত ক্লাব পর্যাপ্ত পিৎজা অর্ডার করতে চায় যাতে প্রত্যেক ছাত্রের জন্য 2 টি করে স্লাইস থাকে। যদি একটি পিৎজায় 12 টি স্লাইস থাকে, তাহলে গণিত ক্লাবকে অবশ্যই কতগুলো পিৎজা অর্ডার করতে হবে?
+EN: A math club is going to organize a math olympiad. In the math olympiad, they invite 16 students from each of the 15 schools. The math club wants to order enough pizza such that there are 2 slices for each student. If there are 12 slices in one pizza, how many pizzas the math club must order?
+--- primary kushtia Q6 p24 marks=None flags=[] figs=[]
+BN: মাজেদ গণিত নিয়ে নতুন নতুন আবিষ্কার করতে খুব পছন্দ করে। সে যোগ, বিয়োগ, গুণ, ভাগের মতো নতুন একটি অপারেটর আবিষ্কার করলো। এই অপারেটরটির সে নাম দিল ডায়মন্ড অপারেটর (◇)। ডায়মন্ড অপারেটরের কাজ হলো দুইটি সংখ্যার মাঝখানে ডায়মন্ড অপারেটর দিলে, সংখ্যা দুইটির যোগফল ও বিয়োগফলের গুণফল পাওয়া যাবে। যেমনঃ 5◇3=(5+3)×(5-3). তাহলে একইভাবে মাজেদ (9◇7)◇5 এর মান বের করলে কত পাবে?
+EN: Majed loves to invent new things with mathematics. He invented a new operator like Plus, Minus, Multiplication and Division. He named the operator the diamond operator (◇). When a diamond operator is between any two numbers, the result will be the product of the sum of the two numbers and the difference between those two numbers. Example: 5◇3=(5+3)×(5-3). So, what value will Majed get, if he calculates (9◇7)◇5?
+--- primary kushtia Q7 p24 marks=None flags=[] figs=[]
+BN: দুই অঙ্কবিশিষ্ট একটি সংখ্যা 24। এটি নিজের দুটি অঙ্ক 2 ও 4 দ্বারা বিভাজ্য। দুই অঙ্কবিশিষ্ট এমন সকল জোড় সংখ্যার যোগফল নির্ণয় করো যারা নিজেদের অঙ্ক দুইটি দ্বারা বিভাজ্য।
+EN: 24 is a two-digit number. It is divisible by its own two digits 2 and 4. Find the sum of all even two-digit numbers that are divisible by each of their digits.
+--- primary kushtia Q8 p24 marks=None flags=[] figs=[]
+BN: একটি ত্রিভুজের বাহুগুলোর দৈর্ঘ্য যথাক্রমে 7, 10 এবং11 একক। অপর একটি সমদ্বিবাহু ত্রিভুজের অসমান বাহুর দৈর্ঘ্য সমান বাহুদ্বয়ের দৈর্ঘ্যের দ্বিগুন। যদি দুইটি ত্রিভুজের পরিসীমা একই হয় তবে সমদ্বিবাহু ত্রিভুজের সমান বাহুর দৈর্ঘ্য কত?
+EN: A triangle has sides of length 7, 10 and 11 units. Another isosceles triangle has length of unequal side twice of the length of equal side. If the perimeter of the both triangles are equal then what is the length of the equal side of the isosceles triangle?
+--- primary mymensingh Q1 p25 marks=None flags=[] figs=[]
+BN: 4 টি কলার দাম 32 টাকা হলে, 1 ডজন কলার দাম নির্ণয় করো।
+EN: If the price of 4 bananas is 32 taka, then find the price of 1 dozen of banana.
+--- primary mymensingh Q2 p25 marks=None flags=[] figs=[]
+BN: 30 টি ধনাত্মক পূর্ণসংখ্যার গড় 40 এবং অপর 40 টি ধনাত্মক পূর্ণসংখ্যার গড় 12। তাহলে মোট 70 টি পূর্ণসংখ্যার গড় নির্ণয় করো।
+EN: The average of 30 positive integers is 40 and the average of 40 other positive integers is 12. Find the average of all 70 integers.
+--- primary mymensingh Q3 p25 marks=None flags=[] figs=[]
+BN: নিলয় তার ব্যাগে 100 টি পেন্সিল অথবা 120 টি কলম রাখতে পারে। সে তার ব্যাগে 60 টি কলম রাখার পর সর্বোচ্চ কতটি পেন্সিল রাখতে পারবে?
+EN: Niloy can keep 100 pencils or 120 pens in his bag. After keeping 60 pens, what is the maximum number of pencils he can keep in his bag?
+--- primary mymensingh Q4 p25 marks=None flags=['stack'] figs=[]
+BN: একটি রুমে 200 টি বক্স এবং 30 জন মানুষ আছে। তারপর পর্যায়ক্রমে ১ম ব্যক্তি প্রতিটি বক্সে একটি করে বল রাখে, ২য় ব্যক্তি 2,4,6 … তম বক্সে একটি করে বল রাখে, ৩য় ব্যক্তি 3,9,12 … তম বক্সে একটি করে বল রাখে। এভাবে n তম ব্যক্তি n এর সকল গুনিতক তম বক্সে একটি করে বল রাখবে। তাহলে 64 তম বক্সে কতটি বল থাকবে?
+EN: There are 200 boxes and 30 people in a room. Then serially 1st man puts one ball in each box, 2nd man puts one ball in 2,4,6 … th box, 3rd man puts one ball in 3, 9,12 … th box. Similarly, n-th man puts one ball in all n’s multiple-th boxes. So how many balls will be in the 64th box?
+--- primary mymensingh Q5 p25 marks=None flags=['stack'] figs=[]
+BN: পায়েলের বিয়েতে মরিচবাতি এমনভাবে সাজানো হলো যেন পরপর 2 টি সবুজ বাতির মাঝে ঠিক 3 টি লাল বাতি থাকে। যদি ঐ বিয়ে বাড়িতে মোট 2026 টি বাতি থাকে (লাল ও সবুজ মিলিয়ে) এবং 74তম বাতিটি সবুজ হয় তাহলে সেখানে সর্বোচ্চ কতগুলো সবুজ বাতি থাকবে?
+EN: At Payel’s wedding ceremony, decoration lights are arranged in a way such that there are exactly 3 red lights between any 2 successive green lights. If there are a total of 2026 lights (both red and green) and the 74th light is green, what will be the maximum number of green lights there?
+--- primary mymensingh Q6 p26 marks=None flags=[] figs=[]
+BN: পূর্ণসংখ্যক বাহুবিশিষ্ট একটি আয়তের একটি কর্ণের দৈর্ঘ্য 5 একক। ঐ আয়তের পরিসীমার সাথে 22 যোগ করলে একটি রম্বসের পরিসীমা পাওয়া যায়, যার উচ্চতা আয়তের ক্ষুদ্রতম বাহুর সমান। উক্ত রম্বসটির ক্ষেত্রফল নির্ণয় করো।
+EN: The length of a rectangle’s diagonal is 5 units, whose side-lengths are integer. A rhombus is created with a new perimeter by adding 22 with the perimeter of the rectangle. If the height of the rhombus is equal to the small side of the rectangle, then find the area of the rhombus.
+--- primary mymensingh Q7 p26 marks=None flags=[] figs=[]
+BN: তোমার কাছে অসীম সংখ্যক 2,3 এবং 4 টাকার নোট রয়েছে। তোমাকে 12 টাকা মূল্যের একটি কলম কিনতে হবে। উক্ত নোটগুলি ব্যবহার করে ঠিক 12 টাকা দিয়ে তুমি কত উপায়ে ঐ কলমটি কিনতে পারবে?
+EN: You have an infinite number of 2,3 and 4 taka notes. You have to buy a pen worth 12 taka. How many ways you can buy that pen using those notes by paying exactly 12 taka?
+--- primary mymensingh Q8 p26 marks=None flags=[] figs=['2024_regional_mymensingh_primary_q08_fig1.png']
+BN: প্রদত্ত চিত্রে বৃত্তটির কেন্দ্র O, OC = 4 এবং ∠BAC = 30°. ΔABC একটি সমকোণী ত্রিভুজ। যদি ∆ABC এর পরিসীমাকে a + 4√b আকারে লেখা যায়, তাহলে a + b এর মান নির্ণয় করো।
+EN: In the given figure, O is the center of the circle, OC = 4 and ∠BAC = 30°. ΔABC is a right-angled triangle. If the perimeter of ΔABC can be written as a + 4√b, then find the value of a + b.
+--- primary narayanganj Q1 p27 marks=None flags=[] figs=[]
+BN: 13 এর সকল উৎপাদকগুলোর যোগফল কত?
+EN: Find the sum of all the factors of 13.
+--- primary narayanganj Q2 p27 marks=None flags=[] figs=[]
+BN: পায়েল বাইরে গেলে একটি শার্ট এবং একটি প্যান্ট পরে। তার কাছে একটি লাল, একটি কালো ও একটি নীল রঙের শার্ট এবং একটি লাল, একটি কালো ও একটি নীল রঙের প্যান্ট আছে। সে একটি নির্দিষ্ট নিয়মে শার্ট-প্যান্ট পরিধান করে। সে যেই কালারের শার্ট পরে, ঐ একই কালারের প্যান্ট পরে না (যেমন ধর লাল শার্টের সাথে লাল প্যান্ট পরে না)। এখন সে কতভাবে শার্ট ও প্যান্ট পরিধান করতে পারবে?
+EN: When Payel goes out, he wears one shirt and one pant. He has one Red, one Black, one Blue colored shirt and one Red, one Black, one Blue colored pant. He wears a shirt and pant by following a certain rule. He does not wear the same-colored shirt and pant (If he wears a red shirt, then he does not wear red colored pant). How many ways can he wear his shirts and pants?
+--- primary narayanganj Q3 p27 marks=None flags=[] figs=['2024_regional_narayanganj_primary_q03_fig1.png']
+BN: চিত্রে ABC একটি ত্রিভুজ এবং AB=BC=CA। এই ত্রিভুজের ∠B এর সম্পূরক কোণের মান কত?
+EN: In the figure, ABC is a triangle and AB=BC=CA. Find the value of the supplementary angle of ∠B of this triangle.
+--- primary narayanganj Q4 p28 marks=None flags=[] figs=['2024_regional_narayanganj_primary_q04_fig1.png']
+BN: ABCD একটি চতুর্ভুজ, যেখানে AB||DC ও AD||BC এবং AB = BC = CD = AD. ∠BAD = 52° ও ∠BEF = 74° হলে, ∠DOF এর মান নির্ণয় কর।
+EN: ABCD is a Quadrilateral, where AB||DC, AD||BC and AB = BC = CD = AD. ∠BAD = 52° and ∠BEF = 74°, then find the value of ∠DOF.
+--- primary narayanganj Q5 p28 marks=None flags=[] figs=[]
+BN: এমন দুই অংকের সংখ্যা নির্ণয় কর, যে সংখ্যাগুলো তাদের অংকগুলোর যোগফল দ্বারা নিঃশেষে বিভাজ্য এবং সংখ্যাগুলোর একক স্থানীয় অংক 1। সংখ্যাগুলোর যোগফল কত?
+EN: There are some two-digit numbers that are divisible by the sum of their digits and their last digit is 1. Find the sum of these numbers.
+--- primary narayanganj Q6 p28 marks=None flags=[] figs=[]
+BN: দুইটি ধনাত্মক পূর্ণসংখ্যার গুণফল 216 এবং তাদের ল.সা.গু ঐ সংখ্যা দুটির কোনোটির সমান নয়। সংখ্যা দুটির যোগফলের সর্বোচ্চ মান নির্ণয় কর।
+EN: The product of two positive integers is 216 and the LCM of those two integers is not equal to any of them. Find the maximum value of the sum of those two positive integers.
+--- primary narayanganj Q7 p28 marks=None flags=[] figs=[]
+BN: একটা ঘড়ি অদ্ভুতভাবে নষ্ট হয়ে গেল। রাত নয়টা বাজার পর প্রতিবার ঘন্টার কাঁটা একবার সম্পূর্ণ ঘুরে আসলে ঘড়ির গতি অর্ধেক হয়ে যায়। ঠিক যেই মুহূর্তে ঘড়িটার অবস্থা এমন হবে, যে এক মিনিট অতিবাহিত হতে 2024 মিনিটের বেশি সময় লাগবে, তখন ঘড়িতে কয়টা বাজবে?
+EN: A clock malfunctioned oddly. After 9 pm, each time the clock speed gets half after the hour arm completes a full rotation. Just when the clock reaches such a situation that a minute will take more than 2024 minutes to complete, then what will be the time on the clock?
+--- primary narayanganj Q8 p28 marks=None flags=[] figs=[]
+BN: তাহমিদ, নিলয়, মাজেদ তিন ভাই নদীতে মাছ ধরতে অনেক পছন্দ করে। কিন্তু নদী অনেক দূরে থাকায় তাদের মধ্য থেকে যেকোনো একজন, শুধু মঙ্গলবার মাছ ধরতে যায়। তারা তাহমিদ, মাজেদ, নিলয়, তারপর আবার তাহমিদ এই ক্রমে মাছ ধরে। 2024 সালের 2 জানুয়ারি মঙ্গলবার এবং ঐ দিন নিলয় মাছ ধরতে গেলে ঐ বছর তাহমিদ কতবার মাছ ধরতে যাবে?
+EN: Tahmid, Niloy, Majed, the three brothers, like fishing very much. But they only catch fishes in the river and the river is very far. So, only one of them goes fishing every Tuesday. They catch fish in this order: Tahmid, Majed, Niloy and then again Tahmid. If the 2 January of 2024 is Tuesday and Niloy catches fish that day, then how many times will Tahmid catch fish in that year?
+--- primary narsingdi Q1 p29 marks=None flags=[] figs=[]
+BN: এক হাজার সাতাত্তর এর সাথে তেত্রিশ যোগ করলে যোগফল কত হবে?
+EN: What number will you get, if you add one thousand seventy-seven with thirty-three?
+--- primary narsingdi Q2 p29 marks=None flags=[] figs=[]
+BN: 6789 কে 43 দ্বারা ভাগ করলে ভাগফলে দশমিকের চতুর্থ ঘরের অংকটি কত?
+EN: If 6789 is divided by 43, then what is the digit at the fourth decimal place of the quotient?
+--- primary narsingdi Q3 p29 marks=None flags=[] figs=[]
+BN: একটি ত্রিভুজের তিনটি কোণ যথাক্রমে 4x − 8, 3x − 7 ও 2x + 6 ডিগ্রি। বৃহত্তম ও ক্ষুদ্রতম কোণের পার্থক্য নির্ণয় কর।
+EN: The three angles of a triangle are 4x − 8, 3x − 7 and 2x + 6 degrees respectively. Find the difference between the largest and the smallest angle.
+--- primary narsingdi Q4 p29 marks=None flags=[] figs=[]
+BN: একটি পরীক্ষায় 12 জন শিক্ষার্থীর প্রাপ্ত নম্বরের গড় 90। একজন শিক্ষার্থীর নম্বরের সংশোধন হওয়ায় গড় 2 নম্বর বৃদ্ধি পেলো। ঐ শিক্ষার্থীর প্রাপ্ত নম্বর কতটুকু বেড়েছিলো?
+EN: The average marks obtained by 12 students in an examination is 90. The average increased by 2 marks when the marks of a student was corrected. How much did the student's marks increase?
+--- primary narsingdi Q5 p29 marks=None flags=[] figs=[]
+BN: একটি পরিবারে 8 (আট) জন সদস্যের জন্য 9 দিনে 6 কেজি চালের ভাত রান্না করা হয়। যদি ঐ বাড়িতে 4 জন অতিথি 15 দিন থাকে, তাহলে 15 দিনের জন্য মোট কত কেজি চালের প্রয়োজন হবে?
+EN: 6 kg of rice is cooked in 12 days for 8 members in a family. If 4 guests stay in that house for 15 days, how many kg of rice will be required in total for 15 days?
+--- primary narsingdi Q6 p30 marks=None flags=[] figs=['2024_regional_narsingdi_primary_q06_fig1.png']
+BN: চিত্রের ABCD চতুর্ভুজের বাহুগুলোর দৈর্ঘ্য AB = 63, BC = 33, CD = 56 এবং AD = 16। যদি কোণ A এবং C সমকোণ হয় তবে চতুর্ভুজটির ক্ষেত্রফল কত?
+EN: The quadrilateral ABCD in this picture has sides with lengths AB = 63, BC = 33, CD = 56 and AD = 16. If angles A and C are right angles, what is the area of the quadrilateral?
+--- primary narsingdi Q7 p30 marks=None flags=[] figs=[]
+BN: ইমনের কাছে কিছু টাইলস আছে যাদের দৈর্ঘ্য ও প্রস্থ যথাক্রমে 3 ও 2 একক। সে শুধুমাত্র ঐ টাইলসগুলো ব্যবহার করে একটি বর্গ বানাতে চায়। সে বানাতে পারবে এমন ক্ষুদ্রতম বর্গের ক্ষেত্রফল কত বর্গ একক?
+EN: Emon has some tiles with length and width of 3 and 2 units respectively. He wants to make a square only using those tiles. What will be the area in square unit of the smallest square he can make?
+--- primary narsingdi Q8 p30 marks=None flags=[] figs=[]
+BN: সামিরা বর্ণমালা এবং সংখ্যা ব্যবহার করে মজার কিছু করতে চাচ্ছিলো। তাই সে সমস্ত ইংরেজি বর্ণমালার জন্য 1 থেকে 26 পর্যন্ত সংখ্যা নির্ধারণ করেছে। এভাবে A = 1, B = 2,…,Z = 26। তারপর সে তার নামকে (SAMIRA) সংখ্যায় রূপান্তর করে। রূপান্তরিত সংখ্যার অংকগুলো ব্যবহার করে সে 7 অংকের একটি প্যালিনড্রোম সংখ্যা তৈরি করে। প্যালিনড্রোম সংখ্যাটির সর্বনিম্ন মান কত? [বিঃদ্রঃ- একটি অংক যতবার পাবে সর্বোচ্চ ততবার ই ব্যবহার করতে পারবে। যেমন 6 অংকটি 3 বার পেলে সেটি সর্বোচ্চ 3 বার ই ব্যবহার করতে পারবে। প্রতিটি অংক ব্যবহার করার প্রয়োজন নেই]
+EN: Samira wanted to do something interesting using alphabets and numbers. So she assigned numbers from 1 to 26 for all English alphabets - thus A = 1, B = 2…. Z = 26. Then she converted her name (SAMIRA) into a number. Using the digits of the converted number, she created a palindrome number of 7 digits. What is the minimum value of that palindrome number? [N.B. You can use a digit maximum as many times as you get it. E.g. if you get the number 6, 3 times, you can use it maximum 3 times. It’s not necessary to use each and every number]
+--- primary rajshahi Q1 p31 marks=None flags=[] figs=[]
+BN: 5 থেকে 15 পর্যন্ত সকল জোড় সংখ্যার যোগফল নির্ণয় করো।
+EN: Find the sum of all even numbers from 5 to15.
+--- primary rajshahi Q2 p31 marks=None flags=[] figs=[]
+BN: 350 এর সাথে ন্যূনতম কোন ধনাত্মক পূর্ণসংখ্যা যোগ করলে সংখ্যাটি একটি পূর্ণবর্গ সংখ্যা হবে? (কোনো পূর্ণবর্গ সংখ্যা এমন একটি ধনাত্মক পূর্ণসংখ্যা যাকে কোনো পূর্ণসংখ্যা এবং ঐ একই পূর্ণসংখ্যার গুনফল আকারে প্রকাশ করা যায়। যেমনঃ 25 = 5 × 5,36 = 6 × 6 ইত্যাদি)
+EN: What is the smallest integer that is to be added with 350 so that it becomes a perfect square number? (A perfect square is a number that can be expressed as the product of an integer by itself. Such as: 25 = 5 × 5,36 = 6 × 6 etc)
+--- primary rajshahi Q3 p31 marks=None flags=[] figs=['2024_regional_rajshahi_primary_q03_fig1.png']
+BN: জ্যোতি একটি রেস্টুরেন্টে গিয়েছে, যেখানে ওয়াইফাই সুবিধা আছে। সে ওয়েটারকে ওয়াইফাইয়ের পাসওয়ার্ডের ব্যাপারে জিজ্ঞেস করায়, তিনি নিচের চিরকুটটি দিলেন এবং বললেন যে পাসওয়ার্ডটি একটি সংখ্যা। *(স্টার) চিহ্নিত সংখ্যাটি পাসওয়ার্ড হলে এবং প্রতিটি ইংরেজি বর্ণ একটি করে অঙ্ক নির্দেশ করলে, পাসওয়ার্ডের সংখ্যাটি নির্ণয় করো।
+EN: Juty went to a restaurant, where WiFi service is available. When she asked the waiter about the WiFi password, the waiter gave her the following piece of paper and told her that the password is a number. If the *(star) marked number is the password and each letter represents a digit, then find the number of the password.
+--- primary rajshahi Q4 p31 marks=None flags=[] figs=[]
+BN: 100 এর চেয়ে ছোট এমন কয়টি মৌলিক সংখ্যাজোড় পাওয়া যাবে, যাদের বিয়োগফল একটি মৌলিক সংখ্যা হবে?
+EN: How many prime-pair smaller than 100 are there, such that their difference is a prime number?
+--- primary rajshahi Q5 p32 marks=None flags=[] figs=['2024_regional_rajshahi_primary_q05_fig1.png']
+BN: প্রতিটি লাইন বরাবর চারটি বিন্দুর সংখ্যাগুলোর যোগফল 2024। a+c যদি a < b < c < d, b = এবং d = c + 5 হয়, 2 তাহলে d এর মান নির্ণয় করো।
+EN: The sum of the four dots on each line is 2024. If a < a+c b < c < d, b = and d = c + 5, then find the 2 value of d.
+--- primary rajshahi Q6 p32 marks=None flags=[] figs=['2024_regional_rajshahi_primary_q06_fig1.png']
+BN: চিত্রে, DC = 8, CB = 4, BA = 8 হলে, ছায়াকৃত অংশটির ক্ষেত্রফল নির্ণয় করো।
+EN: In the figure, if DC = 8, CB = 4, BA = 8, then find the area of the shadow marked region.
+--- primary rajshahi Q7 p32 marks=None flags=['script', 'stack'] figs=[]
+BN: একটি ধারার n তম পদ হতে (n − 1) তম পদের বিয়োগফলকে পদ দুইটির গুণফল থেকে বিয়োগ করলে (n + 1) তম পদ পাওয়া যায়। ধারাটির প্রথম দুইটি পদ 1 ও 2 হলে, 999 তম পদ নির্ণয় করো।
+EN: By subtracting the (n − 1)^(th) term of a series from the n^(th) term and then subtracting the result from the product of those two terms, you can find the (n + 1)^(th) term of the series. If the first two terms are 1 and 2, then find the 999th term.
+--- primary rajshahi Q8 p32 marks=None flags=['script', 'stack'] figs=['2024_regional_rajshahi_primary_q08_fig1.png']
+BN: OA = 4 এবং OBDF বর্গে OD = 10. কালো অংশটির ক্ষেত্রফলকে ^(a)₂ − bπ আকারে লেখা যায়। a + b এর মান নির্ণয় করো।
+EN: OA = 4 and in the square OBDF, OD = 10. The area of the shadowed region can be written as ^(a)₂ − bπ. Find the value of a + b.
+--- primary rangpur Q1 p33 marks=None flags=[] figs=[]
+BN: নিচের প্যাটার্নটির পরবর্তী সংখ্যাটি বের করো।
+EN: 50, 49, 46, 41, …… Find the next number of the pattern. 50, 49, 46, 41, ……
+--- primary rangpur Q2 p33 marks=None flags=[] figs=[]
+BN: তাহমিদের কাছে তিনটি হজম ক্যান্ডির জার আছে। প্রথম জারে 12 টি হজম ক্যান্ডি, দ্বিতীয় জারে 18 টি হজম ক্যান্ডি এবং তৃতীয় জারে 24 টি হজম ক্যান্ডি রয়েছে। সে তার বন্ধুদের মধ্যে সবগুলো হজম ক্যান্ডি সমানভাবে বিতরণ করতে চায়। তাহলে তাহমিদের সর্বোচ্চ কতজন বন্ধু থাকতে পারে?
+EN: Tahmid has three jars of Hajam candy. The first jar contains 12Hajam candies, the second jar contains 18 Hajam candies and the third jar contains 24 Hajam candies. He wants to distribute all these Hajam candies equally among his friends. What is the maximum number of friends Tahmid may have?
+--- primary rangpur Q3 p33 marks=None flags=[] figs=[]
+BN: সুবাহ 3 অঙ্কের এমন সংখ্যা নির্বাচন করল যাদের প্রতিটি অংকই ভিন্ন ভিন্ন মৌলিক সংখ্যা। সে এমন বৈশিষ্ট্যের সংখ্যাগুলোর নাম দিল 'চমৎকার সংখ্যা'। দুটি ভিন্ন চমৎকার সংখ্যার সর্বনিম্ন পার্থক্য কত?
+EN: Subah chose 3-digit numbers whose every digit is a different prime number. She named the numbers with this characteristic as 'Fine Numbers'. What is the minimum difference between two different Fine Numbers?
+--- primary rangpur Q4 p33 marks=None flags=[] figs=[]
+BN: 20×14 সংখ্যাটির কিছু সংখ্যক জোড় উৎপাদক এবং কিছু সংখ্যক বিজোড় উৎপাদক রয়েছে। সংখ্যাটির বিজোড় উৎপাদক থেকে কতটি জোড় উৎপাদক বেশি আছে?
+EN: The number 20×14 has some even factors and some odd factors. How many even factors are more than odd factors of this number?
+--- primary rangpur Q5 p34 marks=None flags=[] figs=[]
+BN: একটি গণিত ক্লাব একটি গণিত উৎসবের আয়োজন করছে। গণিত উৎসবে 15 টি স্কুলের প্রতিটি স্কুল থেকে 16 জন করে শিক্ষার্থীকে আমন্ত্রণ জানানো হয়। গণিত ক্লাব পর্যাপ্ত পিৎজা অর্ডার করতে চায় যাতে প্রত্যেক ছাত্রের জন্য 2 টি করে স্লাইস থাকে। যদি একটি পিৎজায় 12 টি স্লাইস থাকে, তাহলে গণিত ক্লাবকে অবশ্যই কতগুলো পিৎজা অর্ডার করতে হবে?
+EN: A math club is going to organize a math olympiad. In the math olympiad, they invite 16 students from each of the 15 schools. The math club wants to order enough pizza such that there are 2 slices for each student. If there are 12 slices in one pizza, how many pizzas the math club must order?
+--- primary rangpur Q6 p34 marks=None flags=[] figs=[]
+BN: মাজেদ গণিত নিয়ে নতুন নতুন আবিষ্কার করতে খুব পছন্দ করে। সে যোগ, বিয়োগ, গুণ, ভাগের মতো নতুন একটি অপারেটর আবিষ্কার করলো। এই অপারেটরটির সে নাম দিল ডায়মন্ড অপারেটর (◇)। ডায়মন্ড অপারেটরের কাজ হলো দুইটি সংখ্যার মাঝখানে ডায়মন্ড অপারেটর দিলে, সংখ্যা দুইটির যোগফল ও বিয়োগফলের গুণফল পাওয়া যাবে। যেমনঃ 5◇3=(5+3)×(5-3). তাহলে একইভাবে মাজেদ (9◇7)◇5 এর মান বের করলে কত পাবে?
+EN: Majed loves to invent new things with mathematics. He invented a new operator like Plus, Minus, Multiplication and Division. He named the operator the diamond operator (◇). When a diamond operator is between any two numbers, the result will be the product of the sum of the two numbers and the difference between those two numbers. Example: 5◇3=(5+3)×(5-3). So, what value will Majed get, if he calculates (9◇7)◇5?
+--- primary rangpur Q7 p34 marks=None flags=[] figs=[]
+BN: দুই অঙ্কবিশিষ্ট একটি সংখ্যা 24। এটি নিজের দুটি অঙ্ক 2 ও 4 দ্বারা বিভাজ্য। দুই অঙ্কবিশিষ্ট এমন সকল জোড় সংখ্যার যোগফল নির্ণয় করো যারা নিজেদের অঙ্ক দুইটি দ্বারা বিভাজ্য।
+EN: 24 is a two-digit number. It is divisible by its own two digits 2 and 4. Find the sum of all even two-digit numbers that are divisible by each of their digits.
+--- primary rangpur Q8 p34 marks=None flags=[] figs=[]
+BN: একটি ত্রিভুজের বাহুগুলোর দৈর্ঘ্য যথাক্রমে 7, 10 এবং11 একক। অপর একটি সমদ্বিবাহু ত্রিভুজের অসমান বাহুর দৈর্ঘ্য সমান বাহুদ্বয়ের দৈর্ঘ্যের দ্বিগুন। যদি দুইটি ত্রিভুজের পরিসীমা একই হয় তবে সমদ্বিবাহু ত্রিভুজের সমান বাহুর দৈর্ঘ্য কত?
+EN: A triangle has sides of length 7, 10 and 11 units. Another isosceles triangle has length of unequal side twice of the length of equal side. If the perimeter of the both triangles are equal then what is the length of the equal side of the isosceles triangle?
+--- primary sylhet Q1 p35 marks=None flags=[] figs=[]
+BN: 2024 এর সাথে সর্বনিম্ন কোন ধনাত্মক পূর্ণসংখ্যা যোগ করলে সংখ্যাটি একটি পূর্ণবর্গ সংখ্যা হবে?
+EN: What is the minimum positive integer that needs to be added with 2024 to make it a perfect square number?
+--- primary sylhet Q2 p35 marks=None flags=[] figs=[]
+BN: পায়েল তার বাড়ির সামনের উঠানের কিছু অংশ রং করবে ঠিক করলো। সে দরজা থেকে বের হয়ে সোজা 12 মিটার গেলো, তারপর 6 মিটার ডান দিকে গেলো। অতঃপর সোজা দরজার কাছে ফিরে আসলো। এতে যে ক্ষেত্রটি তৈরি হলো, তার পুরোটা রং করা হবে। প্রতি 6 বর্গমিটার ক্ষেত্রফল রং করতে 1 টি রঙের বাক্স প্রয়োজন হলে, সম্পূর্ণ ক্ষেত্রটি রং করতে কয়টি রঙের বাক্স প্রয়োজন?
+EN: Payel decided to paint some parts of the front lawn of his house. He exited the door and went 12 meters straight, then 6 meters rightwards. Then he came straight back to the door. The entire area that is created will be painted. If 1 box of paint is needed to paint every 6 square meters area, then how many boxes are needed to paint the entire area?
+--- primary sylhet Q3 p35 marks=None flags=[] figs=[]
+BN: সাদিয়া ও মোমা ক্যাফেতে নাস্তা করতে এসেছে। এখানে অর্ডার করলে প্রতি বক্সে 9 টি করে চকলেট পরিবেশন করা হয়। সাদিয়াকে মোমা চ্যালেঞ্জ দিলো যে, “তুমি যদি 15 টির বেশি চকলেট খেতে পারো, 15 টির পর প্রতিটির জন্য আমি তোমাকে 30 টাকা করে দিবো”। সাদিয়া চ্যালেঞ্জ পূরণ করায় মোমার কাছ থেকে 120 টাকা পেল। চ্যালেঞ্জ পূরণ করতে সাদিয়াকে সর্বনিম্ন কত বক্স চকলেট অর্ডার করতে হয়েছে?
+EN: Sadia and Moma came to have breakfast at the cafe. When ordered, 9 chocolate per box are served. Sadia was challenged by Moma - "If you can eat more than 15 chocolate, I will give you 30 taka for each chocolate after 15". Sadia gets 120 taka from Moma for completing the challenge. Minimum how many boxes of chocolate did Sadia have to order to complete the challenge?
+--- primary sylhet Q4 p36 marks=None flags=[] figs=[]
+BN: 3 অঙ্কবিশিষ্ট একটি সংখ্যার সামনে ‘5’ অঙ্কটি লেখা হলো। নতুন 4 অঙ্কবিশিষ্ট সংখ্যাটির দ্বিগুণ, প্রথম 3 অঙ্কবিশিষ্ট সংখ্যাটির 82 গুণ হলে, 3 অঙ্কবিশিষ্ট সংখ্যাটি নির্ণয় করো।
+EN: The digit ‘5’ is written at the beginning of a 3 digit number. If the doubled value of the new 4 digit number is 82 times of the first 3 digit number, then find the 3 digit number.
+--- primary sylhet Q5 p36 marks=None flags=[] figs=[]
+BN: A5B রূপের কয়টি ভিন্ন তিন-অঙ্কের সংখ্যা 4 দ্বারা বিভাজ্য? (A এবং B একই অঙ্ক হতে পারে)
+EN: How many different three-digit numbers of form A5B are divisible by 4? (A and B could be the same digit)
+--- primary sylhet Q6 p36 marks=None flags=[] figs=['2024_regional_sylhet_primary_q06_fig1.png']
+BN: ΔABD সমকোণী ত্রিভুজের ক্ষেত্রফল 24, AB = 8 এবং C যেকোনো বিন্দু। ABCD ক্ষেত্রটির পরিসীমা পূর্ণসংখ্যায় সর্বনিম্ন কত হতে পারে?
+EN: The area of the right-angled triangle ΔABD is 24, AB = 8 and C is any point. What can be the minimum integer value of the perimeter of shape ABCD?
+--- primary sylhet Q7 p36 marks=None flags=[] figs=[]
+BN: একটি গাছ প্রতি বছর 2 টি করে বীজ দেয়। প্রত্যেক নতুন বীজকে গাছ হয়ে প্রথমবার বীজ দিতে 2 বছর সময় লাগে। তাহলে একটি গাছ প্রথমবার বীজ দেয়ার 10 বছর পর মোট কতগুলো বীজদানকারী গাছ থাকবে?
+EN: A tree produces 2 seeds per year. For each new seed, it takes 2 years to grow as a tree and produce seeds for the first time. Then after 10 years of first giving seeds of a tree, how many seed producing trees will there be available?
+--- primary sylhet Q8 p36 marks=None flags=[] figs=[]
+BN: একটি ক্লাসরুমে 7 জন শিক্ষার্থী আছে। তাদের মধ্য থেকে 5 জনের একটি কমিটি তৈরি করা হবে। কিন্তু কমিটি গঠন করার সময় কিছু সমস্যা দেখা দিল। ইমন ও মাজেদ একসাথে কমিটিতে থাকতে চায়না। তিহাম বলল যে শাকুর কে কমিটিতে নেওয়া না হলে, সে ও কমিটিতে থাকবে না। জ্যোতি বলল যে সে তখনই কমিটিতে থাকবে যদি তাহমিদ অথবা নিলয় কে কমিটিতে নেওয়া হয়। কিন্তু তাহমিদ ও নিলয় কে একসাথে নিলে, জ্যোতি কমিটিতে থাকবে না। উপরোক্ত শর্তগুলো মেনে কতভাবে কমিটি গঠন করা সম্ভব?
+EN: There are 7 students in a classroom. A committee of 5 people among them will be formed. But some problems are seen while forming the committee. Emon and Majed do not want to be in the committee together. Tiham said that if Shakur is not included in the committee, he will not be in the committee. Juty said that she will be in the committee if only Tahmid or only Niloy are included in the committee. But if Tahmid and Niloy both are in the committee, Juty will not be in the committee. In how many ways is it possible to form a committee considering the above conditions?
+--- junior bogura Q1 p1 marks=None flags=[] figs=[]
+BN: মাজেদের হাতে দুইটি জাদুর পাথর আছে। এদেরকে একবার ঘষা দিলে প্রত্যেকটি পাথর থেকে একটি করে পাথর বের হয়। পাথর সংখ্যা 100 হওয়ার জন্য কতবার পাথর ঘষতে হয়েছিল?
+EN: Majed has two magic stones in his hand. If they are rubbed once, a stone will come out from each stone. How many times the stones had to be rubbed to make the stone number 100?
+--- junior bogura Q2 p1 marks=None flags=['script', 'stack'] figs=[]
+BN: শুধুমাত্র 16 সংখ্যাটি ব্যবহার করে 61 বানাতে হবে। সহায়ক হিসেবে যোগ, বিয়োগ, গুণ, ভাগ এবং বর্গমূল ব্যবহার করা যাবে। এটা করতে সর্বনিম্ন কয়টি 16 প্রয়োজন হবে? (ঋণাত্মক সংখ্যা উপেক্ষা করো)
+EN: 61 has to be made by only using the number 16. Addition, subtraction, multiplication, division and square root can be used as helpers. Minimum how many 16^(′)s will be needed for this? (Avoid negative numbers)
+--- junior bogura Q3 p1 marks=None flags=['stack'] figs=[]
+BN: 2²⁰ × 3¹⁰ × 5⁸ সংখ্যাটির কতগুলো পূর্ণ ঘন উৎপাদক আছে?
+EN: How many qubic factors does the number 2²⁰ × 3¹⁰ × 5⁸ have?
+--- junior bogura Q4 p1 marks=None flags=['stack'] figs=['2024_regional_bogura_junior_q04_fig1.png']
+BN: OA = 2 এবং OBDF বর্গে OD = 8. কালো অংশটির ক্ষেত্রফলকে a − π/b আকারে লেখা যায়। a + b এর মান নির্ণয় করো।
+EN: OA = 2 and in the square OBDF, OD = 8. The area of the shadowed region can be written as a − π/b. Find the value of a + b.
+--- junior bogura Q5 p2 marks=None flags=[] figs=[]
+BN: ইমন একটি কাঁচের গোলকের ভিতর বন্দি। সে গোলকের পৃষ্ঠের সাথে দাঁড়িয়ে একটি লেজার লাইট এমনভাবে ধরলো যেন তা গোলকের ভিতরের পৃষ্ঠে একটি নির্দিষ্ট কোণে বাঁক হয়। যদি α = 60° হয়, তাহলে লাইটটি গোলকের পৃষ্ঠে 2 বার বাঁক নিয়ে ইমনের কাছে ফিরে আসে। α = 20° হলে, লাইটটি সর্বনিম্ন কতবার বাঁক নিয়ে ইমনের কাছে ফিরে আসবে?
+EN: Emon is trapped inside a glass sphere. He stood against the surface of the sphere and held a laser beam so that it makes a particular angle with the inner surface of the sphere. If α = 60°, then the light reflects 2 times on the surface of the sphere and returns to Emon. If α = 20°, then minimum how many number of turns will the light take to return to Emon?
+--- junior bogura Q6 p2 marks=None flags=[] figs=['2024_regional_bogura_junior_q06_fig1.png']
+BN: চিত্রের তিনটি সমান বৃত্তই একে অপরকে বহিঃস্পর্শ করে। বৃত্তগুলোর ব্যাসার্ধ 8। গাঢ়কৃত অংশের ক্ষেত্রফলকে a√b − cπ আকারে প্রকাশ করা যায়। a + b + c এর মান নির্ণয় করো।
+EN: The three circles in the figure externally touches each other. The radius of the circles are 8. The area of the shaded region can be represented by a√b − cπ. Find the value of a + b + c.
+--- junior bogura Q7 p2 marks=None flags=['stack'] figs=[]
+BN: একটি কাঠের কিউব, যার এক বাহু n একক, তার সবগুলো তলে লাল রঙ করা হলো এবং n³ টি একক কিউব করে কাটা হলো। একক কিউবগুলোর তলের মোট ক্ষেত্রফলের ঠিক এক-অষ্টমাংশ লাল। একক কিউবগুলোর কত পাশে নতুন করে লাল রঙ করতে হবে, যেন সেগুলোর মোট পাশের এক- চতুর্থাংশ লাল হয়?
+EN: A wooden cube, n unit on a side, is painted red on all faces and then cut into n³ unit cubes. Exactly one-eighth portions of the total number of faces of unit cubes are red. How many sides of the smaller cubes need to be newly painted red, so that exactly one- fourth portion of the total number of faces of the unit cubes are red?
+--- junior bogura Q8 p2 marks=None flags=[] figs=['2024_regional_bogura_junior_q08_fig1.png']
+BN: নিলয় চিত্রের মতো প্যাটার্ন আঁকলে M বিন্দু এবং N বিন্দুর মাঝে পাশাপাশি দূরত্ব a এবং উপরে নিচে দূরত্ব b পায়। এই প্যাটার্নে 1 থেকে 2024 পর্যন্ত আঁকা হলো এবং a,b এর মান বের করা হলো। b পরবর্তী ক্ষেত্রে এর মান নির্ণয় করো।
+EN: a Niloy drew a pattern similar to that shown in the figure, the horizontal distance between the points M and N is ‘a’ and the vertical distance between the points M and N is ‘b’. This pattern is drawn from 1 to 2024 and the value of a,b b is extracted. Find the value of in the latter case. a
+--- junior barishal Q1 p3 marks=None flags=[] figs=[]
+BN: একটি কেক-কে সরলরৈখিকভাবে 2 বার কেটে সর্বোচ্চ কত ভাগে ভাগ করা যাবে?
+EN: Maximum how many pieces can be made by straightly cutting a cake 2 times?
+--- junior barishal Q2 p3 marks=None flags=[] figs=[]
+BN: 3 টি ক্রমিক পূর্ণসংখ্যার যোগফল 216 হলে, সবচেয়ে বড় সংখ্যাটি কত?
+EN: If the sum of 3 consecutive integers is 216, then find the largest number.
+--- junior barishal Q3 p3 marks=None flags=[] figs=[]
+BN: একটি ত্রিভুজের বৃহত্তম কোণ 80° হলে, ক্ষুদ্রতম কোণের সর্বনিম্ন সম্ভাব্য মান নির্ণয় কর।
+EN: If the largest angle in a triangle is 80°, then find the least possible value of the smallest angle.
+--- junior barishal Q4 p3 marks=None flags=['stack'] figs=[]
+BN: একটি ড্রাগন প্রতি 10 তম মিনিটে 5 টা গাছ পুড়িয়ে দেয়। মাজেদ এবং ইমন- দুজন যোদ্ধা বন্দুক হাতে দাঁড়িয়ে আছে। মাজেদ প্রতি 6 মিনিটে এবং ইমন প্রতি 14 মিনিটে গুলি করতে পারে। সমস্যা হচ্ছে, দুজন একই সাথে গুলি না করলে ড্রাগন টি আঘাত প্রাপ্ত হয় না। যদি 3 বার আঘাত প্রাপ্ত হয়ে ড্রাগনটি উড়ে যায়, তাহলে ড্রাগনটি মোট কতগুলো গাছ পুড়িয়ে ফেলেছে?
+EN: A dragon burns 5 trees in every 10th minute. Two warriors- Majed and Emon are standing with guns in their hands. Majed fires at every 6 minutes and Emon fires at every 14 minutes. The problem is, the dragon gets hurt only when both of them fire at the same time. If the dragon flies away after getting hurt 3 times, how many trees have the dragon burnt?
+--- junior barishal Q5 p3 marks=None flags=[] figs=[]
+BN: 2020 সালের, 21 জুলাই, মঙ্গলবার নিলয়ের জন্মদিন ছিল। পরের নিকটতম কোন বছরে তার জন্মদিন শনিবারে হবে?
+EN: Niloy’s birthday was on Tuesday, 21 July, 2020. In which nearest upcoming year will his birthday be on Saturday?
+--- junior barishal Q6 p4 marks=None flags=[] figs=[]
+BN: মোমার কাছে 32 টা আপেল আছে। আপেলগুলো সে কতভাবে সাদিয়া ও মিথিলার সাথে ভাগাভাগি করতে পারে যেন তিনজনের প্রত্যেকেই কমপক্ষে 5 টি করে আপেল পায়?
+EN: Moma has 32 apples. In how many ways can she share them with Sadia and Metheela, so that each of the three people gets at least 5 apples?
+--- junior barishal Q7 p4 marks=None flags=[] figs=['2024_regional_barishal_junior_q07_fig1.png']
+BN: এখানে একটি নিয়মিত সুষম ষড়ভুজ এর মধ্যে চিত্রের মত করে একটি সমবাহু ত্রিভুজ আছে। গাঢ় অংশের ক্ষেত্রফল 9√3 হলে,সমবাহু ত্রিভুজটির পরিসীমা নির্ণয় কর।
+EN: Here, there is an equilateral triangle inside the regular hexagon as shown in this figure. If the area of dark region is 9√3, then find the perimeter of the equilateral triangle.
+--- junior barishal Q8 p4 marks=None flags=[] figs=[]
+BN: n = 3! + 5! + 7!+...+2023!, n কে 11 দিয়ে ভাগ করলে ভাগশেষ কত হবে? এখানে, k! হলো 1 থেকে k পর্যন্ত সকল পূর্ণসংখ্যার গুণফল; অর্থাৎ, k! = 1 × 2 × 3 ×
+EN: …× (k − 1) × k n = 3! + 5! + 7!+...+2023!, what is the remainder when n is divided by 11? Here, k! means the products of all integers from 1 to k; In other words, k! = 1 × 2 × 3 × …× (k − 1) × k
+--- junior chattogram Q1 p5 marks=None flags=[] figs=[]
+BN: জিহান কাগজ ও কলম কিনতে দোকানে গেলো। কাগজের দাম 9 টাকা এবং কলমের দাম 4 টাকা। জিহানের কাছে 97 টাকা থাকলে সে সর্বোচ্চ কতটি কাগজ কিনতে পারবে যেন তার কাছে 12 টাকা বাকি থাকে?
+EN: Zihan went to the store to buy paper and pen. The price of paper is 9 taka and the price of pen is 4 taka. If Zihan had 97 taka, what is the maximum number of papers he could buy so that he had 12 taka left?
+--- junior chattogram Q2 p5 marks=None flags=[] figs=[]
+BN: A হলো B এর 70%, B হলো C এর 50%, C হলো D এর 40%। তাহলে A, D এর কত শতাংশ?
+EN: A is 70% of B, B is 50% of C, C is 40% of D. Then what percentage of D is A?
+--- junior chattogram Q3 p5 marks=None flags=[] figs=[]
+BN: n! (n ফ্যাক্টরিয়াল) হলো 1 থেকে n পর্যন্ত সকল পূর্ণসংখ্যার গুণফল। আরিফ একটি সংখ্যার ফ্যাক্টরিয়ালের সাথে 3 যোগ করে দেখলো সেটি একটি পূর্ণ ঘনসংখ্যা হয়। আরিফের বাছাই করা সংখ্যাটি সর্বোচ্চ কত হতে পারে?
+EN: n! (n factorial) is the product of all integers from 1 to n. Arif added 3 to the factorial of a number and found it to be a perfect cube number. What is the maximum number that Arif can choose?
+--- junior chattogram Q4 p5 marks=None flags=[] figs=[]
+BN: ইমনের কাছে 512 একক ব্যাসার্ধের একটি বিশাল নিরেট সিলিন্ডার আছে। সে সিলিন্ডারকে বাইরে থেকে এমনভাবে কাটতে চায় যেন শেষে একটিমাত্র নিরেট সিলিন্ডার থাকে, এবং কাটার পর যে কয়েকটি পাইপ পাওয়া যায় তাদের বহিঃব্যাসার্ধ ক্রমান্বয়ে অর্ধেক হতে থাকে। যদি পাইপ এবং সিলিন্ডারের ব্যাসার্ধ পূর্ণসংখ্যা হয়, তাহলে সর্বোচ্চ কয়টি পাইপ পাওয়া সম্ভব?
+EN: Emon has a huge solid cylinder with a radius of 512 units. He wants to cut the cylinder from the outer side in a way such that in the end, there remains one solid cylinder and some pipes whose external radii are being half sequentially. If the radii of the cylinder and the pipes are integers, then maximum how many pipes are possible to get?
+--- junior chattogram Q5 p6 marks=None flags=[] figs=[]
+BN: ABCD একটি বৃত্তস্থ ট্রাপিজিয়াম, যেখানে AB||CD, AB = 4, CD = 6 এবং AB ও CD এর লম্ব দূরত্ব 5। ABCD ট্রাপিজিয়ামের পরিবৃত্তের ব্যাসার্ধ √x হলে, x এর মান কত?
+EN: ABCD is a cyclic trapezoid where AB||CD, AB = 4, CD = 6 and the perpendicular distance between AB and CD is 5. If the radius of the circle, where the ABCD trapezoid inscribed in, is √x, then find the value of x.
+--- junior chattogram Q6 p6 marks=None flags=[] figs=[]
+BN: 100 এর চেয়ে ছোট ভিন্ন ভিন্ন মৌলিক সংখ্যার এমন কতগুলো জোড়া আছে যাদের বর্গের বিয়োগফল একটি বর্গসংখ্যা? (এখানে, (a,b) এবং (b,a) দুটি একই জোড়া হিসেবে বিবেচনা কর।)
+EN: How many pairs of different prime numbers within 100 exist such that the difference of their squares is a perfect square number? (Here, consider (a,b) and (b,a) as the same pair.)
+--- junior chattogram Q7 p6 marks=None flags=[] figs=[]
+BN: পায়েল ও প্রত্যয় একটি সংখ্যার গেম খেলছে। প্রতি চালে পায়েল নিজের ইচ্ছামত একটি ধনাত্মক পূর্ণসংখ্যা নেয়, এবং সেটির বর্গের শেষ অঙ্কটি একটি গোপন খাতায় লিখে রাখে। সর্বনিম্ন কত চাল পর প্রত্যয় নিশ্চিতভাবে বলতে পারবে পায়েলের গোপন খাতায় অন্তত একটি অংক একাধিকবার লেখা হয়েছে?
+EN: Payel and Pratyya are playing a number game. At each move, Payel takes a positive integer of his choice and writes the last digit of its square in a secret diary. What is the minimum number of moves after which Pratyya will be able to say with certainty that at least one digit has been written more than once in Payel's secret diary?
+--- junior chattogram Q8 p6 marks=None flags=[] figs=[]
+BN: f(x + 1,y) − f(x,y) = x, f(x,y) − f(x,y + 1) = y, f(0,0) = 0। f(a,b) = 101 হলে, a + b এর সর্বনিম্ন মান বের করো।
+EN: f(x + 1,y) − f(x,y) = x, f(x,y) − f(x,y + 1) = y, f(0,0) = 0. If f(a,b) = 101, then find the minimum value of a + b.
+--- junior cumilla Q1 p7 marks=None flags=[] figs=[]
+BN: দুইটি বর্গের বাহুগুলোর দৈর্ঘ্য যথাক্রমে 5 এবং 9। বৃহত্তম বর্গক্ষেত্র এবং ক্ষুদ্রতম বর্গক্ষেত্র দুইটির পরিসীমার পার্থক্য কত?
+EN: The values of the sides of two squares are 5 and 9 respectively. Find the difference of the perimeter of larger square and smaller square.
+--- junior cumilla Q2 p7 marks=None flags=[] figs=[]
+BN: n একটি ধনাত্নক পূর্ণসংখ্যা। n ও 80 এর ল.সা.গু 1200 এবং n ও 80 এর গ.সা.গু 20। n এর মান নির্ণয় করো।
+EN: n is a positive integer. The LCM of n and 80 is 1200, and the GCD of n and 80 is 20. Find the value of n.
+--- junior cumilla Q3 p7 marks=None flags=[] figs=[]
+BN: তাহমিদ একটা আজব দেশে গিয়েছে, যেখানে সবাই 3 অংকের পাসওয়ার্ড নম্বর ব্যবহার করা হয়। পাসওয়ার্ড ব্যবহারকারী মেয়ে হলে প্রথম অংক হবে 2 এবং ছেলে হলে প্রথম অংকটি হবে 1। বাকি ডিজিট গুলিতে 0, 1, 2 ব্যবহার করা যাবে না। তাহলে সেই দেশে মোট কতগুলি পাসওয়ার্ড ব্যবহার করা সম্ভব?
+EN: Tahmid went to a strange country where 3-digit password are used. If the person is a girl, the first digit of the password will be 2 and if the person is a boy, the first digit of the password will be 1. And 0, 1,2 cannot be used for the remaining digits. Then how many passwords can be used in that strange country?
+--- junior cumilla Q4 p7 marks=None flags=[] figs=[]
+BN: 2024 2020 2 −2 এর মান নির্ণয় করো।
+EN: 2020 2016 2 −2 2024 2020 2 −2 Find the value of. 2020 2016 2 −2
+--- junior cumilla Q5 p7 marks=None flags=['stack'] figs=[]
+BN: এমন কতগুলো ধনাত্মক পূর্ণসংখ্যা আছে যারা 12¹², 14¹² এবং 18⁹ এর অন্তত যেকোনো একটি সংখ্যার উৎপাদক?
+EN: How many positive integers are there that are factors of at least one of 12¹², 14¹² and 18⁹?
+--- junior cumilla Q6 p8 marks=None flags=[] figs=['2024_regional_cumilla_junior_q06_fig1.png']
+BN: চিত্রে কিছু ফাঁপা আর কিছু নিরেট বৃত্তাকার আকৃতি দেখানো হয়েছে। একটি ফাঁপা আকৃতির বহিঃস্থ পরিসীমা তার আগের ফাঁপা আকৃতির বহিঃস্থ পরিসীমার দ্বিগুণ। ফাঁপা আকৃতিগুলোর অন্তঃব্যাসার্ধ ও বহিঃব্যাসার্ধের অনুপাত 1:2। যেকোনো নিরেট আকৃতির পরিসীমা তার দুইপাশের ফাঁপা আকৃতির বহিঃস্থ পরিসীমা এর গড়ের মানের সমান। যদি পাশাপাশি তিনটি চিত্র এমনভাবে নেওয়া হয় যেনো দুইপাশে দুইটি ফাঁপা আকৃতি থাকে, তাহলে দ্বিতীয় ও প্রথম আকৃতির কালো অংশের ক্ষেত্রফলের অনুপাত a এবং তৃতীয় ও দ্বিতীয় আকৃতির কালো অংশের ক্ষেত্রফলের অনুপাত b হয়। a × b এর মান নির্ণয় করো।
+EN: In this figure, there are some circular shapes with hollow and without hollow. The outer perimeter of a hollow shape is twice the outer perimeter of its previous hollow shape. The ratio of the inner radius and the outer radius of the hollow shapes is 1:2. The perimeter of any solid shape is the average of the outer perimeter of the hollow shape on its two sides. If you take any three figures in such a way that two hollow shapes are on both sides, then the ratio of the area of the black part of the second and first shapes is a and the ratio of the area of the black part of the third and second shapes is b. Determine the value of a × b.
+--- junior cumilla Q7 p8 marks=None flags=[] figs=['2024_regional_cumilla_junior_q07_fig1.png']
+BN: AEF ত্রিভুজটি ABCD বর্গক্ষেত্রে অন্তর্লিখিত একটি সমবাহু ত্রিভুজ। ত্রিভুজ AEF ও বর্গ ABCD এর ক্ষেত্রফলের অনুপাতকে q√p − p আকারে লিখা গেলে p + q এর মান নির্ণয় করো।
+EN: Triangle AEF is an equilateral triangle inscribed in square ABCD. If the ratio of the areas of triangle AEF and square ABCD can be written as q√p − p, find the value of p + q.
+--- junior cumilla Q8 p8 marks=None flags=['stack'] figs=[]
+BN: 1³ + 2³ + 3³+...+n³ যদি n + 3 দ্বারা নিঃশেষে বিভাজ্য হয়। n এর সর্বোচ্চ মান নির্ণয় করো।
+EN: 1³ + 2³ + 3³+...+n³ is divisible by n + 3, find the maximum value of n.
+--- junior dhaka Q1 p9 marks=None flags=['stack'] figs=[]
+BN: কোনো শ্রেণির 3/7 অংশ শিক্ষার্থী সংখ্যাতত্ত্ব এবং 4/5 অংশ শিক্ষার্থী জ্যামিতি পছন্দ করে। উভয়ই পছন্দ করে এমন শিক্ষার্থীর সর্বনিম্ন সংখ্যা কত?
+EN: In a class, 3/7 of total students like number theory and 4/5 of total students like geometry. What is the minimum number of students who like both?
+--- junior dhaka Q2 p9 marks=None flags=['script', 'stack'] figs=[]
+BN: 2024 এর চেয়ে ছোট কতগুলো ধনাত্মক পূর্ণসংখ্যাকে 2^(x) − 2^(y) আকারে লেখা যায়, যেখানে x ও y অঋণাত্মক পূর্ণসংখ্যা? (যেমনঃ 2⁴ − 2¹ = 14; তাই 14 হলো এমন একটি সংখ্যা)
+EN: How many positive integers less than 2024 can be written as 2^(x) − 2^(y), where x and y are non-negative integers? (Example: 2⁴ − 2¹ = 14; so 14 is such a number)
+--- junior dhaka Q3 p9 marks=None flags=['script', 'stack'] figs=[]
+BN: a, b ও c হলো 1 থেকে 2024 পর্যন্ত সংখ্যাগুলোর মধ্যে তিনটি ভিন্ন পূর্ণসংখ্যা যেন a^(b) + b^(c) + c^(a) একটি জোড় সংখ্যা হয়। a + b + c এর সম্ভাব্য সর্বোচ্চ মান নির্ণয় করো।
+EN: a,b and c are three different integers from 1 to 2024 such that a^(b) + b^(c) + c^(a) is an even number. Find the maximum possible value of a + b + c.
+--- junior dhaka Q4 p9 marks=None flags=[] figs=[]
+BN: 1 থেকে 2024 পর্যন্ত সংখ্যাগুলোর মধ্যে এমন কয়টি পূর্ণসংখ্যা পাওয়া যাবে, যাদেরকে একই সাথে 4a + 19 এবং 6b + 21 আকারে লেখা যায়, যেখানে a,b পূর্ণসংখ্যা?
+EN: How many integers from 1 to 2024 can be written simultaneously as 4a + 19 and 6b + 21, where a,b are integers?
+--- junior dhaka Q5 p9 marks=None flags=[] figs=['2024_regional_dhaka_junior_q05_fig1.png']
+BN: ছায়াকৃত অংশের ক্ষেত্রফল 10√3 হলে, সুষম ষড়ভুজের বাহুর দৈর্ঘ্যকে a√b আকারে লেখা যায়। a + b এর মান নির্ণয় করো।
+EN: If the area of the shaded region is 10√3, then the length of each side of the regular hexagons can be written as a√b. Find the value of a + b.
+--- junior dhaka Q6 p10 marks=None flags=[] figs=[]
+BN: (a + b) + (c + d) = √6250 সমীকরণটিতে a,b,c,d পূর্ণসংখ্যা হলে, a + b + c + d এর সর্বনিম্ন মান নির্ণয় করো।
+EN: If a,b,c,d are integers in the equation (a + b) + (c + d) = √6250, then find the minimum value of a + b + c + d.
+--- junior dhaka Q7 p10 marks=None flags=[] figs=[]
+BN: সামিন ও স্বর্গ গণনার করার জন্য শুধু 0 আর 1 ব্যবহার করে। অন্য কোনো অঙ্ক তারা চিনে না। সামিনের কাছে 2024 অঙ্কের একটি সংখ্যা আছে, যার সবগুলো অঙ্কই 1। সামিন সে সংখ্যাটিকে বর্গ করে স্বর্গকে দিল এবং স্বর্গ তা থেকে 1 বিয়োগ করে তোমাকে দিল। তোমার কাছে থাকা সংখ্যাটিতে কয়টি 1 আছে?
+EN: Samin and Swargo use only 0 and 1 for counting. They do not know of any other digits. Samin has a number that has 2024 digits and all of its digits are 1. Samin squared that number and gave it to Swargo. Then Swargo subtracted 1 from that and gave it to you. How many 1’s are there in the number you have?
+--- junior dhaka Q8 p10 marks=None flags=[] figs=['2024_regional_dhaka_junior_q08_fig1.png']
+BN: ∆ABC একটি সমকোণী ত্রিভুজ যার ∠B = 90°; ∠EAF = 2∠BAE = 2∠CAF এবং EF = CF। ∠EAF এর মান নির্ণয় করো।
+EN: ∆ABC is a right-angled triangle where ∠B = 90°; ∠EAF = 2∠BAE = 2∠CAF and EF = CF. Find the value of ∠EAF.
+--- junior dinajpur Q1 p11 marks=None flags=[] figs=[]
+BN: একটি 20 ওভারের ক্রিকেট ম্যাচে বাংলাদেশের মোট রান 160। সেই ম্যাচে প্রতি ওভারে গড়ে কত রান করা হয়েছিল?
+EN: In a 20 over cricket match, Bangladesh scored 160 runs. Find the average run per over in that match.
+--- junior dinajpur Q2 p11 marks=None flags=[] figs=[]
+BN: শিথিল জুস খুব পছন্দ করে। সে তিনটি গ্লাসে আলাদাভাবে আমের জুস, কমলার জুস এবং লিচুর জুস নিয়ে বসেছে। সে 600 মিলি আমের জুস, 320 মিলি কমলার জুস, 300 মিলি লিচুর জুস নিয়ে একটি মিশ্রণ তৈরি করলো। এখানে মিশ্রণে আমের জুস, কমলার জুস ও লিচুর জুসের অনুপাত 12:7:6 করতে চাইলে কত মিলি অতিরিক্ত কমলার জুস যোগ করতে হবে?
+EN: Shithil likes juice a lot. He has three separate glasses with Mango juice, Orange juice and Lychee juice. He takes 600 ml Mango juice, 320 ml Orange juice and 300 ml Lychee juice and mixes them. He wants to make a mixture with Mango juice, Orange juice and Lychee juice with the ratio of 12:7:6. Then how much more Orange juice needs to be added to get the desired ratio?
+--- junior dinajpur Q3 p11 marks=None flags=[] figs=['2024_regional_dinajpur_junior_q03_fig1.png']
+BN: নিচের চিত্রে, AB||CD এবং ∠DAB=∠ABC. AD=5 হলে, BC বাহুর মান নির্ণয় করো।
+EN: In this figure, AB||CD and ∠DAB=∠ABC. If AD=5 then, find the value of the side BC.
+--- junior dinajpur Q4 p12 marks=None flags=[] figs=[]
+BN: x, y, z এমন তিনটি বিজোড় সংখ্যা যেন x! × y! × z! = 10! হয়। x+y+z এর মান নির্ণয় করো।
+EN: x, y, z are three odd numbers such that x! × y! × z! = 10!. Find the value of x+y+z.
+--- junior dinajpur Q5 p12 marks=None flags=['script', 'stack'] figs=[]
+BN: 
+EN: f(x+1) = f(x) + x^(2)+ x + 1; f(1) = 1; f(55) =?
+--- junior dinajpur Q6 p12 marks=None flags=['script', 'stack'] figs=[]
+BN: ABC ত্রিভুজের বাহু AB ও AC এর উপর যথাক্রমে P ও Q বিন্দু দুইটি এমনভাবে রয়েছে যেন AP = 3/7 × AB এবং AQ = 4/9 × AC হয়। BQ ও CP বাহুদ্বয় পরস্পরকে O বিন্দুতে ছেদ করে। AO এর বর্ধিতাংশ BC কে R বিন্দুতে ছেদ করে। B/BC^(R) কে x/y আকারে লেখা যায় যেখানে x, y পরস্পর সহমৌলিক সংখ্যা, x + y এর মান নির্ণয় করো।
+EN: ABC is a triangle where P and Q are two points on AB and AC respectively. Here, AP = 3/7 × AB and AQ = 4/9 × AC. Sides BQ and CP intersects each other at point O. When AO is extended, it intersects BC at point R. If B/BC^(R) can be expressed as x/y where x, y are coprime, then find the value of x + y.
+--- junior dinajpur Q7 p12 marks=None flags=[] figs=[]
+BN: যদি p, q, r সংখ্যাগুলো 3 থেকে বড় যেকোনো তিনটি ভিন্ন মৌলিক সংখ্যা হয়, তাহলে সবচেয়ে বড় কোন ধনাত্মক পূর্ণসংখ্যা দ্বারা (p − q)(q − r)(r − p) সর্বদাই নিঃশেষে বিভাজ্য হবে?
+EN: If p, q, r are three distinct prime numbers and each greater than 3, then what is the largest possible positive integer by which (p − q)(q − r)(r − p) is completely divisible?
+--- junior dinajpur Q8 p12 marks=None flags=[] figs=[]
+BN: অনুপমের কাছে একটি জাদুর বাক্স আছে, যেখানে কোনো সংখ্যা রাখলেই পরেরদিন তা সংখ্যাটির বর্গের সমান হয়ে যায়। অনুপম সেই বাক্সটি নিয়ে খেলতে ভালোবাসে। সে প্রথমদিন সেই বাক্সে 23 রাখে এবং পরেরদিন যে সংখ্যা পায়, তার শেষ দুই অংক বাদে বাকি অংকগুলো ফেলে দেয় এবং অবশিষ্ট সংখ্যাটিকে আবার বাক্সে রাখে। এভাবে প্রতিদিন এই কাজ করলে, 2024 তম দিনে সে কোন সংখ্যাটি বাক্সে রাখবে?
+EN: Anupom has a magic box that converts a number into its square the next day. Anupom wanted to play with the box. On the first day, he kept 23 in the box. The next day, he got a number from the box. He discarded all the digits except the last two (least significant) and inserted it again in the box. If he continued the process everyday, then what number would he keep in the box on the 2024th day?
+--- junior faridpur Q1 p13 marks=None flags=[] figs=[]
+BN: জিহান কাগজ ও কলম কিনতে দোকানে গেলো। কাগজের দাম 9 টাকা এবং কলমের দাম 4 টাকা। জিহানের কাছে 97 টাকা থাকলে সে সর্বোচ্চ কতটি কাগজ কিনতে পারবে যেন তার কাছে 12 টাকা বাকি থাকে?
+EN: Zihan went to the store to buy paper and pen. The price of paper is 9 taka and the price of pen is 4 taka. If Zihan had 97 taka, what is the maximum number of papers he could buy so that he had 12 taka left?
+--- junior faridpur Q2 p13 marks=None flags=[] figs=[]
+BN: A হলো B এর 70%, B হলো C এর 50%, C হলো D এর 40%। তাহলে A, D এর কত শতাংশ?
+EN: A is 70% of B, B is 50% of C, C is 40% of D. Then what percentage of D is A?
+--- junior faridpur Q3 p13 marks=None flags=[] figs=[]
+BN: n! (n ফ্যাক্টরিয়াল) হলো 1 থেকে n পর্যন্ত সকল পূর্ণসংখ্যার গুণফল। আরিফ একটি সংখ্যার ফ্যাক্টরিয়ালের সাথে 3 যোগ করে দেখলো সেটি একটি পূর্ণ ঘনসংখ্যা হয়। আরিফের বাছাই করা সংখ্যাটি সর্বোচ্চ কত হতে পারে?
+EN: n! (n factorial) is the product of all integers from 1 to n. Arif added 3 to the factorial of a number and found it to be a perfect cube number. What is the maximum number that Arif can choose?
+--- junior faridpur Q4 p13 marks=None flags=[] figs=[]
+BN: ইমনের কাছে 512 একক ব্যাসার্ধের একটি বিশাল নিরেট সিলিন্ডার আছে। সে সিলিন্ডারকে বাইরে থেকে এমনভাবে কাটতে চায় যেন শেষে একটিমাত্র নিরেট সিলিন্ডার থাকে, এবং কাটার পর যে কয়েকটি পাইপ পাওয়া যায় তাদের বহিঃব্যাসার্ধ ক্রমান্বয়ে অর্ধেক হতে থাকে। যদি পাইপ এবং সিলিন্ডারের ব্যাসার্ধ পূর্ণসংখ্যা হয়, তাহলে সর্বোচ্চ কয়টি পাইপ পাওয়া সম্ভব?
+EN: Emon has a huge solid cylinder with a radius of 512 units. He wants to cut the cylinder from the outer side in a way such that in the end, there remains one solid cylinder and some pipes whose external radii are being half sequentially. If the radii of the cylinder and the pipes are integers, then maximum how many pipes are possible to get?
+--- junior faridpur Q5 p14 marks=None flags=[] figs=[]
+BN: ABCD একটি বৃত্তস্থ ট্রাপিজিয়াম, যেখানে AB||CD, AB = 4, CD = 6 এবং AB ও CD এর লম্ব দূরত্ব 5। ABCD ট্রাপিজিয়ামের পরিবৃত্তের ব্যাসার্ধ √x হলে, x এর মান কত?
+EN: ABCD is a cyclic trapezoid where AB||CD, AB = 4, CD = 6 and the perpendicular distance between AB and CD is 5. If the radius of the circle, where the ABCD trapezoid inscribed in, is √x, then find the value of x.
+--- junior faridpur Q6 p14 marks=None flags=[] figs=[]
+BN: 100 এর চেয়ে ছোট ভিন্ন ভিন্ন মৌলিক সংখ্যার এমন কতগুলো জোড়া আছে যাদের বর্গের বিয়োগফল একটি বর্গসংখ্যা? (এখানে, (a,b) এবং (b,a) দুটি একই জোড়া হিসেবে বিবেচনা কর।)
+EN: How many pairs of different prime numbers within 100 exist such that the difference of their squares is a perfect square number? (Here, consider (a,b) and (b,a) as the same pair.)
+--- junior faridpur Q7 p14 marks=None flags=[] figs=[]
+BN: পায়েল ও প্রত্যয় একটি সংখ্যার গেম খেলছে। প্রতি চালে পায়েল নিজের ইচ্ছামত একটি ধনাত্মক পূর্ণসংখ্যা নেয়, এবং সেটির বর্গের শেষ অঙ্কটি একটি গোপন খাতায় লিখে রাখে। সর্বনিম্ন কত চাল পর প্রত্যয় নিশ্চিতভাবে বলতে পারবে পায়েলের গোপন খাতায় অন্তত একটি অংক একাধিকবার লেখা হয়েছে?
+EN: Payel and Pratyya are playing a number game. At each move, Payel takes a positive integer of his choice and writes the last digit of its square in a secret diary. What is the minimum number of moves after which Pratyya will be able to say with certainty that at least one digit has been written more than once in Payel's secret diary?
+--- junior faridpur Q8 p14 marks=None flags=[] figs=[]
+BN: f(x + 1,y) − f(x,y) = x, f(x,y) − f(x,y + 1) = y, f(0,0) = 0। f(a,b) = 101 হলে, a + b এর সর্বনিম্ন মান বের করো।
+EN: f(x + 1,y) − f(x,y) = x, f(x,y) − f(x,y + 1) = y, f(0,0) = 0. If f(a,b) = 101, then find the minimum value of a + b.
+--- junior feni Q1 p15 marks=None flags=[] figs=[]
+BN: মাজেদের হাতে দুইটি জাদুর পাথর আছে। এদেরকে একবার ঘষা দিলে প্রত্যেকটি পাথর থেকে একটি করে পাথর বের হয়। পাথর সংখ্যা 100 হওয়ার জন্য কতবার পাথর ঘষতে হয়েছিল?
+EN: Majed has two magic stones in his hand. If they are rubbed once, a stone will come out from each stone. How many times the stones had to be rubbed to make the stone number 100?
+--- junior feni Q2 p15 marks=None flags=['script', 'stack'] figs=[]
+BN: শুধুমাত্র 16 সংখ্যাটি ব্যবহার করে 61 বানাতে হবে। সহায়ক হিসেবে যোগ, বিয়োগ, গুণ, ভাগ এবং বর্গমূল ব্যবহার করা যাবে। এটা করতে সর্বনিম্ন কয়টি 16 প্রয়োজন হবে? (ঋণাত্মক সংখ্যা উপেক্ষা করো)
+EN: 61 has to be made by only using the number 16. Addition, subtraction, multiplication, division and square root can be used as helpers. Minimum how many 16^(′)s will be needed for this? (Avoid negative numbers)
+--- junior feni Q3 p15 marks=None flags=['stack'] figs=[]
+BN: 2²⁰ × 3¹⁰ × 5⁸ সংখ্যাটির কতগুলো পূর্ণ ঘন উৎপাদক আছে?
+EN: How many qubic factors does the number 2²⁰ × 3¹⁰ × 5⁸ have?
+--- junior feni Q4 p15 marks=None flags=['stack'] figs=['2024_regional_feni_junior_q04_fig1.png']
+BN: OA = 2 এবং OBDF বর্গে OD = 8. কালো অংশটির ক্ষেত্রফলকে a − π/b আকারে লেখা যায়। a + b এর মান নির্ণয় করো।
+EN: OA = 2 and in the square OBDF, OD = 8. The area of the shadowed region can be written as a − π/b. Find the value of a + b.
+--- junior feni Q5 p16 marks=None flags=[] figs=[]
+BN: ইমন একটি কাঁচের গোলকের ভিতর বন্দি। সে গোলকের পৃষ্ঠের সাথে দাঁড়িয়ে একটি লেজার লাইট এমনভাবে ধরলো যেন তা গোলকের ভিতরের পৃষ্ঠে একটি নির্দিষ্ট কোণে বাঁক হয়। যদি α = 60° হয়, তাহলে লাইটটি গোলকের পৃষ্ঠে 2 বার বাঁক নিয়ে ইমনের কাছে ফিরে আসে। α = 20° হলে, লাইটটি সর্বনিম্ন কতবার বাঁক নিয়ে ইমনের কাছে ফিরে আসবে?
+EN: Emon is trapped inside a glass sphere. He stood against the surface of the sphere and held a laser beam so that it makes a particular angle with the inner surface of the sphere. If α = 60°, then the light reflects 2 times on the surface of the sphere and returns to Emon. If α = 20°, then minimum how many number of turns will the light take to return to Emon?
+--- junior feni Q6 p16 marks=None flags=[] figs=['2024_regional_feni_junior_q06_fig1.png']
+BN: চিত্রের তিনটি সমান বৃত্তই একে অপরকে বহিঃস্পর্শ করে। বৃত্তগুলোর ব্যাসার্ধ 8। গাঢ়কৃত অংশের ক্ষেত্রফলকে a√b − cπ আকারে প্রকাশ করা যায়। a + b + c এর মান নির্ণয় করো।
+EN: The three circles in the figure externally touches each other. The radius of the circles are 8. The area of the shaded region can be represented by a√b − cπ. Find the value of a + b + c.
+--- junior feni Q7 p16 marks=None flags=['stack'] figs=[]
+BN: একটি কাঠের কিউব, যার এক বাহু n একক, তার সবগুলো তলে লাল রঙ করা হলো এবং n³ টি একক কিউব করে কাটা হলো। একক কিউবগুলোর তলের মোট ক্ষেত্রফলের ঠিক এক-অষ্টমাংশ লাল। একক কিউবগুলোর কত পাশে নতুন করে লাল রঙ করতে হবে, যেন সেগুলোর মোট পাশের এক- চতুর্থাংশ লাল হয়?
+EN: A wooden cube, n unit on a side, is painted red on all faces and then cut into n³ unit cubes. Exactly one-eighth portions of the total number of faces of unit cubes are red. How many sides of the smaller cubes need to be newly painted red, so that exactly one- fourth portion of the total number of faces of the unit cubes are red?
+--- junior feni Q8 p16 marks=None flags=[] figs=['2024_regional_feni_junior_q08_fig1.png']
+BN: নিলয় চিত্রের মতো প্যাটার্ন আঁকলে M বিন্দু এবং N বিন্দুর মাঝে পাশাপাশি দূরত্ব a এবং উপরে নিচে দূরত্ব b পায়। এই প্যাটার্নে 1 থেকে 2024 পর্যন্ত আঁকা হলো এবং a,b এর মান বের করা হলো। b পরবর্তী ক্ষেত্রে এর মান নির্ণয় করো।
+EN: a Niloy drew a pattern similar to that shown in the figure, the horizontal distance between the points M and N is ‘a’ and the vertical distance between the points M and N is ‘b’. This pattern is drawn from 1 to 2024 and the value of a,b b is extracted. Find the value of in the latter case. a
+--- junior gazipur Q1 p17 marks=None flags=[] figs=[]
+BN: একটি 20 ওভারের ক্রিকেট ম্যাচে বাংলাদেশের মোট রান 160। সেই ম্যাচে প্রতি ওভারে গড়ে কত রান করা হয়েছিল?
+EN: In a 20 over cricket match, Bangladesh scored 160 runs. Find the average run per over in that match.
+--- junior gazipur Q2 p17 marks=None flags=[] figs=[]
+BN: শিথিল জুস খুব পছন্দ করে। সে তিনটি গ্লাসে আলাদাভাবে আমের জুস, কমলার জুস এবং লিচুর জুস নিয়ে বসেছে। সে 600 মিলি আমের জুস, 320 মিলি কমলার জুস, 300 মিলি লিচুর জুস নিয়ে একটি মিশ্রণ তৈরি করলো। এখানে মিশ্রণে আমের জুস, কমলার জুস ও লিচুর জুসের অনুপাত 12:7:6 করতে চাইলে কত মিলি অতিরিক্ত কমলার জুস যোগ করতে হবে?
+EN: Shithil likes juice a lot. He has three separate glasses with Mango juice, Orange juice and Lychee juice. He takes 600 ml Mango juice, 320 ml Orange juice and 300 ml Lychee juice and mixes them. He wants to make a mixture with Mango juice, Orange juice and Lychee juice with the ratio of 12:7:6. Then how much more Orange juice needs to be added to get the desired ratio?
+--- junior gazipur Q3 p17 marks=None flags=[] figs=['2024_regional_gazipur_junior_q03_fig1.png']
+BN: নিচের চিত্রে, AB||CD এবং ∠DAB=∠ABC. AD=5 হলে, BC বাহুর মান নির্ণয় করো।
+EN: In this figure, AB||CD and ∠DAB=∠ABC. If AD=5 then, find the value of the side BC.
+--- junior gazipur Q4 p18 marks=None flags=[] figs=[]
+BN: x, y, z এমন তিনটি বিজোড় সংখ্যা যেন x! × y! × z! = 10! হয়। x+y+z এর মান নির্ণয় করো।
+EN: x, y, z are three odd numbers such that x! × y! × z! = 10!. Find the value of x+y+z.
+--- junior gazipur Q5 p18 marks=None flags=['script', 'stack'] figs=[]
+BN: 
+EN: f(x+1) = f(x) + x^(2)+ x + 1; f(1) = 1; f(55) =?
+--- junior gazipur Q6 p18 marks=None flags=['script', 'stack'] figs=[]
+BN: ABC ত্রিভুজের বাহু AB ও AC এর উপর যথাক্রমে P ও Q বিন্দু দুইটি এমনভাবে রয়েছে যেন AP = 3/7 × AB এবং AQ = 4/9 × AC হয়। BQ ও CP বাহুদ্বয় পরস্পরকে O বিন্দুতে ছেদ করে। AO এর বর্ধিতাংশ BC কে R বিন্দুতে ছেদ করে। B/BC^(R) কে x/y আকারে লেখা যায় যেখানে x, y পরস্পর সহমৌলিক সংখ্যা, x + y এর মান নির্ণয় করো।
+EN: ABC is a triangle where P and Q are two points on AB and AC respectively. Here, AP = 3/7 × AB and AQ = 4/9 × AC. Sides BQ and CP intersects each other at point O. When AO is extended, it intersects BC at point R. If B/BC^(R) can be expressed as x/y where x, y are coprime, then find the value of x + y.
+--- junior gazipur Q7 p18 marks=None flags=[] figs=[]
+BN: যদি p, q, r সংখ্যাগুলো 3 থেকে বড় যেকোনো তিনটি ভিন্ন মৌলিক সংখ্যা হয়, তাহলে সবচেয়ে বড় কোন ধনাত্মক পূর্ণসংখ্যা দ্বারা (p − q)(q − r)(r − p) সর্বদাই নিঃশেষে বিভাজ্য হবে?
+EN: If p, q, r are three distinct prime numbers and each greater than 3, then what is the largest possible positive integer by which (p − q)(q − r)(r − p) is completely divisible?
+--- junior gazipur Q8 p18 marks=None flags=[] figs=[]
+BN: অনুপমের কাছে একটি জাদুর বাক্স আছে, যেখানে কোনো সংখ্যা রাখলেই পরেরদিন তা সংখ্যাটির বর্গের সমান হয়ে যায়। অনুপম সেই বাক্সটি নিয়ে খেলতে ভালোবাসে। সে প্রথমদিন সেই বাক্সে 23 রাখে এবং পরেরদিন যে সংখ্যা পায়, তার শেষ দুই অংক বাদে বাকি অংকগুলো ফেলে দেয় এবং অবশিষ্ট সংখ্যাটিকে আবার বাক্সে রাখে। এভাবে প্রতিদিন এই কাজ করলে, 2024 তম দিনে সে কোন সংখ্যাটি বাক্সে রাখবে?
+EN: Anupom has a magic box that converts a number into its square the next day. Anupom wanted to play with the box. On the first day, he kept 23 in the box. The next day, he got a number from the box. He discarded all the digits except the last two (least significant) and inserted it again in the box. If he continued the process everyday, then what number would he keep in the box on the 2024th day?
+--- junior jashore Q1 p19 marks=None flags=[] figs=[]
+BN: একটি পরীক্ষায় 12 জন শিক্ষার্থীর প্রাপ্ত নম্বরের গড় 57। একজন শিক্ষার্থীর প্রাপ্ত নম্বরের কিছু সংশোধন হওয়ায় শিক্ষার্থীদের গড় নম্বর 1 কমে গেলো। ঐ শিক্ষার্থীর প্রাপ্ত নম্বর কতটুকু কমেছিলো?
+EN: The average marks obtained by 12 students in an examination is 57. The average marks decrease by 1 mark when the marks of a student was corrected. How much did the student's marks decrease?
+--- junior jashore Q2 p19 marks=None flags=[] figs=[]
+BN: ইমনের কাছে কিছু টাইলস আছে যার দৈর্ঘ্য ও প্রস্থের অনুপাত 3:2। সে শুধুমাত্র এই টাইলসগুলো ব্যবহার করে একটি বর্গ বানাতে চায়। বর্গ বানাতে তার সর্বনিম্ন কতটি টাইলস দরকার?
+EN: Emon has some tiles with the ratio of length and width 3:2. He wants to make a square only using those tiles. Minimum how many tiles does he need to make a square?
+--- junior jashore Q3 p19 marks=None flags=[] figs=[]
+BN: একটি গ্রামে 6টি বাড়ি আছে যেগুলোকে 1,2,3,4,5, এবং 6 হিসেবে লেবেল করা হয়েছে৷ প্রতিটি বাড়ি একে অপরের সাথে রাস্তার মাধ্যমে সংযুক্ত এবং যে কোন দুটি বাড়ি শুধুমাত্র একটি রাস্তা দিয়েই একে অপরের সাথে সংযুক্ত আছে৷ প্রতিটি রাস্তার নির্মাণ খরচ হচ্ছে ওই রাস্তাটি সংযুক্তকারী দুটি বাড়ির লেবেলের মধ্যে বৃহত্তর লেবেলের মানের সমান। ওই গ্রামের সকল রাস্তা বানাতে মোট খরচ নির্ণয় কর।
+EN: A village has 6 houses which are labeled as 1,2,3,4,5 and 6. Each of the houses is connected to all other houses and any two houses are connected to each other by only one road. The cost of constructing a road is equal to the greater labels between two label of houses that are connected by the road. Find the total cost of constructing all the roads of that village.
+--- junior jashore Q4 p19 marks=None flags=[] figs=[]
+BN: চার অংক বিশিষ্ট একটি সংখ্যার প্রথম ও শেষ অংক যথাক্রমে 1,4। মধ্যবর্তী 2 টি অংকের গুণফল একটি দুই অংক বিশিষ্ট জোড় সংখ্যা এবং এদের যোগফল এক অংক বিশিষ্ট বিজোড় সংখ্যা। একই সাথে অংক দুটির গুণফল তাদের যোগফলের দ্বিগুণ। এই চার অংকের কোন অংকই একের অধিক বার বসতে পারে না। বড় সংখ্যাটি নির্ণয় কর।
+EN: The first and last digit of a four-digit number are 1 and 4 respectively. The product of 2 digits in the middle is a two-digit even number and the sum of those number is a one-digit odd number. At the same time the product of two digits is two times of their sum. None of these four digits can appear more than once in the number. Find the largest number.
+--- junior jashore Q5 p20 marks=None flags=[] figs=[]
+BN: তুমি কিছু সংখ্যক চকলেট ও আইসক্রিম কিনলে, যেখানে প্রতিটি চকলেটের দাম 270 টাকা এবং প্রতিটি আইসক্রিমের দাম 180 টাকা। চকলেট আর আইসক্রিমের পেছনে তোমার খরচ পরস্পর সমান। গড়ে প্রতিটি আইটেমের পেছনে তোমাকে কত টাকা খরচ করতে হয়েছে?
+EN: You bought some chocolates and ice creams. Each chocolate cost 270 taka and each ice cream cost 180 taka. You spent same amount of money for chocolates and ice creams. How much money you have spent on each item on average?
+--- junior jashore Q6 p20 marks=None flags=[] figs=[]
+BN: মাজেদুর বর্ণমালা এবং সংখ্যা ব্যবহার করে মজার কিছু করতে চাচ্ছিলো। তাই সে সমস্ত ইংরেজি বর্ণমালার জন্য 1 থেকে 26 পর্যন্ত সংখ্যা নির্ধারণ করেছে। এভাবে A = 1,B = 2….Z = 26। তারপর সে তার নামকে (MAJEDUR) সংখ্যায় রূপান্তর করে। রূপান্তরিত সংখ্যার অংকগুলো ব্যবহার করে সে 5 অংকের একটি প্যালিনড্রোম সংখ্যা তৈরি করে। প্যালিনড্রোম সংখ্যাটির সর্বনিম্ন মান কত? [বিঃদ্রঃ- একটি অংক যতবার পাবে সর্বোচ্চ ততবার ই ব্যবহার করতে পারবে। যেমন 6 অংকটি 3 বার পেলে সেটি সর্বোচ্চ 3 বার ই ব্যবহার করতে পারবে। প্রতিটি অংক ব্যবহার করার প্রয়োজন নেই]
+EN: Majedur wanted to do something interesting using alphabets and numbers. So, he assigned numbers from 1 to 26 for all English alphabets - thus A = 1,B = 2….Z = 26. Then he converts his name (MAJEDUR) into a number. Using the digits of the converted number, he creates a palindrome number of 5 digits. What is the minimum value of a palindrome number? [N.B. You can use a digit maximum as many times as you get it. E.g.: if you get the number 6, 3 times, you can use it maximum 3 times. It’s not necessary to use each & every number]
+--- junior jashore Q7 p20 marks=None flags=['script', 'stack'] figs=['2024_regional_jashore_junior_q07_fig1.png']
+BN: চিত্রে O কেন্দ্রবিশিষ্ট বৃত্তে, AO = AD এবং DC = 2AD। ∆AOD এর ক্ষেত্রফল √3। আয়তক্ষেত্র ABCD এর ক্ষেত্রফল থেকে কালো অংশের ক্ষেত্রফল বিয়োগ করলে, বিয়োগফলকে a³ − a/b^(π) + √b আকারে প্রকাশ করা যায়, যেখানে a,b দুটি ধনাত্মক পূর্ণ সংখ্যা। b + a এর মান নির্ণয় কর।
+EN: Here, in the O centered circle, AO = AD and DC = 2AD. The area of ∆AOD is √3. The difference between the area of the rectangle ABCD and the area of the black part can be expressed as a³ − a/b^(π) + √b, where a,b are two positive integers. Find the value of b + a.
+--- junior jashore Q8 p20 marks=None flags=['stack'] figs=[]
+BN: একটি সুষম ঘনকের পৃষ্ঠগুলোর মধ্যবিন্দু 6 টি যোগ করে একটি চতুর্ভূজাকার দ্বিপিরামিডীয় আকৃতি পাওয়া গেল। এই দ্বিপিরামিডটির আয়তন ও ঘনকের আয়তনের অনুপাত m/n, যেখানে m,n পরস্পর সহমৌলিক। এখন m + n এর মান নির্ণয় করো।
+EN: A quadrilateral bipyramidal shape is obtained by adding 6 midpoints of the surfaces of an equilateral cube. The ratio of the volume of this bipyramid and the volume of the cube is m/n, where m,n are coprime. Now, find the value of m + n.
+--- junior khulna Q1 p21 marks=None flags=[] figs=[]
+BN: দুইটি বর্গের বাহুগুলোর দৈর্ঘ্য যথাক্রমে 5 এবং 9। বৃহত্তম বর্গক্ষেত্র এবং ক্ষুদ্রতম বর্গক্ষেত্র দুইটির পরিসীমার পার্থক্য কত?
+EN: The values of the sides of two squares are 5 and 9 respectively. Find the difference of the perimeter of larger square and smaller square.
+--- junior khulna Q2 p21 marks=None flags=[] figs=[]
+BN: n একটি ধনাত্নক পূর্ণসংখ্যা। n ও 80 এর ল.সা.গু 1200 এবং n ও 80 এর গ.সা.গু 20। n এর মান নির্ণয় করো।
+EN: n is a positive integer. The LCM of n and 80 is 1200, and the GCD of n and 80 is 20. Find the value of n.
+--- junior khulna Q3 p21 marks=None flags=[] figs=[]
+BN: তাহমিদ একটা আজব দেশে গিয়েছে, যেখানে সবাই 3 অংকের পাসওয়ার্ড নম্বর ব্যবহার করা হয়। পাসওয়ার্ড ব্যবহারকারী মেয়ে হলে প্রথম অংক হবে 2 এবং ছেলে হলে প্রথম অংকটি হবে 1। বাকি ডিজিট গুলিতে 0, 1, 2 ব্যবহার করা যাবে না। তাহলে সেই দেশে মোট কতগুলি পাসওয়ার্ড ব্যবহার করা সম্ভব?
+EN: Tahmid went to a strange country where 3-digit password are used. If the person is a girl, the first digit of the password will be 2 and if the person is a boy, the first digit of the password will be 1. And 0, 1,2 cannot be used for the remaining digits. Then how many passwords can be used in that strange country?
+--- junior khulna Q4 p21 marks=None flags=[] figs=[]
+BN: 2024 2020 2 −2 এর মান নির্ণয় করো।
+EN: 2020 2016 2 −2 2024 2020 2 −2 Find the value of. 2020 2016 2 −2
+--- junior khulna Q5 p21 marks=None flags=['stack'] figs=[]
+BN: এমন কতগুলো ধনাত্মক পূর্ণসংখ্যা আছে যারা 12¹², 14¹² এবং 18⁹ এর অন্তত যেকোনো একটি সংখ্যার উৎপাদক?
+EN: How many positive integers are there that are factors of at least one of 12¹², 14¹² and 18⁹?
+--- junior khulna Q6 p22 marks=None flags=[] figs=['2024_regional_khulna_junior_q06_fig1.png']
+BN: চিত্রে কিছু ফাঁপা আর কিছু নিরেট বৃত্তাকার আকৃতি দেখানো হয়েছে। একটি ফাঁপা আকৃতির বহিঃস্থ পরিসীমা তার আগের ফাঁপা আকৃতির বহিঃস্থ পরিসীমার দ্বিগুণ। ফাঁপা আকৃতিগুলোর অন্তঃব্যাসার্ধ ও বহিঃব্যাসার্ধের অনুপাত 1:2। যেকোনো নিরেট আকৃতির পরিসীমা তার দুইপাশের ফাঁপা আকৃতির বহিঃস্থ পরিসীমা এর গড়ের মানের সমান। যদি পাশাপাশি তিনটি চিত্র এমনভাবে নেওয়া হয় যেনো দুইপাশে দুইটি ফাঁপা আকৃতি থাকে, তাহলে দ্বিতীয় ও প্রথম আকৃতির কালো অংশের ক্ষেত্রফলের অনুপাত a এবং তৃতীয় ও দ্বিতীয় আকৃতির কালো অংশের ক্ষেত্রফলের অনুপাত b হয়। a × b এর মান নির্ণয় করো।
+EN: In this figure, there are some circular shapes with hollow and without hollow. The outer perimeter of a hollow shape is twice the outer perimeter of its previous hollow shape. The ratio of the inner radius and the outer radius of the hollow shapes is 1:2. The perimeter of any solid shape is the average of the outer perimeter of the hollow shape on its two sides. If you take any three figures in such a way that two hollow shapes are on both sides, then the ratio of the area of the black part of the second and first shapes is a and the ratio of the area of the black part of the third and second shapes is b. Determine the value of a × b.
+--- junior khulna Q7 p22 marks=None flags=[] figs=['2024_regional_khulna_junior_q07_fig1.png']
+BN: AEF ত্রিভুজটি ABCD বর্গক্ষেত্রে অন্তর্লিখিত একটি সমবাহু ত্রিভুজ। ত্রিভুজ AEF ও বর্গ ABCD এর ক্ষেত্রফলের অনুপাতকে q√p − p আকারে লিখা গেলে p + q এর মান নির্ণয় করো।
+EN: Triangle AEF is an equilateral triangle inscribed in square ABCD. If the ratio of the areas of triangle AEF and square ABCD can be written as q√p − p, find the value of p + q.
+--- junior khulna Q8 p22 marks=None flags=['stack'] figs=[]
+BN: 1³ + 2³ + 3³+...+n³ যদি n + 3 দ্বারা নিঃশেষে বিভাজ্য হয়। n এর সর্বোচ্চ মান নির্ণয় করো।
+EN: 1³ + 2³ + 3³+...+n³ is divisible by n + 3, find the maximum value of n.
+--- junior kushtia Q1 p23 marks=None flags=[] figs=[]
+BN: জেবার একটা রহস্য সংখ্যা আছে। যখন সে এটিকে 5 দ্বারা গুণ করে এবং তারপর 3 যোগ করে, তখন সে 18 পায়। জেবার রহস্য সংখ্যাটি কত?
+EN: Zeba has a mystery number. When she multiplies it by 5 and then adds 3, she gets the number 18. What is Zeba's mystery number?
+--- junior kushtia Q2 p23 marks=None flags=[] figs=[]
+BN: ফাইজার কাছে কিছু বই আছে। সে তার বই গুলো তার 4 জন বন্ধু, 12 জন বন্ধু, 15 জন বন্ধু এবং 24 জন বন্ধুর মাঝে সমান ভাবে ভাগ করে দিতে পারে। তাহলে ফাইজার কাছে সর্বনিম্ন কতটি বই আছে?
+EN: Faiza has some books. She can divide her books equally among her 4 friends, 12 friends, 15 friends and 24 friends. So, what is the minimum number of books Faiza has?
+--- junior kushtia Q3 p23 marks=None flags=[] figs=[]
+BN: সাইফ গণিত নিয়ে নতুন নতুন আবিষ্কার করতে খুব পছন্দ করে। সে যোগ, বিয়োগ, গুণ, ভাগের মতো নতুন একটি অপারেটর আবিষ্কার করলো। এই অপারেটরটির সে নাম দিল ডায়মন্ড অপারেটর (◇)। ডায়মন্ড অপারেটরের কাজ হলো দুইটি সংখ্যার মাঝখানে ডায়মন্ড অপারেটর দিলে, সংখ্যা দুইটির যোগফল ও বিয়োগফলের গুণফল পাওয়া যাবে। যেমনঃ 5◇3=(5+3)×(5-3). তাহলে একইভাবে সাইফ (12◇11)◇2 এর মান বের করলে কত পাবে?
+EN: Saief loves to invent new things with mathematics. He invented a new operator like Plus, Minus, Multiplication and Division. He named the operator the diamond operator (◇). When a diamond operator is between any two numbers, the result will be the product of the sum of the two numbers and the difference between those two numbers. Example: 5◇3=(5+3)×(5-3). So, what value will Saief get, if he calculates (12◇11)◇2?
+--- junior kushtia Q4 p23 marks=None flags=['stack'] figs=[]
+BN: p ও q এমন দুইটি মৌলিক সংখ্যা যেন, p³+1=q² হয়। p + q এর মান নির্ণয় করো।
+EN: p and q are two prime numbers such that p³+1=q². Find the value of p + q.
+--- junior kushtia Q5 p24 marks=None flags=[] figs=[]
+BN: একটি দেয়ালের x মিটার সামনে y মিটার লম্বা একটি লাঠি খাড়াভাবে রাখা আছে। দেয়ালের গোড়া থেকে 5 মিটার উপরে একটি লাইট জ্বালালে মাটিতে লাঠির ছায়ার দৈর্ঘ্য হয় 3 মিটার। লাইটটি আরও 1 মিটার উপরে তুললে লাঠির ছায়ার দৈর্ঘ্য 1 মিটার কমে যায়। x+y =?
+EN: A stick of y meters length is kept vertically x meters before a wall. If a light is illuminated from a height of 5 meters in the wall, then the shadow of the stick becomes 3 meters. If the light is moved up 1 more meter, then the shadow length reduces 1 meter. x+y =?
+--- junior kushtia Q6 p24 marks=None flags=['stack'] figs=['2024_regional_kushtia_junior_q06_fig1.png']
+BN: চিত্রে BD, EF, GH প্রত্যেকে AC এর উপরে লম্ব এবং AD=DE=EG=GC হলে, ΔABD এর ক্ষেত্রফলকে a/b × GC × GH আকারে লেখা যায় যেখানে a, b পরস্পর সহমৌলিক। a+b =?
+EN: In the figure, BD, EF, GH are perpendicular on AC and AD=DE=EG=GC. The area of ΔABD can be written as a/b × GC × GH where a, b are coprime. a+b =?
+--- junior kushtia Q7 p24 marks=None flags=[] figs=[]
+BN: বাদশাহ শাহরিয়ারকে তাঁর বেগম শেহেরজাদ প্রতিরাতে একটি করে মোট 1001 টি গল্প শুনিয়েছিলেন, যা আরব্য রজনীর গল্প নামে পরিচিত। যদি শেহেরজাদ প্রতি রাতে একটি করে গল্প না শুনিয়ে k-তম রাতে GCD(k, 101) টি গল্প শোনাতেন, তাহলে এই 1001টি রজনীর সবগুলো গল্প মিলিয়ে মোট কতোগুলো গল্প হতো? (এখানে, GCD(k,101) হলো k ও 101 এর গসাগু)
+EN: King Shahriar was told a total of 1001 stories by his Begum Scheherazade every night, known as the Arabian Nights. If Scheherazade told GCD(k, 101) stories on k-th night instead of telling one story every night, then how many stories would be the total of these 1001 stories of Rajini? (Here, GCD(k,101) is the Greatest Common Divisor of k and 101.)
+--- junior kushtia Q8 p24 marks=None flags=['stack'] figs=['2024_regional_kushtia_junior_q08_fig1.png']
+BN: AE = 4 এবং EF = 3 হলে, ABCD বর্গক্ষেত্রের ক্ষেত্রফল p/q আকারে লিখা যায়। p+q এর সর্বনিম্ন মান নির্ণয় করো।
+EN: If AE = 4 and EF = 3, the area of square ABCD can be written as p/q. Find the minimum value of p+q.
+--- junior mymensingh Q1 p25 marks=None flags=[] figs=[]
+BN: তিনটি ভিন্ন ভিন্ন ধনাত্নক পূর্ণসংখ্যার গড় 5। সংখ্যা তিনটির মধ্যে সম্ভাব্য সর্বোচ্চ সংখ্যাটি কত?
+EN: The average of three distinct positive integers is 5. What is the largest possible number among those three integers?
+--- junior mymensingh Q2 p25 marks=None flags=[] figs=[]
+BN: নিলয় তার ব্যাগে 100 টি পেন্সিল অথবা 120 টি কলম অথবা 150 টি রাবার রাখতে পারে। সে তার ব্যাগে 25 টি পেন্সিল এবং 30 টি কলম রাখার পর সর্বোচ্চ কতটি রাবার রাখতে পারবে?
+EN: Niloy can keep 100 pencils or 120 pens or 150 erasers in his bag. After keeping 25 pencils and 30 pens, maximum how many erasers can he keep in his bag?
+--- junior mymensingh Q3 p25 marks=None flags=[] figs=['2024_regional_mymensingh_junior_q03_fig1.png']
+BN: প্রদত্ত চিত্রে ব্যাসার্ধ OC = 2 এবং ∠BAC = 30°. ΔABC একটি সমকোণী ত্রিভুজ। ΔABC এর পরিসীমা a + 2√b আকারে লেখা গেলে, a + b এর মান নির্ণয় কর।
+EN: In the given diagram, radius OC = 2 and ∠BAC = 30°. ΔABC is a right- angled triangle. If the perimeter of ΔABC can be written as a + 2√b, then find the value of a + b.
+--- junior mymensingh Q4 p25 marks=None flags=[] figs=[]
+BN: তোমার কাছে অসীম সংখ্যক 1,2 এবং 3 টাকার নোট রয়েছে। তোমাকে 12 টাকা মূল্যের একটি কলম কিনতে হবে। সেই নোটগুলি ব্যবহার করে ঠিক 12 টাকা দিয়ে তুমি কত উপায়ে সেই কলমটি কিনতে পারবে?
+EN: You have an infinite number of 1,2 and 3 taka notes. You have to buy a pen worth of 12 taka. How many ways can you buy that pen using those notes by paying exactly 12 taka?
+--- junior mymensingh Q5 p26 marks=None flags=[] figs=[]
+BN: সাদিয়া তার জন্মদিনের বর্গাকার একটি কেক এমনভাবে কাটলো যেন সে সর্বোচ্চ সংখ্যক টুকরা পায়। (কেকের টুকরা সমান না হলেও সমস্যা নেই এবং কেক মাঝ বরাবর কাটতে হবে এমন কোনো কথা নেই)। সে কয়েকবার কেকটি কেটে দেখলো, সকল অতিথিকে এক টুকরা করে দিলে একটি টুকরা অবশিষ্ট থাকে। সে আরও 3 বার কাটার পর দেখল, প্রত্যেকে 2 টুকরো করে কেক পেল। এখন জন্মদিনে সর্বনিম্ন কতজন অতিথি ছিল?
+EN: Sadia cuts a square birthday cake in a such way that she gets the maximum number of pieces. (It is okay if the slices of the cake are not equal and there is no need to cut the cake through the center). She cuts the cake a couple of times and sees that after distributing one piece to each guest, one piece remains. After cutting it 3 more times she saw that everyone gets 2 pieces of cake. Now, at least how many guests were there at the birthday party?
+--- junior mymensingh Q6 p26 marks=None flags=[] figs=[]
+BN: প্রথম আলো অফিসে 1000 জন কর্মচারী কর্মরত অবস্থায় আছে। এদের প্রত্যেকের ID নাম্বার 1 থেকে 1000 পর্যন্ত। যাদের ID নাম্বারের ঠিক 3 টি ডিজিট বিজোড়, তারা ঢাকায় কর্মরত। যাদের ID নাম্বারের ঠিক 2 টি ডিজিট বিজোড়, তারা রাজশাহীতে কর্মরত। আর বাকি সবাই অন্যান্য স্থানে কর্মরত। অন্যান্য স্থানে কর্মরতদের সংখ্যা কত?
+EN: At the Prothom Alo office, there are 1000 employees working. Each of them has an ID number from 1 to 1000. Those whose ID numbers have exactly 3 odd digits work in Dhaka. Those whose ID numbers have exactly 2 odd digits work in Rajshahi. The rest of the people work in other places. How many people work in other places?
+--- junior mymensingh Q7 p26 marks=None flags=[] figs=['2024_regional_mymensingh_junior_q07_fig1.png']
+BN: 1.5π, 2.5π এবং 2π বাহুবিশিষ্ট একটা ত্রিভুজের পরিসীমা O কেন্দ্রবিশিষ্ট বৃত্তটির পরিধির সমান। চিত্রে, AB = BC = 2√2। যদি OABC চতুর্ভুজের ক্ষেত্রফলকে a√b আকারে লেখা যায়, তবে a + b এর মান নির্ণয় কর।
+EN: The perimeter of a triangle with side lengths of 1.5π, 2.5π and 2π is equal to the circumference of the circle with center O. In the figure, AB = BC = 2√2. If the area of OABC can be written as a√b, then find the value of a + b.
+--- junior mymensingh Q8 p26 marks=None flags=[] figs=[]
+BN: n! বলতে 1 থেকে n পর্যন্ত সকল পূর্ণসংখ্যার গুণফলকে বুঝায়। যেমনঃ 5! = 1 × 2 × 3 × 4 × 5. নিলয়ের কাছে 117! সংখ্যাটি আছে। তার বন্ধু তাহমিদের কাছে অসীম সংখ্যক 5 আছে। নিলয়কে তাহমিদের কাছ থেকে সর্বনিম্ন কতটি 5 নিয়ে 117! এর সাথে গুণ করলে গুণফলটির শেষে সর্বাধিক সংখ্যক 0 থাকে? (সংখ্যাটির ডান প্রান্তে 0 থাকে)
+EN: n! refers to the product of all the integers from 1 to n. For example, 5! = 1 × 2 × 3 × 4 × 5. Niloy has a number which is 117!. His friend Tahmid has infinite number of 5’s. What is the minimum number of 5’s Niloy should get from his friend and multiply to 117! to get the maximum number of trailing 0’s? (Trailing 0’s means 0’s at the right end of the number)
+--- junior narayanganj Q1 p27 marks=None flags=[] figs=[]
+BN: দুইটি মৌলিক সংখ্যার যোগফল 7। সংখ্যা দুইটির গুণফল কত?
+EN: The sum of two primes is 7. What is the product of those two primes?
+--- junior narayanganj Q2 p27 marks=None flags=[] figs=[]
+BN: x ও y দুইটি ধনাত্মক পূর্ণসংখ্যা। x × y = 196 এবং x ও y এর ল.সা.গু, সংখ্যা দুটির কোনোটির সমান নয়। x + y এর সর্বোচ্চ মান নির্ণয় করো।
+EN: x and y are two positive integers. x × y = 196 and LCM of x and y is not equal to any of these numbers. Find the highest value of x + y.
+--- junior narayanganj Q3 p27 marks=None flags=[] figs=['2024_regional_narayanganj_junior_q03_fig1.png']
+BN: ADC হলো B কে কেন্দ্র করে BA ব্যাসার্ধ নিয়ে আঁকা একটি বৃত্তচাপ। AEC হলো AC কে ব্যাস ধরে আঁকা অর্ধবৃত্ত। ∠ABC = 90°,AB = BC = 4 হলে কালো অংশের ক্ষেত্রফল কত?
+EN: ADC is an arc whose center is B and radius is BA. AEC is a half-circle whose diameter is AC. If ∠ABC = 90°,AB = BC = 4, then what is the area of the black shaded region?
+--- junior narayanganj Q4 p27 marks=None flags=['stack'] figs=[]
+BN: 2023 বিশ্বকাপে বাংলাদেশের ক্রিকেটার নাজমুল হোসেন শান্ত সর্বমোট 213 রান করেন। অন্যদিকে তাওহিদ হৃদয় সর্বমোট 115 রান করেন। তানজিদ হাসান তামিম সর্বমোট 97 রান করেন। শান্ত 9 ম্যাচ, হৃদয় 5 ম্যাচ এবং তানজিদ 9 ম্যাচ খেলেন। বিশ্বকাপে বাংলাদেশ দল সর্বমোট 2125 রান করে। শান্ত, হৃদয় এবং তানজিদ মিলে দলের মোট রানের a/b অংশ করলে, a + 7b − 17 এর মান কত হবে?
+EN: At the 2023 World Cup Bangladeshi Cricketer Nazmul Hossain Shanto scored 213 runs, Tawhid Hridoy scored 115 runs.Tanzid Hasan Tamim scored 97 runs. Shanto played 9 matches, Hridoy played 5 matches and Tanzid played 9 matches. In the world cup Bangladesh scored 2125 runs in total. If Shanto, Hridoy and Tanzid scored a/b portion of the total runs then find the value of a + 7b − 17.
+--- junior narayanganj Q5 p28 marks=None flags=[] figs=[]
+BN: একটা ঘড়ি অদ্ভুতভাবে নষ্ট হয়ে গেল। রাত এগারোটা বাজার পর প্রতিবার ঘন্টার কাঁটা একবার সম্পূর্ণ ঘুরে আসলে ঘড়ির গতি অর্ধেক হয়ে যায়। ঠিক যেই মুহূর্তে ঘড়িটার অবস্থা এমন হবে, যে এক মিনিট অতিবাহিত হতে 2024 মিনিটের বেশি সময় লাগবে, তখন ঘড়িতে কয়টা বাজবে?
+EN: A clock malfunctioned oddly. After 11 pm, each time the clock speed gets half after the hour arm completes a full rotation. Just when the clock reaches such a situation that a minute will take more than 2024 minutes to complete, then what will be the time on the clock?
+--- junior narayanganj Q6 p28 marks=None flags=[] figs=[]
+BN: প্যালিনড্রোম সংখ্যা হলো সেসব সংখ্যা যাদের উল্টো করে লিখলেও একই থাকে – যেমন 2112 বা 66. তাহলে 1 থেকে 2024 পর্যন্ত কয়টি সংখ্যা আছে যে সংখ্যাগুলোর শেষে ঐ সংখ্যাগুলোর প্রথম অংকটি বসিয়ে তাদেরকে প্যালিনড্রোম সংখ্যা বানানো যায়? (যেমন 133 সংখ্যাটির প্রথম অংক 1 কে 133 এর পরে বসালে 1331 হয়, যা একটি প্যালিনড্রোম সংখ্যা)
+EN: Palindrome numbers are those which remain the same if we write them in reverse - such as 2112 or 66. How many numbers are there from 1 to 2024 that can be made palindromic by attaching the first digit to the end of the numbers? (Example: the first digit of the number 133 is 1. By attaching 1 at the end of the number 133, we get 1331 which is a palindrome number)
+--- junior narayanganj Q7 p28 marks=None flags=['stack'] figs=[]
+BN: y = 10²⁰²⁴ − x যেখানে x একটি মৌলিক সংখ্যা। x এর ক্ষুদ্রতম কোন মানের জন্য y সংখ্যাটি 9 দ্বারা নিঃশেষে বিভাজ্য হবে?
+EN: y = 10²⁰²⁴ − x, where x is a prime number. For which minimum value of x, y is completely divisible by 9?
+--- junior narayanganj Q8 p28 marks=None flags=[] figs=['2024_regional_narayanganj_junior_q08_fig1.png']
+BN: চিত্রে ছোট সাদা বৃত্তের ব্যাসার্ধ 1 এবং বড় সাদা বৃত্তের ব্যাসার্ধ 9। কালো বৃত্ত দুটি এবং ডোরাকাটাকৃত দুটি বৃত্তের ব্যাসার্ধ সমান। কালো বৃত্ত দুটি বড় সাদা বৃত্ত এবং অপর দুটি ডোরাকাটাকৃত বৃত্তকে স্পর্শ করে। ডোরাকাটাকৃত দুটি বৃত্ত ছোট সাদা বৃত্ত এবং অপর দুটি কালো বৃত্তকে স্পর্শ করে। কালো বৃত্তের ব্যাসার্ধকে a + √b আকারে লিখা গেলে, a + b এর মান নির্ণয় করো।
+EN: In the figure, the radius of the small white circle is 1 and the radius of the large white circle is 9. The two black circles and the two dashed circles have equal radii. The two black circles touch the large white circle and the other two dashed circles. The two dashed circles touch the smaller white circle and the other two black circles. If the radius of the black circle is written as a + √b, find the value of a + b.
+--- junior narsingdi Q1 p29 marks=None flags=[] figs=[]
+BN: একটি পরীক্ষায় 12 জন শিক্ষার্থীর প্রাপ্ত নম্বরের গড় 57। একজন শিক্ষার্থীর প্রাপ্ত নম্বরের কিছু সংশোধন হওয়ায় শিক্ষার্থীদের গড় নম্বর 1 কমে গেলো। ঐ শিক্ষার্থীর প্রাপ্ত নম্বর কতটুকু কমেছিলো?
+EN: The average marks obtained by 12 students in an examination is 57. The average marks decrease by 1 mark when the marks of a student was corrected. How much did the student's marks decrease?
+--- junior narsingdi Q2 p29 marks=None flags=[] figs=[]
+BN: ইমনের কাছে কিছু টাইলস আছে যার দৈর্ঘ্য ও প্রস্থের অনুপাত 3:2। সে শুধুমাত্র এই টাইলসগুলো ব্যবহার করে একটি বর্গ বানাতে চায়। বর্গ বানাতে তার সর্বনিম্ন কতটি টাইলস দরকার?
+EN: Emon has some tiles with the ratio of length and width 3:2. He wants to make a square only using those tiles. Minimum how many tiles does he need to make a square?
+--- junior narsingdi Q3 p29 marks=None flags=[] figs=[]
+BN: একটি গ্রামে 6টি বাড়ি আছে যেগুলোকে 1,2,3,4,5, এবং 6 হিসেবে লেবেল করা হয়েছে৷ প্রতিটি বাড়ি একে অপরের সাথে রাস্তার মাধ্যমে সংযুক্ত এবং যে কোন দুটি বাড়ি শুধুমাত্র একটি রাস্তা দিয়েই একে অপরের সাথে সংযুক্ত আছে৷ প্রতিটি রাস্তার নির্মাণ খরচ হচ্ছে ওই রাস্তাটি সংযুক্তকারী দুটি বাড়ির লেবেলের মধ্যে বৃহত্তর লেবেলের মানের সমান। ওই গ্রামের সকল রাস্তা বানাতে মোট খরচ নির্ণয় কর।
+EN: A village has 6 houses which are labeled as 1,2,3,4,5 and 6. Each of the houses is connected to all other houses and any two houses are connected to each other by only one road. The cost of constructing a road is equal to the greater labels between two label of houses that are connected by the road. Find the total cost of constructing all the roads of that village.
+--- junior narsingdi Q4 p29 marks=None flags=[] figs=[]
+BN: চার অংক বিশিষ্ট একটি সংখ্যার প্রথম ও শেষ অংক যথাক্রমে 1,4। মধ্যবর্তী 2 টি অংকের গুণফল একটি দুই অংক বিশিষ্ট জোড় সংখ্যা এবং এদের যোগফল এক অংক বিশিষ্ট বিজোড় সংখ্যা। একই সাথে অংক দুটির গুণফল তাদের যোগফলের দ্বিগুণ। এই চার অংকের কোন অংকই একের অধিক বার বসতে পারে না। বড় সংখ্যাটি নির্ণয় কর।
+EN: The first and last digit of a four-digit number are 1 and 4 respectively. The product of 2 digits in the middle is a two-digit even number and the sum of those number is a one-digit odd number. At the same time the product of two digits is two times of their sum. None of these four digits can appear more than once in the number. Find the largest number.
+--- junior narsingdi Q5 p30 marks=None flags=[] figs=[]
+BN: তুমি কিছু সংখ্যক চকলেট ও আইসক্রিম কিনলে, যেখানে প্রতিটি চকলেটের দাম 270 টাকা এবং প্রতিটি আইসক্রিমের দাম 180 টাকা। চকলেট আর আইসক্রিমের পেছনে তোমার খরচ পরস্পর সমান। গড়ে প্রতিটি আইটেমের পেছনে তোমাকে কত টাকা খরচ করতে হয়েছে?
+EN: You bought some chocolates and ice creams. Each chocolate cost 270 taka and each ice cream cost 180 taka. You spent same amount of money for chocolates and ice creams. How much money you have spent on each item on average?
+--- junior narsingdi Q6 p30 marks=None flags=[] figs=[]
+BN: মাজেদুর বর্ণমালা এবং সংখ্যা ব্যবহার করে মজার কিছু করতে চাচ্ছিলো। তাই সে সমস্ত ইংরেজি বর্ণমালার জন্য 1 থেকে 26 পর্যন্ত সংখ্যা নির্ধারণ করেছে। এভাবে A = 1,B = 2….Z = 26। তারপর সে তার নামকে (MAJEDUR) সংখ্যায় রূপান্তর করে। রূপান্তরিত সংখ্যার অংকগুলো ব্যবহার করে সে 5 অংকের একটি প্যালিনড্রোম সংখ্যা তৈরি করে। প্যালিনড্রোম সংখ্যাটির সর্বনিম্ন মান কত? [বিঃদ্রঃ- একটি অংক যতবার পাবে সর্বোচ্চ ততবার ই ব্যবহার করতে পারবে। যেমন 6 অংকটি 3 বার পেলে সেটি সর্বোচ্চ 3 বার ই ব্যবহার করতে পারবে। প্রতিটি অংক ব্যবহার করার প্রয়োজন নেই]
+EN: Majedur wanted to do something interesting using alphabets and numbers. So, he assigned numbers from 1 to 26 for all English alphabets - thus A = 1,B = 2….Z = 26. Then he converts his name (MAJEDUR) into a number. Using the digits of the converted number, he creates a palindrome number of 5 digits. What is the minimum value of a palindrome number? [N.B. You can use a digit maximum as many times as you get it. E.g.: if you get the number 6, 3 times, you can use it maximum 3 times. It’s not necessary to use each & every number]
+--- junior narsingdi Q7 p30 marks=None flags=['script', 'stack'] figs=['2024_regional_narsingdi_junior_q07_fig1.png']
+BN: চিত্রে O কেন্দ্রবিশিষ্ট বৃত্তে, AO = AD এবং DC = 2AD। ∆AOD এর ক্ষেত্রফল √3। আয়তক্ষেত্র ABCD এর ক্ষেত্রফল থেকে কালো অংশের ক্ষেত্রফল বিয়োগ করলে, বিয়োগফলকে a³ − a/b^(π) + √b আকারে প্রকাশ করা যায়, যেখানে a,b দুটি ধনাত্মক পূর্ণ সংখ্যা। b + a এর মান নির্ণয় কর।
+EN: Here, in the O centered circle, AO = AD and DC = 2AD. The area of ∆AOD is √3. The difference between the area of the rectangle ABCD and the area of the black part can be expressed as a³ − a/b^(π) + √b, where a,b are two positive integers. Find the value of b + a.
+--- junior narsingdi Q8 p30 marks=None flags=['stack'] figs=[]
+BN: একটি সুষম ঘনকের পৃষ্ঠগুলোর মধ্যবিন্দু 6 টি যোগ করে একটি চতুর্ভূজাকার দ্বিপিরামিডীয় আকৃতি পাওয়া গেল। এই দ্বিপিরামিডটির আয়তন ও ঘনকের আয়তনের অনুপাত m/n, যেখানে m,n পরস্পর সহমৌলিক। এখন m + n এর মান নির্ণয় করো।
+EN: A quadrilateral bipyramidal shape is obtained by adding 6 midpoints of the surfaces of an equilateral cube. The ratio of the volume of this bipyramid and the volume of the cube is m/n, where m,n are coprime. Now, find the value of m + n.
+--- junior rajshahi Q1 p31 marks=None flags=[] figs=[]
+BN: মাজেদের হাতে দুইটি জাদুর পাথর আছে। এদেরকে একবার ঘষা দিলে প্রত্যেকটি পাথর থেকে একটি করে পাথর বের হয়। পাথর সংখ্যা 100 হওয়ার জন্য কতবার পাথর ঘষতে হয়েছিল?
+EN: Majed has two magic stones in his hand. If they are rubbed once, a stone will come out from each stone. How many times the stones had to be rubbed to make the stone number 100?
+--- junior rajshahi Q2 p31 marks=None flags=['script', 'stack'] figs=[]
+BN: শুধুমাত্র 16 সংখ্যাটি ব্যবহার করে 61 বানাতে হবে। সহায়ক হিসেবে যোগ, বিয়োগ, গুণ, ভাগ এবং বর্গমূল ব্যবহার করা যাবে। এটা করতে সর্বনিম্ন কয়টি 16 প্রয়োজন হবে? (ঋণাত্মক সংখ্যা উপেক্ষা করো)
+EN: 61 has to be made by only using the number 16. Addition, subtraction, multiplication, division and square root can be used as helpers. Minimum how many 16^(′)s will be needed for this? (Avoid negative numbers)
+--- junior rajshahi Q3 p31 marks=None flags=['stack'] figs=[]
+BN: 2²⁰ × 3¹⁰ × 5⁸ সংখ্যাটির কতগুলো পূর্ণ ঘন উৎপাদক আছে?
+EN: How many qubic factors does the number 2²⁰ × 3¹⁰ × 5⁸ have?
+--- junior rajshahi Q4 p31 marks=None flags=['stack'] figs=['2024_regional_rajshahi_junior_q04_fig1.png']
+BN: OA = 2 এবং OBDF বর্গে OD = 8. কালো অংশটির ক্ষেত্রফলকে a − π/b আকারে লেখা যায়। a + b এর মান নির্ণয় করো।
+EN: OA = 2 and in the square OBDF, OD = 8. The area of the shadowed region can be written as a − π/b. Find the value of a + b.
+--- junior rajshahi Q5 p32 marks=None flags=[] figs=[]
+BN: ইমন একটি কাঁচের গোলকের ভিতর বন্দি। সে গোলকের পৃষ্ঠের সাথে দাঁড়িয়ে একটি লেজার লাইট এমনভাবে ধরলো যেন তা গোলকের ভিতরের পৃষ্ঠে একটি নির্দিষ্ট কোণে বাঁক হয়। যদি α = 60° হয়, তাহলে লাইটটি গোলকের পৃষ্ঠে 2 বার বাঁক নিয়ে ইমনের কাছে ফিরে আসে। α = 20° হলে, লাইটটি সর্বনিম্ন কতবার বাঁক নিয়ে ইমনের কাছে ফিরে আসবে?
+EN: Emon is trapped inside a glass sphere. He stood against the surface of the sphere and held a laser beam so that it makes a particular angle with the inner surface of the sphere. If α = 60°, then the light reflects 2 times on the surface of the sphere and returns to Emon. If α = 20°, then minimum how many number of turns will the light take to return to Emon?
+--- junior rajshahi Q6 p32 marks=None flags=[] figs=['2024_regional_rajshahi_junior_q06_fig1.png']
+BN: চিত্রের তিনটি সমান বৃত্তই একে অপরকে বহিঃস্পর্শ করে। বৃত্তগুলোর ব্যাসার্ধ 8। গাঢ়কৃত অংশের ক্ষেত্রফলকে a√b − cπ আকারে প্রকাশ করা যায়। a + b + c এর মান নির্ণয় করো।
+EN: The three circles in the figure externally touches each other. The radius of the circles are 8. The area of the shaded region can be represented by a√b − cπ. Find the value of a + b + c.
+--- junior rajshahi Q7 p32 marks=None flags=['stack'] figs=[]
+BN: একটি কাঠের কিউব, যার এক বাহু n একক, তার সবগুলো তলে লাল রঙ করা হলো এবং n³ টি একক কিউব করে কাটা হলো। একক কিউবগুলোর তলের মোট ক্ষেত্রফলের ঠিক এক-অষ্টমাংশ লাল। একক কিউবগুলোর কত পাশে নতুন করে লাল রঙ করতে হবে, যেন সেগুলোর মোট পাশের এক- চতুর্থাংশ লাল হয়?
+EN: A wooden cube, n unit on a side, is painted red on all faces and then cut into n³ unit cubes. Exactly one-eighth portions of the total number of faces of unit cubes are red. How many sides of the smaller cubes need to be newly painted red, so that exactly one- fourth portion of the total number of faces of the unit cubes are red?
+--- junior rajshahi Q8 p32 marks=None flags=[] figs=['2024_regional_rajshahi_junior_q08_fig1.png']
+BN: নিলয় চিত্রের মতো প্যাটার্ন আঁকলে M বিন্দু এবং N বিন্দুর মাঝে পাশাপাশি দূরত্ব a এবং উপরে নিচে দূরত্ব b পায়। এই প্যাটার্নে 1 থেকে 2024 পর্যন্ত আঁকা হলো এবং a,b এর মান বের করা হলো। b পরবর্তী ক্ষেত্রে এর মান নির্ণয় করো।
+EN: a Niloy drew a pattern similar to that shown in the figure, the horizontal distance between the points M and N is ‘a’ and the vertical distance between the points M and N is ‘b’. This pattern is drawn from 1 to 2024 and the value of a,b b is extracted. Find the value of in the latter case. a
+--- junior rangpur Q1 p33 marks=None flags=[] figs=[]
+BN: জেবার একটা রহস্য সংখ্যা আছে। যখন সে এটিকে 5 দ্বারা গুণ করে এবং তারপর 3 যোগ করে, তখন সে 18 পায়। জেবার রহস্য সংখ্যাটি কত?
+EN: Zeba has a mystery number. When she multiplies it by 5 and then adds 3, she gets the number 18. What is Zeba's mystery number?
+--- junior rangpur Q2 p33 marks=None flags=[] figs=[]
+BN: ফাইজার কাছে কিছু বই আছে। সে তার বই গুলো তার 4 জন বন্ধু, 12 জন বন্ধু, 15 জন বন্ধু এবং 24 জন বন্ধুর মাঝে সমান ভাবে ভাগ করে দিতে পারে। তাহলে ফাইজার কাছে সর্বনিম্ন কতটি বই আছে?
+EN: Faiza has some books. She can divide her books equally among her 4 friends, 12 friends, 15 friends and 24 friends. So, what is the minimum number of books Faiza has?
+--- junior rangpur Q3 p33 marks=None flags=[] figs=[]
+BN: সাইফ গণিত নিয়ে নতুন নতুন আবিষ্কার করতে খুব পছন্দ করে। সে যোগ, বিয়োগ, গুণ, ভাগের মতো নতুন একটি অপারেটর আবিষ্কার করলো। এই অপারেটরটির সে নাম দিল ডায়মন্ড অপারেটর (◇)। ডায়মন্ড অপারেটরের কাজ হলো দুইটি সংখ্যার মাঝখানে ডায়মন্ড অপারেটর দিলে, সংখ্যা দুইটির যোগফল ও বিয়োগফলের গুণফল পাওয়া যাবে। যেমনঃ 5◇3=(5+3)×(5-3). তাহলে একইভাবে সাইফ (12◇11)◇2 এর মান বের করলে কত পাবে?
+EN: Saief loves to invent new things with mathematics. He invented a new operator like Plus, Minus, Multiplication and Division. He named the operator the diamond operator (◇). When a diamond operator is between any two numbers, the result will be the product of the sum of the two numbers and the difference between those two numbers. Example: 5◇3=(5+3)×(5-3). So, what value will Saief get, if he calculates (12◇11)◇2?
+--- junior rangpur Q4 p33 marks=None flags=['stack'] figs=[]
+BN: p ও q এমন দুইটি মৌলিক সংখ্যা যেন, p³+1=q² হয়। p + q এর মান নির্ণয় করো।
+EN: p and q are two prime numbers such that p³+1=q². Find the value of p + q.
+--- junior rangpur Q5 p34 marks=None flags=[] figs=[]
+BN: একটি দেয়ালের x মিটার সামনে y মিটার লম্বা একটি লাঠি খাড়াভাবে রাখা আছে। দেয়ালের গোড়া থেকে 5 মিটার উপরে একটি লাইট জ্বালালে মাটিতে লাঠির ছায়ার দৈর্ঘ্য হয় 3 মিটার। লাইটটি আরও 1 মিটার উপরে তুললে লাঠির ছায়ার দৈর্ঘ্য 1 মিটার কমে যায়। x+y =?
+EN: A stick of y meters length is kept vertically x meters before a wall. If a light is illuminated from a height of 5 meters in the wall, then the shadow of the stick becomes 3 meters. If the light is moved up 1 more meter, then the shadow length reduces 1 meter. x+y =?
+--- junior rangpur Q6 p34 marks=None flags=['stack'] figs=['2024_regional_rangpur_junior_q06_fig1.png']
+BN: চিত্রে BD, EF, GH প্রত্যেকে AC এর উপরে লম্ব এবং AD=DE=EG=GC হলে, ΔABD এর ক্ষেত্রফলকে a/b × GC × GH আকারে লেখা যায় যেখানে a, b পরস্পর সহমৌলিক। a+b =?
+EN: In the figure, BD, EF, GH are perpendicular on AC and AD=DE=EG=GC. The area of ΔABD can be written as a/b × GC × GH where a, b are coprime. a+b =?
+--- junior rangpur Q7 p34 marks=None flags=[] figs=[]
+BN: বাদশাহ শাহরিয়ারকে তাঁর বেগম শেহেরজাদ প্রতিরাতে একটি করে মোট 1001 টি গল্প শুনিয়েছিলেন, যা আরব্য রজনীর গল্প নামে পরিচিত। যদি শেহেরজাদ প্রতি রাতে একটি করে গল্প না শুনিয়ে k-তম রাতে GCD(k, 101) টি গল্প শোনাতেন, তাহলে এই 1001টি রজনীর সবগুলো গল্প মিলিয়ে মোট কতোগুলো গল্প হতো? (এখানে, GCD(k,101) হলো k ও 101 এর গসাগু)
+EN: King Shahriar was told a total of 1001 stories by his Begum Scheherazade every night, known as the Arabian Nights. If Scheherazade told GCD(k, 101) stories on k-th night instead of telling one story every night, then how many stories would be the total of these 1001 stories of Rajini? (Here, GCD(k,101) is the Greatest Common Divisor of k and 101.)
+--- junior rangpur Q8 p34 marks=None flags=['stack'] figs=['2024_regional_rangpur_junior_q08_fig1.png']
+BN: AE = 4 এবং EF = 3 হলে, ABCD বর্গক্ষেত্রের ক্ষেত্রফল p/q আকারে লিখা যায়। p+q এর সর্বনিম্ন মান নির্ণয় করো।
+EN: If AE = 4 and EF = 3, the area of square ABCD can be written as p/q. Find the minimum value of p+q.
+--- junior sylhet Q1 p35 marks=None flags=[] figs=[]
+BN: 3 অঙ্কবিশিষ্ট একটি সংখ্যার সামনে ‘6’ অঙ্কটি লেখা হল। নতুন 4 অঙ্কের সংখ্যাটির দ্বিগুণ, প্রথম সংখ্যাটির 50 গুণ হলে, 3 অঙ্কবিশিষ্ট সংখ্যাটি নির্ণয় করো।
+EN: The digit ‘6’ is written at the beginning of a 3 digit number. If the doubled value of the new 4 digit number is 50 times of the first 3 digit number, then find the 3 digit number.
+--- junior sylhet Q2 p35 marks=None flags=[] figs=['2024_regional_sylhet_junior_q02_fig1.png']
+BN: ΔABD সমকোণী ত্রিভুজের ক্ষেত্রফল 60, AB = 8 এবং C যেকোনো বিন্দু। ABCD ক্ষেত্রটির পরিসীমা পূর্ণসংখ্যায় সর্বনিম্ন কত হতে পারে?
+EN: The area of the right-angled triangle ΔABD is 60, AB = 8 and C is any point. What can be the minimum integer value of the perimeter of shape ABCD?
+--- junior sylhet Q3 p35 marks=None flags=[] figs=[]
+BN: একটি রুমে কিছু সংখ্যক মানুষ ছিলো যারা নিজেদের মধ্যে সবাই সবার সাথে করমর্দন করায় মোট করমর্দন সংখ্যা হয় 45। যদি রুমে আরও মানুষ প্রবেশ করে, তাহলে করমর্দনের সংখ্যা আগের 22 গুণ হয়। রুমে কতজন মানুষ প্রবেশ করতে হবে?
+EN: There were some people in a room who shook hands with each other and the number of total handshakes was 45. If more people enter the room, the number of handshakes becomes 22 times of the initial. How many people need to enter the room?
+--- junior sylhet Q4 p36 marks=None flags=['script', 'stack'] figs=[]
+BN: একটি গাছের ডালগুলো অদ্ভুতভাবে বিভাজিত হচ্ছে। একদম শুরুতে গাছটিতে একটিমাত্র ডাল ছিলো। প্রথমবার বিভাজনে ডাল সংখ্যা দ্বিগুণ, তার পরেরবার বিভাজনে ডালসংখ্যা তিনগুণ- এভাবে ডালসংখ্যা ক্রমাগত দ্বিগুণ, তিনগুণ হচ্ছে। 2024 বার বিভাজন শেষে গাছটির প্রতিটা ডালে একটি করে পাতা গজালো। পাতার সংখ্যাকে a^(b) আকারে লেখা যায় যেখানে a,b পূর্ণসংখ্যা এবং 20 < a < 40। a + b এর মান নির্ণয় করো।
+EN: The branches of a tree are being divided in a strange way. At first there was only one branch at the tree. After the first division, the number of branches gets doubled, and after the next division, the number of branches gets tripled of its previous number- in this way, the branches are being doubled and tripled sequentially. After the 2024th division, a leaf grows at each of the branches of the tree. The total number of leaves can be expressed as a^(b), where a,b are integers and 20 < a < 40. Find the value of a + b.
+--- junior sylhet Q5 p36 marks=None flags=[] figs=['2024_regional_sylhet_junior_q05_fig1.png']
+BN: n এর মান নির্ণয় করো।
+EN: then find the value of
+--- junior sylhet Q6 p36 marks=None flags=['stack'] figs=['2024_regional_sylhet_junior_q06_fig1.png']
+BN: ABCD একটি রম্বস এবং BEDF একটি বর্গ। ∠ADC = 120°,AB = 5। গাঢ়কৃত অংশের ক্ষেত্রফলকে a/b(√c − d) আকারে প্রকাশ করা যায়। ab + cd এর মান নির্ণয় করো। (যেখানে a,b,c,d পরস্পর সহমৌলিক সংখ্যা)
+EN: ABCD is a rhombus and BEDF is a square. ∠ADC = 120°,AB = 5. If the area of the shaded region can be expressed by a/b(√c − d). Find the value of ab + cd. (Where a,b,c,d are co-prime)
+--- junior sylhet Q7 p36 marks=None flags=[] figs=[]
+BN: a55bc সংখ্যাটি 8,9 এবং 11 দ্বারা বিভাজ্য, যেখানে a,b,c তিনটি ভিন্ন ভিন্ন অংক। 2a + 3b + 4c এর মান নির্ণয় করো।
+EN: The number a55bc is divisible by 8,9 and 11, where a,b,c are three different digits. Find the value of 2a + 3b + 4c.
+--- junior sylhet Q8 p36 marks=None flags=['stack'] figs=[]
+BN: এমন একটি ধনাত্মক পূর্ণসংখ্যা n বিবেচনা করো যেনো n! হবে 2²⁰²⁴,3²⁰²⁴ ও 5²⁰²⁴ দ্বারা নিঃশেষে বিভাজ্য সংখ্যাগুলোর মধ্যে সর্বনিম্ন। n এর মান নির্ণয় করো। [ যেকোনো ধনাত্মক পূর্ণসংখ্যা k এর জন্য, k! = 1 × 2 × 3 × 4 × ….× (k − 1) × k ]
+EN: Consider a positive integer n such that n! will be the smallest among those that are divisible by 2²⁰²⁴,3²⁰²⁴ and 5²⁰²⁴. Find the value of n. [For any positive integer k, k! = 1 × 2 × 3 × 4 × ….× (k − 1) × k ]
+--- primary national Q1 p1 marks=6 flags=[] figs=[]
+BN: দুই-অংকের একটি ধনাত্মক পূর্ণসংখ্যার দুইটি অংকই ভিন্ন। সংখ্যাটির শেষ অংকটি প্রথম অংক থেকে 7 কম। সংখ্যাটির সর্বনিম্ন মান নির্ণয় করো।
+EN: In a two-digit positive integer, both of the digits are different. The last digit of the number is 7 less than the first digit. Find the minimum value of the number.
+--- primary national Q2 p1 marks=8 flags=[] figs=['2024_national_primary_q02_fig1.png']
+BN: ABCD একটি সামান্তরিক যেখানে AP = PQ = QR = RB। ছায়াকৃত অংশের ক্ষেত্রফল 9 বর্গএকক হলে, PBCD চতুর্ভুজের ক্ষেত্রফল কত?
+EN: ABCD is a parallelogram where AP = PQ = QR = RB. If the area of the shaded region is 9 square unit, then what is the area of the quadrilateral PBCD?
+--- primary national Q3 p1 marks=10 flags=[] figs=[]
+BN: পায়েল ব্ল্যাকবোর্ডে পর পর বেশ কিছু অংক লিখলো। লেখার পর দেখলো সে একটি 9 অংকের সংখ্যা লিখেছে। সে আরো দেখলো সংখ্যাটি 41 দ্বারা নিঃশেষে বিভাজ্য। কিন্তু পায়েলের এত বড় সংখ্যা পছন্দ না। তাই সে ইচ্ছামতো দুইটি অংক মুছে দিলো। প্রত্যয় একটু পর রুমে এসে দেখলো বোর্ডে পর পর লেখা রয়েছে 30,032,99। পায়েলের প্রথমে লেখা সংখ্যাটির সম্ভাব্য সকল মান বের করো।
+EN: Payel wrote some digits one by one on blackboard. He noticed that he had written a 9 digit number. He also noticed that the number is perfectly divisible by 41. But Payel dislikes long numbers. So, he randomly removes two digits. Prattya enters the room and finds out 30, 032, 99 are written on the blackboard one after another. Find out all possible numbers Payel could have written at first.
+--- primary national Q4 p1 marks=10 flags=[] figs=[]
+BN: কিছু শহরের মধ্যে রাস্তা বানানো হচ্ছে। রাস্তাগুলো এমনভাবে বানানো হচ্ছে যেন একটি শহর থেকে যেকোনো রাস্তা দিয়ে আবার ঐ শহরে ফিরতে হলে মাঝে কমপক্ষে অন্য আরেকটি শহর পড়ে। যদি দুইটি রাস্তা মিলে যায় এবং তাদের সংযোগস্থল থেকে চার দিকে গেলে চারটা ভিন্ন শহর পাওয়া যায়, তাহলে তাকে আমরা “চৌরাস্তা” বলি। রাস্তাগুলো বানানো শেষে 5 টি চৌরাস্তা পাওয়া গেল। যদি রাস্তাগুলো শুধুমাত্র চৌরাস্তা তৈরি করে, তাহলে সর্বনিম্ন কতটি শহর থাকতে পারে?
+EN: Some roads are being constructed among some cities. Those are constructed in such a way that if anyone starts from one city and wants to return there using any roads, there is at least one other city that comes in the path. If two roads are joined and from the joining place, we get four different cities in four different directions, then we call it a “cross- road”. After building the roads, 5 cross-roads are found. If the roads only make cross- roads, then minimum how many cities can be there?
+--- primary national Q5 p2 marks=10 flags=[] figs=[]
+BN: সর্বোচ্চ যে পূর্ণসংখ্যা দ্বারা দুইটি পূর্নসংখ্যার উভয়কেই ভাগ করা যায়, তাকে আমরা ঐ দুইটি পূর্ণসংখ্যার গসাগু বলি। আবার দুইটি পূর্ণসংখ্যার উভয়ই সর্বনিম্ন যে সংখ্যাকে ভাগ করে, তাকে আমরা বলব ঐ দুইটি পূর্ণসংখ্যার লসাগু। আমরা দুইটি পূর্ণসংখ্যাকে একে অপরের বন্ধু বলব, যদি পূর্ণসংখ্যা দুইটির গসাগু ও লসাগুর যোগফল পূর্ণসংখ্যা দুইটির যোগফলের সমান হয়। তোমার কাছে কিছু পূর্ণসংখ্যা আছে, যারা প্রত্যেকেই 961 এর বন্ধু এবং 961 এর চেয়ে ছোট। তোমার কাছে সর্বোচ্চ কোন পূর্ণসংখ্যাটি থাকতে পারে?
+EN: The largest integer that divides two integers is called their GCD. Again, the smallest integer that is divisible by two integers is called their LCM. We call two integer friends if the sum of their GCD and LCM is equal to the sum of those two integers. You have some integers all of which are friends with 961 and smaller than 961. What is the largest integer you can have?
+--- primary national Q6 p2 marks=12 flags=[] figs=[]
+BN: P = 2⁹ × 3⁸ × 4⁷ × 5⁶ × 6⁵ a) P কে কতভাবে দুইটি ধনাত্মক পূর্ণসংখ্যার গুণফল আকারে লেখা যায়? (এখানে a × b এবং b × a কে একই জোড়া বিবেচনা করো।) b) P এর কতগুলো উৎপাদক আছে যারা পূর্ণবর্গ সংখ্যা?
+EN: a) In how many ways P can be written as the product of two positive integers? (Here a × b and b × a are considered as the same pair.) b) How many factors of P are there which are perfect square numbers?
+--- primary national Q7 p2 marks=14 flags=['stack'] figs=[]
+BN: দেখাও যে, যেকোনো ধনাত্মক পূর্ণসংখ্যা n এর জন্য, 5ⁿ কে দুইটি ধনাত্মক পূর্ণসংখ্যার বর্গের যোগফল আকারে লেখা যায়, যেখানে উক্ত সংখ্যা দুইটি 5 এর সাথে সহমৌলিক। (এখানে aⁿ বলতে a কে n বার গুণ করা বোঝায়। যেমন: 2² = 2 × 2 = 4, 5⁴ = 5 × 5 × 5 × 5 = 625 ইত্যাদি)
+EN: Show that, for any positive integer n, 5ⁿ can be written as the sum of the squares of two positive integers, where those two integers are co-prime with 5. (Here aⁿ means multiplication of a, n times. Such as: 2² = 2 × 2 = 4, 5⁴ = 5 × 5 × 5 × 5 = 625 etc.)
+--- primary national Q8 p2 marks=14 flags=[] figs=[]
+BN: ∆ABC এর A বিন্দু এবং BC এর মধ্যবিন্দু P বিন্দুগামী রেখা হলো AP। M হলো AP এর মধ্যবিন্দু। CM কে এমনভাবে বর্ধিত করা হলো যেন তা AB কে X বিন্দুতে ছেদ করে। BM = BP হলে, প্রমাণ করো যে, AX = MX।
+EN: In ∆ABC, the line going through the point A and the midpoint P of BC is AP. M is the midpoint of AP. CM is extended in a way such that it intersects AB at point X. If BM = BP, then prove that AX = MX.
+--- junior national Q1 p3 marks=6 flags=[] figs=[]
+BN: একটি রেস্টুরেন্টে 112 টি ডিম এবং 2 জন মানুষ আছে। ডিমগুলো সরাসরি খাওয়া যায় না। এজন্য বিশেষ 2 টি বাটন আছে, বাটন A এবং বাটন B। বাটন A চাপলে, ডিমসংখ্যা কমে x পরিমাণ হয়ে যায়। (x হচ্ছে ডিমসংখ্যাকে মানুষের সংখ্যা দিয়ে ভাগ করলে যে ভাগফল পাওয়া যায় সেটা। অর্থাৎ, শুরুতে A বাটনটি চাপলে x এর মান হবে 112 ÷ 2 = 56। খেয়াল রাখতে হবে, ভাগফল দশমিক এ আসলে শুধুমাত্র পূর্ণসংখ্যাটি নিতে হবে। যেমন: 7 ÷ 3 = 2.3333 হলে, x এর মান হবে 2) আবার, বাটন B চাপলে মানুষ এর সংখ্যা 1 জন বৃদ্ধি পায়। তুমি A অথবা B বাটন ইচ্ছামতো যতবার খুশি চাপতে পারো। তুমি চাইলে A এবং B দুইটি বাটন ও ব্যবহার করতে পারো বা যেকোনো একটি বাটন ও ব্যবহার করতে পারো। সর্বনিম্ন কতবার এই বাটন চাপার মাধ্যমে ডিমসংখ্যা শূন্য (0) করা যাবে?
+EN: In a restaurant there are 112 eggs and 2 people. The eggs cannot be eaten directly. There are 2 special buttons for this, button A and button B. If button A is pressed, then the number of eggs get reduced to x. (x is the quotient when the number of eggs is divided by the number of people. That means, if we press the button A at the beginning, then the value of x will be 112 ÷ 2 = 56. Be careful if the quotient is in fraction, you have to take the integer value. Example: in the case of 7 ÷ 3 = 2.3333, the value of x will be 2) Again, if the button B is pressed, the number of people gets increased by 1. You can press button A or B as many times as you want. You can use both buttons A and B or either button if you want. What is the minimum number of button presses required to make the number of eggs zero (0)?
+--- junior national Q2 p3 marks=8 flags=['stack'] figs=[]
+BN: x এর সকল ধনাত্মক পূর্ণসাংখ্যিক মানের জন্য 4x⁴ − 8x³ + 12x² − 8x + 4 এর মান একটি পূর্ণবর্গ সংখ্যা হবে। গাণিতিকভাবে যাচাই করো।
+EN: For all positive integer value of x, the value of 4x⁴ − 8x³ + 12x² − 8x + 4 is a perfect square number. Verify mathematically.
+--- junior national Q3 p3 marks=10 flags=[] figs=[]
+BN: ∆AFG একটি ত্রিভুজ। AF এবং AG এর উপর B এবং C এমন দুইটি বিন্দু যেন FB = BC = CG। ∠ABC এবং ∠ACB কোণের সমদ্বিখন্ডক AG এবং AF বাহুকে যথাক্রমে E এবং D বিন্দুতে ছেদ করে। প্রমাণ করো যে, DE ∥ FG।
+EN: ∆AFG is a triangle. B and C are two points on AF and AG such that FB = BC = CG. The angle-bisectors of ∠ABC and ∠ACB intersect the sides AG and AF at points E and D respectively. Prove that DE || FG.
+--- junior national Q4 p4 marks=10 flags=[] figs=[]
+BN: দুইটি বুক ক্লাব A এবং B। A ক্লাবে 9 জন সদস্য আছে এবং তাদের প্রত্যেকের কাছে থাকা বইয়ের সংখ্যা ভিন্ন, যা প্রথম 9 টি মৌলিক সংখ্যা। B ক্লাবে থাকা সদস্যদের প্রত্যেকের বইয়ের সংখ্যাও ভিন্ন এবং তা 123 থেকে 231 পর্যন্ত স্বাভাবিক সংখ্যাগুলো। একদিন যেকোনো ক্লাবের যেকোনো একজন সদস্য অপর ক্লাবে চলে যায়। যার ফলে উভয় ক্লাবের গড় বইয়ের সংখ্যা বৃদ্ধি পায়। কতভাবে যেকোনো ক্লাবের যেকোনো একজন সদস্য অপর ক্লাবে চলে যেতে পারে?
+EN: There are two book clubs A and B. Club A has 9 members, each owning a different number of books, which are the first 9 prime numbers. Each member of club B also has a different number of books, which are the natural numbers from 123 to 231. One day, any member from any club is transferred to the other club. As a result, the average number of books of each club increases. In how many ways can any member from any club transfer to the other club?
+--- junior national Q5 p4 marks=12 flags=[] figs=[]
+BN: এমন সকল বাস্তবসংখ্যা x বের করো যেন ⌊x⌊x⌋⌋ = 2024 হয়। বি. দ্র.: ⌊x⌋ দিয়ে সবচেয়ে বড় এমন পূর্ণসংখ্যা বোঝায় যা x এর চেয়ে ছোট অথবা সমান। যেমন, ⌊2.5⌋ = 2, ⌊π⌋ = 3, ⌊24⌋ = 24, ⌊5.73⌋ = 5 ইত্যাদি।
+EN: Find all the real numbers x such that ⌊x⌊x⌋⌋ = 2024. Note: ⌊x⌋ denotes the highest integer less than or equal to x. For example, ⌊2.5⌋ = 2,⌊π⌋ = 3,⌊24⌋ = 24,⌊5.73⌋ = 5 etc.
+--- junior national Q6 p4 marks=12 flags=['script', 'stack'] figs=[]
+BN: ∆ABC একটি ত্রিভুজ যার AC বাহুর উপর D এমন একটি বিন্দু যেন AB = CD হয় এবং ∠B − ^(∠)₂^(A) = 90°, ∠ADB − ^(∠)₂^(A) = ∠ABD। BD কে F পর্যন্ত এমনভাবে বর্ধিত করি যেন AB = AF হয়। প্রমাণ করো F, ∆ABC ত্রিভুজের পরিবৃত্তের কেন্দ্র।
+EN: ∆ABC is a triangle where D is a point on the side AC such that AB = CD and ∠B − ^(∠)₂^(A) = 90°, ∠ADB − ^(∠)₂^(A) = ∠ABD. BD is extended to F such that AB = AF. Prove that F is the circumcentre of triangle ∆ABC.
+--- junior national Q7 p4 marks=14 flags=[] figs=[]
+BN: সামিন একটি সুষম 17-ভুজের শীর্ষবিন্দুগুলো রঙ করছে। সে রঙ হিসেবে লাল, নীল এবং হলুদ ব্যবহার করছে। সে শীর্ষবিন্দুগুলোকে এমনভাবে রঙ করলো যেন লাল, নীল এবং হলুদ রঙ করা শীর্ষবিন্দুগুলোর সংখ্যা বিজোড় সংখ্যা হয়। সামিন এখন তাহমিদকে বললো এই 17 টি শীর্ষবিন্দু থেকে এমন তিনটি শীর্ষবিন্দু বাছাই করতে যেন তিনটি শীর্ষবিন্দু মিলে একটি সমদ্বিবাহু ত্রিভুজ তৈরি করে এবং তিনটি শীর্ষবিন্দু আলাদা আলাদা রঙের হয়। তাহমিদ কি এমন তিনটি শীর্ষবিন্দু বাছাই করতে পারবে? গাণিতিকভাবে দেখাও।
+EN: Samin is colouring the vertices of a regular 17-gon. He is using the colours red, blue and yellow. He coloured the vertices in a way such that the red, blue and yellow coloured vertices are odd numbered. Now, Samin tells Tahmid to pick three vertices from these 17 vertices so that they make an isosceles triangle and all three vertices have different colours. Can Tahmid pick such three vertices? Show mathematically.
+--- junior national Q8 p4 marks=14 flags=['script', 'stack'] figs=[]
+BN: f(n) = 10ⁿ − (5 + √17)ⁿ − (5 − √17)ⁿ একটি ফাংশন যা 1 থেকে বড় সকল পূর্ণসংখ্যা n এর জন্য প্রযোজ্য। প্রমাণ করো যে, f(n) কে 2^(n+1) দ্বারা ভাগ করলে তা সবসময় নিঃশেষে বিভাজ্য হয়।
+EN: f(n) = 10ⁿ − (5 + √17)ⁿ − (5 − √17)ⁿ is a function which is valid for all integers n greater than 1. Prove that, f(n) is always perfectly divisible by 2^(n+1).

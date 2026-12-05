@@ -1,0 +1,427 @@
+<!-- Primary, week 1.  make.py puts the Daily-5 pages at the marker below. -->
+
+<section class="wd-page cover" lang="bn">
+  <div class="wd-cover">
+    <h1>তুতুলের<br>অভিযান খাতা</h1>
+    <h2>চিন্তর অলিম্পিয়াড অভিযান · প্রাইমারি · সপ্তাহ ১</h2>
+    <div class="label">
+      <wd-scene lines="8">
+        <wd-char who="tutul" x="22" pose="point" mood="smug" say="আমি চ্যাম্পিয়ন হব!|আগে খাতাটা খুঁজি।"></wd-char>
+        <wd-char who="mitu" x="55" pose="hips" say="আগে প্রশ্নটা পড়।"></wd-char>
+        <wd-char who="golla" x="82" pose="wave" mood="happy" say="ট্রফিতে কি সিঙ্গারা রাখা যায়?"></wd-char>
+      </wd-scene>
+    </div>
+    <img src="art/logo.png" alt="চিন্তর" style="display:block;width:110px;margin:6px auto 0">
+    <div class="by">লিখেছে: তুতুল (আম্মুর চাপে)</div>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <div class="month">অভিযান শুরু</div>
+    <h3 class="day">শনিবার</h3>
+    <p>আম্মু আমাকে <b>চিন্তর অভিযানে</b> ভর্তি করে দিয়েছেন। আমার মত কেউ জিজ্ঞেস করেনি।</p>
+    <wd-scene lines="6">
+      <wd-prop type="ground" x="50" w="340"></wd-prop>
+      <wd-char who="ammu" id="a1" x="24" pose="point"></wd-char>
+      <wd-char who="tutul" id="t1" x="76" pose="shrug" mood="confused" flip></wd-char>
+      <wd-bubble for="a1" x="30" y="2" w="48">সপ্তাহে দুটো ক্লাস। রোজ খাতা!</wd-bubble>
+      <wd-bubble for="t1" x="78" y="24" w="28" step="1">রোজ?!</wd-bubble>
+    </wd-scene>
+    <p>প্রথম ক্লাসে সবাই নিজের <b>প্রিয় সংখ্যা</b> বলল। মিতু বলল ৬।</p>
+    <wd-ask answer="6" yes="হ্যাঁ! তাই ৬ এত বিশেষ।" hint="১ + ২ = ৩, তারপর +৩">৬-কে ভাগ করা যায় ১, ২, ৩ দিয়ে। এই তিনটি যোগ করলে কত?</wd-ask>
+    <wd-note>
+      <p>আমার প্রিয় সংখ্যা: ______</p>
+    </wd-note>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <p>তারপর শূন্য স্যার বললেন, <b>ডায়াগনস্টিক</b>। শুনে মনে হলো কোনো রোগের নাম।</p>
+    <wd-scene lines="7">
+      <wd-prop type="ground" x="50" w="340"></wd-prop>
+      <wd-char who="tutul" id="t2" x="20" pose="think" mood="nervous"></wd-char>
+      <wd-char who="sir" id="s2" x="78" pose="point" flip></wd-char>
+      <wd-bubble type="think" for="t2" x="28" y="10" w="42">ফেল করলে আম্মু…</wd-bubble>
+      <wd-bubble for="s2" x="66" y="2" w="40" step="1">নম্বর না। এটা মানচিত্র!</wd-bubble>
+    </wd-scene>
+    <p>মানচিত্র বলে দেয় তুমি এখন <b>কোথায়</b> আছ। তারপর কোন পথে যাবে।</p>
+    <wd-scene lines="6">
+      <wd-prop type="ground" x="50" w="340"></wd-prop>
+      <wd-char who="tutul" id="t3" x="30" pose="point" mood="smug"></wd-char>
+      <wd-char who="mitu" id="m3" x="72" pose="hips" flip></wd-char>
+      <wd-bubble for="t3" x="24" y="2" w="38">তোর খাতাটা দেখি?</wd-bubble>
+      <wd-bubble for="m3" x="72" y="8" w="48" step="1">তাহলে তোর মানচিত্রে আমার বাড়ি উঠবে।</wd-bubble>
+    </wd-scene>
+    <p class="tight">আমি আর দেখিনি। মানে, বেশি দেখিনি।</p>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <div class="month">চিন্তার চার ধাপ</div>
+    <div class="gap"></div>
+    <p>অঙ্ক দেখেই কষতে বসা মানা। আগে চার ধাপ:</p>
+    <wd-poster>
+      <p><span class="big">১. বুঝি</span></p>
+      <p>কী আছে? কী চাই?</p>
+      <p><span class="big">২. পরিকল্পনা করি</span></p>
+      <p>ছবি, সারণি, ছোট সংখ্যা</p>
+      <p><span class="big">৩. করি</span></p>
+      <p>এক লাইনে এক ধাপ</p>
+      <p><span class="big">৪. ফিরে দেখি</span></p>
+      <p>উত্তরটা কি মানায়?</p>
+    </wd-poster>
+    <wd-scene lines="7">
+      <wd-prop type="ground" x="50" w="340"></wd-prop>
+      <wd-char who="tutul" id="t4" x="26" pose="up" mood="happy"></wd-char>
+      <wd-char who="mitu" id="m4" x="74" pose="think" mood="think" flip></wd-char>
+      <wd-bubble for="t4" x="30" y="4" w="50">আমার ধাপ: করি, করি, করি!</wd-bubble>
+      <wd-bubble for="m4" x="76" y="30" w="34" step="1">আর ভুল, ভুল, ভুল।</wd-bubble>
+    </wd-scene>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <div class="month">কমিক: থালার হিসাব</div>
+    <div class="gap"></div>
+    <wd-strip cols="2">
+      <wd-scene lines="8">
+        <wd-char who="golla" id="c1" x="40" mood="happy" pose="hold"></wd-char>
+        <wd-prop type="singara" x="78" y="30"></wd-prop>
+        <wd-bubble for="c1" x="50" y="6" w="82">বুঝি: ১২টা ছিল, ৫টা খেলাম, ৪টা এল।</wd-bubble>
+      </wd-scene>
+      <wd-scene lines="8">
+        <wd-char who="golla" id="c2" x="46" mood="think" pose="think"></wd-char>
+        <wd-bubble type="think" for="c2" x="48" y="10" w="76">পরিকল্পনা: যা যায় বিয়োগ, যা আসে যোগ।</wd-bubble>
+      </wd-scene>
+      <wd-scene lines="8">
+        <wd-char who="golla" id="c3" x="46" mood="talk" pose="point"></wd-char>
+        <wd-bubble for="c3" x="50" y="10" w="80">করি: ১২ − ৫ = ৭, তারপর ৭ + ৪…</wd-bubble>
+      </wd-scene>
+      <wd-scene lines="8">
+        <wd-char who="golla" id="c4" x="46" mood="shocked" pose="up"></wd-char>
+        <wd-bubble for="c4" type="shout" x="48" y="10" w="70">ফিরে দেখি: থালা খালি! কে খেল?!</wd-bubble>
+      </wd-scene>
+    </wd-strip>
+    <wd-ask answer="11" react="c2" yes="ঠিক! থালায় থাকার কথা ১১টি।" hint="৭ + ৪">খাওয়া বন্ধ থাকলে থালায় কয়টি থাকার কথা?</wd-ask>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <h3 class="day">রবিবার</h3>
+    <p>স্যার বলেছেন ছবি আঁকলে <b>ফাঁদ</b> ধরা পড়ে। পরীক্ষা করে দেখি।</p>
+    <p>১০ মিটার লম্বা দড়ি। ২ মিটার করে টুকরো করব।</p>
+    <wd-choice answer="2" react="t5" yes="ঠিক! ৪ বার কাটলেই ৫ টুকরো।" no="ছবি আঁকো আর কাটা গোনো।">
+      <ul>
+        <li>৫ বার কাটতে হবে</li>
+        <li>৪ বার কাটতে হবে</li>
+        <li>১০ বার কাটতে হবে</li>
+      </ul>
+    </wd-choice>
+    <wd-scene lines="7">
+      <wd-prop type="ground" x="50" w="340"></wd-prop>
+      <wd-char who="tutul" id="t5" x="20" pose="hold" mood="think"></wd-char>
+      <wd-char who="piku" id="p5" x="78" pose="up" mood="laugh" flip></wd-char>
+      <wd-bubble type="think" for="t5" x="34" y="12" w="46">১০ ÷ ২ = ৫। সহজ… নাকি?</wd-bubble>
+      <wd-bubble for="p5" x="78" y="60" w="26" step="1">কাঁচি! কাঁচি!</wd-bubble>
+    </wd-scene>
+    <p class="center">├──┼──┼──┼──┼──┤</p>
+    <wd-reveal lines="2" label="ফিরে দেখো">
+      <p>১ বার কাটলে ২ টুকরো। তাই কাটা = টুকরো − ১।</p>
+    </wd-reveal>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <div class="month">অভিযান সেট ক · রবিবার</div>
+    <div class="gap"></div>
+    <p class="tight">🌱 <b>১.</b> দুইটি সংখ্যা যোগ করলে যোগফলের মান বেড়ে যায়। এমন কোন সংখ্যা বা সংখ্যাগুলো যোগ করলে যোগফলের মান স্থির থাকবে?</p>
+    <p class="right">— BdMO ২০২৩, বগুড়া</p>
+    <p class="tight">আমার উত্তর ও কারণ:</p>
+    <div class="gap"></div>
+    <div class="gap"></div>
+    <p class="tight">🌿 <b>২.</b> বন্ধনী যুক্ত করো যেন রাশিটি সত্যি হয়:</p>
+    <p class="center">৮ − ৩ × ২ − ১ + ১ = ০</p>
+    <p class="right">— BdMO ২০২৩, জাতীয়</p>
+    <p class="tight">আমার উত্তর:</p>
+    <div class="gap"></div>
+    <div class="gap"></div>
+    <wd-reveal lines="3" label="আটকে গেলে ইঙ্গিত">
+      <p>২ নম্বর: শেষের “১ + ১” কে একসাথে বাঁধলে কী হয়?</p>
+    </wd-reveal>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <div class="month">থামো!</div>
+    <div class="gap"></div>
+    <wd-poster>
+      <p><span class="big">এখানে থামো</span></p>
+      <p>এর পরের পাতাগুলো</p>
+      <p><b>মঙ্গলবারের</b> ক্লাসের পরে।</p>
+      <p>আগে পড়লে রহস্যের মজা নষ্ট!</p>
+    </wd-poster>
+    <wd-scene lines="8">
+      <wd-prop type="ground" x="50" w="340"></wd-prop>
+      <wd-char who="kaak" id="k6" x="50" pose="up" s="1.3"></wd-char>
+      <wd-bubble for="k6" type="shout" x="50" y="8" w="56">কা! পাতা উল্টাবে না!</wd-bubble>
+    </wd-scene>
+    <p>আমি অবশ্য একটু উল্টে দেখেছিলাম। কাক ভাই ঠোকর দিল।</p>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <h3 class="day">বুধবার</h3>
+    <p>কাল ক্লাসে বিস্কুট রহস্য। আজ আমার বাড়িতে নতুন রহস্য: <b>কলম</b> উধাও!</p>
+    <p class="tight">আম্মু, মিতু, পিকু: একজন নিয়েছে।</p>
+    <wd-note>
+      <p>সূত্র ১: আম্মু তখন বাজারে।</p>
+      <p>সূত্র ২: মিতু সেদিন আসেনি।</p>
+    </wd-note>
+    <wd-choice answer="3" react="t7" yes="ধরেছ! বাকি দুজন বাদ।" no="যারা বাদ, তাদের কেটে দাও।">
+      <ul>
+        <li>আম্মু</li>
+        <li>মিতু</li>
+        <li>পিকু</li>
+      </ul>
+    </wd-choice>
+    <wd-scene lines="7">
+      <wd-prop type="ground" x="50" w="340"></wd-prop>
+      <wd-char who="tutul" id="t7" x="22" pose="point" mood="angry"></wd-char>
+      <wd-char who="piku" id="p7" x="74" pose="sit" mood="happy" flip say="দেয়ালে ছবি!"></wd-char>
+      <wd-bubble for="t7" x="38" y="12" w="46">পিকু! দেয়ালটা দেখি?</wd-bubble>
+    </wd-scene>
+    <p class="tight">দুজনকে কাটলে যে থাকে, সে-ই। এটাই শুরু।</p>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <div class="month">গোয়েন্দার হাতিয়ার: সারণি</div>
+    <div class="gap"></div>
+    <p>মিতু, গোল্লা, আমি। হাতে তিন রং: লাল, নীল, হলুদ। কে কোনটা?</p>
+    <p class="tight">সূত্র ১: মিতু লাল বা নীল নেয়নি।</p>
+    <p>সূত্র ২: গোল্লা লাল নেয়নি।</p>
+    <p class="tight">অসম্ভব ঘরে ✗, নিশ্চিত ঘরে ✓ দাও:</p>
+    <p class="center"><span class="sum">        লাল   নীল   হলুদ
+ মিতু    ___   ___   ___
+ গোল্লা   ___   ___   ___
+ তুতুল    ___   ___   ___</span></p>
+    <p class="tight">মিতু: <wd-blank answer="হলুদ" w="80"></wd-blank></p>
+    <p class="tight">গোল্লা: <wd-blank answer="নীল" w="80"></wd-blank></p>
+    <p>তুতুল: <wd-blank answer="লাল" w="80"></wd-blank></p>
+    <wd-reveal lines="5" label="তিন নিয়ম">
+      <p class="tight">১. সূত্র যা মানা করে, সেখানে ✗।</p>
+      <p class="tight">২. সারিতে একটি ঘর খালি? সেটা ✓।</p>
+      <p>৩. ✓-এর সারি ও কলামে বাকি সব ✗।</p>
+    </wd-reveal>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <div class="month">সমাধান-করা উদাহরণ</div>
+    <div class="gap"></div>
+    <p>রিয়া, সামি ও তনুর তিন ছাতা: লাল, নীল, সবুজ। রিয়ার ছাতা লালও না, নীলও না। সামির ছাতা লাল না। <b>তনুর</b> ছাতা কোন রং?</p>
+    <p class="tight">ধাপ ১: রিয়ার বাকি থাকে <b>সবুজ</b>।</p>
+    <p class="tight">ধাপ ২: সামি লাল না, সবুজও গেছে।</p>
+    <p>তাই সামি <wd-blank reveal="নীল" w="70"></wd-blank></p>
+    <p>ধাপ ৩: তাই তনু <wd-blank reveal="লাল" w="70"></wd-blank></p>
+    <wd-scene lines="7">
+      <wd-prop type="ground" x="50" w="340"></wd-prop>
+      <wd-char who="golla" id="g8" x="24" pose="up" mood="happy"></wd-char>
+      <wd-char who="mitu" id="m8" x="74" pose="point" mood="smug" flip></wd-char>
+      <wd-bubble for="g8" x="28" y="8" w="46">আমি আন্দাজেই বলেছিলাম: লাল!</wd-bubble>
+      <wd-bubble for="m8" x="76" y="20" w="40" step="1">কোন সূত্রে? সেটা বল।</wd-bubble>
+    </wd-scene>
+    <p class="tight">ফিরে দেখি: তিনটি সূত্রই মিলল?</p>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <div class="month">সাবধান: বানানো সূত্র</div>
+    <div class="gap"></div>
+    <p class="center">সূত্র: “সামি লাল ছাতা নেয়নি।”</p>
+    <wd-scene lines="7">
+      <wd-prop type="ground" x="50" w="340"></wd-prop>
+      <wd-char who="tutul" id="t9" x="22" pose="point" mood="smug"></wd-char>
+      <wd-char who="mitu" id="m9" x="76" pose="shrug" mood="confused" flip></wd-char>
+      <wd-bubble for="t9" x="34" y="4" w="56">মানে সামি লাল রং দুচোখে দেখতে পারে না!</wd-bubble>
+      <wd-bubble for="m9" x="76" y="34" w="34" step="1">সেটা কে বলল?</wd-bubble>
+    </wd-scene>
+    <p>সূত্র থেকে <b>নিশ্চিত</b> কী জানা গেল?</p>
+    <wd-choice answer="2" react="t9" yes="ঠিক! এর বেশি কিছু জানি না।" no="এটা তো সূত্রে বলা নেই।">
+      <ul>
+        <li>সামি নীল নিয়েছে</li>
+        <li>সামির ছাতা লাল নয়</li>
+        <li>সামি লাল অপছন্দ করে</li>
+      </ul>
+    </wd-choice>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <div class="month">অভিযান সেট খ · বুধবার</div>
+    <div class="gap"></div>
+    <p class="tight">🌱 <b>৩.</b> স্বর্গর মোট ২ জন বোন এবং ৪ জন ভাই রয়েছে। স্বর্গর বোন মনিসার x সংখ্যক বোন এবং y সংখ্যক ভাই রয়েছে। তাহলে x ও y এর গুণফল কত (ধরে নেও স্বর্গ একজন ছেলে)?</p>
+    <p class="right">— BdMO ২০২০, আঞ্চলিক</p>
+    <p>উত্তর: ________</p>
+    <p class="tight">🌱 <b>৪.</b> ফারহান তার পরীক্ষার নম্বর মুয়াজ, বৃষ্টি আর মুরসালিনকে দেখালো, কিন্তু অন্য সবাই তাদের নিজেদেরটা লুকিয়ে রাখলো। মুয়াজ মনে করলো, “কমপক্ষে আমাদের মধ্যে দুইজনের নম্বর সমান।” বৃষ্টি মনে করলো, “আমি সবচেয়ে কম নম্বর পাইনি।” মুরসালিন মনে করলো, “আমি সবচেয়ে বেশি নম্বর পাইনি।” সবচেয়ে বেশি ও সবচেয়ে কম নম্বর কে পেয়েছে?</p>
+    <p class="right">— BdMO ২০১৯, জাতীয়</p>
+    <p class="tight">বেশি: ________  কম: ________</p>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <p class="tight">🌿 <b>৫.</b> ছয় বন্ধু ডার্ট ছোড়ে। বোর্ডে ১২টি অংশ, মান ১ থেকে ১২। প্রত্যেকের দুটি ডার্ট, আর প্রতিটি ডার্ট ভিন্ন ভিন্ন অংশে পড়েছে। স্কোর:</p>
+    <p class="tight center">তিহাম ১৬ · দীপ্ত ৪ · সামিউর ৭</p>
+    <p class="tight center">সাব্বির ১১ · আশরাফুল ২১</p>
+    <p class="tight">মাহির স্কোর কত? ৯ পয়েন্টের অংশে কার ডার্ট পড়েছে?</p>
+    <p class="right">— BdMO ২০১৯, জাতীয় (ভাষা সংক্ষেপিত)</p>
+    <p class="tight">কোন কোন সংখ্যা বাকি? কেটে কেটে দেখো:</p>
+    <p class="center">১ ২ ৩ ৪ ৫ ৬ ৭ ৮ ৯ ১০ ১১ ১২</p>
+    <p class="tight">মাহি: ______  ৯ পেয়েছে: __________</p>
+    <div class="gap"></div>
+    <wd-reveal lines="3" label="ইঙ্গিত ১">
+      <p>১ থেকে ১২-র যোগফল কত? সেখান থেকে শুরু করো।</p>
+    </wd-reveal>
+    <wd-reveal lines="3" label="ইঙ্গিত ২">
+      <p>যার স্কোর সবচেয়ে ছোট, তার জোড়া আগে খোঁজো।</p>
+    </wd-reveal>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <div class="month">বাস্তব মিশন</div>
+    <h3 class="day">বৃহস্পতিবার</h3>
+    <p class="tight">মিশন ১: বাড়ির একজনকে চার ধাপ বুঝিয়ে বলো।</p>
+    <p>মিশন ২: বাড়ির তিনজনের পছন্দের খাবার নিয়ে সূত্র-ধাঁধা বানাও।</p>
+    <wd-note>
+      <p class="tight">নাম: ______ ______ ______</p>
+      <p class="tight">খাবার: ______ ______ ______</p>
+      <p class="tight">সূত্র ১: _______________</p>
+      <p class="tight">সূত্র ২: _______________</p>
+      <p>উত্তর কি একটাই?  হ্যাঁ / না</p>
+    </wd-note>
+    <wd-scene lines="7">
+      <wd-prop type="ground" x="50" w="340"></wd-prop>
+      <wd-char who="golla" id="g10" x="24" pose="hold" mood="happy"></wd-char>
+      <wd-char who="mitu" id="m10" x="76" pose="think" mood="think" flip></wd-char>
+      <wd-bubble for="g10" x="32" y="4" w="52">আমার ধাঁধা: গোল্লা সব খায়। কে কী খাবে?</wd-bubble>
+      <wd-bubble for="m10" x="78" y="34" w="30" step="1">উত্তর একটাই: তুই!</wd-bubble>
+    </wd-scene>
+    <p class="tight">প্রমাণ: একটি ছবি আর তিন লাইন।</p>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <div class="month">দৈনিক ৫</div>
+    <p>খাতা বন্ধ। ১০ মিনিট। আগে ৩টি পুরোনো, পরে ২টি মনে মনে।</p>
+    <h3 class="day">রবিবার</h3>
+    <p class="tight">১. চার ধাপের প্রথম ধাপ? <wd-blank answer="বুঝি" w="70"></wd-blank></p>
+    <p class="tight">২. 12 মি. দড়ি, 3 মি. টুকরো। কাট? <wd-blank answer="3" w="70"></wd-blank></p>
+    <p class="tight">৩. 15 − 6 + 4 = ? <wd-blank answer="13" w="70"></wd-blank></p>
+    <p class="tight">৪. মনে মনে: 25 + 37 <wd-blank answer="62" w="70"></wd-blank></p>
+    <p>৫. মনে মনে: 9 × 6 <wd-blank answer="54" w="70"></wd-blank></p>
+    <h3 class="day">সোমবার</h3>
+    <p class="tight">১. 20 − (8 − 3) = ? <wd-blank answer="15" w="70"></wd-blank></p>
+    <p class="tight">২. কোন সংখ্যার সাথে 8 যোগ করলে 20? <wd-blank answer="12" w="70"></wd-blank></p>
+    <p class="tight">৩. 6টি খুঁটি, মাঝে 2 মি.। মোট কত মি.? <wd-blank answer="10" w="70"></wd-blank></p>
+    <p class="tight">৪. মনে মনে: 100 − 47 <wd-blank answer="53" w="70"></wd-blank></p>
+    <p>৫. মনে মনে: 15 × 4 <wd-blank answer="60" w="70"></wd-blank></p>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <h3 class="day">বুধবার</h3>
+    <p class="tight">১. রিয়া > তনু > সামি (উচ্চতা)। খাটো কে? <wd-blank answer="সামি" w="70"></wd-blank></p>
+    <p class="tight">২. বল ক, খ, গ-র একটিতে। ক, গ-তে নেই। কোথায়? <wd-blank answer="খ" w="70"></wd-blank></p>
+    <p class="tight">৩. 8 × 7 − 6 = ? <wd-blank answer="50" w="70"></wd-blank></p>
+    <p class="tight">৪. মনে মনে: 99 + 56 <wd-blank answer="155" w="70"></wd-blank></p>
+    <p>৫. মনে মনে: 72 ÷ 8 <wd-blank answer="9" w="70"></wd-blank></p>
+    <h3 class="day">বৃহস্পতিবার</h3>
+    <p class="tight">১. টুপি লাল বা নীল। লাল নয়। রং? <wd-blank answer="নীল" w="70"></wd-blank></p>
+    <p class="tight">২. 5 জনের সারি, অপু সামনে থেকে 2। পেছন থেকে? <wd-blank answer="4" w="70"></wd-blank></p>
+    <p class="tight">৩. 14 + 14 + 14 = ? <wd-blank answer="42" w="70"></wd-blank></p>
+    <p class="tight">৪. মনে মনে: 250 + 750 <wd-blank answer="1000" w="70"></wd-blank></p>
+    <p>৫. মনে মনে: 36 ÷ 4 + 5 <wd-blank answer="14" w="70"></wd-blank></p>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <h3 class="day">শুক্রবার</h3>
+    <p class="tight">১. আজ মঙ্গলবার। 2 দিন পরে কী বার? <wd-blank answer="বৃহস্পতিবার|বৃহস্পতি" w="70"></wd-blank></p>
+    <p class="tight">২. ৩ ঘর: ইমা 1-এ, রনি 3-এ নয়। রনি? <wd-blank answer="2" w="70"></wd-blank></p>
+    <p class="tight">৩. 6 × 25 = ? <wd-blank answer="150" w="70"></wd-blank></p>
+    <p class="tight">৪. মনে মনে: 81 − 38 <wd-blank answer="43" w="70"></wd-blank></p>
+    <p>৫. মনে মনে: 7 + 8 + 3 + 2 <wd-blank answer="20" w="70"></wd-blank></p>
+    <wd-note><p class="tight">এ সপ্তাহে ঠিক হলো: ____ / ২৫</p><p>যেগুলো ভুল, ভুলের খাতায় তুলব।</p></wd-note>
+    <wd-scene lines="7"><wd-prop type="ground" x="50" w="340"></wd-prop><wd-char who="golla" id="gd" x="28" pose="up" mood="happy"></wd-char><wd-char who="mitu" id="md" x="76" pose="think" mood="think" flip></wd-char><wd-bubble for="gd" x="30" y="4" w="48">২৫-এ ২৫টা সিঙ্গারা চাই!</wd-bubble><wd-bubble for="md" x="76" y="34" w="34" step="1">আগে ২৫টা উত্তর।</wd-bubble></wd-scene>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <div class="month">ভুলের খাতা</div>
+    <div class="gap"></div>
+    <wd-note>
+      <p class="tight">প্রশ্ন: __________</p>
+      <p class="tight">আমার ভুল: __________</p>
+      <p class="tight">কেন হলো: __________</p>
+      <p>ঠিক পথ: __________</p>
+    </wd-note>
+    <wd-note>
+      <p class="tight">প্রশ্ন: __________</p>
+      <p class="tight">আমার ভুল: __________</p>
+      <p class="tight">কেন হলো: __________</p>
+      <p>ঠিক পথ: __________</p>
+    </wd-note>
+    <p>আবার করব (দিন): ১□ ৩□ ৭□ ২১□</p>
+    <wd-scene lines="6">
+      <wd-prop type="ground" x="50" w="340"></wd-prop>
+      <wd-char who="tutul" id="t11" x="28" pose="hips" mood="smug"></wd-char>
+      <wd-char who="ammu" id="a11" x="78" s="0.85" pose="point" flip></wd-char>
+      <wd-bubble for="t11" x="26" y="0" w="42">আমার কোনো ভুল নেই!</wd-bubble>
+      <wd-bubble for="a11" x="64" y="2" w="36" step="1">এটা প্রথম ভুল। লেখ।</wd-bubble>
+    </wd-scene>
+  </div>
+</section>
+
+<section class="wd-page" lang="bn" data-digits="bn">
+  <div class="wd-body">
+    <div class="month">সপ্তাহ শেষ</div>
+    <h3 class="day">শুক্রবার</h3>
+    <p class="tight">এ সপ্তাহে যা পারি (✓ দাও):</p>
+    <p class="tight">□ চার ধাপ মুখে বলতে পারি</p>
+    <p class="tight">□ ছবি এঁকে ফাঁদ ধরতে পারি</p>
+    <p class="tight">□ ✓ ✗ সারণি বানাতে পারি</p>
+    <p>□ “কোন সূত্রে?” প্রশ্নের জবাব দিতে পারি</p>
+    <p class="tight">সবচেয়ে কঠিন লেগেছে: ______________</p>
+    <p>বাড়ির কাউকে বুঝিয়েছি: ______________</p>
+    <wd-scene lines="8">
+      <wd-prop type="ground" x="50" w="340"></wd-prop>
+      <wd-char who="tutul" id="t12" x="22" pose="up" mood="laugh"></wd-char>
+      <wd-char who="mitu" id="m12" x="52" pose="wave" mood="happy"></wd-char>
+      <wd-char who="golla" id="g12" x="80" pose="hold" mood="happy"></wd-char>
+      <wd-prop type="singara" x="90" y="30"></wd-prop>
+      <wd-bubble for="t12" x="30" y="8" w="48">পরের সপ্তাহ: দ্রুত হিসাব!</wd-bubble>
+      <wd-bubble for="g12" x="76" y="42" w="34" step="1">সিঙ্গারার দামে শুরু হোক।</wd-bubble>
+    </wd-scene>
+    <p class="tight">ইতি, তুতুল (এখনো চ্যাম্পিয়ন না)</p>
+  </div>
+</section>
+

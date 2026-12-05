@@ -1,0 +1,129 @@
+{
+  "_about": "Hand fixes for 2023, checked against the page images. Regional sets share problems.",
+  "all": [
+    [
+      "^(√a+)₈^(√b)",
+      "(√a + √b)/8"
+    ],
+    [
+      "10^((9+1))",
+      "10^(9+1)"
+    ],
+    [
+      "",
+      "△"
+    ],
+    [
+      "তারি- খ",
+      "তারিখ"
+    ],
+    [
+      "উৎ- পাদক",
+      "উৎপাদক"
+    ],
+    [
+      "co- primes",
+      "co-primes"
+    ],
+    [
+      "straight- lines",
+      "straight-lines"
+    ],
+    [
+      "2/5⁴",
+      "24/5"
+    ]
+  ],
+  "set": {
+    "primary|bogura|3": {
+      "text_bn": "1 + 2 + 3 + 4 + 5 + 6 + ⋯ + 89 + 90 = ?",
+      "text_en": "1 + 2 + 3 + 4 + 5 + 6 + ⋯ + 89 + 90 = ?"
+    },
+    "primary|feni|3": {
+      "text_bn": "1 + 2 + 3 + 4 + 5 + 6 + ⋯ + 89 + 90 = ?",
+      "text_en": "1 + 2 + 3 + 4 + 5 + 6 + ⋯ + 89 + 90 = ?"
+    },
+    "junior|bogura|1": {
+      "text_bn": "1 + 3 + 5 + ⋯ + 99 = ?",
+      "text_en": "1 + 3 + 5 + ⋯ + 99 = ?"
+    },
+    "junior|feni|1": {
+      "text_bn": "1 + 3 + 5 + ⋯ + 99 = ?",
+      "text_en": "1 + 3 + 5 + ⋯ + 99 = ?"
+    },
+    "junior|bogura|4": {
+      "text_bn": "উক্ত ধারাটির চতুর্থ পদের হরের অঙ্কগুলোর সমষ্টি নির্ণয় কর। (1 + 1/5)(1 + 1/25)(1 + 1/625) … (1 + 1/5^(2^n))",
+      "text_en": "Find out the summation of the digits of the denominator of the 4th term. (1 + 1/5)(1 + 1/25)(1 + 1/625) … (1 + 1/5^(2^n))"
+    },
+    "junior|feni|4": {
+      "text_bn": "উক্ত ধারাটির চতুর্থ পদের হরের অঙ্কগুলোর সমষ্টি নির্ণয় কর। (1 + 1/5)(1 + 1/25)(1 + 1/625) … (1 + 1/5^(2^n))",
+      "text_en": "Find out the summation of the digits of the denominator of the 4th term. (1 + 1/5)(1 + 1/25)(1 + 1/625) … (1 + 1/5^(2^n))"
+    },
+    "junior|bogura|5": {
+      "text_bn": "যেকোনো বাস্তব সংখ্যা a, b ও c। যদি c = 33√4 হয়, তবে a + b এর মান নির্ণয় কর যখন প্রদত্ত বহুপদীটির সর্বোচ্চ সম্ভাব্য মান দিবে: 3a² − 18ab + 30b² + 12c² − 12bc + 24b − 48c + 120",
+      "text_en": "For any real numbers a, b and c. If c = 33√4 find the value of a + b when the following expression is given the smallest possible value: 3a² − 18ab + 30b² + 12c² − 12bc + 24b − 48c + 120",
+      "note": "The paper itself disagrees: Bangla says greatest possible value, English says smallest."
+    },
+    "junior|feni|5": {
+      "text_bn": "যেকোনো বাস্তব সংখ্যা a, b ও c। যদি c = 33√4 হয়, তবে a + b এর মান নির্ণয় কর যখন প্রদত্ত বহুপদীটির সর্বোচ্চ সম্ভাব্য মান দিবে: 3a² − 18ab + 30b² + 12c² − 12bc + 24b − 48c + 120",
+      "text_en": "For any real numbers a, b and c. If c = 33√4 find the value of a + b when the following expression is given the smallest possible value: 3a² − 18ab + 30b² + 12c² − 12bc + 24b − 48c + 120",
+      "note": "The paper itself disagrees: Bangla says greatest possible value, English says smallest."
+    },
+    "primary|gazipur|8": {
+      "text_bn": "∠BAC = 72°, ∠CBD = 18°, ∠AOD = 144°, ∠ADO = ?",
+      "text_en": "∠BAC = 72°, ∠CBD = 18°, ∠AOD = 144°, ∠ADO = ?"
+    },
+    "junior|gazipur|1": {
+      "note": "The paper itself disagrees: the Bangla number is 12345678910, the English one is 1234567891011."
+    },
+    "junior|gazipur|6": {
+      "text_bn": "2023^2023 + 2023^2023 + … + 2023^2023 এর শেষ অংকটি কতো? (2023 বার 2023^2023 যোগ অবস্থায় আছে)",
+      "text_en": "What is the last digit of 2023^2023 + 2023^2023 + … + 2023^2023? (2023^2023 is added 2023 times)"
+    },
+    "junior|mymensingh|7": {
+      "text_bn": "x + √y = 1, y + √x = 1। এখানে x এবং y দুইটি বাস্তব ভগ্নাংশ সংখ্যা (পূর্ণ সংখ্যা নয়) এবং x < 0.5। আমরা x কে (a − √b)/c এইভাবে প্রকাশ করতে পারি। যেখানে a, b, c তিনটি মৌলিক সংখ্যা। তাহলে (a + b)c এর মান কত?",
+      "text_en": "x + √y = 1, y + √x = 1. If x and y are non integer real solution and x < 0.5. We can express x as (a − √b)/c where a, b, c are prime numbers then find the value of (a + b)c."
+    },
+    "primary|brahmanbaria|4": {
+      "note": "The paper itself disagrees: Bangla says within 2 minutes, English says within 90 seconds."
+    },
+    "primary|brahmanbaria|8": {
+      "text_bn": "F, E বিন্দু যথাক্রমে বর্গক্ষেত্র ABCD এর BC এবং DC বাহুর মধ্যবিন্দু। যদি সাদা অংশের ক্ষেত্রফল n বর্গ একক এবং ছায়াকৃত অংশের ক্ষেত্রফল m বর্গ একক হয়, তাহলে m/n কে a/b আকারে প্রকাশ করা যায় (a ও b সহমৌলিক)। a − b এর সংখ্যামান নির্ণয় করো।"
+    },
+    "primary|barishal|3": {
+      "text_bn": "সাত্যকি তিনটি একইরকম সমবাহু ত্রিভূজ নিয়ে খেলছে যাদের বাহুর দৈর্ঘ্য 1। তার কাছে আঠা আছে যা দিয়ে সে চাইলে ত্রিভূজ গুলোকে বাহু বরাবর যুক্ত করে নতুন একটি আকৃতি তৈরি করতে পারে। নতুন ওই আকৃতির সম্ভাব্য সর্বনিম্ন পরিসীমা নির্ণয় কত হবে?"
+    },
+    "primary|sylhet|3": {
+      "text_bn": "সাত্যকি তিনটি একইরকম সমবাহু ত্রিভূজ নিয়ে খেলছে যাদের বাহুর দৈর্ঘ্য 1। তার কাছে আঠা আছে যা দিয়ে সে চাইলে ত্রিভূজ গুলোকে বাহু বরাবর যুক্ত করে নতুন একটি আকৃতি তৈরি করতে পারে। নতুন ওই আকৃতির সম্ভাব্য সর্বনিম্ন পরিসীমা নির্ণয় কত হবে?"
+    },
+    "junior|barishal|7": {
+      "text_en": "The side lengths of a triangle are 3, 4 and 5. A segment cuts the triangle into two figures of equal area. If the minimum length of that segment can be written as a/√b then a + b = ?"
+    },
+    "junior|sylhet|7": {
+      "text_en": "The side lengths of a triangle are 3, 4 and 5. A segment cuts the triangle into two figures of equal area. If the minimum length of that segment can be written as a/√b then a + b = ?"
+    },
+    "junior|barishal|8": {
+      "text_bn": "AB এবং AC যথাক্রমে বৃত্তের B ও C বিন্দুতে স্পর্শক। CE, ব্যাস BD এর উপর লম্ব। AB = 10, CE = 5 এবং BE = 7। OB এর দৈর্ঘ্যকে a/b আকারে প্রকাশ করা যায় যেখানে a ও b সহমৌলিক। a + b এর মান নির্ণয় করো।"
+    },
+    "junior|sylhet|8": {
+      "text_bn": "ΔABC একটি সমবাহু ত্রিভূজ। AD = (1/3)AC এবং CE = (1/3)BC. ∠CFB = ?",
+      "text_en": "In equilateral triangle ΔABC, AD = (1/3)AC and CE = (1/3)BC. ∠CFB = ?"
+    },
+    "primary|national|1": {
+      "text_bn": "নিচের রাশিতে বন্ধনী যুক্ত করো যেন রাশিটি সত্যি হয়: 8 − 3 × 2 − 1 + 1 = 0 (উদাহরণস্বরূপ, 3 + 5 × 2 + 3 = 40 রাশিটিকে সত্য বানাতে হলে আমরা প্রদত্ত উপায়ে বন্ধনী যুক্ত করি: (3 + 5) × (2 + 3) = 40)",
+      "text_en": "Insert bracket(s) in the following expression to make it true: 8 − 3 × 2 − 1 + 1 = 0 [For example, to make the expression 3 + 5 × 2 + 3 = 40 true, we add brackets like this: (3 + 5) × (2 + 3) = 40.]"
+    },
+    "primary|national|4": {
+      "text_bn": "তাহ্নিক কাছে একটি অদ্ভুত ছক্কা রয়েছে। ছক্কার ছয়টি তলের প্রতিটিতে একটি করে ধনাত্মক পূর্ণসংখ্যা লেখা রয়েছে যেন, যেকোন দুটি নিকটবর্তী তলের সংখ্যাদ্বয়ের মধ্যে পার্থক্য অন্তত 5 হয়। সংখ্যা 6 টি ভিন্ন ভিন্ন নাও হতে পারে। 6 টি সংখ্যার সম্ভাব্য ক্ষুদ্রতম সমষ্টি কত?"
+    },
+    "junior|online|4": {
+      "text_bn": "একটি সমদ্বিবাহু সমকোণী ত্রিভুজের ক্ষেত্রফল 32cm². যদি এর অতিভুজের দৈর্ঘ্য a√b হয়, তাহলে a² + b² এর মান কত?",
+      "text_en": "An isosceles right triangle has an area 32cm². If the length of the hypotenuse is a√b then what is a² + b²?"
+    },
+    "junior|online|9": {
+      "text_bn": "ABCDEF একটি সুষম ষড়ভুজ। B,F যোগ করা হলো। AB কে G পর্যন্ত বর্ধিত করা হলো যেন AB = BG হয়। ∠EBG/∠ABF = ?",
+      "text_en": "ABCDEF is a regular hexagon. Add B,E. AB is extended to G so that AB = BG. ∠EBG/∠ABF = ?",
+      "note": "The paper itself disagrees: Bangla says join B,F, English says B,E."
+    }
+  }
+}

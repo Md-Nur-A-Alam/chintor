@@ -1,0 +1,12 @@
+{
+  "_about": "Hand fixes for 2022, checked against the page images.",
+  "all": [],
+  "set": {
+    "junior|selection|online|3": {"text_bn": "একটি ট্রাপিজিয়ামের সমান্তরাল বাহুদ্বয়ের দৈর্ঘ্য 4 আর 8 এবং উচ্চতা 6 হলে ট্রাপিজিয়ামের ক্ষেত্রফল কত?", "note": "The paper's Bangla line types the Bengali digit ৪ where it means 8 (the two look alike)."},
+    "junior|selection|online|5": {"note": "The Bangla line says the area can be written as 'CED'; the English line has the intended a + bπ."},
+    "junior|regional|online|2": {"note": "The Bangla line says 'from B to B'; the English line says from A to B."},
+    "junior|regional|online|7": {"text_en": "S = 2021¹ + 2021² + 2021³ + + 2021²⁰²² Find the remainder when S is divided by 2022.", "note": "The paper prints '+ +' where an ellipsis was evidently intended."},
+    "junior|national|national|4": {"text_bn": "চিত্রে ABCD আয়তে AB = BE, CD = DF এবং AF = 3 একক। ছায়াকৃত ক্ষেত্রদুইটির ক্ষেত্রফল যথাক্রমে x ও y, যেখানে y − x = (80 − 25π)/4 বর্গ একক। ABCD আয়তের বাহুর দৈর্ঘ্যগুলো পূর্ণসংখ্যা হলে এর ক্ষেত্রফল নির্ণয় কর।", "text_en": "In rectangle ABCD in the figure, AB = BE, CD = DF and AF = 3 units. The areas of the two shaded regions are x and y respectively, where y − x = (80 − 25π)/4 square units. If the sides of the rectangle have integer lengths, then find its area."},
+    "junior|national|national|5": {"text_bn": "বাস্তব x এর জন্য সকল সমাধান নির্ণয় করঃ ⌊x⌋³ − 7⌊x + 1/3⌋ = −13। এখানে ⌊x⌋ হল ফ্লোর ফাংশন, যা দ্বারা x এর চেয়ে সমান বা ছোট সবচেয়ে বড় পূর্ণসংখ্যা বোঝায়। যেমনঃ ⌊2.1⌋ = 2, ⌊3⌋ = 3, ⌊−1.6⌋ = −2।", "text_en": "Find all solutions for real x: ⌊x⌋³ − 7⌊x + 1/3⌋ = −13. Here ⌊x⌋ is the floor function, which represents the largest integer less than or equal to x. For example: ⌊2.1⌋ = 2, ⌊3⌋ = 3, ⌊−1.6⌋ = −2."}
+  }
+}
