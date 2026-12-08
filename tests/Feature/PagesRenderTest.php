@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\BookFormat;
 use App\Enums\LeadType;
 use App\Enums\PublishStatus;
 use App\Models\Assessment;
@@ -60,6 +61,15 @@ beforeEach(function () {
         $request,
     );
 
+    // An e-book order has no address or district: every page must cope with that.
+    $this->ebookOrder = app(OrderPlacement::class)->place(
+        $this->book,
+        1,
+        ['customer_name' => 'Reader', 'phone' => '+8801912345678', 'payment_method' => 'bkash', 'sender_number' => '+8801912345678', 'transaction_id' => 'EBK789'],
+        $request,
+        BookFormat::Ebook,
+    );
+
     $this->order = app(OrderPlacement::class)->place(
         $this->book,
         1,
@@ -98,6 +108,7 @@ test('public pages render in Bangla and English', function (string $prefix) {
         "/books/{$this->book->slug}",
         "/books/{$this->book->slug}/order",
         "/orders/{$this->order->ulid}",
+        "/orders/{$this->ebookOrder->ulid}",
         "/track-order?reference={$this->order->reference}&phone=01812345678",
         '/teachers',
         "/teachers/{$this->teacher->slug}",
@@ -136,6 +147,7 @@ test('every admin page renders for an admin', function () {
         "/admin/enrollments/{$this->enrollment->id}",
         '/admin/orders',
         "/admin/orders/{$this->order->id}",
+        "/admin/orders/{$this->ebookOrder->id}",
         '/admin/payments',
         '/admin/programs',
         '/admin/programs/create',

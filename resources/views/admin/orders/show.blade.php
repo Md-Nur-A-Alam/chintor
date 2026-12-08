@@ -16,16 +16,25 @@
             <x-card title="বই">
                 <ul class="grid gap-2 text-sm">
                     @foreach ($order->items as $item)
-                        <li class="flex justify-between gap-3"><span class="text-ink">{{ $item->title_snapshot }} × {{ $item->quantity }}</span><span class="font-medium">{{ Money::taka($item->line_total, 'bn') }}</span></li>
+                        <li class="flex justify-between gap-3">
+                            <span class="text-ink">{{ $item->title_snapshot }}@if ($item->format->needsShipping()) × {{ $item->quantity }}@endif <x-badge :tone="$item->format->tone()">{{ $item->format->label() }}</x-badge></span>
+                            <span class="font-medium">{{ Money::taka($item->line_total, 'bn') }}</span>
+                        </li>
                     @endforeach
-                    <li class="flex justify-between gap-3 text-ink-muted"><span>ডেলিভারি ({{ $order->deliveryZone?->translate('name', 'bn') }})</span><span>{{ Money::taka($order->delivery_charge, 'bn') }}</span></li>
+                    @if ($order->needsShipping())
+                        <li class="flex justify-between gap-3 text-ink-muted"><span>ডেলিভারি ({{ $order->deliveryZone?->translate('name', 'bn') }})</span><span>{{ Money::taka($order->delivery_charge, 'bn') }}</span></li>
+                    @endif
                     <li class="flex justify-between gap-3 border-t border-line pt-2 font-bold"><span>মোট</span><span class="text-accent-ink">{{ Money::taka($order->total, 'bn') }}</span></li>
                 </ul>
             </x-card>
 
-            <x-card title="ডেলিভারি ঠিকানা">
+            <x-card :title="$order->needsShipping() ? 'ডেলিভারি ঠিকানা' : 'ক্রেতা'">
                 <p class="text-ink">{{ $order->customer_name }} · {{ $order->phone }}@if ($order->alt_phone) · {{ $order->alt_phone }}@endif</p>
-                <p class="mt-1 text-ink-muted">{{ $order->shipping_address }}, {{ $order->upazila ? $order->upazila.', ' : '' }}{{ Districts::label($order->district) }}</p>
+                @if ($order->needsShipping())
+                    <p class="mt-1 text-ink-muted">{{ $order->shipping_address }}, {{ $order->upazila ? $order->upazila.', ' : '' }}{{ $order->district ? Districts::label($order->district) : '' }}</p>
+                @else
+                    <p class="mt-1 text-sm text-ink-muted">ই-বুক অর্ডার — পাঠানোর কিছু নেই। পেমেন্ট যাচাই করলেই ক্রেতা অর্ডার পেজ ও “অর্ডার ট্র্যাক” পেজে পড়া/PDF বাটন পান।</p>
+                @endif
                 @if ($order->notes)<p class="mt-2 text-sm text-ink-subtle">নির্দেশনা: {{ $order->notes }}</p>@endif
             </x-card>
 

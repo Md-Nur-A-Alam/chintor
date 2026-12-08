@@ -18,8 +18,8 @@
         @forelse ($orders as $order)
             <tr class="hover:bg-surface-muted/50">
                 <td class="px-4 py-3"><a href="{{ route('admin.orders.show', $order) }}" class="font-mono font-semibold text-ink hover:text-accent-ink">{{ $order->reference }}</a><p class="text-xs text-ink-subtle">{{ $order->created_at->format('d M, h:i A') }}</p></td>
-                <td class="px-4 py-3"><p class="font-medium text-ink">{{ $order->customer_name }}</p><p class="text-xs text-ink-subtle">{{ $order->phone }} · {{ Districts::label($order->district) }}</p></td>
-                <td class="px-4 py-3 text-ink-muted">{{ $order->items->map(fn ($item) => $item->title_snapshot.' ×'.$item->quantity)->join(', ') }}</td>
+                <td class="px-4 py-3"><p class="font-medium text-ink">{{ $order->customer_name }}</p><p class="text-xs text-ink-subtle">{{ $order->phone }} · {{ $order->district ? Districts::label($order->district) : 'ই-বুক (ডেলিভারি নেই)' }}</p></td>
+                <td class="px-4 py-3 text-ink-muted">{{ $order->items->map(fn ($item) => $item->title_snapshot.($item->format->needsShipping() ? ' ×'.$item->quantity : ''))->join(', ') }}</td>
                 <td class="px-4 py-3 font-medium">{{ Money::taka($order->total, 'bn') }}</td>
                 <td class="px-4 py-3"><x-badge :tone="$order->status->tone()">{{ $order->status->label() }}</x-badge></td>
             </tr>
