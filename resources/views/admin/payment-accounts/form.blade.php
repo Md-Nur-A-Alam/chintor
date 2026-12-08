@@ -6,7 +6,7 @@
 <x-layouts.admin :title="$isEditing ? 'অ্যাকাউন্ট এডিট' : 'নতুন অ্যাকাউন্ট'">
     <x-admin.page-header :title="$isEditing ? 'পেমেন্ট অ্যাকাউন্ট এডিট' : 'নতুন পেমেন্ট অ্যাকাউন্ট'" />
 
-    <form method="POST" action="{{ $isEditing ? route('admin.payment-accounts.update', $account) : route('admin.payment-accounts.store') }}" class="grid gap-6">
+    <form method="POST" action="{{ $isEditing ? route('admin.payment-accounts.update', $account) : route('admin.payment-accounts.store') }}" enctype="multipart/form-data" class="grid gap-6">
         @csrf
         @if ($isEditing) @method('PUT') @endif
 
@@ -20,6 +20,7 @@
                 <x-form.field name="branch" label="শাখা" :value="$account->branch" />
             </div>
             <div class="mt-4 grid gap-4">
+                <x-form.image name="qr_code" label="QR কোড (ঐচ্ছিক)" :value="$account->qr_code_url" help="Bangla QR বা বিকাশ / নগদ / উপায় অ্যাপের QR-এর ছবি। গ্রাহক এই মাধ্যম বাছলে নম্বরের পাশে দেখাবে।" />
                 <x-form.translatable name="instructions" label="গ্রাহকের জন্য নির্দেশনা (ঐচ্ছিক)" :value="$account->instructions" />
                 <div class="grid gap-4 md:grid-cols-2">
                     <x-form.field name="sort_order" type="number" label="ক্রম" :value="$account->sort_order ?? 0" />

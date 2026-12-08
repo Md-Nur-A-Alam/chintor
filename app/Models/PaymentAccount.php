@@ -37,6 +37,7 @@ class PaymentAccount extends Model
         'account_type',
         'account_name',
         'account_number',
+        'qr_code_url',
         'bank_name',
         'branch',
         'instructions',

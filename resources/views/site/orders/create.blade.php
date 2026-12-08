@@ -1,6 +1,5 @@
 @use('App\Support\PhoneNumber')
 @use('App\Enums\BookFormat')
-@use('App\Enums\PaymentMethod')
 @use('App\Http\Requests\Site\StoreOrderRequest')
 @use('App\Support\Localization')
 
@@ -109,9 +108,8 @@
                 </x-card>
 
                 <x-card :title="__('site.checkout.payment')" :description="__('site.checkout.payment_steps')">
-                    <x-site.payment-accounts :accounts="$paymentAccounts" />
-                    <div class="mt-4 grid gap-4 md:grid-cols-3">
-                        <x-form.select name="payment_method" :label="__('site.checkout.payment_method')" :options="PaymentMethod::options()" placeholder="—" required />
+                    <x-site.payment-accounts :accounts="$paymentAccounts" required />
+                    <div class="mt-4 grid gap-4 md:grid-cols-2">
                         <x-form.field name="sender_number" type="tel" :label="__('site.checkout.sender_number')" placeholder="01XXXXXXXXX" required />
                         <x-form.field name="transaction_id" :label="__('site.checkout.transaction_id')" autocomplete="off" required />
                     </div>

@@ -1,4 +1,3 @@
-@use('App\Enums\PaymentMethod')
 @use('App\Support\Localization')
 @use('App\Support\Money')
 
@@ -80,8 +79,7 @@
 
                     <div x-show="! payLater" class="grid gap-4">
                         <x-site.payment-accounts :accounts="$paymentAccounts" />
-                        <div class="grid gap-4 md:grid-cols-3">
-                            <x-form.select name="payment_method" :label="__('site.checkout.payment_method')" :options="PaymentMethod::options()" :placeholder="'—'" />
+                        <div class="grid gap-4 md:grid-cols-2">
                             <x-form.field name="sender_number" type="tel" :label="__('site.checkout.sender_number')" placeholder="01XXXXXXXXX" />
                             <x-form.field name="transaction_id" :label="__('site.checkout.transaction_id')" autocomplete="off" />
                         </div>

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\PaymentMethod;
+use App\Http\Controllers\Admin\Concerns\HandlesImageInput;
 use App\Models\PaymentAccount;
 use App\Support\TranslatableInput;
 use Illuminate\Foundation\Http\FormRequest;
@@ -10,6 +11,8 @@ use Illuminate\Validation\Rule;
 
 class SavePaymentAccountRequest extends FormRequest
 {
+    use HandlesImageInput;
+
     public function authorize(): bool
     {
         return $this->user()?->can('settings.manage') ?? false;
@@ -35,6 +38,7 @@ class SavePaymentAccountRequest extends FormRequest
             'instructions.*' => ['nullable', 'string', 'max:300'],
             'is_active' => ['boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:999'],
+            ...self::imageRules('qr_code'),
         ];
     }
 
@@ -44,7 +48,7 @@ class SavePaymentAccountRequest extends FormRequest
     public function attributesForModel(): array
     {
         return [
-            ...$this->safe()->except(['instructions', 'sort_order']),
+            ...$this->safe()->except(['instructions', 'sort_order', 'qr_code_file', 'qr_code_url', 'qr_code_remove']),
             'instructions' => TranslatableInput::text($this->validated('instructions')),
             'sort_order' => (int) $this->validated('sort_order'),
         ];

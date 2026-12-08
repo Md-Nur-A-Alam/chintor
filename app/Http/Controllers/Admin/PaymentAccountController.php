@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\PaymentMethod;
+use App\Http\Controllers\Admin\Concerns\HandlesImageInput;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SavePaymentAccountRequest;
 use App\Models\PaymentAccount;
@@ -14,6 +15,8 @@ use Illuminate\View\View;
  */
 class PaymentAccountController extends Controller
 {
+    use HandlesImageInput;
+
     public function index(): View
     {
         return view('admin.payment-accounts.index', ['accounts' => PaymentAccount::orderBy('sort_order')->get()]);
@@ -26,7 +29,7 @@ class PaymentAccountController extends Controller
 
     public function store(SavePaymentAccountRequest $request): RedirectResponse
     {
-        PaymentAccount::create($request->attributesForModel());
+        PaymentAccount::create([...$request->attributesForModel(), 'qr_code_url' => $this->resolveImageUrl($request, 'qr_code')]);
 
         return to_route('admin.payment-accounts.index')->with('status', 'পেমেন্ট অ্যাকাউন্ট যোগ হয়েছে।');
     }
@@ -38,7 +41,7 @@ class PaymentAccountController extends Controller
 
     public function update(SavePaymentAccountRequest $request, PaymentAccount $paymentAccount): RedirectResponse
     {
-        $paymentAccount->update($request->attributesForModel());
+        $paymentAccount->update([...$request->attributesForModel(), 'qr_code_url' => $this->resolveImageUrl($request, 'qr_code', $paymentAccount->qr_code_url)]);
 
         return to_route('admin.payment-accounts.index')->with('status', 'পেমেন্ট অ্যাকাউন্ট আপডেট হয়েছে।');
     }
