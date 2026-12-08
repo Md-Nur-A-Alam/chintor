@@ -182,6 +182,7 @@ class ImportTutulBooks extends Command
             'class_to' => 5,
             'language' => 'bn',
             'sells_print' => true,
+            'sells_ebook' => true,
             'status' => PublishStatus::Published,
         ];
 

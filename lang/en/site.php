@@ -124,6 +124,7 @@ return [
             'community' => ['eyebrow' => 'Community', 'title' => 'Join our community', 'subtitle' => 'Follow us for free classes, tips and new batch news first.'],
             'videos' => ['eyebrow' => 'Free videos', 'title' => 'Learn in 2 minutes', 'subtitle' => 'Geometry, puzzles, IQ, science — big ideas in short videos.'],
             'arena' => ['eyebrow' => 'Exam Arena', 'title' => 'Test yourself, for free', 'subtitle' => 'Pick a subject, topics, number of questions and time — results and explanations instantly.'],
+            'track_order' => ['eyebrow' => 'Order tracking', 'title' => 'Where is your book now?', 'subtitle' => 'Enter your order number and the mobile number you ordered with. No login needed.'],
             'faq' => ['eyebrow' => 'FAQ', 'title' => 'Frequently asked questions'],
             'cta' => ['eyebrow' => 'Talk to us', 'title' => 'Which course is right for your child?', 'subtitle' => 'Leave your number and our counsellor will call to explain. No obligation.'],
         ],
@@ -467,6 +468,13 @@ return [
         'reference' => 'Reference: :reference',
     ],
 
+    'location' => [
+        'district_placeholder' => 'Type the district, e.g. Dhaka or ঢাকা',
+        'no_district' => 'No district matches that name',
+        'upazila_placeholder' => 'Type or pick the upazila / thana',
+        'district_first' => 'Choose the district first',
+    ],
+
     'checkout' => [
         'enroll_title' => 'Enrolment form',
         'order_title' => 'Order a book',
@@ -513,6 +521,13 @@ return [
         'not_found' => 'No order matches these details. Please check both numbers.',
         'status' => 'Current status',
         'courier' => 'Courier: :courier · Tracking: :code',
+        'card_title' => 'Where is your book now?',
+        'card_subtitle' => 'Enter your order number and mobile number. No login needed.',
+        'register_title' => 'Keep every order in one place',
+        'register_body' => 'Create an account with :phone to see this order and every other order on this number, delivery status and e-books in one place. No need to remember order numbers.',
+        'register_cta' => 'Create an account with this number',
+        'login_body' => 'You already have an account with :phone. Log in and this order joins it automatically.',
+        'login_cta' => 'Log in',
     ],
 
     'mascot' => [

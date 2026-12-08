@@ -3,6 +3,11 @@
 @php
     $isEditing = $book->exists;
     $samplePagesText = implode("\n", $book->sample_pages ?? []);
+    $saleFormats = old('sale_formats', match (true) {
+        $book->sells_print && $book->sells_ebook => 'both',
+        $book->sells_ebook => 'ebook',
+        default => 'print',
+    });
     $bundleIds = array_map('intval', old('bundle_book_ids', $book->bundleItems?->pluck('id')->all() ?? []));
 @endphp
 
@@ -29,21 +34,33 @@
             </div>
         </x-card>
 
-        <x-card title="হার্ড কপি (ছাপা বই)" description="কুরিয়ারে পাঠানো হয়; ডেলিভারি চার্জ জেলা অনুযায়ী যোগ হয়।">
+        <div x-data="{ formats: @js($saleFormats) }" class="grid gap-6">
+        <x-card title="কোন ফরম্যাটে বিক্রি হবে?" description="ওয়েবসাইটে বইটির শুধু বাছাই করা ফরম্যাটই দেখানো ও বিক্রি হবে।">
+            <div class="grid gap-3 sm:grid-cols-3" role="radiogroup">
+                @foreach (['print' => ['শুধু হার্ড কপি', 'ছাপা বই, কুরিয়ারে পাঠানো হয়'], 'ebook' => ['শুধু ই-বুক', 'অনলাইনে পড়া ও PDF'], 'both' => ['দুটোই', 'ক্রেতা নিজে বেছে নেবেন']] as $value => [$label, $hint])
+                    <label class="flex cursor-pointer items-start gap-3 rounded-2xl p-4 ring-1 ring-line ring-inset has-checked:bg-brand-soft has-checked:ring-2 has-checked:ring-brand">
+                        <input type="radio" name="sale_formats" value="{{ $value }}" x-model="formats" class="mt-1 size-4 accent-[var(--brand)]" @checked($saleFormats === $value)>
+                        <span><span class="block font-semibold text-ink">{{ $label }}</span><span class="block text-sm text-ink-muted">{{ $hint }}</span></span>
+                    </label>
+                @endforeach
+            </div>
+            @error('sale_formats') <p class="mt-2 text-sm text-accent-ink">{{ $message }}</p> @enderror
+        </x-card>
+
+        <x-card title="হার্ড কপি (ছাপা বই)" description="কুরিয়ারে পাঠানো হয়; ডেলিভারি চার্জ জেলা অনুযায়ী যোগ হয়।" x-show="formats !== 'ebook'">
             <div class="grid gap-4">
-                <x-form.checkbox name="sells_print" label="হার্ড কপি বিক্রি চালু" :checked="$book->sells_print" />
                 <div class="grid gap-4 sm:grid-cols-3">
-                    <x-form.field name="regular_price" type="number" label="মেইন প্রাইস (৳)" :value="$book->regular_price" required />
+                    <x-form.field name="regular_price" type="number" label="মেইন প্রাইস (৳)" :value="$book->regular_price" />
                     <x-form.field name="discounted_price" type="number" label="ডিসকাউন্টেড প্রাইস (৳)" :value="$book->discounted_price" />
-                    <x-form.field name="stock_quantity" type="number" label="স্টক" :value="$book->stock_quantity" required help="পেমেন্ট যাচাই হলে স্টক নিজে থেকে কমবে। সেটের ক্ষেত্রে প্রতিটি খণ্ডের স্টক কমে; সেটের নিজের স্টক লাগে না।" />
+                    <x-form.field name="stock_quantity" type="number" label="স্টক" :value="$book->stock_quantity" help="পেমেন্ট যাচাই হলে স্টক নিজে থেকে কমবে। সেটের ক্ষেত্রে প্রতিটি খণ্ডের স্টক কমে; সেটের নিজের স্টক লাগে না।" />
                 </div>
             </div>
         </x-card>
 
-        <x-card title="ই-বুক" description="মেইন প্রাইস দিলে ই-বুক বিক্রি চালু হয় (ফাইলও থাকতে হবে)। পেমেন্ট যাচাই হলে ক্রেতা অর্ডারের গোপন লিংকে অনলাইনে পড়তে ও PDF নামাতে পারেন। ফাইলগুলো ওয়েবসাইটের সার্ভারে লুকানো জায়গায় থাকে — সরাসরি লিংকে পাওয়া যায় না।">
+        <x-card title="ই-বুক" x-show="formats !== 'print'" description="ই-বুক বিক্রির জন্য দাম আর ফাইল দুটোই লাগবে। ক্রেতা লগইন করে কেনেন; পেমেন্ট যাচাই হলে নিজের অ্যাকাউন্টের ই-বুক লাইব্রেরিতে অনলাইনে পড়তে ও PDF নামাতে পারেন। ফাইলগুলো ওয়েবসাইটের সার্ভারে লুকানো জায়গায় থাকে — সরাসরি লিংকে পাওয়া যায় না।">
             <div class="grid gap-4">
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <x-form.field name="ebook_regular_price" type="number" label="মেইন প্রাইস (৳)" :value="$book->ebook_regular_price" help="ফাঁকা = ই-বুক বিক্রি বন্ধ।" />
+                    <x-form.field name="ebook_regular_price" type="number" label="মেইন প্রাইস (৳)" :value="$book->ebook_regular_price" />
                     <x-form.field name="ebook_discounted_price" type="number" label="ডিসকাউন্টেড প্রাইস (৳)" :value="$book->ebook_discounted_price" />
                 </div>
                 @unless ($book->is_bundle)
@@ -72,6 +89,7 @@
                 @endunless
             </div>
         </x-card>
+        </div>
 
         <x-card title="সেট (একাধিক খণ্ড একসাথে)" description="যেমন “৪ খণ্ডের সম্পূর্ণ সেট”। সেটের নিজস্ব দাম থাকে; ভেতরের খণ্ডগুলো নিচে বাছুন।">
             <div x-data="{ bundle: @js((bool) old('is_bundle', $book->is_bundle)) }" class="grid gap-4">

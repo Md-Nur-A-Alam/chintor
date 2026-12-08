@@ -30,6 +30,7 @@
                 </ul>
 
                 @include('site.orders.partials.ebook-access')
+                @include('site.orders.partials.account-nudge')
             </div>
         @endif
     </div>

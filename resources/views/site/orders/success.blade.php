@@ -22,6 +22,7 @@
             </ul>
 
             @include('site.orders.partials.ebook-access')
+            @include('site.orders.partials.account-nudge')
 
             <x-button :href="Localization::route('orders.track', ['reference' => $order->reference])" variant="secondary" class="mt-5 w-full">{{ __('site.checkout.track_link') }}</x-button>
         </div>

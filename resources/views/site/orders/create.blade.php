@@ -2,7 +2,6 @@
 @use('App\Enums\BookFormat')
 @use('App\Enums\PaymentMethod')
 @use('App\Http\Requests\Site\StoreOrderRequest')
-@use('App\Support\Districts')
 @use('App\Support\Localization')
 
 {{--
@@ -91,8 +90,7 @@
                         <x-form.field name="phone" type="tel" :label="__('site.checkout.phone')" :value="PhoneNumber::forDisplay($customer?->phone)" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required />
                         @if ($ships)
                             <x-form.field name="alt_phone" type="tel" :label="__('site.checkout.alt_phone')" :value="PhoneNumber::forDisplay($customer?->alt_phone)" inputmode="tel" />
-                            <x-form.select name="district" :label="__('site.checkout.district')" :options="Districts::options()" :value="$customer?->district" placeholder="—" x-model="district" required />
-                            <x-form.field name="upazila" :label="__('site.checkout.upazila')" :value="$customer?->upazila" />
+                            <x-form.location :district="$customer?->district" :upazila="$customer?->upazila" :district-label="__('site.checkout.district')" :upazila-label="__('site.checkout.upazila')" required @district-changed="district = $event.detail" />
                             <div class="md:col-span-2">
                                 <x-form.textarea name="shipping_address" :label="__('site.checkout.address')" :value="$customer?->address" rows="2" autocomplete="street-address" required />
                             </div>

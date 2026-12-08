@@ -24,7 +24,8 @@ class SaveBookRequest extends FormRequest
             'slug' => Str::slug($this->input('slug') ?: $this->input('title.en', '')),
             'is_featured' => $this->boolean('is_featured'),
             'is_bundle' => $this->boolean('is_bundle'),
-            'sells_print' => $this->boolean('sells_print'),
+            'sells_print' => in_array($this->input('sale_formats'), ['print', 'both'], true),
+            'sells_ebook' => in_array($this->input('sale_formats'), ['ebook', 'both'], true),
         ]);
     }
 
@@ -49,11 +50,13 @@ class SaveBookRequest extends FormRequest
             'published_year' => ['nullable', 'integer', 'between:2000,2100'],
             'class_from' => ['nullable', 'integer', 'between:0,12'],
             'class_to' => ['nullable', 'integer', 'between:0,12'],
-            'regular_price' => ['required', 'integer', 'min:0', 'max:1000000'],
+            'sale_formats' => ['required', Rule::in(['print', 'ebook', 'both'])],
+            'regular_price' => [Rule::requiredIf($this->boolean('sells_print')), 'nullable', 'integer', 'min:0', 'max:1000000'],
             'discounted_price' => ['nullable', 'integer', 'min:0', 'lt:regular_price'],
-            'stock_quantity' => ['required', 'integer', 'min:0', 'max:1000000'],
+            'stock_quantity' => ['nullable', 'integer', 'min:0', 'max:1000000'],
             'sells_print' => ['boolean'],
-            'ebook_regular_price' => ['nullable', 'integer', 'min:0', 'max:1000000'],
+            'sells_ebook' => ['boolean'],
+            'ebook_regular_price' => [Rule::requiredIf($this->boolean('sells_ebook')), 'nullable', 'integer', 'min:0', 'max:1000000'],
             'ebook_discounted_price' => ['nullable', 'integer', 'min:0', 'lt:ebook_regular_price'],
             'ebook_pdf_file' => ['nullable', 'file', 'extensions:pdf', 'max:102400'],
             'ebook_reader_file' => ['nullable', 'file', 'extensions:html,htm', 'max:51200'],
@@ -78,6 +81,9 @@ class SaveBookRequest extends FormRequest
     {
         return [
             'discounted_price.lt' => 'ডিসকাউন্টেড প্রাইস অবশ্যই মেইন প্রাইসের চেয়ে কম হতে হবে।',
+            'sale_formats.required' => 'বইটি কোন ফরম্যাটে বিক্রি হবে, বাছুন।',
+            'regular_price.required' => 'হার্ড কপি বিক্রি হলে হার্ড কপির দাম দিন।',
+            'ebook_regular_price.required' => 'ই-বুক বিক্রি হলে ই-বুকের দাম দিন।',
             'ebook_discounted_price.lt' => 'ই-বুকের ডিসকাউন্টেড প্রাইস অবশ্যই মেইন প্রাইসের চেয়ে কম হতে হবে।',
             'ebook_pdf_file.extensions' => 'ই-বুকের জন্য PDF ফাইল দিন।',
             'ebook_reader_file.extensions' => 'অনলাইন রিডারের জন্য HTML ফাইল দিন।',
@@ -92,7 +98,9 @@ class SaveBookRequest extends FormRequest
         $status = PublishStatus::from($this->validated('status'));
 
         return [
-            ...$this->safe()->only(['slug', 'program_id', 'isbn', 'pages', 'edition', 'published_year', 'class_from', 'class_to', 'regular_price', 'discounted_price', 'stock_quantity', 'is_featured', 'is_bundle', 'sells_print', 'ebook_regular_price', 'ebook_discounted_price']),
+            ...$this->safe()->only(['slug', 'program_id', 'isbn', 'pages', 'edition', 'published_year', 'class_from', 'class_to', 'discounted_price', 'is_featured', 'is_bundle', 'sells_print', 'sells_ebook', 'ebook_regular_price', 'ebook_discounted_price']),
+            'regular_price' => (int) $this->validated('regular_price'),
+            'stock_quantity' => (int) $this->validated('stock_quantity'),
             'title' => TranslatableInput::text($this->validated('title')),
             'subtitle' => TranslatableInput::text($this->validated('subtitle')),
             'description' => TranslatableInput::text($this->validated('description')),

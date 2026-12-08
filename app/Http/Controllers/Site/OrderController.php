@@ -114,7 +114,10 @@ class OrderController extends Controller
     {
         $order->load(['items.book.bundleItems', 'payments']);
 
-        return view('site.orders.success', compact('order'));
+        return view('site.orders.success', [
+            'order' => $order,
+            'phoneHasAccount' => $this->phoneHasAccount($order),
+        ]);
     }
 
     /**
@@ -138,6 +141,12 @@ class OrderController extends Controller
             'order' => $order,
             'searched' => $reference !== '',
             'reference' => $reference,
+            'phoneHasAccount' => $order !== null && $this->phoneHasAccount($order),
         ]);
+    }
+
+    private function phoneHasAccount(Order $order): bool
+    {
+        return User::query()->where('type', User::TypeCustomer)->where('phone', $order->phone)->exists();
     }
 }

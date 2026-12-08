@@ -9,6 +9,7 @@ use App\Models\Role;
 use App\Models\User;
 use App\Services\CustomerDevices;
 use App\Services\PaymentVerification;
+use App\Support\Districts;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Support\Facades\Storage;
@@ -88,7 +89,7 @@ test('forgotten passwords are handled by phone, not email', function () {
     $this->post('/forgot-password', ['email' => 'rahim@example.com'])->assertMethodNotAllowed();
 });
 
-test('wrong passwords, staff accounts and switched-off accounts cannot sign in as customers', function (array $account, string $password) {
+test('wrong passwords and switched-off accounts cannot sign in', function (array $account, string $password) {
     customerAccount($account);
 
     $this->post('/login', ['phone' => '01712345678', 'password' => $password])
@@ -97,7 +98,6 @@ test('wrong passwords, staff accounts and switched-off accounts cannot sign in a
     $this->assertGuest('customer');
 })->with([
     'wrong password' => [[], 'wrong-pass'],
-    'staff account' => [['type' => User::TypeStaff], 'secret-pass'],
     'switched off' => [['is_active' => false], 'secret-pass'],
 ]);
 
@@ -349,4 +349,49 @@ test('staff give a customer who forgot the password a temporary one', function (
     expect($temporary)->not->toBe('');
     $this->post('/login', ['phone' => '01712345678', 'password' => 'secret-pass'])->assertSessionHasErrors('phone');
     $this->post('/login', ['phone' => '01712345678', 'password' => $temporary])->assertRedirect(route('account.dashboard'));
+});
+
+test('staff sign in from the same login page and land in the admin panel', function () {
+    $staff = User::factory()->withRole(Role::Manager)->create(['phone' => '+8801512345678', 'password' => 'staff-pass']);
+
+    $this->post('/login', ['phone' => '01512345678', 'password' => 'staff-pass'])->assertRedirect(route('admin.dashboard'));
+
+    $this->assertAuthenticatedAs($staff, 'web');
+    $this->assertGuest('customer');
+    expect($staff->devices()->count())->toBe(0);
+});
+
+test('a guest order invites the buyer to open an account with the same phone', function () {
+    $book = Book::factory()->create();
+    $this->post("/books/{$book->slug}/order", accountOrderPayload(['format' => 'print', 'quantity' => 1, 'shipping_address' => 'Road 1', 'district' => 'Dhaka']));
+    $order = Order::sole();
+    $register = route('account.register', ['phone' => '01712345678']);
+
+    $this->get("/orders/{$order->ulid}")->assertSee(__('site.track.register_cta'))->assertSee($register, false);
+    $this->get("/track-order?reference={$order->reference}&phone=01712345678")->assertSee(__('site.track.register_cta'));
+    $this->get($register)->assertSee('value="01712345678"', false);
+
+    customerAccount();
+    $this->get("/orders/{$order->ulid}")->assertSee(__('site.track.login_cta'))->assertDontSee(__('site.track.register_cta'));
+});
+
+test('orders can be tracked from the homepage and the books page', function () {
+    $this->get('/')->assertSee(__('site.home.sections.track_order.title'))->assertSee(route('orders.track'), false);
+    $this->get('/books')->assertSee(__('site.track.card_title'))->assertSee(route('orders.track'), false);
+});
+
+test('the address picker offers every district with its upazilas, and the upazila may be typed freely', function () {
+    $districts = collect(Districts::forPicker())->keyBy('key');
+
+    expect($districts)->toHaveCount(64)
+        ->and($districts->every(fn (array $district): bool => $district['upazilas'] !== []))->toBeTrue()
+        ->and($districts['Chattogram']['aliases'])->toContain('Chittagong')
+        ->and(collect($districts['Dhaka']['upazilas'])->pluck(0))->toContain('Savar', 'Mirpur');
+
+    $user = customerAccount();
+    $this->actingAs($user, 'customer')->get('/account/profile')->assertSee('locationPicker', false);
+    $this->actingAs($user, 'customer')->put('/account/profile', ['name' => 'Rahim', 'phone' => '01712345678', 'district' => 'Dhaka', 'upazila' => 'নতুন এলাকা'])
+        ->assertSessionHasNoErrors();
+
+    expect($user->fresh()->upazila)->toBe('নতুন এলাকা');
 });

@@ -79,6 +79,44 @@ class Districts
     ];
 
     /**
+     * Older or common spellings people still type.
+     *
+     * @var array<string, list<string>>
+     */
+    private const ALIASES = [
+        'Barishal' => ['Barisal'],
+        'Bogura' => ['Bogra'],
+        'Brahmanbaria' => ['B. Baria'],
+        'Chapainawabganj' => ['Chapai Nawabganj', 'Nawabganj'],
+        'Chattogram' => ['Chittagong', 'Ctg'],
+        'Cumilla' => ['Comilla'],
+        'Jashore' => ['Jessore'],
+        'Jhalokati' => ['Jhalakathi'],
+        'Moulvibazar' => ['Maulvibazar'],
+        'Netrokona' => ['Netrakona'],
+    ];
+
+    /**
+     * Every district with its spellings and upazilas, for the address
+     * picker that suggests as the customer types (Bangla or English).
+     *
+     * @return list<array{key: string, en: string, bn: string, aliases: list<string>, upazilas: list<array{0: string, 1: string}>}>
+     */
+    public static function forPicker(): array
+    {
+        return collect(self::DISTRICTS)
+            ->map(fn (string $bangla, string $english): array => [
+                'key' => $english,
+                'en' => $english,
+                'bn' => $bangla,
+                'aliases' => self::ALIASES[$english] ?? [],
+                'upazilas' => collect(Upazilas::of($english))->map(fn (string $bn, string $en): array => [$en, $bn])->values()->all(),
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
      * Key => label in the active locale, for <select> inputs.
      *
      * @return array<string, string>

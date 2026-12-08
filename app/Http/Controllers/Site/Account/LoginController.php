@@ -29,7 +29,15 @@ class LoginController extends Controller
 
     public function store(LoginRequest $request, CustomerSessions $sessions): RedirectResponse
     {
-        $request->authenticate();
+        if ($request->authenticate() === 'web') {
+            $request->session()->regenerate();
+            $request->user()->forceFill(['last_login_at' => now()])->save();
+
+            // A customer page someone wanted before signing in is no place for staff.
+            $request->session()->forget('url.intended');
+
+            return redirect()->route('admin.dashboard');
+        }
 
         if (! $sessions->begin(Auth::guard('customer')->user(), $request)) {
             return back()->onlyInput('phone')->withErrors(['phone' => $sessions->lockedMessage()]);

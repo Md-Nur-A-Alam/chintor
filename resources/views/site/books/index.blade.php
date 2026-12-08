@@ -11,5 +11,7 @@
                 @endforeach
             </div>
         @endif
+
+        <x-site.track-order-card class="mt-14" />
     </div>
 </x-layouts.app>

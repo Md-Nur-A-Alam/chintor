@@ -63,6 +63,7 @@ class Book extends Model
         'discounted_price',
         'stock_quantity',
         'sells_print',
+        'sells_ebook',
         'ebook_regular_price',
         'ebook_discounted_price',
         'ebook_pdf_path',
@@ -161,11 +162,12 @@ class Book extends Model
     }
 
     /**
-     * An e-book is on sale when it has a price and every volume it opens has a file.
+     * An e-book is on sale when staff switched it on, it has a price and
+     * every volume it opens has a file.
      */
     public function sellsEbook(): bool
     {
-        if ($this->ebook_regular_price === null) {
+        if (! $this->sells_ebook || $this->ebook_regular_price === null) {
             return false;
         }
 
@@ -211,6 +213,7 @@ class Book extends Model
             'is_featured' => 'boolean',
             'is_bundle' => 'boolean',
             'sells_print' => 'boolean',
+            'sells_ebook' => 'boolean',
             'ebook_regular_price' => 'integer',
             'ebook_discounted_price' => 'integer',
             'regular_price' => 'integer',

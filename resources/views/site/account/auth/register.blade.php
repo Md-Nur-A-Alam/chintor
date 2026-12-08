@@ -6,7 +6,7 @@
             @csrf
 
             <x-form.field name="name" :label="__('account.fields.name')" autocomplete="name" required autofocus />
-            <x-form.field name="phone" type="tel" :label="__('account.fields.phone')" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required />
+            <x-form.field name="phone" type="tel" :label="__('account.fields.phone')" :value="request()->string('phone')->limit(20, '')->toString() ?: null" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required />
             <x-form.password name="password" :label="__('account.fields.password')" :help="__('account.register.password_help')" autocomplete="new-password" minlength="8" />
 
             {{-- Honeypot --}}

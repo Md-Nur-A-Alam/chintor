@@ -40,6 +40,7 @@ class BookFactory extends Factory
     public function withEbook(): static
     {
         return $this->state(fn (array $attributes) => [
+            'sells_ebook' => true,
             'ebook_regular_price' => 288,
             'ebook_discounted_price' => 240,
             'ebook_pdf_path' => 'ebooks/test/book.pdf',

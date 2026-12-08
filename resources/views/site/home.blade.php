@@ -9,7 +9,7 @@
     backgrounds whatever order they are in, so the page keeps its rhythm.
 --}}
 @php
-    $fullWidthSections = ['highlights', 'stats', 'cta'];
+    $fullWidthSections = ['highlights', 'stats', 'track_order', 'cta'];
     $nextIsBand = false;
 @endphp
 

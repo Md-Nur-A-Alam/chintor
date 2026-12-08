@@ -11,8 +11,9 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Customer sign-in: mobile number and password (the phone is the account,
- * and every account is a reachable lead).
+ * Sign-in on the website: mobile number and password (the phone is the
+ * account, and every customer account is a reachable lead). Staff use the
+ * same form and land in the admin panel.
  */
 class LoginRequest extends FormRequest
 {
@@ -47,22 +48,27 @@ class LoginRequest extends FormRequest
     }
 
     /**
+     * One sign-in form for everyone: staff credentials open the admin
+     * panel (with the staff member's own permissions), customer
+     * credentials open the customer account. Returns the guard used.
+     *
      * @throws ValidationException
      */
-    public function authenticate(): void
+    public function authenticate(): string
     {
         $this->ensureIsNotRateLimited();
 
         $phone = PhoneNumber::normalizeBangladeshMobile($this->string('phone')->toString());
+        $credentials = ['phone' => $phone, 'password' => $this->string('password')->toString(), 'is_active' => true];
 
-        $credentials = [
-            'phone' => $phone,
-            'password' => $this->string('password')->toString(),
-            'type' => User::TypeCustomer,
-            'is_active' => true,
-        ];
+        $guard = match (true) {
+            $phone === null => null,
+            Auth::guard('web')->attempt([...$credentials, 'type' => User::TypeStaff], $this->boolean('remember')) => 'web',
+            Auth::guard('customer')->attempt([...$credentials, 'type' => User::TypeCustomer], $this->boolean('remember')) => 'customer',
+            default => null,
+        };
 
-        if ($phone === null || ! Auth::guard('customer')->attempt($credentials, $this->boolean('remember'))) {
+        if ($guard === null) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
@@ -71,6 +77,8 @@ class LoginRequest extends FormRequest
         }
 
         RateLimiter::clear($this->throttleKey());
+
+        return $guard;
     }
 
     /**

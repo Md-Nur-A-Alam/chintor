@@ -1,6 +1,5 @@
 @use('App\Support\PhoneNumber')
 @use('App\Services\CustomerDevices')
-@use('App\Support\Districts')
 @use('App\Support\Localization')
 
 @php
@@ -41,8 +40,7 @@
 
             <x-card :title="__('account.profile.address')" :description="__('account.profile.address_help')">
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <x-form.select name="district" :label="__('account.fields.district')" :options="Districts::options()" :value="$user->district" placeholder="—" />
-                    <x-form.field name="upazila" :label="__('account.fields.upazila')" :value="$user->upazila" />
+                    <x-form.location :district="$user->district" :upazila="$user->upazila" :district-label="__('account.fields.district')" :upazila-label="__('account.fields.upazila')" />
                     <div class="sm:col-span-2">
                         <x-form.textarea name="address" :label="__('account.fields.address')" :value="$user->address" rows="2" autocomplete="street-address" />
                     </div>
