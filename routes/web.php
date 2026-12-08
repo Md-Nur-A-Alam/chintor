@@ -25,7 +25,6 @@ use App\Http\Controllers\Admin\HomePageController;
 use App\Http\Controllers\Admin\LeadController as AdminLeadController;
 use App\Http\Controllers\Admin\LearningTopicController;
 use App\Http\Controllers\Admin\LearningVideoController;
-use App\Http\Controllers\Admin\LoginSettingsController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\MediaSettingsController;
 use App\Http\Controllers\Admin\NotificationController;
@@ -42,11 +41,9 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WebsiteSectionsController;
 use App\Http\Controllers\Site\Account\DashboardController as AccountDashboardController;
 use App\Http\Controllers\Site\Account\ExamController as AccountExamController;
-use App\Http\Controllers\Site\Account\GoogleController;
 use App\Http\Controllers\Site\Account\LibraryController;
 use App\Http\Controllers\Site\Account\LoginController as CustomerLoginController;
 use App\Http\Controllers\Site\Account\OrderController as AccountOrderController;
-use App\Http\Controllers\Site\Account\PasswordResetController;
 use App\Http\Controllers\Site\Account\ProfileController;
 use App\Http\Controllers\Site\Account\RegisterController;
 use App\Http\Controllers\Site\ArenaController;
@@ -106,23 +103,22 @@ $publicRoutes = function (): void {
         ->middleware('throttle:public-forms')
         ->name('orders.store');
     Route::get('/orders/{order:ulid}', [OrderController::class, 'success'])->name('orders.success');
-    Route::get('/orders/{order:ulid}/ebooks/{book}', [EbookController::class, 'read'])->name('ebooks.read');
-    Route::get('/orders/{order:ulid}/ebooks/{book}/pdf', [EbookController::class, 'download'])->name('ebooks.download');
+    Route::middleware(['auth:customer', 'customer'])->group(function (): void {
+        Route::get('/orders/{order:ulid}/ebooks/{book}', [EbookController::class, 'read'])->name('ebooks.read');
+        Route::get('/orders/{order:ulid}/ebooks/{book}/pdf', [EbookController::class, 'download'])->name('ebooks.download');
+    });
     Route::get('/track-order', [OrderController::class, 'track'])
         ->middleware('throttle:public-forms')
         ->name('orders.track');
 
-    // Customer accounts: sign up with name + phone + password (or Google),
-    // sign in with phone or email + password.
+    // Customer accounts: phone number + password only (email is just a
+    // profile detail). Forgotten passwords are reset by staff on a call.
     Route::middleware('guest:customer')->group(function (): void {
         Route::get('/login', [CustomerLoginController::class, 'create'])->name('account.login');
         Route::post('/login', [CustomerLoginController::class, 'store'])->middleware('throttle:public-forms')->name('account.login.store');
         Route::get('/register', [RegisterController::class, 'create'])->name('account.register');
         Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:public-forms')->name('account.register.store');
-        Route::get('/forgot-password', [PasswordResetController::class, 'request'])->name('account.password.request');
-        Route::post('/forgot-password', [PasswordResetController::class, 'email'])->middleware('throttle:public-forms')->name('account.password.email');
-        Route::get('/reset-password/{token}', [PasswordResetController::class, 'edit'])->name('account.password.reset');
-        Route::post('/reset-password', [PasswordResetController::class, 'update'])->middleware('throttle:public-forms')->name('account.password.store');
+        Route::get('/forgot-password', [CustomerLoginController::class, 'forgotPassword'])->name('account.password.request');
     });
 
     Route::middleware(['auth:customer', 'customer'])->prefix('account')->name('account.')->group(function (): void {
@@ -135,7 +131,6 @@ $publicRoutes = function (): void {
         Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
         Route::put('/password', [ProfileController::class, 'updatePassword'])->name('security.update');
-        Route::delete('/google', [GoogleController::class, 'disconnect'])->name('google.disconnect');
         Route::post('/logout', [CustomerLoginController::class, 'destroy'])->name('logout');
     });
 
@@ -185,11 +180,6 @@ foreach (array_keys(Localization::supportedLocales()) as $locale) {
 
     $group->group($publicRoutes);
 }
-
-// "Sign in with Google": one fixed callback URL for every language (the
-// page language travels in the session), as Google needs it registered.
-Route::get('/auth/google', [GoogleController::class, 'redirect'])->middleware('throttle:public-forms')->name('account.google.redirect');
-Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('account.google.callback');
 
 /*
 |--------------------------------------------------------------------------
@@ -244,8 +234,6 @@ Route::prefix('admin')->name('admin.')->middleware('locale:bn')->group(function 
             Route::put('/sales', [SalesSettingsController::class, 'update'])->name('sales.update');
             Route::get('/website-sections', [WebsiteSectionsController::class, 'edit'])->name('website-sections.edit');
             Route::put('/website-sections', [WebsiteSectionsController::class, 'update'])->name('website-sections.update');
-            Route::get('/login', [LoginSettingsController::class, 'edit'])->name('login.edit');
-            Route::put('/login', [LoginSettingsController::class, 'update'])->name('login.update');
         });
 
         Route::middleware('can:settings.manage')->group(function (): void {
@@ -323,6 +311,8 @@ Route::prefix('admin')->name('admin.')->middleware('locale:bn')->group(function 
             Route::put('/orders/{order}', [AdminOrderController::class, 'update'])->name('orders.update');
             Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
             Route::put('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update');
+            Route::delete('/customers/{customer}/devices', [CustomerController::class, 'unlockDevices'])->name('customers.devices.destroy');
+            Route::post('/customers/{customer}/password', [CustomerController::class, 'resetPassword'])->name('customers.password.reset');
         });
 
         Route::middleware('can:payments.verify')->group(function (): void {

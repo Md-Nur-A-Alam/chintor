@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Customer sign-in with a phone number or an email address, plus password.
+ * Customer sign-in: mobile number and password (the phone is the account,
+ * and every account is a reachable lead).
  */
 class LoginRequest extends FormRequest
 {
@@ -28,7 +29,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'login' => ['required', 'string', 'max:255'],
+            'phone' => ['required', 'string', 'max:20'],
             'password' => ['required', 'string', 'max:255'],
             'remember' => ['nullable', 'boolean'],
         ];
@@ -40,7 +41,7 @@ class LoginRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'login' => __('account.fields.login'),
+            'phone' => __('account.fields.phone'),
             'password' => __('account.fields.password'),
         ];
     }
@@ -52,43 +53,24 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        $identifier = $this->identifier();
+        $phone = PhoneNumber::normalizeBangladeshMobile($this->string('phone')->toString());
 
         $credentials = [
-            ...$identifier ?? [],
+            'phone' => $phone,
             'password' => $this->string('password')->toString(),
             'type' => User::TypeCustomer,
             'is_active' => true,
         ];
 
-        if ($identifier === null || ! Auth::guard('customer')->attempt($credentials, $this->boolean('remember'))) {
+        if ($phone === null || ! Auth::guard('customer')->attempt($credentials, $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'login' => __('account.login.failed'),
+                'phone' => __('account.login.failed'),
             ]);
         }
 
         RateLimiter::clear($this->throttleKey());
-    }
-
-    /**
-     * "name@example.com" signs in by email; anything else is read as a
-     * Bangladeshi mobile number in any common format.
-     *
-     * @return array{email: string}|array{phone: string}|null
-     */
-    private function identifier(): ?array
-    {
-        $login = $this->string('login')->trim()->toString();
-
-        if (str_contains($login, '@')) {
-            return ['email' => mb_strtolower($login)];
-        }
-
-        $phone = PhoneNumber::normalizeBangladeshMobile($login);
-
-        return $phone === null ? null : ['phone' => $phone];
     }
 
     /**
@@ -103,14 +85,15 @@ class LoginRequest extends FormRequest
         event(new Lockout($this));
 
         throw ValidationException::withMessages([
-            'login' => __('account.login.throttled', ['seconds' => RateLimiter::availableIn($this->throttleKey())]),
+            'phone' => __('account.login.throttled', ['seconds' => RateLimiter::availableIn($this->throttleKey())]),
         ]);
     }
 
     private function throttleKey(): string
     {
-        $identifier = $this->identifier();
+        $phone = PhoneNumber::normalizeBangladeshMobile($this->string('phone')->toString())
+            ?? $this->string('phone')->lower()->toString();
 
-        return 'customer-login|'.($identifier !== null ? implode('', $identifier) : $this->string('login')->lower()->toString()).'|'.$this->ip();
+        return 'customer-login|'.$phone.'|'.$this->ip();
     }
 }

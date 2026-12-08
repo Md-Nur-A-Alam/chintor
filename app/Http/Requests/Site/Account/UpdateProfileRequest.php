@@ -25,8 +25,8 @@ class UpdateProfileRequest extends FormRequest
     }
 
     /**
-     * Phone stays required: it is how orders are confirmed and delivered.
-     * Accounts made with Google add it here on their first visit.
+     * Phone stays required: it is the sign-in and how orders are confirmed.
+     * Email is only a contact detail (it does not sign in).
      *
      * @return array<string, array<int, mixed>>
      */

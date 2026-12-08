@@ -15,7 +15,6 @@ return [
     ],
 
     'fields' => [
-        'login' => 'Phone number or email',
         'name' => 'Name',
         'phone' => 'Mobile number',
         'alt_phone' => 'Alternative number',
@@ -39,13 +38,12 @@ return [
     'login' => [
         'title' => 'Log in',
         'subtitle' => 'Your orders, e-books and exam results in one place.',
-        'placeholder' => '01XXXXXXXXX or you@example.com',
         'remember' => 'Keep me logged in on this device',
         'forgot' => 'Forgot your password?',
         'submit' => 'Log in',
         'no_account' => 'No account yet?',
         'create_one' => 'Create one in 30 seconds',
-        'failed' => 'The phone/email or password is not correct.',
+        'failed' => 'The mobile number or password is not correct.',
         'throttled' => 'Too many attempts. Please try again in :seconds seconds.',
         'inactive' => 'This account is switched off. Please contact our hotline for help.',
     ],
@@ -67,32 +65,15 @@ return [
         ],
     ],
 
-    'google' => [
-        'continue' => 'Continue with Google',
-        'failed' => 'Signing in with Google did not work. Please try again, or log in with your phone/email and password.',
-        'email_in_use' => 'An account already uses this Google email. Log in with your phone/email and password, then link Google from your profile page.',
-        'add_phone' => 'Welcome! Please add your mobile number for orders and save your profile.',
-        'title' => 'Google account',
-        'linked' => 'Google is linked. You can log in with Google too.',
-        'not_linked' => 'Link Google to log in with one click.',
-        'connect' => 'Link Google',
-        'disconnect' => 'Remove Google',
-        'connected' => 'Your Google account is linked.',
-        'disconnected' => 'Your Google account was removed.',
-        'linked_elsewhere' => 'This Google account is already linked to another Chintor account.',
-        'set_password_first' => 'Set a password before removing Google, or you will have no way to log in.',
-    ],
-
     'password_reset' => [
         'title' => 'Forgot your password?',
-        'subtitle' => 'Enter your account email and we will send you a link to choose a new password.',
-        'submit' => 'Send the link',
-        'no_email' => 'No email on your account? Contact our hotline or WhatsApp and we will help.',
-        'link_sent' => 'If an account uses this email, a reset link is on its way. Check your inbox and spam folder.',
-        'new_title' => 'Choose a new password',
-        'save' => 'Save password',
-        'invalid' => 'This link no longer works (it lasts 60 minutes). Please ask for a new one.',
-        'done' => 'Your password was changed. Log in with the new password.',
+        'subtitle' => 'No worries. Give us a call and you will have a new password in a few minutes.',
+        'steps' => [
+            'Call or WhatsApp the number below.',
+            'Tell us your account mobile number and your name.',
+            'We give you a temporary password. Log in with it, then set your own from your profile.',
+        ],
+        'whatsapp_message' => 'Hello, I forgot the password of my Chintor account. Account mobile number: ',
         'back' => 'Back to log in',
     ],
 
@@ -185,7 +166,7 @@ return [
         'address' => 'Delivery address',
         'address_help' => 'Printed-copy orders start with this address filled in.',
         'class_option' => 'Class :class',
-        'email_help' => 'With an email you can also log in by email and get a reset link if you forget the password.',
+        'email_help' => 'Optional. Kept only so we can reach you; you always log in with your mobile number.',
         'save' => 'Save profile',
         'saved' => 'Your profile was saved.',
         'phone_taken' => 'Another account uses this number.',
@@ -195,7 +176,7 @@ return [
     'security' => [
         'title' => 'Password',
         'change' => 'Change password',
-        'set_first' => 'You signed up with Google. Set a password to log in with your phone number too.',
+        'set_first' => 'Set a password to log in.',
         'save' => 'Save password',
         'saved' => 'Your password was saved.',
     ],
@@ -205,5 +186,20 @@ return [
         'login' => 'Log in',
         'register' => 'Create account',
         'saved_to_account' => 'This order will be saved in your account.',
+        'ebook_needs_login' => 'Please log in to buy and read e-books (no account? create one in 30 seconds). E-books open in your account.',
+        'ebook_in_account' => 'This e-book opens only in the account it was bought from. Log in to the account with the phone number used for the order.',
+    ],
+
+    'linked_orders' => ':count earlier order(s) placed with your number were added to your account.',
+
+    'devices' => [
+        'title' => 'Your devices',
+        'help' => 'One account can be used on up to :limit devices (phone or computer browsers). Logging in on more locks the account on every device.',
+        'count' => ':used/:limit devices used',
+        'last_used' => 'Last used :date',
+        'this_device' => 'This device',
+        'last_slot' => 'Warning: this is your last allowed device (:limit/:limit). Logging in on any new device will lock the account.',
+        'locked' => 'This account was logged in on more than :limit devices, so it has been locked on every device.',
+        'call' => 'To unlock it, call our hotline: :hotline',
     ],
 ];

@@ -1,4 +1,5 @@
 @use('App\Support\PhoneNumber')
+@use('App\Services\CustomerDevices')
 @use('App\Support\Localization')
 
 @props([
@@ -73,6 +74,16 @@
 
             @if (session('status'))
                 <p role="status" class="mb-6 rounded-2xl bg-brand-soft px-5 py-4 font-medium text-brand">{{ session('status') }}</p>
+            @endif
+
+            @if (session('linked_orders'))
+                <p role="status" class="mb-6 rounded-2xl bg-brand-soft px-5 py-4 font-medium text-brand">{{ __('account.linked_orders', ['count' => Localization::digits(session('linked_orders'))]) }}</p>
+            @endif
+
+            @if ($customer->devices()->count() >= CustomerDevices::limit())
+                <p role="alert" class="mb-6 flex items-start gap-3 rounded-2xl bg-accent-soft px-5 py-4 text-sm font-medium text-accent-ink">
+                    <x-icon name="alert" class="mt-0.5 size-5" /> {{ __('account.devices.last_slot', ['limit' => Localization::digits(CustomerDevices::limit())]) }}
+                </p>
             @endif
 
             {{ $slot }}

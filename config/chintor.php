@@ -73,4 +73,19 @@ return [
         'late_grace_seconds' => 120,
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Customer Accounts
+    |--------------------------------------------------------------------------
+    |
+    | How many devices (browsers) one customer account may be used on.
+    | Signing in on one more locks the account everywhere until staff
+    | unlock it from admin → Customers.
+    |
+    */
+
+    'customers' => [
+        'max_devices' => 3,
+    ],
+
 ];

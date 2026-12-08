@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Site\Account;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\Account\LoginRequest;
-use App\Services\GoogleSignIn;
+use App\Services\CustomerSessions;
 use App\Support\Localization;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,18 +13,27 @@ use Illuminate\View\View;
 
 class LoginController extends Controller
 {
-    public function create(GoogleSignIn $google): View
+    public function create(): View
     {
-        return view('site.account.auth.login', ['googleEnabled' => $google->isConfigured()]);
+        return view('site.account.auth.login');
     }
 
-    public function store(LoginRequest $request): RedirectResponse
+    /**
+     * No self-service reset yet (it will come with SMS OTP): the page
+     * tells the customer to call, and staff set a temporary password.
+     */
+    public function forgotPassword(): View
+    {
+        return view('site.account.auth.forgot-password');
+    }
+
+    public function store(LoginRequest $request, CustomerSessions $sessions): RedirectResponse
     {
         $request->authenticate();
 
-        $request->session()->regenerate();
-
-        Auth::guard('customer')->user()->forceFill(['last_login_at' => now()])->save();
+        if (! $sessions->begin(Auth::guard('customer')->user(), $request)) {
+            return back()->onlyInput('phone')->withErrors(['phone' => $sessions->lockedMessage()]);
+        }
 
         return redirect()->intended(Localization::route('account.dashboard'));
     }
@@ -32,12 +41,9 @@ class LoginController extends Controller
     /**
      * Signs out only the customer; a staff session in the same browser stays.
      */
-    public function destroy(Request $request): RedirectResponse
+    public function destroy(Request $request, CustomerSessions $sessions): RedirectResponse
     {
-        Auth::guard('customer')->logout();
-
-        $request->session()->regenerate();
-        $request->session()->regenerateToken();
+        $sessions->end($request);
 
         return redirect(Localization::route('home'));
     }

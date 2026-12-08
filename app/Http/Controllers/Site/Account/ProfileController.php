@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Site\Account;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\Account\UpdateProfileRequest;
-use App\Services\GoogleSignIn;
+use App\Services\CustomerDevices;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rules\Password;
@@ -12,11 +12,15 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-    public function edit(Request $request, GoogleSignIn $google): View
+    public function edit(Request $request): View
     {
+        $user = $request->user('customer');
+        $token = (string) $request->cookie(CustomerDevices::COOKIE);
+
         return view('site.account.profile', [
-            'user' => $request->user('customer'),
-            'googleEnabled' => $google->isConfigured(),
+            'user' => $user,
+            'devices' => $user->devices()->oldest()->get(),
+            'currentDeviceId' => $token === '' ? null : $user->devices()->where('token_hash', hash('sha256', $token))->value('id'),
         ]);
     }
 
@@ -29,14 +33,17 @@ class ProfileController extends Controller
             $user->email_verified_at = null;
         }
 
+        $phoneChanged = $user->isDirty('phone');
         $user->save();
 
-        return back()->with('status', __('account.profile.saved'));
+        // A newly added phone brings in the orders placed with it.
+        $linked = $phoneChanged ? $user->linkGuestActivityByPhone() : 0;
+
+        return back()->with('status', __('account.profile.saved'))->with('linked_orders', $linked ?: null);
     }
 
     /**
-     * Change the password, or set a first one for an account made with
-     * Google (which has none, so no current password is asked).
+     * Change the password (the current one is asked when the account has one).
      */
     public function updatePassword(Request $request): RedirectResponse
     {

@@ -40,7 +40,6 @@ class User extends Authenticatable
         'alt_phone',
         'email',
         'password',
-        'google_id',
         'type',
         'office_id',
         'designation',
@@ -62,7 +61,6 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
-        'google_id',
     ];
 
     /**
@@ -98,6 +96,30 @@ class User extends Authenticatable
             ->flatMap(fn (Order $order) => $order->ebookBooks()->map(fn (Book $book): array => ['book' => $book, 'order' => $order]))
             ->unique(fn (array $entry): int => $entry['book']->id)
             ->values();
+    }
+
+    /**
+     * @return HasMany<CustomerDevice, $this>
+     */
+    public function devices(): HasMany
+    {
+        return $this->hasMany(CustomerDevice::class);
+    }
+
+    /**
+     * Bring orders and Exam Arena sittings made without signing in, with
+     * this account's phone number, into the account. Ones already in
+     * another account are left alone. Returns how many orders moved in.
+     */
+    public function linkGuestActivityByPhone(): int
+    {
+        if (blank($this->phone) || ! $this->isCustomer()) {
+            return 0;
+        }
+
+        ExamAttempt::query()->whereNull('user_id')->where('phone', $this->phone)->update(['user_id' => $this->getKey()]);
+
+        return Order::query()->whereNull('user_id')->where('phone', $this->phone)->update(['user_id' => $this->getKey()]);
     }
 
     public function isCustomer(): bool
@@ -186,6 +208,7 @@ class User extends Authenticatable
             'is_active' => 'boolean',
             'class_level' => 'integer',
             'last_login_at' => 'datetime',
+            'devices_locked_at' => 'datetime',
         ];
     }
 }

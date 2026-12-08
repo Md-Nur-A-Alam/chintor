@@ -19,18 +19,6 @@ class SiteSettings
 
     public const RefundPolicyKey = 'refund_policy';
 
-    public const GoogleLoginKey = 'google_login';
-
-    /**
-     * "Sign in with Google" for customers: the OAuth client from Google
-     * Cloud Console. The secret is stored encrypted, like media credentials.
-     *
-     * @var array{client_id: ?string}
-     */
-    public const GOOGLE_DEFAULTS = [
-        'client_id' => null,
-    ];
-
     /**
      * @var array{client_secret: ?string}
      */
@@ -202,48 +190,6 @@ class SiteSettings
                 'updated_by' => $updatedBy,
             ],
         );
-    }
-
-    /**
-     * @return array{client_id: ?string}
-     */
-    public function googleLogin(): array
-    {
-        $stored = $this->googleLoginSetting()?->value ?? [];
-
-        return [...self::GOOGLE_DEFAULTS, ...array_intersect_key($stored, self::GOOGLE_DEFAULTS)];
-    }
-
-    /**
-     * @return array{client_secret: ?string}
-     */
-    public function googleLoginSecrets(): array
-    {
-        $stored = $this->googleLoginSetting()?->secrets ?? [];
-
-        return [...self::GOOGLE_SECRET_DEFAULTS, ...array_intersect_key($stored, self::GOOGLE_SECRET_DEFAULTS)];
-    }
-
-    /**
-     * A blank secret keeps the saved one, as with media credentials.
-     */
-    public function updateGoogleLogin(?string $clientId, ?string $clientSecret, bool $clearSecret = false, ?int $updatedBy = null): void
-    {
-        $secret = $clearSecret ? null : (filled($clientSecret) ? $clientSecret : $this->googleLoginSecrets()['client_secret']);
-
-        Setting::updateOrCreate(
-            ['key' => self::GoogleLoginKey],
-            [
-                'value' => ['client_id' => filled($clientId) ? trim($clientId) : null],
-                'secrets' => ['client_secret' => $secret],
-                'updated_by' => $updatedBy,
-            ],
-        );
-    }
-
-    private function googleLoginSetting(): ?Setting
-    {
-        return Setting::firstWhere('key', self::GoogleLoginKey);
     }
 
     private function mediaSetting(): ?Setting

@@ -1,20 +1,30 @@
 @use('App\Support\Localization')
 @use('App\Support\PhoneNumber')
 
+@php
+    $hotline = $siteContact['hotline'];
+    $whatsapp = PhoneNumber::whatsappUrl($siteContact['whatsapp'] ?? null, __('account.password_reset.whatsapp_message'));
+@endphp
+
 <x-layouts.app :title="__('account.password_reset.title')" :noindex="true">
     <x-site.auth-card :title="__('account.password_reset.title')" :subtitle="__('account.password_reset.subtitle')">
-        <form method="POST" action="{{ Localization::route('account.password.email') }}" class="grid gap-4">
-            @csrf
-            <x-form.field name="email" type="email" :label="__('account.fields.email')" autocomplete="email" placeholder="you@example.com" required autofocus />
-            <x-button type="submit" size="lg" class="w-full">{{ __('account.password_reset.submit') }}</x-button>
-        </form>
+        <ol class="grid gap-3 text-sm text-ink-muted">
+            @foreach (__('account.password_reset.steps') as $step)
+                <li class="flex gap-3">
+                    <span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand-soft text-xs font-bold text-brand">{{ Localization::digits($loop->iteration) }}</span>
+                    {{ $step }}
+                </li>
+            @endforeach
+        </ol>
 
-        <p class="mt-6 rounded-xl bg-surface-muted px-4 py-3 text-sm text-ink-muted">
-            {{ __('account.password_reset.no_email') }}
-            @if ($siteContact['hotline'])
-                <a href="tel:{{ PhoneNumber::forTelLink($siteContact['hotline']) }}" class="font-semibold text-accent-ink hover:underline">{{ Localization::digits($siteContact['hotline']) }}</a>
+        <div class="mt-6 grid gap-3">
+            @if ($hotline)
+                <x-button :href="'tel:'.PhoneNumber::forTelLink($hotline)" size="lg" class="w-full"><x-icon name="phone" class="size-5" /> {{ Localization::digits($hotline) }}</x-button>
             @endif
-        </p>
+            @if ($whatsapp)
+                <x-button :href="$whatsapp" variant="secondary" size="lg" class="w-full" target="_blank" rel="noopener"><x-icon name="message" class="size-5" /> WhatsApp</x-button>
+            @endif
+        </div>
 
         <x-slot:footer>
             <a href="{{ Localization::route('account.login') }}" class="font-semibold text-accent-ink hover:underline">{{ __('account.password_reset.back') }}</a>

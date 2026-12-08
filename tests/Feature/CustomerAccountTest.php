@@ -7,13 +7,10 @@ use App\Models\ExamAttempt;
 use App\Models\Order;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\CustomerDevices;
 use App\Services\PaymentVerification;
-use App\Services\SiteSettings;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
-use Illuminate\Auth\Notifications\ResetPassword;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
@@ -49,19 +46,6 @@ function accountOrderPayload(array $overrides = []): array
     ];
 }
 
-function enableGoogleLogin(): void
-{
-    app(SiteSettings::class)->updateGoogleLogin('123-abc.apps.googleusercontent.com', 'google-secret');
-}
-
-function fakeGoogleProfile(array $profile): void
-{
-    Http::fake([
-        'oauth2.googleapis.com/token' => Http::response(['access_token' => 'token']),
-        'openidconnect.googleapis.com/*' => Http::response([...['sub' => 'google-1', 'email' => 'new@gmail.com', 'email_verified' => true, 'name' => 'Karim Uddin'], ...$profile]),
-    ]);
-}
-
 test('signing up needs only name, phone and password, and signs the customer in', function () {
     $this->post('/register', ['name' => 'Rahim Uddin', 'phone' => '01812-345678', 'password' => 'secret-pass'])
         ->assertRedirect(route('account.dashboard'));
@@ -82,19 +66,33 @@ test('a phone number can hold only one account', function () {
         ->assertSessionHasErrors(['phone' => __('account.register.phone_taken')]);
 });
 
-test('customers sign in with their phone or their email', function (string $login) {
+test('customers sign in with their phone number in any common format', function (string $phone) {
     $user = customerAccount();
 
-    $this->post('/login', ['login' => $login, 'password' => 'secret-pass'])->assertRedirect(route('account.dashboard'));
+    $this->post('/login', ['phone' => $phone, 'password' => 'secret-pass'])->assertRedirect(route('account.dashboard'));
 
     $this->assertAuthenticatedAs($user, 'customer');
-})->with(['01712345678', '+880 1712-345678', '০১৭১২৩৪৫৬৭৮', 'Rahim@Example.com']);
+})->with(['01712345678', '+880 1712-345678', '০১৭১২৩৪৫৬৭৮']);
+
+test('an email address is never accepted for signing in', function () {
+    customerAccount();
+
+    $this->post('/login', ['phone' => 'rahim@example.com', 'password' => 'secret-pass'])->assertSessionHasErrors('phone');
+    $this->post('/login', ['login' => 'rahim@example.com', 'password' => 'secret-pass'])->assertSessionHasErrors('phone');
+
+    $this->assertGuest('customer');
+});
+
+test('forgotten passwords are handled by phone, not email', function () {
+    $this->get('/forgot-password')->assertOk()->assertSee(__('account.password_reset.subtitle'));
+    $this->post('/forgot-password', ['email' => 'rahim@example.com'])->assertMethodNotAllowed();
+});
 
 test('wrong passwords, staff accounts and switched-off accounts cannot sign in as customers', function (array $account, string $password) {
     customerAccount($account);
 
-    $this->post('/login', ['login' => '01712345678', 'password' => $password])
-        ->assertSessionHasErrors(['login' => __('account.login.failed')]);
+    $this->post('/login', ['phone' => '01712345678', 'password' => $password])
+        ->assertSessionHasErrors(['phone' => __('account.login.failed')]);
 
     $this->assertGuest('customer');
 })->with([
@@ -174,7 +172,7 @@ test('a customer cannot open another account\'s order', function () {
 
 test('a guest order is added to the account with its order number and phone', function () {
     $book = Book::factory()->withEbook()->create();
-    $this->post("/books/{$book->slug}/order", accountOrderPayload(['format' => 'ebook']));
+    $this->post("/books/{$book->slug}/order", accountOrderPayload(['format' => 'print', 'quantity' => 1, 'shipping_address' => 'Road 1', 'district' => 'Dhaka']));
     $order = Order::sole();
     $user = customerAccount(['phone' => '+8801912345678']);
 
@@ -239,101 +237,7 @@ test('changing the password needs the current one', function () {
         ->assertSessionHasNoErrors();
 
     $this->post('/account/logout');
-    $this->post('/login', ['login' => '01712345678', 'password' => 'new-secret-1']);
-    $this->assertAuthenticatedAs($user, 'customer');
-});
-
-test('a forgotten password is reset by an email link, for customer accounts only', function () {
-    Notification::fake();
-    $user = customerAccount();
-    $staff = User::factory()->create(['email' => 'staff@example.com']);
-
-    $this->post('/forgot-password', ['email' => 'staff@example.com'])->assertSessionHas('status', __('account.password_reset.link_sent'));
-    Notification::assertNothingSentTo($staff);
-
-    $this->post('/forgot-password', ['email' => 'RAHIM@example.com'])->assertSessionHas('status');
-
-    Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use ($user): bool {
-        $this->get(route('account.password.reset', ['token' => $notification->token, 'email' => $user->email]))->assertOk();
-
-        $this->post('/reset-password', [
-            'token' => $notification->token,
-            'email' => $user->email,
-            'password' => 'brand-new-pass',
-            'password_confirmation' => 'brand-new-pass',
-        ])->assertRedirect(route('account.login'));
-
-        return true;
-    });
-
-    $this->post('/login', ['login' => 'rahim@example.com', 'password' => 'brand-new-pass']);
-    $this->assertAuthenticatedAs($user, 'customer');
-});
-
-test('Google sign-in stays hidden until admin adds the client', function () {
-    $this->get('/login')->assertDontSee(__('account.google.continue'));
-    $this->get('/auth/google')->assertNotFound();
-
-    enableGoogleLogin();
-
-    $this->get('/login')->assertSee(__('account.google.continue'));
-    $this->get('/auth/google')->assertRedirectContains('accounts.google.com');
-});
-
-test('Google creates a customer account and asks for the phone next', function () {
-    enableGoogleLogin();
-    fakeGoogleProfile([]);
-
-    $this->get('/auth/google?locale=en');
-    $state = session('google_sign_in.state');
-
-    $this->get("/auth/google/callback?state={$state}&code=abc")->assertRedirect(route('en.account.profile.edit'));
-
-    $user = User::sole();
-    expect($user->isCustomer())->toBeTrue()
-        ->and($user->google_id)->toBe('google-1')
-        ->and($user->email_verified_at)->not->toBeNull()
-        ->and($user->password)->toBeNull();
-    $this->assertAuthenticatedAs($user, 'customer');
-});
-
-test('Google never takes over an account that already uses the same email', function () {
-    enableGoogleLogin();
-    $existing = customerAccount(['email' => 'new@gmail.com']);
-    fakeGoogleProfile([]);
-
-    $this->get('/auth/google');
-    $this->get('/auth/google/callback?state='.session('google_sign_in.state').'&code=abc')
-        ->assertSessionHasErrors(['login' => __('account.google.email_in_use')]);
-
-    expect($existing->fresh()->google_id)->toBeNull();
-    $this->assertGuest('customer');
-});
-
-test('a Google callback with a forged state is refused', function () {
-    enableGoogleLogin();
-    fakeGoogleProfile([]);
-
-    $this->get('/auth/google');
-    $this->get('/auth/google/callback?state=forged&code=abc')->assertSessionHasErrors('login');
-
-    Http::assertNothingSent();
-    expect(User::count())->toBe(0);
-});
-
-test('a signed-in customer links Google from the profile and then signs in with it', function () {
-    enableGoogleLogin();
-    $user = customerAccount();
-    fakeGoogleProfile(['sub' => 'google-77', 'email' => 'rahim@gmail.com']);
-
-    $this->actingAs($user, 'customer')->get('/auth/google?connect=1');
-    $this->get('/auth/google/callback?state='.session('google_sign_in.state').'&code=abc')->assertRedirect(route('account.profile.edit'));
-
-    expect($user->fresh()->google_id)->toBe('google-77');
-
-    $this->post('/account/logout');
-    $this->get('/auth/google');
-    $this->get('/auth/google/callback?state='.session('google_sign_in.state').'&code=abc');
+    $this->post('/login', ['phone' => '01712345678', 'password' => 'new-secret-1']);
     $this->assertAuthenticatedAs($user, 'customer');
 });
 
@@ -356,15 +260,93 @@ test('staff screens list only staff, and customers are managed from their own pa
     expect($customer->fresh()->is_active)->toBeFalse();
 });
 
-test('admin can save the Google client without echoing the secret back', function () {
+test('orders placed as a guest with the same phone join the account on sign up and on sign in', function () {
+    $book = Book::factory()->withEbook()->create();
+    $printOrder = fn (string $phone = '01712345678'): array => accountOrderPayload([
+        'format' => 'print', 'quantity' => 1, 'shipping_address' => 'Road 1', 'district' => 'Dhaka', 'phone' => $phone,
+    ]);
+
+    $this->post("/books/{$book->slug}/order", $printOrder());
+    $this->post('/register', ['name' => 'Rahim', 'phone' => '01712345678', 'password' => 'secret-pass'])
+        ->assertSessionHas('linked_orders', 1);
+    $user = User::where('type', User::TypeCustomer)->sole();
+    expect(Order::sole()->user_id)->toBe($user->id);
+
+    $this->post('/account/logout');
+    $this->post("/books/{$book->slug}/order", $printOrder());
+    $this->post("/books/{$book->slug}/order", $printOrder('01912345678'));
+
+    $this->post('/login', ['phone' => '01712345678', 'password' => 'secret-pass'])->assertSessionHas('linked_orders', 1);
+
+    expect($user->orders()->count())->toBe(2)
+        ->and(Order::whereNull('user_id')->count())->toBe(1);
+});
+
+test('buying an e-book needs a signed-in account', function () {
+    $book = Book::factory()->withEbook()->create();
+
+    $this->get("/books/{$book->slug}/order?format=ebook")->assertRedirect(route('account.login'));
+    $this->post("/books/{$book->slug}/order", accountOrderPayload(['format' => 'ebook']))->assertRedirect(route('account.login'));
+
+    expect(Order::count())->toBe(0);
+});
+
+test('a bought e-book opens only for the account that bought it', function () {
+    $owner = customerAccount();
+    $book = Book::factory()->withEbook()->create();
+    $this->actingAs($owner, 'customer')->post("/books/{$book->slug}/order", accountOrderPayload(['format' => 'ebook']));
+    $order = Order::sole();
+    app(PaymentVerification::class)->verify($order->payments()->sole(), User::factory()->withRole(Role::Manager)->create());
+    $reader = route('ebooks.read', ['order' => $order->ulid, 'book' => $book]);
+
+    $this->actingAs($owner, 'customer')->get($reader)->assertOk();
+
+    $stranger = customerAccount(['phone' => '+8801912345678', 'email' => 'other@example.com']);
+    $this->actingAs($stranger, 'customer')->get($reader)->assertNotFound();
+
+    auth('customer')->logout();
+    $this->get($reader)->assertRedirect(route('account.login'));
+});
+
+test('an account works on three devices, and a fourth locks it everywhere until staff unlock it', function () {
+    $user = customerAccount();
+    $login = ['phone' => '01712345678', 'password' => 'secret-pass'];
+
+    foreach (range(1, 3) as $device) {
+        $this->withCookie(CustomerDevices::COOKIE, "device-{$device}")->post('/login', $login)->assertRedirect(route('account.dashboard'));
+        $this->post('/account/logout');
+    }
+
+    // The same browser signing in again is not a new device.
+    $this->withCookie(CustomerDevices::COOKIE, 'device-1')->post('/login', $login)->assertRedirect(route('account.dashboard'));
+    expect($user->devices()->count())->toBe(3);
+    $this->post('/account/logout');
+
+    $this->withCookie(CustomerDevices::COOKIE, 'device-4')->post('/login', $login)->assertSessionHasErrors('phone');
+    $this->assertGuest('customer');
+    expect($user->fresh()->devices_locked_at)->not->toBeNull();
+
+    // Already signed-in devices are thrown out too, and even a known device cannot get back in.
+    $this->actingAs($user->fresh(), 'customer')->get('/account')->assertRedirect(route('account.login'));
+    $this->assertGuest('customer');
+    $this->withCookie(CustomerDevices::COOKIE, 'device-1')->post('/login', $login)->assertSessionHasErrors('phone');
+
+    $admin = User::factory()->withRole(Role::SuperAdmin)->create();
+    $this->actingAs($admin)->delete("/admin/customers/{$user->id}/devices")->assertRedirect();
+
+    expect($user->fresh()->devices_locked_at)->toBeNull()
+        ->and($user->devices()->count())->toBe(0);
+    $this->withCookie(CustomerDevices::COOKIE, 'device-4')->post('/login', $login)->assertRedirect(route('account.dashboard'));
+});
+
+test('staff give a customer who forgot the password a temporary one', function () {
+    $user = customerAccount();
     $admin = User::factory()->withRole(Role::SuperAdmin)->create();
 
-    $this->actingAs($admin)->put('/admin/settings/login', ['client_id' => '123-abc.apps.googleusercontent.com', 'client_secret' => 'super-secret-value'])
-        ->assertSessionHasNoErrors();
+    $this->actingAs($admin)->post("/admin/customers/{$user->id}/password")->assertSessionHas('status');
+    $temporary = str(session('status'))->match('/\d{8}/')->toString();
 
-    $this->actingAs($admin)->get('/admin/settings/login')
-        ->assertOk()
-        ->assertSee('••••alue')
-        ->assertDontSee('super-secret-value')
-        ->assertSee(route('account.google.callback'));
+    expect($temporary)->not->toBe('');
+    $this->post('/login', ['phone' => '01712345678', 'password' => 'secret-pass'])->assertSessionHasErrors('phone');
+    $this->post('/login', ['phone' => '01712345678', 'password' => $temporary])->assertRedirect(route('account.dashboard'));
 });

@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\CustomerSessions;
 use App\Support\Localization;
 use Closure;
 use Illuminate\Http\Request;
@@ -11,8 +12,8 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureActiveCustomer
 {
     /**
-     * Sign out a customer whose account was switched off by staff while
-     * they still had an open session.
+     * Sign out a customer whose account was switched off by staff, or
+     * locked for signing in on too many devices, on every device at once.
      *
      * @param  Closure(Request): (Response)  $next
      */
@@ -20,14 +21,13 @@ class EnsureActiveCustomer
     {
         $user = Auth::guard('customer')->user();
 
-        if ($user !== null && (! $user->isCustomer() || ! $user->is_active)) {
-            Auth::guard('customer')->logout();
+        if ($user !== null && (! $user->isCustomer() || ! $user->is_active || $user->devices_locked_at !== null)) {
+            $sessions = app(CustomerSessions::class);
+            $message = $user->devices_locked_at !== null ? $sessions->lockedMessage() : __('account.login.inactive');
 
-            $request->session()->regenerateToken();
+            $sessions->end($request);
 
-            return redirect(Localization::route('account.login'))->withErrors([
-                'login' => __('account.login.inactive'),
-            ]);
+            return redirect(Localization::route('account.login'))->withErrors(['phone' => $message]);
         }
 
         return $next($request);

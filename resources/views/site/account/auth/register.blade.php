@@ -2,8 +2,6 @@
 
 <x-layouts.app :title="__('account.register.title')" :noindex="true">
     <x-site.auth-card :title="__('account.register.title')" :subtitle="__('account.register.subtitle')">
-        @include('site.account.partials.google-button')
-
         <form method="POST" action="{{ Localization::route('account.register.store') }}" class="grid gap-4">
             @csrf
 

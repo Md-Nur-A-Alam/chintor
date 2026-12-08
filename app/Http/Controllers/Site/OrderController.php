@@ -23,7 +23,7 @@ class OrderController extends Controller
      * Checkout for one book in one format (?format=print|ebook); the first
      * format on sale is preselected.
      */
-    public function create(Request $request, Book $book): View
+    public function create(Request $request, Book $book): View|RedirectResponse
     {
         $book->load(['authors', 'bundleItems']);
         $formats = $book->availableFormats();
@@ -31,11 +31,16 @@ class OrderController extends Controller
         abort_unless($book->isPublished() && $formats !== [], 404);
 
         $format = BookFormat::tryFrom($request->string('format')->toString());
+        $format = in_array($format, $formats, true) ? $format : $formats[0];
+
+        if ($this->needsLogin($request, $format)) {
+            return $this->toLogin($request);
+        }
 
         return view('site.orders.create', [
             'book' => $book,
             'formats' => $formats,
-            'format' => in_array($format, $formats, true) ? $format : $formats[0],
+            'format' => $format,
             'deliveryZones' => DeliveryZone::query()->active()->get(),
             'paymentAccounts' => PaymentAccount::query()->active()->get(),
         ]);
@@ -44,6 +49,10 @@ class OrderController extends Controller
     public function store(StoreOrderRequest $request, Book $book, OrderPlacement $orders): RedirectResponse
     {
         abort_unless($book->isPublished() && in_array($request->bookFormat(), $book->availableFormats(), true), 404);
+
+        if ($this->needsLogin($request, $request->bookFormat())) {
+            return $this->toLogin($request, Localization::route('orders.create', ['book' => $book, 'format' => BookFormat::Ebook->value]));
+        }
 
         $order = $orders->place(
             $book,
@@ -59,8 +68,24 @@ class OrderController extends Controller
     }
 
     /**
-     * A signed-in customer's first delivery address (and phone, for Google
-     * accounts) is kept in the profile, so the next checkout is pre-filled.
+     * E-books are bought and read only from a customer account (that is
+     * where they open); printed copies can still be ordered as a guest.
+     */
+    private function needsLogin(Request $request, BookFormat $format): bool
+    {
+        return $format === BookFormat::Ebook && $request->user('customer') === null;
+    }
+
+    private function toLogin(Request $request, ?string $backTo = null): RedirectResponse
+    {
+        $request->session()->put('url.intended', $backTo ?? $request->fullUrl());
+
+        return redirect(Localization::route('account.login'))->with('status', __('account.checkout.ebook_needs_login'));
+    }
+
+    /**
+     * A signed-in customer's first delivery address (and a missing phone)
+     * is kept in the profile, so the next checkout is pre-filled.
      * Details already in the profile are never overwritten.
      */
     private function rememberDeliveryDetails(StoreOrderRequest $request): void

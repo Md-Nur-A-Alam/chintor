@@ -2,24 +2,23 @@
 
 <x-layouts.app :title="__('account.login.title')" :noindex="true">
     <x-site.auth-card :title="__('account.login.title')" :subtitle="__('account.login.subtitle')">
-        @include('site.account.partials.google-button')
-
         <form method="POST" action="{{ Localization::route('account.login.store') }}" class="grid gap-4">
             @csrf
 
-            @error('login')
+            @error('phone')
                 <p role="alert" class="rounded-xl bg-accent-soft px-4 py-3 text-sm font-medium text-accent-ink">{{ $message }}</p>
             @enderror
 
             <div class="grid gap-1.5">
-                <label for="field-login" class="text-sm font-medium text-ink">{{ __('account.fields.login') }}</label>
+                <label for="field-phone" class="text-sm font-medium text-ink">{{ __('account.fields.phone') }}</label>
                 <input
-                    id="field-login"
-                    type="text"
-                    name="login"
-                    value="{{ old('login') }}"
+                    id="field-phone"
+                    type="tel"
+                    name="phone"
+                    value="{{ old('phone') }}"
+                    inputmode="tel"
                     autocomplete="username"
-                    placeholder="{{ __('account.login.placeholder') }}"
+                    placeholder="01XXXXXXXXX"
                     required
                     autofocus
                     class="h-12 rounded-xl bg-surface px-4 text-ink ring-1 ring-line-strong outline-none ring-inset placeholder:text-ink-subtle focus:ring-2 focus:ring-focus"

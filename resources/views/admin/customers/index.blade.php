@@ -1,7 +1,8 @@
+@use('App\Services\CustomerDevices')
 @use('App\Support\Districts')
 
 <x-layouts.admin title="গ্রাহক">
-    <x-admin.page-header title="গ্রাহক অ্যাকাউন্ট" description="ওয়েবসাইটে যারা অ্যাকাউন্ট খুলেছেন। অ্যাকাউন্ট থেকে করা অর্ডার আর এরিনার পরীক্ষা এখানে গোনা হয়।" />
+    <x-admin.page-header title="গ্রাহক অ্যাকাউন্ট" description="ওয়েবসাইটে যারা অ্যাকাউন্ট খুলেছেন। একটি অ্যাকাউন্ট সর্বোচ্চ ৩টি ডিভাইসে চলে; এর বেশি হলে অ্যাকাউন্ট লক হয়, গ্রাহক কল করলে এখান থেকে আনলক করুন। পাসওয়ার্ড ভুলে গেলেও এখান থেকে অস্থায়ী পাসওয়ার্ড দিন।" />
 
     <form method="GET" class="mb-4 flex max-w-md gap-2">
         <input
@@ -21,6 +22,7 @@
                 <th class="px-4 py-3">যোগাযোগ</th>
                 <th class="px-4 py-3">প্রোফাইল</th>
                 <th class="px-4 py-3">অর্ডার / পরীক্ষা</th>
+                <th class="px-4 py-3">ডিভাইস</th>
                 <th class="px-4 py-3">যোগ দিয়েছেন</th>
                 <th class="px-4 py-3 text-right">অবস্থা</th>
             </tr>
@@ -36,7 +38,7 @@
                 </td>
                 <td class="px-4 py-3 text-ink-muted">
                     <p>{{ $customer->phone ?? '—' }}</p>
-                    <p class="text-xs">{{ $customer->email }}@if ($customer->google_id) <x-badge tone="info">Google</x-badge>@endif</p>
+                    <p class="text-xs">{{ $customer->email }}</p>
                 </td>
                 <td class="px-4 py-3"><x-badge :tone="$customer->profileCompletion() === 100 ? 'success' : 'neutral'">{{ $customer->profileCompletion() }}%</x-badge></td>
                 <td class="px-4 py-3 text-ink-muted">
@@ -47,6 +49,20 @@
                     @endif
                     · {{ $customer->exam_attempts_count }}টি পরীক্ষা
                 </td>
+                <td class="px-4 py-3">
+                    @if ($customer->devices_locked_at)
+                        <div class="grid justify-items-start gap-1.5">
+                            <x-badge tone="danger">লক ({{ $customer->devices_locked_at->format('d M, h:i A') }})</x-badge>
+                            <form method="POST" action="{{ route('admin.customers.devices.destroy', $customer) }}" onsubmit="return confirm('{{ $customer->name }}-এর অ্যাকাউন্ট আনলক করবেন? ফোনে কথা বলে নিশ্চিত হয়ে নিন।')">
+                                @csrf
+                                @method('DELETE')
+                                <x-button type="submit" variant="secondary" size="sm">আনলক করুন</x-button>
+                            </form>
+                        </div>
+                    @else
+                        <span class="text-ink-muted">{{ $customer->devices_count }}/{{ CustomerDevices::limit() }}</span>
+                    @endif
+                </td>
                 <td class="px-4 py-3 text-ink-muted">{{ $customer->created_at->format('d M Y') }}</td>
                 <td class="px-4 py-3">
                     <form method="POST" action="{{ route('admin.customers.update', $customer) }}" class="flex items-center justify-end gap-2" @if ($customer->is_active) onsubmit="return confirm('{{ $customer->name }}-এর অ্যাকাউন্ট বন্ধ করবেন? তিনি আর লগইন করতে পারবেন না।')" @endif>
@@ -56,10 +72,14 @@
                         <x-badge :tone="$customer->is_active ? 'success' : 'danger'">{{ $customer->is_active ? 'সক্রিয়' : 'বন্ধ' }}</x-badge>
                         <x-button type="submit" variant="ghost" size="sm">{{ $customer->is_active ? 'বন্ধ করুন' : 'চালু করুন' }}</x-button>
                     </form>
+                    <form method="POST" action="{{ route('admin.customers.password.reset', $customer) }}" class="mt-1 flex justify-end" onsubmit="return confirm('{{ $customer->name }}-এর জন্য নতুন অস্থায়ী পাসওয়ার্ড বানাবেন? ফোনে পরিচয় নিশ্চিত হয়ে নিন।')">
+                        @csrf
+                        <x-button type="submit" variant="ghost" size="sm"><x-icon name="key" class="size-4" /> পাসওয়ার্ড রিসেট</x-button>
+                    </form>
                 </td>
             </tr>
         @empty
-            <tr><td colspan="6" class="px-4 py-10 text-center text-ink-subtle">এখনো কোনো গ্রাহক অ্যাকাউন্ট নেই।</td></tr>
+            <tr><td colspan="7" class="px-4 py-10 text-center text-ink-subtle">এখনো কোনো গ্রাহক অ্যাকাউন্ট নেই।</td></tr>
         @endforelse
     </x-admin.table>
 </x-layouts.admin>

@@ -5,13 +5,15 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Models\Book;
 use App\Models\Order;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * E-book delivery. The files live on the private disk (never under
- * public/) and open only through the order's private link (its ULID),
- * once the payment is verified, for books that order bought as e-books.
+ * public/) and open only for the signed-in customer whose account holds
+ * the order, once the payment is verified, for books that order bought as
+ * e-books. A shared link alone opens nothing.
  */
 class EbookController extends Controller
 {
@@ -51,6 +53,8 @@ class EbookController extends Controller
 
     private function authorizeAccess(Order $order, Book $book): void
     {
+        abort_unless($order->user_id !== null && $order->user_id === Auth::guard('customer')->id(), 404);
+
         $order->loadMissing('items.book.bundleItems');
 
         abort_unless($order->ebooksAreUnlocked() && $order->ebookBooks()->contains('id', $book->id), 404);

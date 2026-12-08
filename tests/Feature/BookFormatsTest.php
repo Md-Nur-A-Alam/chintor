@@ -19,6 +19,9 @@ beforeEach(function () {
     Storage::disk('local')->put('ebooks/test/book.pdf', '%PDF-1.4 test');
     Storage::disk('local')->put('ebooks/test/reader.html', '<html><body>Reader edition</body></html>');
     DeliveryZone::factory()->create(['charge' => 130]);
+
+    // E-books are bought and read only from a signed-in customer account.
+    $this->actingAs(User::factory()->customer()->create(['phone' => '+8801712345678']), 'customer');
 });
 
 /**

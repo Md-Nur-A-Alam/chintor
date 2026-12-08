@@ -7,8 +7,6 @@ use App\Models\Program;
 use App\Models\User;
 use App\Services\SiteFeatures;
 use App\Services\SiteSettings;
-use App\Support\Localization;
-use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -46,12 +44,6 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Public forms: enough for a family filling forms honestly, too few for spam bots.
-        // Customer password-reset emails link to the website's own page.
-        ResetPassword::createUrlUsing(fn (User $user, string $token): string => Localization::route(
-            'account.password.reset',
-            ['token' => $token, 'email' => $user->email],
-        ));
-
         RateLimiter::for('public-forms', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
 
         // Program list for the header menu; cleared whenever a program changes.

@@ -1,4 +1,5 @@
 @use('App\Support\PhoneNumber')
+@use('App\Services\CustomerDevices')
 @use('App\Support\Districts')
 @use('App\Support\Localization')
 
@@ -65,25 +66,23 @@
                 </form>
             </x-card>
 
-            @if ($googleEnabled || $user->google_id)
-                <x-card :title="__('account.google.title')">
-                    <p class="text-sm text-ink-muted">{{ $user->google_id ? __('account.google.linked') : __('account.google.not_linked') }}</p>
-                    @error('google')
-                        <p role="alert" class="mt-3 rounded-xl bg-accent-soft px-4 py-3 text-sm font-medium text-accent-ink">{{ $message }}</p>
-                    @enderror
-                    <div class="mt-4">
-                        @if ($user->google_id)
-                            <form method="POST" action="{{ Localization::route('account.google.disconnect') }}">
-                                @csrf
-                                @method('DELETE')
-                                <x-button type="submit" variant="secondary">{{ __('account.google.disconnect') }}</x-button>
-                            </form>
-                        @else
-                            <x-button :href="route('account.google.redirect', ['locale' => app()->getLocale(), 'connect' => 1])" variant="secondary">{{ __('account.google.connect') }}</x-button>
-                        @endif
-                    </div>
-                </x-card>
-            @endif
+            <x-card :title="__('account.devices.title')" :description="__('account.devices.help', ['limit' => Localization::digits(CustomerDevices::limit())])">
+                <p class="mb-3 text-sm font-semibold text-ink">{{ __('account.devices.count', ['used' => Localization::digits($devices->count()), 'limit' => Localization::digits(CustomerDevices::limit())]) }}</p>
+                <ul class="grid gap-2 text-sm">
+                    @foreach ($devices as $device)
+                        <li class="flex items-center justify-between gap-3 rounded-xl bg-surface-muted px-3.5 py-2.5">
+                            <span class="flex items-center gap-2 font-medium text-ink">
+                                <x-icon name="monitor" class="size-4 text-brand" /> {{ $device->label() }}
+                                @if ($device->id === $currentDeviceId)
+                                    <x-badge tone="info">{{ __('account.devices.this_device') }}</x-badge>
+                                @endif
+                            </span>
+                            <span class="text-xs text-ink-subtle">{{ __('account.devices.last_used', ['date' => Localization::digits(($device->last_used_at ?? $device->created_at)->format('d/m/Y'))]) }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+            </x-card>
+
         </div>
     </div>
 </x-site.account-shell>
