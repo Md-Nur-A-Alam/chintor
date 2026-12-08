@@ -25,6 +25,7 @@ class ExamAttempt extends Model
     protected $fillable = [
         'exam_id',
         'lead_id',
+        'user_id',
         'student_name',
         'phone',
         'settings',

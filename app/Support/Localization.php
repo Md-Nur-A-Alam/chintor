@@ -105,6 +105,17 @@ class Localization
     }
 
     /**
+     * The locale a URL path belongs to: its first segment when that is a
+     * prefixed locale ("en/account" → "en"), otherwise the default locale.
+     */
+    public static function localeOfPath(string $path): string
+    {
+        $first = explode('/', trim($path, '/'))[0];
+
+        return $first !== self::defaultLocale() && self::isSupported($first) ? $first : self::defaultLocale();
+    }
+
+    /**
      * Convert Latin digits to Bangla digits when the active locale is Bangla.
      */
     public static function digits(string|int|float $value, ?string $locale = null): string

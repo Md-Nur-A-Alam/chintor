@@ -14,7 +14,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Places a book order (no login needed). The customer pays by mobile
+ * Places a book order, as a guest or from a signed-in customer account
+ * (the order then shows in the account). The customer pays by mobile
  * banking first and submits the transaction ID; staff verify it, then
  * printed books are couriered and e-books open (requirements §5.3, §27).
  *
@@ -41,6 +42,7 @@ class OrderPlacement
 
             $order = Order::create([
                 'guardian_id' => $guardian->id,
+                'user_id' => $request->user('customer')?->getKey(),
                 'customer_name' => $details['customer_name'],
                 'phone' => $details['phone'],
                 'alt_phone' => $details['alt_phone'] ?? null,

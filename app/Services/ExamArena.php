@@ -129,6 +129,7 @@ class ExamArena
         return ExamAttempt::create([
             'exam_id' => $exam?->id,
             'lead_id' => $lead?->id,
+            'user_id' => $request->user('customer')?->getKey(),
             'student_name' => $student['student_name'],
             'phone' => $student['phone'] ?? null,
             'settings' => $settings,

@@ -21,6 +21,7 @@ class UserController extends Controller
         $search = $request->string('search')->trim()->toString();
 
         $users = User::query()
+            ->where('type', User::TypeStaff)
             ->with('roles')
             ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search): void {
                 $query->where('name', 'like', "%{$search}%")
@@ -58,6 +59,8 @@ class UserController extends Controller
 
     public function edit(User $user): View
     {
+        $this->ensureStaff($user);
+
         return view('admin.users.form', [
             'user' => $user->load('roles'),
             'roles' => Role::orderBy('id')->get(),
@@ -66,6 +69,8 @@ class UserController extends Controller
 
     public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
+        $this->ensureStaff($user);
+
         $user->fill(Arr::only($request->validated(), self::PROFILE_FIELDS));
 
         if (filled($request->validated('password'))) {
@@ -81,6 +86,7 @@ class UserController extends Controller
     public function destroy(Request $request, User $user): RedirectResponse
     {
         abort_unless($request->user()->can('users.manage'), 403);
+        $this->ensureStaff($user);
 
         if ($user->is($request->user())) {
             return back()->withErrors(['user' => 'নিজের অ্যাকাউন্ট মুছে ফেলা যাবে না।']);
@@ -93,5 +99,14 @@ class UserController extends Controller
         $user->delete();
 
         return to_route('admin.users.index')->with('status', "{$user->name}-এর অ্যাকাউন্ট মুছে ফেলা হয়েছে।");
+    }
+
+    /**
+     * Customer accounts share the users table but are not staff: they are
+     * managed from admin → Customers, never from here.
+     */
+    private function ensureStaff(User $user): void
+    {
+        abort_unless($user->isStaff(), 404);
     }
 }

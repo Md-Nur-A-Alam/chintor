@@ -64,6 +64,16 @@ class UserFactory extends Factory
         ]);
     }
 
+    /**
+     * A website customer account (book buyer / student).
+     */
+    public function customer(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'type' => User::TypeCustomer,
+        ]);
+    }
+
     public function withRole(string $roleName): static
     {
         return $this->afterCreating(function (User $user) use ($roleName): void {

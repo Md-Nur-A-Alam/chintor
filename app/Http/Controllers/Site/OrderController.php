@@ -9,6 +9,7 @@ use App\Models\Book;
 use App\Models\DeliveryZone;
 use App\Models\Order;
 use App\Models\PaymentAccount;
+use App\Models\User;
 use App\Services\OrderPlacement;
 use App\Support\Localization;
 use App\Support\PhoneNumber;
@@ -52,7 +53,36 @@ class OrderController extends Controller
             $request->bookFormat(),
         );
 
+        $this->rememberDeliveryDetails($request);
+
         return redirect(Localization::route('orders.success', ['order' => $order->ulid]));
+    }
+
+    /**
+     * A signed-in customer's first delivery address (and phone, for Google
+     * accounts) is kept in the profile, so the next checkout is pre-filled.
+     * Details already in the profile are never overwritten.
+     */
+    private function rememberDeliveryDetails(StoreOrderRequest $request): void
+    {
+        $customer = $request->user('customer');
+
+        if ($customer === null) {
+            return;
+        }
+
+        foreach (['phone' => 'phone', 'alt_phone' => 'alt_phone', 'district' => 'district', 'upazila' => 'upazila', 'address' => 'shipping_address'] as $profileField => $orderField) {
+            if (blank($customer->{$profileField}) && filled($request->validated($orderField))) {
+                $customer->{$profileField} = $request->validated($orderField);
+            }
+        }
+
+        // The phone is unique across accounts; skip it if another account has it.
+        if ($customer->isDirty('phone') && User::query()->where('phone', $customer->phone)->whereKeyNot($customer->getKey())->exists()) {
+            $customer->phone = $customer->getOriginal('phone');
+        }
+
+        $customer->save();
     }
 
     public function success(Order $order): View

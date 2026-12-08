@@ -13,7 +13,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
 
 /**
- * A book order placed without logging in; delivered by courier.
+ * A book order, placed as a guest or from a customer account; printed
+ * copies are delivered by courier, e-books open online.
  */
 class Order extends Model
 {
@@ -40,6 +41,7 @@ class Order extends Model
      */
     protected $fillable = [
         'guardian_id',
+        'user_id',
         'lead_id',
         'customer_name',
         'phone',
@@ -77,6 +79,16 @@ class Order extends Model
     public function deliveryZone(): BelongsTo
     {
         return $this->belongsTo(DeliveryZone::class);
+    }
+
+    /**
+     * The customer account that placed (or later claimed) the order.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     /**

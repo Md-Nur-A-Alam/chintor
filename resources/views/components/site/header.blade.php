@@ -26,6 +26,10 @@
     $isActive = fn (?string $pattern): bool => $pattern !== null
         && (request()->routeIs($pattern) || request()->routeIs("en.{$pattern}"));
 
+    $accountLink = $customer
+        ? ['label' => $customer->firstName(), 'url' => Localization::route('account.dashboard')]
+        : ['label' => __('account.nav.login'), 'url' => Localization::route('account.login')];
+
     // Main call to action: start learning (course site) or buy books (book shop).
     $primaryCta = $sellsCourses
         ? ['label' => __('site.cta.start_learning'), 'url' => Localization::route('start')]
@@ -133,6 +137,24 @@
             <div class="hidden md:block"><x-theme-switcher /></div>
             <div class="hidden sm:block"><x-locale-switcher /></div>
 
+            {{-- Customer account: "Log in" for guests, the account dashboard once signed in --}}
+            <a
+                href="{{ $accountLink['url'] }}"
+                @class([
+                    'inline-flex h-10 items-center gap-2 rounded-full pr-4 pl-1.5 text-sm font-semibold whitespace-nowrap text-ink ring-1 ring-line ring-inset transition-colors hover:bg-surface-muted',
+                    'bg-brand-soft' => $customer,
+                ])
+            >
+                <span @class(['grid size-7 place-items-center rounded-full', 'bg-brand text-brand-ink' => $customer, 'bg-surface-muted text-ink-muted' => ! $customer])>
+                    @if ($customer)
+                        <span class="text-xs font-bold">{{ mb_substr($customer->name, 0, 1) }}</span>
+                    @else
+                        <x-icon name="user" class="size-4" />
+                    @endif
+                </span>
+                <span class="max-w-28 truncate">{{ $accountLink['label'] }}</span>
+            </a>
+
             <div class="hidden md:block">
                 <x-button :href="$primaryCta['url']" size="sm">
                     {{ $primaryCta['label'] }}
@@ -176,6 +198,11 @@
                     <li><a href="{{ $item['url'] }}" class="block rounded-xl px-3 py-3 text-lg font-medium text-ink hover:bg-surface-muted">{{ $item['label'] }}</a></li>
                 @endforeach
                 <li><a href="{{ Localization::route('orders.track') }}" class="block rounded-xl px-3 py-3 text-lg font-medium text-ink hover:bg-surface-muted">{{ __('site.nav.track_order') }}</a></li>
+                @if ($customer)
+                    <li><a href="{{ Localization::route('account.dashboard') }}" class="block rounded-xl px-3 py-3 text-lg font-medium text-ink hover:bg-surface-muted">{{ __('account.nav.my_account') }}</a></li>
+                @else
+                    <li><a href="{{ Localization::route('account.register') }}" class="block rounded-xl px-3 py-3 text-lg font-medium text-ink hover:bg-surface-muted">{{ __('account.nav.register') }}</a></li>
+                @endif
             </ul>
 
             <div class="mt-4 grid gap-4 border-t border-line pt-4">

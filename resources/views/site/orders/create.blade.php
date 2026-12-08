@@ -1,3 +1,4 @@
+@use('App\Support\PhoneNumber')
 @use('App\Enums\BookFormat')
 @use('App\Enums\PaymentMethod')
 @use('App\Http\Requests\Site\StoreOrderRequest')
@@ -57,7 +58,7 @@
                 unitPrice: {{ $book->priceFor($format) }},
                 ships: @js($ships),
                 quantity: {{ (int) old('quantity', 1) }},
-                district: @js(old('district', '')),
+                district: @js(old('district', $customer?->district ?? '')),
                 charges: @js($chargeByDistrict),
                 defaultCharge: {{ $defaultZone?->charge ?? 0 }},
                 get delivery() { return ! this.ships ? 0 : (this.district === '' ? null : (this.charges[this.district] ?? this.defaultCharge)) },
@@ -71,16 +72,29 @@
             <div class="hidden" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
 
             <div class="grid gap-6">
+                {{-- Signed-in customers get their profile filled in; guests are invited to log in. --}}
+                @if ($customer)
+                    <p class="flex items-center gap-2 rounded-2xl bg-brand-soft px-4 py-3 text-sm font-medium text-brand">
+                        <x-icon name="user" class="size-4 shrink-0" /> {{ __('account.checkout.saved_to_account') }}
+                    </p>
+                @else
+                    <p class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-surface-muted px-4 py-3 text-sm text-ink-muted">
+                        <span class="flex-1">{{ __('account.checkout.login_hint') }}</span>
+                        <a href="{{ Localization::route('account.login') }}" class="font-semibold text-accent-ink hover:underline">{{ __('account.checkout.login') }}</a>
+                        <a href="{{ Localization::route('account.register') }}" class="font-semibold text-accent-ink hover:underline">{{ __('account.checkout.register') }}</a>
+                    </p>
+                @endif
+
                 <x-card :title="__('site.lead.step_details')">
                     <div class="grid gap-4 md:grid-cols-2">
-                        <x-form.field name="customer_name" :label="__('site.checkout.customer_name')" autocomplete="name" required />
-                        <x-form.field name="phone" type="tel" :label="__('site.checkout.phone')" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required />
+                        <x-form.field name="customer_name" :label="__('site.checkout.customer_name')" :value="$customer?->name" autocomplete="name" required />
+                        <x-form.field name="phone" type="tel" :label="__('site.checkout.phone')" :value="PhoneNumber::forDisplay($customer?->phone)" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required />
                         @if ($ships)
-                            <x-form.field name="alt_phone" type="tel" :label="__('site.checkout.alt_phone')" inputmode="tel" />
-                            <x-form.select name="district" :label="__('site.checkout.district')" :options="Districts::options()" placeholder="—" x-model="district" required />
-                            <x-form.field name="upazila" :label="__('site.checkout.upazila')" />
+                            <x-form.field name="alt_phone" type="tel" :label="__('site.checkout.alt_phone')" :value="PhoneNumber::forDisplay($customer?->alt_phone)" inputmode="tel" />
+                            <x-form.select name="district" :label="__('site.checkout.district')" :options="Districts::options()" :value="$customer?->district" placeholder="—" x-model="district" required />
+                            <x-form.field name="upazila" :label="__('site.checkout.upazila')" :value="$customer?->upazila" />
                             <div class="md:col-span-2">
-                                <x-form.textarea name="shipping_address" :label="__('site.checkout.address')" rows="2" autocomplete="street-address" required />
+                                <x-form.textarea name="shipping_address" :label="__('site.checkout.address')" :value="$customer?->address" rows="2" autocomplete="street-address" required />
                             </div>
                         @endif
                         <div class="md:col-span-2">

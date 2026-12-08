@@ -31,6 +31,7 @@ class AdminNavigation
                 ['label' => 'অ্যাসেসমেন্ট', 'route' => 'admin.assessments.index', 'icon' => 'target', 'permission' => 'assessments.manage', 'active' => 'admin.assessments.*'],
                 ['label' => 'এনরোলমেন্ট', 'route' => 'admin.enrollments.index', 'icon' => 'check', 'permission' => 'enrollments.manage', 'active' => 'admin.enrollments.*'],
                 ['label' => 'বইয়ের অর্ডার', 'route' => 'admin.orders.index', 'icon' => 'book', 'permission' => 'orders.manage', 'active' => 'admin.orders.*'],
+                ['label' => 'গ্রাহক', 'route' => 'admin.customers.index', 'icon' => 'user', 'permission' => 'orders.manage', 'active' => 'admin.customers.*'],
                 ['label' => 'পেমেন্ট যাচাই', 'route' => 'admin.payments.index', 'icon' => 'shield', 'permission' => 'payments.verify', 'active' => 'admin.payments.*'],
             ],
         ],
@@ -74,6 +75,7 @@ class AdminNavigation
             'items' => [
                 ['label' => 'স্টাফ', 'route' => 'admin.users.index', 'icon' => 'shield', 'permission' => 'users.manage', 'active' => 'admin.users.*'],
                 ['label' => 'ওয়েবসাইটের অংশ', 'route' => 'admin.settings.website-sections.edit', 'icon' => 'switch', 'permission' => 'settings.manage', 'active' => 'admin.settings.website-sections.*'],
+                ['label' => 'গ্রাহক লগইন', 'route' => 'admin.settings.login.edit', 'icon' => 'key', 'permission' => 'settings.manage', 'active' => 'admin.settings.login.*'],
                 ['label' => 'যোগাযোগ', 'route' => 'admin.settings.contact.edit', 'icon' => 'phone', 'permission' => 'settings.manage', 'active' => 'admin.settings.contact.*'],
                 ['label' => 'বিক্রয় সেটিংস', 'route' => 'admin.settings.sales.edit', 'icon' => 'refund', 'permission' => 'settings.manage', 'active' => 'admin.settings.sales.*'],
                 ['label' => 'পেমেন্ট অ্যাকাউন্ট', 'route' => 'admin.payment-accounts.index', 'icon' => 'wallet', 'permission' => 'settings.manage', 'active' => 'admin.payment-accounts.*'],

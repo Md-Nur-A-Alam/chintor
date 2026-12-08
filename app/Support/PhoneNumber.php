@@ -66,6 +66,17 @@ class PhoneNumber
         return $digits === '' ? null : $digits;
     }
 
+    /**
+     * How people write a Bangladeshi mobile themselves ("01712345678");
+     * other numbers are returned unchanged.
+     */
+    public static function forDisplay(?string $value): ?string
+    {
+        $bangladeshi = self::normalizeBangladeshMobile($value);
+
+        return $bangladeshi === null ? $value : substr($bangladeshi, 3);
+    }
+
     public static function whatsappUrl(?string $value, ?string $message = null): ?string
     {
         $number = self::normalizeBangladeshMobile($value) ?? self::forTelLink($value);

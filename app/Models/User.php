@@ -6,9 +6,11 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Collection;
 
 class User extends Authenticatable
 {
@@ -16,6 +18,16 @@ class User extends Authenticatable
     use HasFactory, Notifiable, SoftDeletes;
 
     public const TypeStaff = 'staff';
+
+    public const TypeCustomer = 'customer';
+
+    /**
+     * Profile fields a customer fills in after signing up; the account
+     * page shows how many are done.
+     *
+     * @var list<string>
+     */
+    public const PROFILE_FIELDS = ['phone', 'email', 'date_of_birth', 'class_level', 'school_name', 'district', 'address'];
 
     /**
      * The attributes that are mass assignable.
@@ -25,13 +37,20 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'phone',
+        'alt_phone',
         'email',
         'password',
+        'google_id',
         'type',
         'office_id',
         'designation',
         'joined_on',
         'date_of_birth',
+        'class_level',
+        'school_name',
+        'district',
+        'upazila',
+        'address',
         'is_active',
     ];
 
@@ -43,7 +62,63 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'google_id',
     ];
+
+    /**
+     * @return HasMany<Order, $this>
+     */
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    /**
+     * @return HasMany<ExamAttempt, $this>
+     */
+    public function examAttempts(): HasMany
+    {
+        return $this->hasMany(ExamAttempt::class);
+    }
+
+    /**
+     * Every e-book this customer owns, each with the order that unlocked it
+     * (its private reading link). Orders still awaiting payment checks are
+     * left out; e-books open once staff verify the payment.
+     *
+     * @return Collection<int, array{book: Book, order: Order}>
+     */
+    public function ebookLibrary(): Collection
+    {
+        return $this->orders()
+            ->with('items.book.bundleItems')
+            ->oldest()
+            ->get()
+            ->filter(fn (Order $order): bool => $order->ebooksAreUnlocked())
+            ->flatMap(fn (Order $order) => $order->ebookBooks()->map(fn (Book $book): array => ['book' => $book, 'order' => $order]))
+            ->unique(fn (array $entry): int => $entry['book']->id)
+            ->values();
+    }
+
+    public function isCustomer(): bool
+    {
+        return $this->type === self::TypeCustomer;
+    }
+
+    /**
+     * How much of the customer profile is filled in, 0–100.
+     */
+    public function profileCompletion(): int
+    {
+        $filled = collect(self::PROFILE_FIELDS)->filter(fn (string $field): bool => filled($this->{$field}))->count();
+
+        return (int) round($filled / count(self::PROFILE_FIELDS) * 100);
+    }
+
+    public function firstName(): string
+    {
+        return (string) str($this->name)->trim()->before(' ');
+    }
 
     /**
      * @return BelongsToMany<Role, $this>
@@ -109,6 +184,7 @@ class User extends Authenticatable
             'joined_on' => 'date',
             'date_of_birth' => 'date',
             'is_active' => 'boolean',
+            'class_level' => 'integer',
             'last_login_at' => 'datetime',
         ];
     }

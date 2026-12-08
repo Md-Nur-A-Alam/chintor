@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ContactSettingsController;
 use App\Http\Controllers\Admin\CourseBatchController;
 use App\Http\Controllers\Admin\CourseController as AdminCourseController;
 use App\Http\Controllers\Admin\CourseVariationController;
+use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DeliveryZoneController;
 use App\Http\Controllers\Admin\Developer\DatabaseConsoleController;
@@ -24,6 +25,7 @@ use App\Http\Controllers\Admin\HomePageController;
 use App\Http\Controllers\Admin\LeadController as AdminLeadController;
 use App\Http\Controllers\Admin\LearningTopicController;
 use App\Http\Controllers\Admin\LearningVideoController;
+use App\Http\Controllers\Admin\LoginSettingsController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\MediaSettingsController;
 use App\Http\Controllers\Admin\NotificationController;
@@ -38,6 +40,15 @@ use App\Http\Controllers\Admin\TeacherController as AdminTeacherController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WebsiteSectionsController;
+use App\Http\Controllers\Site\Account\DashboardController as AccountDashboardController;
+use App\Http\Controllers\Site\Account\ExamController as AccountExamController;
+use App\Http\Controllers\Site\Account\GoogleController;
+use App\Http\Controllers\Site\Account\LibraryController;
+use App\Http\Controllers\Site\Account\LoginController as CustomerLoginController;
+use App\Http\Controllers\Site\Account\OrderController as AccountOrderController;
+use App\Http\Controllers\Site\Account\PasswordResetController;
+use App\Http\Controllers\Site\Account\ProfileController;
+use App\Http\Controllers\Site\Account\RegisterController;
 use App\Http\Controllers\Site\ArenaController;
 use App\Http\Controllers\Site\BookController;
 use App\Http\Controllers\Site\CourseController;
@@ -101,6 +112,33 @@ $publicRoutes = function (): void {
         ->middleware('throttle:public-forms')
         ->name('orders.track');
 
+    // Customer accounts: sign up with name + phone + password (or Google),
+    // sign in with phone or email + password.
+    Route::middleware('guest:customer')->group(function (): void {
+        Route::get('/login', [CustomerLoginController::class, 'create'])->name('account.login');
+        Route::post('/login', [CustomerLoginController::class, 'store'])->middleware('throttle:public-forms')->name('account.login.store');
+        Route::get('/register', [RegisterController::class, 'create'])->name('account.register');
+        Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:public-forms')->name('account.register.store');
+        Route::get('/forgot-password', [PasswordResetController::class, 'request'])->name('account.password.request');
+        Route::post('/forgot-password', [PasswordResetController::class, 'email'])->middleware('throttle:public-forms')->name('account.password.email');
+        Route::get('/reset-password/{token}', [PasswordResetController::class, 'edit'])->name('account.password.reset');
+        Route::post('/reset-password', [PasswordResetController::class, 'update'])->middleware('throttle:public-forms')->name('account.password.store');
+    });
+
+    Route::middleware(['auth:customer', 'customer'])->prefix('account')->name('account.')->group(function (): void {
+        Route::get('/', AccountDashboardController::class)->name('dashboard');
+        Route::get('/orders', [AccountOrderController::class, 'index'])->name('orders.index');
+        Route::post('/orders/claim', [AccountOrderController::class, 'claim'])->middleware('throttle:public-forms')->name('orders.claim');
+        Route::get('/orders/{order:reference}', [AccountOrderController::class, 'show'])->name('orders.show');
+        Route::get('/library', LibraryController::class)->name('library');
+        Route::get('/exams', AccountExamController::class)->middleware('feature:arena')->name('exams');
+        Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::put('/password', [ProfileController::class, 'updatePassword'])->name('security.update');
+        Route::delete('/google', [GoogleController::class, 'disconnect'])->name('google.disconnect');
+        Route::post('/logout', [CustomerLoginController::class, 'destroy'])->name('logout');
+    });
+
     Route::post('/leads', [LeadController::class, 'store'])
         ->middleware('throttle:public-forms')
         ->name('leads.store');
@@ -147,6 +185,11 @@ foreach (array_keys(Localization::supportedLocales()) as $locale) {
 
     $group->group($publicRoutes);
 }
+
+// "Sign in with Google": one fixed callback URL for every language (the
+// page language travels in the session), as Google needs it registered.
+Route::get('/auth/google', [GoogleController::class, 'redirect'])->middleware('throttle:public-forms')->name('account.google.redirect');
+Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('account.google.callback');
 
 /*
 |--------------------------------------------------------------------------
@@ -201,6 +244,8 @@ Route::prefix('admin')->name('admin.')->middleware('locale:bn')->group(function 
             Route::put('/sales', [SalesSettingsController::class, 'update'])->name('sales.update');
             Route::get('/website-sections', [WebsiteSectionsController::class, 'edit'])->name('website-sections.edit');
             Route::put('/website-sections', [WebsiteSectionsController::class, 'update'])->name('website-sections.update');
+            Route::get('/login', [LoginSettingsController::class, 'edit'])->name('login.edit');
+            Route::put('/login', [LoginSettingsController::class, 'update'])->name('login.update');
         });
 
         Route::middleware('can:settings.manage')->group(function (): void {
@@ -276,6 +321,8 @@ Route::prefix('admin')->name('admin.')->middleware('locale:bn')->group(function 
             Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
             Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
             Route::put('/orders/{order}', [AdminOrderController::class, 'update'])->name('orders.update');
+            Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
+            Route::put('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update');
         });
 
         Route::middleware('can:payments.verify')->group(function (): void {
