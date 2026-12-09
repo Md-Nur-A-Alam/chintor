@@ -38,6 +38,7 @@ class User extends Authenticatable
         'name',
         'phone',
         'alt_phone',
+        'avatar_url',
         'email',
         'password',
         'type',

@@ -92,3 +92,37 @@ test('staff can feature, hide and delete reviews', function () {
 
     $this->actingAs($this->customer)->get('/admin/book-reviews')->assertRedirect();
 });
+
+test('staff reply shows under the review and can be removed', function () {
+    $this->seed([RoleSeeder::class, PermissionSeeder::class]);
+    $admin = User::factory()->withRole(Role::SuperAdmin)->create();
+    $review = BookReview::factory()->for($this->book)->create();
+
+    $this->actingAs($admin)->put("/admin/book-reviews/{$review->id}/reply", ['staff_reply' => 'ধন্যবাদ আপনাকে!'])->assertSessionHasNoErrors();
+    $this->get("/books/{$this->book->slug}")->assertSee('ধন্যবাদ আপনাকে!');
+
+    $this->actingAs($admin)->put("/admin/book-reviews/{$review->id}/reply", ['staff_reply' => '  ']);
+    expect($review->fresh()->staff_reply)->toBeNull()->and($review->fresh()->replied_at)->toBeNull();
+});
+
+test('a customer can set a profile picture and reviews show it, or the first letter when there is none', function () {
+    Storage::fake('uploads');
+
+    $this->customer->update(['name' => 'রহিম উদ্দিন']);
+    BookReview::factory()->for($this->book)->for($this->customer)->create();
+
+    $this->get("/books/{$this->book->slug}")->assertSee('>র</span>', false);
+
+    $this->actingAs($this->customer, 'customer')->put('/account/profile', [
+        'name' => 'রহিম উদ্দিন', 'phone' => $this->customer->phone, 'avatar' => UploadedFile::fake()->create('me.png', 30, 'image/png'),
+    ])->assertSessionHasNoErrors();
+
+    $url = $this->customer->fresh()->avatar_url;
+    expect($url)->not->toBeNull();
+    $this->get("/books/{$this->book->slug}")->assertSee($url, false);
+
+    $this->actingAs($this->customer, 'customer')->put('/account/profile', [
+        'name' => 'রহিম উদ্দিন', 'phone' => $this->customer->phone, 'remove_avatar' => '1',
+    ])->assertSessionHasNoErrors();
+    expect($this->customer->fresh()->avatar_url)->toBeNull();
+});

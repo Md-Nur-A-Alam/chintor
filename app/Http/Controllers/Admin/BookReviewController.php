@@ -41,6 +41,16 @@ class BookReviewController extends Controller
         return back()->with('status', 'রিভিউ আপডেট হয়েছে।');
     }
 
+    public function reply(Request $request, BookReview $bookReview): RedirectResponse
+    {
+        $data = $request->validate(['staff_reply' => ['nullable', 'string', 'max:1000']]);
+        $reply = trim((string) ($data['staff_reply'] ?? ''));
+
+        $bookReview->update(['staff_reply' => $reply === '' ? null : $reply, 'replied_at' => $reply === '' ? null : now()]);
+
+        return back()->with('status', $reply === '' ? 'রিপ্লাই সরানো হয়েছে।' : 'রিপ্লাই সেভ হয়েছে।');
+    }
+
     public function destroy(BookReview $bookReview): RedirectResponse
     {
         $bookReview->delete();

@@ -157,6 +157,9 @@ return [
     ],
 
     'profile' => [
+        'avatar' => 'Profile picture',
+        'avatar_help' => 'jpg, png or webp, up to 2 MB. Without a picture your name’s first letter is shown. This picture appears next to your reviews.',
+        'avatar_remove' => 'Remove picture',
         'title' => 'Profile & security',
         'subtitle' => 'Fill this in once and the order form fills itself.',
         'completion' => 'Profile :percent% complete',

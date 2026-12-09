@@ -21,7 +21,7 @@ class BookReview extends Model
     /**
      * @var list<string>
      */
-    protected $fillable = ['book_id', 'user_id', 'rating', 'body', 'image_url', 'is_verified_purchase', 'is_featured', 'is_hidden'];
+    protected $fillable = ['book_id', 'user_id', 'rating', 'body', 'image_url', 'staff_reply', 'replied_at', 'is_verified_purchase', 'is_featured', 'is_hidden'];
 
     /**
      * @return BelongsTo<Book, $this>
@@ -52,6 +52,7 @@ class BookReview extends Model
             'is_verified_purchase' => 'boolean',
             'is_featured' => 'boolean',
             'is_hidden' => 'boolean',
+            'replied_at' => 'datetime',
         ];
     }
 }

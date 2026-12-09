@@ -280,6 +280,7 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
         Route::resource('books', AdminBookController::class)->except('show')->middleware('can:books.manage');
         Route::get('book-reviews', [AdminBookReviewController::class, 'index'])->name('book-reviews.index')->middleware('can:books.manage');
         Route::put('book-reviews/{bookReview}', [AdminBookReviewController::class, 'update'])->name('book-reviews.update')->middleware('can:books.manage');
+        Route::put('book-reviews/{bookReview}/reply', [AdminBookReviewController::class, 'reply'])->name('book-reviews.reply')->middleware('can:books.manage');
         Route::delete('book-reviews/{bookReview}', [AdminBookReviewController::class, 'destroy'])->name('book-reviews.destroy')->middleware('can:books.manage');
         Route::get('book-files', [BookFileController::class, 'index'])->name('book-files.index')->middleware('can:books.manage');
         Route::post('book-files', [BookFileController::class, 'store'])->name('book-files.store')->middleware('can:books.manage');

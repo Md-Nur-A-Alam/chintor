@@ -1287,4 +1287,10 @@ return [
     'যাচাইকৃত ক্রেতা' => 'Verified buyer',
     'ছবি দেখুন' => 'View photo',
     'এখনো কোনো রিভিউ নেই' => 'No reviews yet',
+    'রিপ্লাই বদলান' => 'Edit reply',
+    'রিপ্লাই দিন' => 'Reply',
+    'রিপ্লাই সেভ করুন' => 'Save reply',
+    'রিপ্লাই সেভ হয়েছে' => 'Reply saved',
+    'রিপ্লাই সরানো হয়েছে' => 'Reply removed',
+    'গ্রাহককে উত্তর লিখুন (ফাঁকা রেখে সেভ করলে রিপ্লাই সরে যাবে)' => 'Write a reply to the customer (saving it blank removes the reply)',
 ];

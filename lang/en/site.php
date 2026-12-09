@@ -440,6 +440,7 @@ return [
         'saved' => 'Your review was saved. Thank you!',
         'deleted' => 'Your review was deleted.',
         'stars' => ':count stars',
+        'reply_from' => 'Reply from Chintor',
     ],
     'book' => [
         'formats' => ['print' => 'Printed copy', 'ebook' => 'E-book'],

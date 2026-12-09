@@ -27,6 +27,7 @@
         @foreach ($reviews as $review)
             <article @class(['rounded-2xl bg-surface p-5 ring-1', 'ring-accent/40' => $review->is_featured, 'ring-line' => ! $review->is_featured])>
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <x-avatar :user="$review->user" size="size-9" class="text-sm" />
                     <span class="flex text-amber-500" role="img" aria-label="{{ __('site.review.stars', ['count' => Localization::digits($review->rating)]) }}">@for ($i = 1; $i <= 5; $i++)<x-icon name="star" @class(['size-4', 'opacity-25' => $i > $review->rating]) />@endfor</span>
                     <span class="font-semibold text-ink">{{ \Illuminate\Support\Str::words($review->user->name, 1, '') }}</span>
                     @if ($review->is_verified_purchase)<x-badge tone="success">{{ __('site.review.verified') }}</x-badge>@endif
@@ -36,6 +37,12 @@
                 <p class="mt-2 whitespace-pre-line text-ink">{{ $review->body }}</p>
                 @if ($review->image_url)
                     <a href="{{ $review->image_url }}" target="_blank" rel="noopener" class="mt-3 inline-block"><img src="{{ $review->image_url }}" alt="" loading="lazy" class="max-h-48 rounded-xl ring-1 ring-line"></a>
+                @endif
+                @if ($review->staff_reply)
+                    <div class="mt-3 rounded-xl bg-brand-soft p-3 text-sm">
+                        <p class="font-semibold text-brand">{{ __('site.review.reply_from') }}</p>
+                        <p class="mt-1 whitespace-pre-line text-ink">{{ $review->staff_reply }}</p>
+                    </div>
                 @endif
             </article>
         @endforeach

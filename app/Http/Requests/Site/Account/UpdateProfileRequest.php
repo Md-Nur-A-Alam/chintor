@@ -45,6 +45,8 @@ class UpdateProfileRequest extends FormRequest
             'district' => ['nullable', Rule::in(Districts::keys())],
             'upazila' => ['nullable', 'string', 'max:50'],
             'address' => ['nullable', 'string', 'max:500'],
+            'avatar' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_avatar' => ['nullable', 'boolean'],
         ];
     }
 
@@ -53,7 +55,7 @@ class UpdateProfileRequest extends FormRequest
      */
     public function attributes(): array
     {
-        return collect(['name', 'phone', 'alt_phone', 'email', 'date_of_birth', 'class_level', 'school_name', 'district', 'upazila', 'address'])
+        return collect(['name', 'phone', 'alt_phone', 'email', 'date_of_birth', 'class_level', 'school_name', 'district', 'upazila', 'address', 'avatar'])
             ->mapWithKeys(fn (string $field): array => [$field => __("account.fields.{$field}")])
             ->all();
     }

@@ -17,11 +17,21 @@
             </div>
         </div>
 
-        <form method="POST" action="{{ Localization::route('account.profile.update') }}" class="grid gap-6">
+        <form method="POST" action="{{ Localization::route('account.profile.update') }}" class="grid gap-6" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
             <x-card :title="__('account.profile.basic')">
+                <div class="mb-5 flex flex-wrap items-center gap-4">
+                    <x-avatar :user="$user" size="size-20" class="text-3xl" />
+                    <div class="grid gap-1.5">
+                        <label for="avatar" class="text-sm font-medium text-ink">{{ __('account.profile.avatar') }}</label>
+                        <input id="avatar" type="file" name="avatar" accept="image/jpeg,image/png,image/webp" class="text-sm text-ink-muted">
+                        <p class="text-xs text-ink-subtle">{{ __('account.profile.avatar_help') }}</p>
+                        @error('avatar')<p class="text-sm text-accent-ink">{{ $message }}</p>@enderror
+                        @if ($user->avatar_url)<x-form.checkbox name="remove_avatar" :label="__('account.profile.avatar_remove')" />@endif
+                    </div>
+                </div>
                 <div class="grid gap-4 sm:grid-cols-2">
                     <x-form.field name="name" :label="__('account.fields.name')" :value="$user->name" autocomplete="name" required />
                     <x-form.field name="phone" type="tel" :label="__('account.fields.phone')" :value="PhoneNumber::forDisplay($user->phone)" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required />

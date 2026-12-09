@@ -17,6 +17,13 @@
                     <p class="font-semibold text-ink">{{ str_repeat('★', $review->rating) }}{{ str_repeat('☆', 5 - $review->rating) }} <span class="font-normal text-ink-muted">— {{ $review->user->name }}</span></p>
                     <p class="mt-1 text-ink-muted">{{ \Illuminate\Support\Str::limit($review->body, 160) }}</p>
                     @if ($review->image_url)<a href="{{ $review->image_url }}" target="_blank" rel="noopener" class="text-xs text-brand hover:underline">ছবি দেখুন</a>@endif
+                    <details class="mt-2" @if ($review->staff_reply) open @endif>
+                        <summary class="cursor-pointer text-sm font-semibold text-brand">{{ $review->staff_reply ? 'রিপ্লাই বদলান' : 'রিপ্লাই দিন' }}</summary>
+                        <form method="POST" action="{{ route('admin.book-reviews.reply', $review) }}" class="mt-2 grid gap-2">@csrf @method('PUT')
+                            <textarea name="staff_reply" rows="3" maxlength="1000" class="w-full rounded-xl bg-surface px-3 py-2 text-ink ring-1 ring-line-strong ring-inset" placeholder="গ্রাহককে উত্তর লিখুন (ফাঁকা রেখে সেভ করলে রিপ্লাই সরে যাবে)">{{ $review->staff_reply }}</textarea>
+                            <div><x-button type="submit" variant="secondary" size="sm">রিপ্লাই সেভ করুন</x-button></div>
+                        </form>
+                    </details>
                 </td>
                 <td class="px-4 py-3 text-ink-muted">{{ $review->book->translate('title', 'bn') }}</td>
                 <td class="px-4 py-3">
