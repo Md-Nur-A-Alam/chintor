@@ -12,6 +12,7 @@
 @endphp
 
 <x-layouts.app :title="__('site.olympiad.topic_title', ['topic' => $name])" :description="__('site.olympiad.topic_lead', ['area' => OlympiadConcepts::areaName($area), 'count' => $questions->total()])">
+<x-site.olympiad-shell active="topics">
     <x-site.page-hero :eyebrow="__('site.olympiad.title').' · '.OlympiadConcepts::areaName($area)" :title="$name" :subtitle="__('site.olympiad.topic_lead', ['area' => OlympiadConcepts::areaName($area), 'count' => Localization::digits($questions->total())])" />
 
     <div class="container-page grid gap-10 py-10 lg:grid-cols-[1fr_20rem] lg:py-14">
@@ -83,4 +84,5 @@
             @endif
         </aside>
     </div>
+</x-site.olympiad-shell>
 </x-layouts.app>

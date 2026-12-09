@@ -63,7 +63,11 @@ test('importing again replaces the questions instead of adding copies', function
 });
 
 test('the guide pages render in both languages', function (string $prefix) {
-    foreach (['/math-olympiad', '/math-olympiad/analysis', '/math-olympiad/questions', '/math-olympiad/topics/area'] as $url) {
+    foreach ([
+        '/math-olympiad', '/math-olympiad/analysis', '/math-olympiad/questions', '/math-olympiad/questions?view=stats',
+        '/math-olympiad/topics/area', '/math-olympiad/topic-map', '/math-olympiad/topic-map?category=junior',
+        '/math-olympiad/learning-path', '/math-olympiad/report', '/math-olympiad/roadmap',
+    ] as $url) {
         $this->get($prefix.$url)->assertOk();
     }
 })->with(['bn' => '', 'en' => '/en']);
@@ -73,6 +77,31 @@ test('the question bank filters by topic, area and round', function () {
     $this->get('/math-olympiad/questions?area=geo')->assertSee('আয়তক্ষেত্রের')->assertDontSee('সাজানো যায়');
     $this->get('/math-olympiad/questions?round=national')->assertSee('সাজানো যায়')->assertDontSee('আয়তক্ষেত্রের');
     $this->get('/math-olympiad/questions?figures=1')->assertSee('আয়তক্ষেত্রের')->assertDontSee('সাজানো যায়');
+});
+
+test('list filters take several values and can be combined', function () {
+    $this->get('/math-olympiad/questions?topic[]=area&topic[]=perm')->assertSee('আয়তক্ষেত্রের')->assertSee('সাজানো যায়');
+    $this->get('/math-olympiad/questions?topic[]=perm&topic[]=count&match=all')->assertSee('সাজানো যায়')->assertDontSee('আয়তক্ষেত্রের');
+    $this->get('/math-olympiad/questions?topic[]=perm&topic[]=area&match=all')->assertDontSee('সাজানো যায়')->assertDontSee('আয়তক্ষেত্রের');
+    $this->get('/math-olympiad/questions?round[]=national&round[]=regional&year[]=2024')->assertSee('সাজানো যায়')->assertSee('আয়তক্ষেত্রের');
+    $this->get('/math-olympiad/questions?category[]=junior')->assertDontSee('সাজানো যায়')->assertDontSee('আয়তক্ষেত্রের');
+    $this->get('/math-olympiad/questions?code[]=2024-primary-national-q02')->assertSee('সাজানো যায়')->assertDontSee('আয়তক্ষেত্রের');
+});
+
+test('a question printed in several sets is listed once unless repeats are asked for', function () {
+    $twin = OlympiadQuestion::firstWhere('code', '2024-primary-regional-dhaka-q01')->replicate();
+    $twin->fill(['code' => '2024-primary-regional-sylhet-q01', 'set_key' => 'sylhet', 'same_as' => ['2024-primary-regional-dhaka-q01']])->save();
+    OlympiadQuestion::firstWhere('code', '2024-primary-regional-dhaka-q01')->update(['same_as' => ['2024-primary-regional-sylhet-q01']]);
+
+    $this->get('/math-olympiad/questions?area[]=geo')->assertSee('১টি প্রশ্ন পাওয়া গেছে');
+    $this->get('/math-olympiad/questions?area[]=geo&repeats=1')->assertSee('২টি প্রশ্ন পাওয়া গেছে');
+});
+
+test('the analysis tab counts topics over the filtered questions', function () {
+    $this->get('/math-olympiad/questions?view=stats&round[]=national')
+        ->assertOk()
+        ->assertSee('বিন্যাস (সাজানো)')
+        ->assertDontSee('ক্ষেত্রফল</span>', false);
 });
 
 test('a topic page lists its questions and recommends the volume that teaches it', function () {

@@ -2,6 +2,7 @@
 
 {{-- The full BdMO question-analysis report, with a sticky contents list on wide screens. --}}
 <x-layouts.app :title="__('site.olympiad.analysis_title')" :description="__('site.olympiad.subtitle')">
+<x-site.olympiad-shell active="report">
     <x-site.page-hero :eyebrow="__('site.olympiad.title')" :title="$title ?: __('site.olympiad.analysis_title')">
         <div class="prose-chintor mt-4 max-w-3xl text-sm">{!! $intro !!}</div>
     </x-site.page-hero>
@@ -26,4 +27,5 @@
             {!! $html !!}
         </article>
     </div>
+</x-site.olympiad-shell>
 </x-layouts.app>

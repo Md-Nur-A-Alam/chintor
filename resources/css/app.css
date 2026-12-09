@@ -12,6 +12,9 @@
  */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
+/* The Math Olympiad sidebar folded to its icon rail (set on <html> before first paint). */
+@custom-variant rail-collapsed (&:where([data-olympiad-nav='collapsed'], [data-olympiad-nav='collapsed'] *));
+
 /* ---------------------------------------------------------------------
  * Fonts — Anek Bangla (variable, 100–800), self-hosted, Bengali + Latin.
  * One family for headings and body keeps the font payload to one file
@@ -144,6 +147,11 @@
 
     --logo-ink: #044647;
     --logo-coral: #fe704d;
+
+    /* Frosted glass (floating sidebar, sticky bars). */
+    --glass-fill: rgb(255 255 255 / 0.62);
+    --glass-line: rgb(255 255 255 / 0.75);
+    --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 1px 2px rgb(2 38 38 / 0.06), 0 24px 48px -24px rgb(2 38 38 / 0.32);
 }
 
 /*
@@ -186,6 +194,10 @@
 
     --logo-ink: #eef3f2;
     --logo-coral: #fe704d;
+
+    --glass-fill: rgb(17 28 31 / 0.64);
+    --glass-line: rgb(255 255 255 / 0.09);
+    --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.4), 0 28px 60px -24px rgb(0 0 0 / 0.9);
 }
 
 @keyframes rise-in {
@@ -488,5 +500,52 @@
         background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
         background-size: 22px 22px;
         mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+    }
+
+    /* Frosted glass: the Olympiad sidebar, its flyouts and the mobile pill bar. */
+    .glass-panel {
+        background: var(--glass-fill);
+        border: 1px solid var(--glass-line);
+        box-shadow: var(--glass-shadow);
+        -webkit-backdrop-filter: blur(22px) saturate(1.5);
+        backdrop-filter: blur(22px) saturate(1.5);
+    }
+
+    .glass-bar {
+        background: color-mix(in oklab, var(--canvas) 82%, transparent);
+        -webkit-backdrop-filter: blur(16px) saturate(1.4);
+        backdrop-filter: blur(16px) saturate(1.4);
+    }
+
+    /*
+     * Olympiad guide frame. The rail floats 1rem from the left edge; the
+     * page moves right only when the centred container (80rem, 2rem
+     * padding) would otherwise sit under it, by the smallest amount that
+     * keeps a 1.5rem gap: min(rail + .5rem, 2 × rail + 82rem − 100vw).
+     */
+    .olympiad-shell {
+        --rail: 16.5rem;
+    }
+
+    [data-olympiad-nav='collapsed'] .olympiad-shell {
+        --rail: 4.75rem;
+    }
+
+    .olympiad-rail {
+        width: var(--rail);
+    }
+
+    @media (width >= 64rem) {
+        .olympiad-main {
+            padding-inline-start: max(0rem, min(calc(var(--rail) + 0.5rem), calc(2 * var(--rail) + 82rem - 100vw)));
+            transition: padding-inline-start 300ms ease;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .olympiad-main,
+        .olympiad-rail {
+            transition: none;
+        }
     }
 }

@@ -7,8 +7,12 @@ use App\Models\Book;
 use App\Models\OlympiadQuestion;
 use App\Support\OlympiadAnalysis;
 use App\Support\OlympiadConcepts;
+use App\Support\OlympiadGuide;
+use App\Support\OlympiadQuestionSearch;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
@@ -26,6 +30,8 @@ class OlympiadController extends Controller
     private const TOPIC_PER_PAGE = 10;
 
     private const TOP_CONCEPTS = 10;
+
+    private const HEAT_ROWS = 20;
 
     public function index(): View
     {
@@ -49,45 +55,66 @@ class OlympiadController extends Controller
     }
 
     /**
-     * Filters (all optional, combinable, in the query string so a filtered
-     * list can be shared): category, year, round, area, topic, figures, q.
+     * The question bank: every filter takes several values, all of them
+     * combinable and kept in the query string (see OlympiadQuestionSearch).
+     * view=stats shows how the filtered questions spread over topics and years.
      */
     public function questions(Request $request): View
     {
-        $filters = [
-            'category' => in_array($request->query('category'), OlympiadQuestion::CATEGORIES, true) ? $request->query('category') : null,
-            'year' => $request->integer('year') ?: null,
-            'round' => in_array($request->query('round'), OlympiadQuestion::ROUNDS, true) ? $request->query('round') : null,
-            'area' => array_key_exists((string) $request->query('area'), OlympiadConcepts::AREAS) ? $request->query('area') : null,
-            'topic' => OlympiadConcepts::exists((string) $request->query('topic')) ? $request->query('topic') : null,
-            'figures' => $request->boolean('figures'),
-            'q' => trim((string) $request->query('q')) ?: null,
-        ];
+        $search = OlympiadQuestionSearch::fromRequest($request);
+        $view = $request->query('view') === 'stats' ? 'stats' : 'list';
+        $ids = $search->ids();
 
-        $questions = OlympiadQuestion::query()
-            ->when($filters['category'], fn ($query, string $category) => $query->where('category', $category))
-            ->when($filters['year'], fn ($query, int $year) => $query->where('year', $year))
-            ->when($filters['round'], fn ($query, string $round) => $query->where('round', $round))
-            ->when($filters['area'], fn ($query, string $area) => $query->where('area', $area))
-            ->when($filters['topic'], fn ($query, string $topic) => $query->withConcept($topic))
-            ->when($filters['figures'], fn ($query) => $query->whereJsonLength('figures', '>', 0))
-            ->when($filters['q'], fn ($query, string $text) => $query->where(fn ($query) => $query
-                ->where('text_bn', 'like', "%{$text}%")
-                ->orWhere('text_en', 'like', "%{$text}%")))
-            ->orderByDesc('year')
-            ->orderBy('category')
-            ->orderByRaw("case round when 'national' then 0 when 'divisional' then 1 when 'regional' then 2 else 3 end")
-            ->orderBy('set_key')
-            ->orderBy('number')
-            ->paginate(self::PER_PAGE)
-            ->withQueryString();
+        $page = LengthAwarePaginator::resolveCurrentPage();
+        $pageIds = array_slice($ids, ($page - 1) * self::PER_PAGE, self::PER_PAGE);
+        $models = OlympiadQuestion::query()->whereIn('id', $pageIds)->get()->keyBy('id');
+
+        $questions = (new LengthAwarePaginator(
+            new Collection(array_values(array_filter(array_map(fn (int $id) => $models->get($id), $pageIds)))),
+            count($ids),
+            self::PER_PAGE,
+            $page,
+            ['path' => $request->url(), 'pageName' => 'page'],
+        ))->withQueryString();
 
         $this->withConcepts($questions->getCollection());
 
         return view('site.olympiad.questions', [
             'questions' => $questions,
-            'filters' => $filters,
+            'search' => $search,
+            'view' => $view,
+            'analysis' => $view === 'stats' ? $this->spread($search) : null,
             'years' => OlympiadQuestion::query()->distinct()->orderByDesc('year')->pluck('year'),
+            'sets' => $this->sets(),
+        ]);
+    }
+
+    public function topicMap(Request $request): View
+    {
+        return view('site.olympiad.topic-map', $this->guideData($request));
+    }
+
+    public function learningPath(Request $request): View
+    {
+        return view('site.olympiad.path', $this->guideData($request) + [
+            'stages' => collect(OlympiadGuide::CATEGORIES)->mapWithKeys(fn (string $category): array => [$category => OlympiadGuide::stages($category)])->all(),
+        ]);
+    }
+
+    public function report(): View
+    {
+        return view('site.olympiad.report', [
+            'report' => OlympiadGuide::reportPayload(),
+            'method' => OlympiadGuide::stats()['method'] ?? [],
+            'yearsCount' => count(OlympiadGuide::stats()['years'] ?? []),
+        ]);
+    }
+
+    public function roadmap(): View
+    {
+        return view('site.olympiad.roadmap', [
+            'roadmap' => OlympiadGuide::roadmap(),
+            'topicNames' => collect(OlympiadConcepts::CONCEPTS)->keys()->mapWithKeys(fn (string $key): array => [$key => OlympiadConcepts::name($key)])->all(),
         ]);
     }
 
@@ -186,6 +213,93 @@ class OlympiadController extends Controller
             ->map(fn (string $slug) => $books->get($slug))
             ->filter()
             ->all();
+    }
+
+    /**
+     * Topic cards of both categories plus the category to open first.
+     *
+     * @return array<string, mixed>
+     */
+    private function guideData(Request $request): array
+    {
+        return [
+            'category' => OlympiadGuide::category($request->query('category')),
+            'cards' => collect(OlympiadGuide::CATEGORIES)->mapWithKeys(fn (string $category): array => [$category => OlympiadGuide::topicCards($category)])->all(),
+            'domains' => collect(OlympiadGuide::CATEGORIES)->mapWithKeys(fn (string $category): array => [$category => OlympiadGuide::domains($category)])->all(),
+        ];
+    }
+
+    /**
+     * Regional and other named sets for the set filter, key => name.
+     *
+     * @return array<string, string>
+     */
+    private function sets(): array
+    {
+        return OlympiadQuestion::query()
+            ->whereNotNull('set_key')
+            ->select(['set_key', 'set_name'])
+            ->distinct()
+            ->get()
+            ->unique('set_key')
+            ->mapWithKeys(fn (OlympiadQuestion $question): array => [$question->set_key => $question->set_name ? $question->translate('set_name') : $question->set_key])
+            ->sort()
+            ->all();
+    }
+
+    /**
+     * How the filtered questions spread over topics (ignoring the topic
+     * filter, so every topic can be compared) and over years (share of each
+     * year's questions carrying the topic, ignoring the year filter too).
+     *
+     * @return array{total: int, topics: array<string, array{all: int, main: int}>, years: list<int>, heat: array<string, array<int, float>>, year_totals: array<int, int>}
+     */
+    private function spread(OlympiadQuestionSearch $search): array
+    {
+        $ids = $search->ids(['topic']);
+        $concepts = $this->conceptRows($ids);
+
+        $topics = [];
+        foreach ($concepts as $row) {
+            $topics[$row->concept] ??= ['all' => 0, 'main' => 0];
+            $topics[$row->concept]['all']++;
+            $topics[$row->concept]['main'] += (int) $row->is_main;
+        }
+        uasort($topics, fn (array $a, array $b): int => $b['all'] <=> $a['all']);
+
+        $yearIds = $search->ids(['topic', 'year']);
+        $yearOf = OlympiadQuestion::query()->whereIn('id', $yearIds)->pluck('year', 'id');
+        $yearTotals = $yearOf->countBy()->sortKeysDesc()->all();
+        $counts = [];
+        foreach ($this->conceptRows($yearIds) as $row) {
+            $counts[$row->concept][$yearOf[$row->olympiad_question_id]] = ($counts[$row->concept][$yearOf[$row->olympiad_question_id]] ?? 0) + 1;
+        }
+
+        $heat = [];
+        foreach (array_slice(array_keys($topics), 0, self::HEAT_ROWS) as $concept) {
+            foreach ($yearTotals as $year => $total) {
+                $heat[$concept][$year] = $total > 0 ? ($counts[$concept][$year] ?? 0) / $total : 0.0;
+            }
+        }
+
+        return [
+            'total' => count($ids),
+            'topics' => $topics,
+            'years' => array_keys($yearTotals),
+            'heat' => $heat,
+            'year_totals' => $yearTotals,
+        ];
+    }
+
+    /**
+     * @param  list<int>  $ids
+     * @return SupportCollection<int, object{olympiad_question_id: int, concept: string, is_main: int}>
+     */
+    private function conceptRows(array $ids): SupportCollection
+    {
+        return collect($ids)
+            ->chunk(500)
+            ->flatMap(fn ($chunk) => DB::table('olympiad_question_concepts')->whereIn('olympiad_question_id', $chunk->all())->get(['olympiad_question_id', 'concept', 'is_main']));
     }
 
     /**

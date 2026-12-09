@@ -169,6 +169,39 @@
         @case('eye')
             <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" />
             @break
+        @case('compass')
+            <circle cx="12" cy="12" r="10" /><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z" />
+            @break
+        @case('map')
+            <path d="M14.1 5.4 9.9 3.6a2 2 0 0 0-1.6 0L3.6 5.7A1 1 0 0 0 3 6.6v13a1 1 0 0 0 1.4.9l3.9-1.8a2 2 0 0 1 1.6 0l4.2 1.8a2 2 0 0 0 1.6 0l4.7-2.1a1 1 0 0 0 .6-.9v-13a1 1 0 0 0-1.4-.9l-3.9 1.8a2 2 0 0 1-1.6 0Z" /><path d="M15 5.8v15M9 3.2v15" />
+            @break
+        @case('route')
+            <circle cx="6" cy="19" r="3" /><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /><circle cx="18" cy="5" r="3" />
+            @break
+        @case('chart')
+            <path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9M13 17V5M8 17v-3" />
+            @break
+        @case('flag')
+            <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.3 2a6 6 0 0 0 4-1.3 1 1 0 0 1 1.7.7V15a1 1 0 0 1-.4.8A6 6 0 0 1 17 17c-3 0-5-2-7.3-2a6 6 0 0 0-5.7 1.7" />
+            @break
+        @case('filter')
+            <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3Z" />
+            @break
+        @case('panel-left')
+            <rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18" />
+            @break
+        @case('trending-up')
+            <path d="m22 7-8.5 8.5-5-5L2 17" /><path d="M16 7h6v6" />
+            @break
+        @case('trending-down')
+            <path d="m22 17-8.5-8.5-5 5L2 7" /><path d="M16 17h6v-6" />
+            @break
+        @case('list')
+            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+            @break
+        @case('grid')
+            <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
+            @break
         @case('eye-off')
             <path d="M10.7 5.1A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.7 2.7M6.6 6.6A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.4-1.6M2 2l20 20M9.9 9.9a3 3 0 0 0 4.2 4.2" />
             @break

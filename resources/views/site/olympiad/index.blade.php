@@ -9,9 +9,17 @@
 @php
     $years = $stats['years'];
     $areaOrder = array_keys(OlympiadConcepts::AREAS);
+    $guideParts = [
+        'questions' => ['icon' => 'search', 'url' => Localization::route('olympiad.questions'), 'body' => __('olympiad.guide.parts.questions', ['count' => Localization::digits($stats['total'])])],
+        'topics' => ['icon' => 'map', 'url' => Localization::route('olympiad.topic-map'), 'body' => __('olympiad.guide.parts.topics')],
+        'path' => ['icon' => 'route', 'url' => Localization::route('olympiad.path'), 'body' => __('olympiad.guide.parts.path')],
+        'report' => ['icon' => 'chart', 'url' => Localization::route('olympiad.report'), 'body' => __('olympiad.guide.parts.report')],
+        'roadmap' => ['icon' => 'flag', 'url' => Localization::route('olympiad.roadmap'), 'body' => __('olympiad.guide.parts.roadmap')],
+    ];
 @endphp
 
 <x-layouts.app :title="__('site.olympiad.title')" :description="__('site.olympiad.subtitle')">
+<x-site.olympiad-shell active="start">
     {{-- Hero --}}
     <section class="relative overflow-hidden border-b border-line">
         <div aria-hidden="true" class="bg-aurora animate-aurora pointer-events-none absolute -inset-[10%]"></div>
@@ -47,7 +55,7 @@
     </section>
 
     {{-- How BdMO works --}}
-    <x-site.section :eyebrow="__('site.olympiad.eyebrow')" :title="__('site.olympiad.how_title')" :subtitle="__('site.olympiad.how_subtitle')">
+    <x-site.section id="how" :eyebrow="__('site.olympiad.eyebrow')" :title="__('site.olympiad.how_title')" :subtitle="__('site.olympiad.how_subtitle')">
         <div class="grid gap-6 lg:grid-cols-[1fr_1.6fr]">
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
                 @foreach (['primary', 'junior'] as $category)
@@ -69,9 +77,30 @@
         </div>
     </x-site.section>
 
+    {{-- The parts of the guide, for a first visit --}}
+    <x-site.section id="guide" :band="true" :title="__('olympiad.guide.title')" :subtitle="__('olympiad.guide.subtitle')">
+        <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach ($guideParts as $key => $part)
+                <li data-reveal style="--reveal-index: {{ $loop->index }}">
+                    <a href="{{ $part['url'] }}" class="group flex h-full flex-col rounded-[1.5rem] bg-surface p-6 shadow-card ring-1 ring-line transition hover:-translate-y-0.5 hover:ring-line-strong">
+                        <span class="flex items-center justify-between">
+                            <span class="grid size-12 place-items-center rounded-2xl bg-accent-soft text-accent-ink transition group-hover:bg-accent group-hover:text-on-accent">
+                                <x-icon :name="$part['icon']" class="size-6" />
+                            </span>
+                            <span class="text-sm font-bold text-ink-subtle tabular-nums">{{ Localization::digits($loop->iteration) }}</span>
+                        </span>
+                        <span class="mt-5 text-xl font-bold text-ink">{{ __("olympiad.nav.items.{$key}.name") }}</span>
+                        <span class="mt-1 flex-1 text-ink-muted">{{ $part['body'] }}</span>
+                        <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink">{{ __('olympiad.guide.open') }} <x-icon name="arrow-right" class="size-4 transition group-hover:translate-x-0.5" /></span>
+                    </a>
+                </li>
+            @endforeach
+        </ol>
+    </x-site.section>
+
     {{-- The analysis in brief --}}
     @if ($summary !== [])
-        <x-site.section :title="__('site.olympiad.summary_title')" :band="true" :action-url="Localization::route('olympiad.analysis')" :action-label="__('site.olympiad.read_analysis')">
+        <x-site.section id="summary" :title="__('site.olympiad.summary_title')" :band="true" :action-url="Localization::route('olympiad.analysis')" :action-label="__('site.olympiad.read_analysis')">
             <ul class="grid gap-4 md:grid-cols-2">
                 @foreach ($summary as $point)
                     <li data-reveal style="--reveal-index: {{ min($loop->index, 5) }}" class="flex gap-3 rounded-[1.5rem] bg-surface p-5 leading-relaxed text-ink-muted shadow-card ring-1 ring-line [&_strong]:text-ink">
@@ -84,7 +113,7 @@
     @endif
 
     {{-- Areas and top topics, per category --}}
-    <x-site.section :title="__('site.olympiad.areas_title')" :subtitle="__('site.olympiad.areas_subtitle')">
+    <x-site.section id="areas" :title="__('site.olympiad.areas_title')" :subtitle="__('site.olympiad.areas_subtitle')">
         <div x-data="{ category: 'primary' }">
             <div role="tablist" class="mb-8 inline-flex rounded-full bg-surface-muted p-1 ring-1 ring-line">
                 @foreach (['primary', 'junior'] as $category)
@@ -144,7 +173,7 @@
 
     {{-- Recent national questions --}}
     @if ($latest->isNotEmpty())
-        <x-site.section :title="__('site.olympiad.latest_title')" :band="true" :action-url="Localization::route('olympiad.questions', ['round' => 'national'])">
+        <x-site.section id="latest" :title="__('site.olympiad.latest_title')" :band="true" :action-url="Localization::route('olympiad.questions', ['round' => 'national'])">
             <div class="grid gap-5 lg:grid-cols-2">
                 @foreach ($latest as $question)
                     <x-reveal :index="$loop->index">@include('site.olympiad.partials.question-card', ['question' => $question])</x-reveal>
@@ -156,4 +185,5 @@
     <section class="container-page pb-6">
         <p class="rounded-2xl bg-surface-muted p-5 text-sm leading-relaxed text-ink-muted">{{ __('site.olympiad.disclaimer') }}</p>
     </section>
+</x-site.olympiad-shell>
 </x-layouts.app>
