@@ -132,5 +132,5 @@ test('a twin question shares the solution written for its original', function ()
     $twin->update(['code' => '2026-junior-regional-test-q01', 'year' => 2026, 'same_as' => ['2026-junior-national-q01']]);
 
     expect(OlympiadSolutions::for($twin->fresh())['answer'])->toBe('c = 5/36')
-        ->and(OlympiadSolutions::for(OlympiadQuestion::firstWhere('code', '2024-primary-regional-dhaka-q01')))->toBeNull();
+        ->and(OlympiadSolutions::for(OlympiadQuestion::firstWhere('code', '2024-primary-regional-dhaka-q01')->fill(['code' => '1999-primary-national-q01'])))->toBeNull();
 });
