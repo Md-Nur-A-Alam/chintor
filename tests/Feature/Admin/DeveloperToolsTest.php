@@ -113,3 +113,17 @@ test('the error log page shows recent log entries', function () {
         ->get('/admin/developer/errors?level=error')
         ->assertSee('Test failure for the developer log page');
 });
+
+test('the developer guide ends with the project structure map', function () {
+    $this->actingAs($this->developer)
+        ->get('/admin/developer/guide')
+        ->assertSee('প্রজেক্ট কাঠামো — কোন ফাইল/ফোল্ডার কী কাজে')
+        ->assertSee('olympiad-solutions/{সাল}.json');
+});
+
+test('the README carries the same project structure map as the guide', function () {
+    $readme = (string) file_get_contents(base_path('README.md'));
+    $structure = trim((string) file_get_contents(resource_path('docs/project-structure.md')));
+
+    expect(str_replace("\r\n", "\n", $readme))->toContain(str_replace("\r\n", "\n", $structure));
+});

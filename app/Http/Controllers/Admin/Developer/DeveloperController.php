@@ -32,7 +32,8 @@ class DeveloperController extends Controller
 
     public function guide(): View
     {
-        $markdown = (string) file_get_contents(resource_path('docs/developer-guide.md'));
+        $markdown = (string) file_get_contents(resource_path('docs/developer-guide.md'))
+            .PHP_EOL.PHP_EOL.file_get_contents(resource_path('docs/project-structure.md'));
 
         return view('admin.developer.guide', [
             'html' => Str::markdown($markdown, ['html_input' => 'escape', 'allow_unsafe_links' => false]),

@@ -15,6 +15,8 @@ Read this before changing code. Product decisions live in `public/assets/require
 
 ## 2. Folder map
 
+The complete map — every folder, the JSON data files, images, fonts, HTML research files and private storage — is in **প্রজেক্ট কাঠামো** at the end of this guide (`resources/docs/project-structure.md`, also copied into `README.md`). The short version:
+
 | Path | What lives there |
 |---|---|
 | `app/Http/Controllers/Site` | Public website (thin controllers) |
