@@ -128,7 +128,7 @@ return [
             'student_reviews' => ['eyebrow' => 'Students', 'title' => 'What students say', 'subtitle' => 'Experiences of the students learning with us.'],
             'books' => ['eyebrow' => 'Books', 'title' => 'Our books', 'subtitle' => 'Written by our own authors — printed copies to your door, e-books right after payment.'],
             'community' => ['eyebrow' => 'Community', 'title' => 'Join our community', 'subtitle' => 'Follow us for free classes, tips and new batch news first.'],
-            'videos' => ['eyebrow' => 'Free videos', 'title' => 'Big ideas in short videos', 'subtitle' => 'Geometry, puzzles, IQ, science — watch, learn, then try it yourself.'],
+            'videos' => ['eyebrow' => 'Free videos', 'title' => 'Learn in 2 minutes', 'subtitle' => 'Geometry, puzzles, IQ, science — big ideas in short videos.'],
             'arena' => ['eyebrow' => 'Exam Arena', 'title' => 'Test yourself, for free', 'subtitle' => 'Pick a subject, topics, number of questions and time — results and explanations instantly.'],
             'track_order' => ['eyebrow' => 'Order tracking', 'title' => 'Where is your book now?', 'subtitle' => 'Enter your order number and the mobile number you ordered with. No login needed.'],
             'faq' => ['eyebrow' => 'FAQ', 'title' => 'Frequently asked questions'],
