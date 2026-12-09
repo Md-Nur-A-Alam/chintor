@@ -4,6 +4,7 @@
 <x-layouts.admin title="শেখার ভিডিও">
     <x-admin.page-header title="শেখার ভিডিও" description="YouTube-এর ছোট ব্যাখ্যামূলক ভিডিও — ওয়েবসাইটের “ফ্রি ভিডিও” পেজে বিষয়-টপিক অনুযায়ী দেখায়।">
         <x-slot:actions>
+            <x-button :href="route('admin.bulk-import.show', 'videos')" variant="secondary" size="sm"><x-icon name="plus" class="size-4" /> বাল্ক আপলোড</x-button>
             <x-button :href="route('admin.learning-topics.index')" variant="secondary" size="sm"><x-icon name="layers" class="size-4" /> বিষয় ও টপিক</x-button>
             <x-button :href="route('admin.learning-videos.create')" size="sm"><x-icon name="plus" class="size-4" /> নতুন ভিডিও</x-button>
         </x-slot:actions>

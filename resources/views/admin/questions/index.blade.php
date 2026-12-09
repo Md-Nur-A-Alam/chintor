@@ -1,6 +1,7 @@
 <x-layouts.admin title="প্রশ্ন ব্যাংক">
     <x-admin.page-header title="প্রশ্ন ব্যাংক" description="এরিনার MCQ প্রশ্ন — বিষয়, টপিক ও শ্রেণি দিয়ে চিহ্নিত। শিক্ষার্থীরা এগুলো থেকে নিজের মতো প্র্যাকটিস বানায়; নির্দিষ্ট পরীক্ষাতেও এখান থেকে প্রশ্ন বাছা হয়।">
         <x-slot:actions>
+            <x-button :href="route('admin.bulk-import.show', 'questions')" variant="secondary" size="sm"><x-icon name="plus" class="size-4" /> বাল্ক আপলোড</x-button>
             <x-button :href="route('admin.questions.create', request()->only(['subject', 'topic', 'class']))" size="sm"><x-icon name="plus" class="size-4" /> নতুন প্রশ্ন</x-button>
         </x-slot:actions>
     </x-admin.page-header>
