@@ -23,3 +23,10 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /public/uploads
+
+# Private files: kept on disk, never pushed (go-live 2026-12-10)
+/public/assets/127_0_0_1.sql
+/public/assets/Book/
+/public/assets/requirements/
+/public/assets/logo/*.psd
+/public/assets/logo/*.ai
