@@ -43,6 +43,7 @@ class VideoImporter extends BulkImporter
             'youtube_url' => 'YouTube লিংক (watch, youtu.be বা shorts)',
             'subject' => 'বিষয় — “বিষয় ও টপিক” পেজের নাম বা slug',
             'topic' => '(ঐচ্ছিক) টপিক — ওই বিষয়ের ভেতরের নাম বা slug',
+            'thumbnail_url' => '(ঐচ্ছিক) নিজের থাম্বনেইলের https লিংক — না দিলে YouTube-এরটা',
             'is_published' => '(ঐচ্ছিক) হ্যাঁ/না — ফাঁকা থাকলে হ্যাঁ',
             'sort_order' => '(ঐচ্ছিক) ক্রম, ০–৯৯৯৯',
         ];
@@ -58,6 +59,7 @@ class VideoImporter extends BulkImporter
             'youtube_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
             'subject' => 'গণিত',
             'topic' => 'জ্যামিতি',
+            'thumbnail_url' => '',
             'is_published' => 'হ্যাঁ',
             'sort_order' => '0',
         ]];
@@ -103,6 +105,12 @@ class VideoImporter extends BulkImporter
             }
         }
 
+        $thumbnail = $row['thumbnail_url'] ?? '';
+
+        if ($thumbnail !== '' && (! str_starts_with($thumbnail, 'https://') || filter_var($thumbnail, FILTER_VALIDATE_URL) === false)) {
+            throw new RowRejected('thumbnail_url: সঠিক https লিংক দিন।');
+        }
+
         [$subject, $topic] = $this->resolveSubjectAndTopic($row['subject'] ?? '', $row['topic'] ?? '');
 
         $this->knownIds[$videoId] = true;
@@ -115,6 +123,7 @@ class VideoImporter extends BulkImporter
             'title' => TranslatableInput::text(['bn' => $title, 'en' => $row['title_en'] ?? '']),
             'description' => TranslatableInput::text(['bn' => $row['description_bn'] ?? '', 'en' => $row['description_en'] ?? '']),
             'youtube_url' => $url,
+            'thumbnail_url' => $thumbnail === '' ? null : $thumbnail,
             'orientation' => LearningVideo::orientationFor($url),
             'subject_id' => $subject,
             'topic_id' => $topic,

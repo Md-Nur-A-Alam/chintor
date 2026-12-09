@@ -9,7 +9,7 @@
     until play; vertical for Shorts) with the subject/topic and title.
 --}}
 <article {{ $attributes->class(['flex flex-col']) }}>
-    <x-youtube :url="$video->youtube_url" :title="$video->translate('title')" :vertical="$video->isVertical()" class="rounded-[1.5rem]" />
+    <x-youtube :url="$video->youtube_url" :thumbnail="$video->thumbnail_url" :title="$video->translate('title')" :vertical="$video->isVertical()" class="rounded-[1.5rem]" />
 
     <div class="mt-3 px-1">
         <p class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">

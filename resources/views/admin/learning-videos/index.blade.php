@@ -21,7 +21,7 @@
                 <td class="px-4 py-3">
                     <div class="flex items-center gap-3">
                         @if ($video->videoId())
-                            <img src="{{ YouTube::thumbnailUrl($video->videoId()) }}" alt="" loading="lazy" @class(['rounded-lg object-cover ring-1 ring-line', 'h-16 w-9' => $video->isVertical(), 'h-12 w-20' => ! $video->isVertical()])>
+                            <img src="{{ $video->thumbnail_url ?: YouTube::thumbnailUrl($video->videoId()) }}" alt="" loading="lazy" @class(['rounded-lg object-cover ring-1 ring-line', 'h-16 w-9' => $video->isVertical(), 'h-12 w-20' => ! $video->isVertical()])>
                         @endif
                         <span class="font-semibold text-ink">{{ $video->translate('title', 'bn') }}</span>
                     </div>

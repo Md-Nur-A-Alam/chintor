@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesImageInput;
 use App\Models\LearningVideo;
 use App\Support\TranslatableInput;
 use App\Support\YouTube;
@@ -15,6 +16,8 @@ use Illuminate\Validation\Validator;
  */
 class SaveLearningVideoRequest extends FormRequest
 {
+    use HandlesImageInput;
+
     public function authorize(): bool
     {
         return $this->user()?->can('learning.manage') ?? false;
@@ -44,6 +47,7 @@ class SaveLearningVideoRequest extends FormRequest
             'is_featured' => ['boolean'],
             'is_published' => ['boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
+            ...self::imageRules('thumbnail'),
         ];
     }
 

@@ -1293,4 +1293,7 @@ return [
     'রিপ্লাই সেভ হয়েছে' => 'Reply saved',
     'রিপ্লাই সরানো হয়েছে' => 'Reply removed',
     'গ্রাহককে উত্তর লিখুন (ফাঁকা রেখে সেভ করলে রিপ্লাই সরে যাবে)' => 'Write a reply to the customer (saving it blank removes the reply)',
+    'থাম্বনেইল (ঐচ্ছিক)' => 'Thumbnail (optional)',
+    'না দিলে YouTube-এর থাম্বনেইল দেখাবে' => 'If left empty, the YouTube thumbnail is shown',
+    'নিজের থাম্বনেইলের https লিংক — না দিলে YouTube-এরটা' => 'https link of your own thumbnail — YouTube’s is used if empty',
 ];

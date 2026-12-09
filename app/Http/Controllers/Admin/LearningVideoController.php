@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesImageInput;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SaveLearningVideoRequest;
 use App\Models\LearningTopic;
@@ -15,6 +16,8 @@ use Illuminate\View\View;
  */
 class LearningVideoController extends Controller
 {
+    use HandlesImageInput;
+
     public function index(): View
     {
         return view('admin.learning-videos.index', [
@@ -30,7 +33,7 @@ class LearningVideoController extends Controller
 
     public function store(SaveLearningVideoRequest $request): RedirectResponse
     {
-        LearningVideo::create($request->attributesForModel());
+        LearningVideo::create([...$request->attributesForModel(), 'thumbnail_url' => $this->resolveImageUrl($request, 'thumbnail')]);
 
         return to_route('admin.learning-videos.index')->with('status', 'ভিডিও যোগ হয়েছে।');
     }
@@ -42,7 +45,7 @@ class LearningVideoController extends Controller
 
     public function update(SaveLearningVideoRequest $request, LearningVideo $learningVideo): RedirectResponse
     {
-        $learningVideo->update($request->attributesForModel());
+        $learningVideo->update([...$request->attributesForModel(), 'thumbnail_url' => $this->resolveImageUrl($request, 'thumbnail', $learningVideo->thumbnail_url)]);
 
         return to_route('admin.learning-videos.index')->with('status', 'ভিডিও আপডেট হয়েছে।');
     }

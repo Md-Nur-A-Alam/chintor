@@ -166,3 +166,28 @@ test('bulk books link files by exact name, warn about missing ones and let staff
         'status' => 'draft', 'library_pdf_id' => $pdf->id,
     ])->assertSessionHasErrors('library_pdf_id');
 });
+
+test('a video can have its own thumbnail and falls back to the YouTube one', function () {
+    $this->actingAs($this->admin)->post('/admin/bulk-import/videos', ['file' => jsonUpload([
+        videoRow(['thumbnail_url' => 'https://example.com/t.jpg']),
+        videoRow(['youtube_url' => 'https://youtu.be/bbbbbbbbbbb', 'thumbnail_url' => 'nope']),
+        videoRow(['youtube_url' => 'https://youtu.be/ccccccccccc']),
+    ])])->assertSee('যোগ হয়েছে: 2', false)->assertSee('ভুল: 1', false);
+
+    $own = LearningVideo::where('youtube_url', 'like', '%dQw4w9WgXcQ')->first();
+    $plain = LearningVideo::where('youtube_url', 'https://youtu.be/ccccccccccc')->first();
+
+    $this->get('/learn')->assertOk()->assertSee('https://example.com/t.jpg', false)->assertSee('i.ytimg.com/vi/ccccccccccc', false);
+    expect($own->thumbnail_url)->toBe('https://example.com/t.jpg')->and($plain->thumbnail_url)->toBeNull();
+});
+
+test('a thumbnail can be uploaded from the video form', function () {
+    Storage::fake('uploads');
+
+    $this->actingAs($this->admin)->post('/admin/learning-videos', [
+        'title' => ['bn' => 'থাম্বনেইল সহ'], 'youtube_url' => 'https://youtu.be/dddddddddd1', 'subject_id' => $this->subject->id, 'is_published' => '1',
+        'thumbnail_file' => UploadedFile::fake()->create('t.jpg', 20, 'image/jpeg'),
+    ])->assertSessionHasNoErrors();
+
+    expect(LearningVideo::sole()->thumbnail_url)->not->toBeNull();
+});

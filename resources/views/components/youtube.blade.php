@@ -4,6 +4,7 @@
     'url',
     'title' => null,
     'vertical' => false,
+    'thumbnail' => null,
 ])
 
 @php
@@ -39,8 +40,11 @@
             class="group absolute inset-0 grid cursor-pointer place-items-center"
             aria-label="{{ $title }}"
         >
+            {{-- Own thumbnail first, then YouTube's; if both fail the image is removed and the dark card shows as before. --}}
             <img
-                src="{{ YouTube::thumbnailUrl($videoId) }}"
+                src="{{ $thumbnail ?: YouTube::thumbnailUrl($videoId) }}"
+                @if ($thumbnail) data-fallback="{{ YouTube::thumbnailUrl($videoId) }}" @endif
+                onerror="if (this.dataset.fallback) { this.src = this.dataset.fallback; delete this.dataset.fallback; } else { this.remove(); }"
                 alt=""
                 loading="lazy"
                 decoding="async"

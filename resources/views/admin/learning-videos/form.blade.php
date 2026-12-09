@@ -8,13 +8,14 @@
     @if ($subjects->isEmpty())
         <x-card><p class="text-ink-muted">আগে <a href="{{ route('admin.learning-topics.index') }}" class="font-semibold text-accent-ink underline">বিষয় ও টপিক</a> যোগ করুন।</p></x-card>
     @else
-        <form method="POST" action="{{ $isEditing ? route('admin.learning-videos.update', $video) : route('admin.learning-videos.store') }}" class="grid gap-6">
+        <form method="POST" enctype="multipart/form-data" action="{{ $isEditing ? route('admin.learning-videos.update', $video) : route('admin.learning-videos.store') }}" class="grid gap-6">
             @csrf
             @if ($isEditing) @method('PUT') @endif
 
             <x-card>
                 <div class="grid gap-4">
                     <x-form.field name="youtube_url" label="YouTube লিংক" :value="$video->youtube_url" required placeholder="https://youtube.com/shorts/…" help="Shorts, সাধারণ ভিডিও বা unlisted — সব চলবে। Shorts লিংক হলে খাড়া (রিল) কার্ডে দেখাবে।" />
+                    <x-form.image name="thumbnail" label="থাম্বনেইল (ঐচ্ছিক)" :value="$video->thumbnail_url" help="না দিলে YouTube-এর থাম্বনেইল দেখাবে।" />
                     <x-form.translatable name="title" label="শিরোনাম" :value="$video->title" required />
                     <x-form.translatable name="description" label="সংক্ষেপ (ঐচ্ছিক)" :value="$video->description" :multiline="true" :rows="2" />
                     @include('admin.partials.subject-topic-fields', ['subjectId' => $video->subject_id, 'topicId' => $video->topic_id])

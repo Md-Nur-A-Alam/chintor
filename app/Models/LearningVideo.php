@@ -33,6 +33,7 @@ class LearningVideo extends Model
         'title',
         'description',
         'youtube_url',
+        'thumbnail_url',
         'orientation',
         'subject_id',
         'topic_id',
