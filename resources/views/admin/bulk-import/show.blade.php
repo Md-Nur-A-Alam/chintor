@@ -14,6 +14,16 @@
                 <x-badge tone="danger">ভুল: {{ $report->errorCount() }}</x-badge>
             </div>
 
+            @if ($report->warnings !== [])
+                <div class="mt-4 rounded-2xl bg-surface-muted p-4 text-sm">
+                    <p class="font-semibold text-ink">সতর্কতা — এই সারিগুলো যোগ হয়েছে, কিন্তু কিছু ফাইল মেলেনি:</p>
+                    <ul class="mt-2 grid gap-1 text-ink-muted">
+                        @foreach ($report->warnings as $warning)<li>সারি {{ $warning['row'] }}: {{ $warning['message'] }}</li>@endforeach
+                    </ul>
+                    <p class="mt-2 text-ink-subtle">বইয়ের এডিট পেজে “ফাইল লাইব্রেরি থেকে বাছুন” ড্রপডাউন দিয়ে হাতে জুড়ে নিন, বা ফাইল আপলোড করে আবার দিন।</p>
+                </div>
+            @endif
+
             @if ($report->rejected !== [])
                 <p class="mt-4 text-sm text-ink-muted">নিচের সারিগুলো যোগ হয়নি। ফাইলে ঠিক করে আবার দিন — যেগুলো যোগ হয়ে গেছে সেগুলো ডুপ্লিকেট হিসেবে বাদ যাবে, দুবার ঢুকবে না।</p>
                 <x-admin.table>

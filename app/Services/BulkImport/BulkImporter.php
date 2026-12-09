@@ -93,6 +93,27 @@ abstract class BulkImporter
         return null;
     }
 
+    /**
+     * @var list<string>
+     */
+    private array $warnings = [];
+
+    /**
+     * Note a problem that does not stop the row from being saved.
+     */
+    protected function warn(string $message): void
+    {
+        $this->warnings[] = $message;
+    }
+
+    /**
+     * @return list<string> Warnings raised by the last handle() call.
+     */
+    public function takeWarnings(): array
+    {
+        return tap($this->warnings, fn () => $this->warnings = []);
+    }
+
     protected function truthy(string $value, bool $default): bool
     {
         $value = mb_strtolower(trim($value));

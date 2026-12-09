@@ -1,6 +1,8 @@
 <x-layouts.admin title="বই">
     <x-admin.page-header title="বই" description="মুদ্রিত বই — দাম, স্টক ও ভেতরের পাতার ছবি।">
         <x-slot:actions>
+            <x-button :href="route('admin.book-files.index')" variant="secondary" size="sm">বইয়ের ফাইল</x-button>
+            <x-button :href="route('admin.bulk-import.show', 'books')" variant="secondary" size="sm"><x-icon name="plus" class="size-4" /> বাল্ক আপলোড</x-button>
             <x-button :href="route('admin.books.create')" size="sm"><x-icon name="plus" class="size-4" /> নতুন বই</x-button>
         </x-slot:actions>
     </x-admin.page-header>

@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Enums\PublishStatus;
 use App\Http\Controllers\Admin\Concerns\HandlesImageInput;
+use App\Models\Book;
 use App\Support\TranslatableInput;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
@@ -70,8 +71,27 @@ class SaveBookRequest extends FormRequest
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'seo_title.*' => ['nullable', 'string', 'max:70'],
             'seo_description.*' => ['nullable', 'string', 'max:170'],
+            ...self::libraryRules(),
             ...self::imageRules('cover'),
         ];
+    }
+
+    /**
+     * Picks from the book file library: unused files of the right kind, or
+     * the one this book already holds.
+     *
+     * @return array<string, array<int, mixed>>
+     */
+    private function libraryRules(): array
+    {
+        $book = request()->route('book');
+        $rules = [];
+
+        foreach (['cover' => 'cover', 'pdf' => 'pdf', 'html' => 'html'] as $field => $kind) {
+            $rules["library_{$field}_id"] = ['nullable', 'integer', Rule::exists('book_files', 'id')->where('kind', $kind)->where(fn ($query) => $query->whereNull('book_id')->when($book instanceof Book, fn ($inner) => $inner->orWhere('book_id', $book->id)))];
+        }
+
+        return $rules;
     }
 
     /**

@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Book;
+use App\Models\BookFile;
 use App\Models\LearningTopic;
 use App\Models\LearningVideo;
 use App\Models\Question;
@@ -8,6 +10,7 @@ use App\Models\User;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
     $this->seed([RoleSeeder::class, PermissionSeeder::class]);
@@ -94,4 +97,72 @@ test('only staff who manage learning can use bulk import', function () {
     $this->actingAs(User::factory()->create())->get('/admin/bulk-import/videos')->assertForbidden();
     $this->actingAs($this->admin)->get('/admin/bulk-import/unknown')->assertNotFound();
     $this->actingAs($this->admin)->get('/admin/bulk-import/videos')->assertOk()->assertSee('নমুনা');
+});
+
+function bookRow(array $overrides = []): array
+{
+    return [...['slug' => 'new-book', 'title_bn' => 'নতুন বই', 'sale_formats' => 'both', 'regular_price' => '400', 'ebook_regular_price' => '200', 'cover_file' => '', 'pdf_file' => '', 'html_file' => ''], ...$overrides];
+}
+
+test('book files upload one by one or from a zip, and wrong types are skipped', function () {
+    Storage::fake('uploads');
+    Storage::fake('local');
+
+    $zipPath = tempnam(sys_get_temp_dir(), 'z');
+    $zip = new ZipArchive;
+    $zip->open($zipPath, ZipArchive::OVERWRITE);
+    $zip->addFromString('covers/Vol-1.JPG', 'img');
+    $zip->addFromString('covers/notes.txt', 'x');
+    $zip->addFromString('__MACOSX/covers/._Vol-1.JPG', 'x');
+    $zip->close();
+
+    $this->actingAs($this->admin)->post('/admin/book-files', ['kind' => 'cover', 'files' => [new UploadedFile($zipPath, 'covers.zip', null, null, true)]])
+        ->assertSessionHas('status')->assertSessionHas('skipped');
+
+    $this->actingAs($this->admin)->post('/admin/book-files', ['kind' => 'pdf', 'files' => [UploadedFile::fake()->create('Vol-1.pdf', 20, 'application/pdf')]])
+        ->assertSessionHas('status');
+
+    expect(BookFile::count())->toBe(2)
+        ->and(BookFile::where('kind', 'cover')->first()->name_key)->toBe('vol-1.jpg');
+});
+
+test('bulk books link files by exact name, warn about missing ones and let staff link by hand', function () {
+    Storage::fake('uploads');
+    Storage::fake('local');
+
+    $this->actingAs($this->admin)->post('/admin/book-files', ['kind' => 'pdf', 'files' => [UploadedFile::fake()->create('Vol-1.pdf', 20, 'application/pdf'), UploadedFile::fake()->create('spare.pdf', 20, 'application/pdf')]]);
+    $this->actingAs($this->admin)->post('/admin/book-files', ['kind' => 'cover', 'files' => [UploadedFile::fake()->create('vol-1.jpg', 10, 'image/jpeg')]]);
+
+    $response = $this->actingAs($this->admin)->post('/admin/bulk-import/books', ['file' => jsonUpload([
+        bookRow(['slug' => 'vol-1', 'title_bn' => 'খণ্ড ১', 'pdf_file' => 'vol-1.PDF', 'cover_file' => 'vol-1.jpg', 'html_file' => 'missing.html', 'authors' => 'নূর, রহিম']),
+        bookRow(['slug' => 'vol-1', 'title_bn' => 'অন্য নাম']),
+        bookRow(['slug' => 'vol-3', 'title_bn' => 'খণ্ড ১']),
+        bookRow(['slug' => 'vol-4', 'title_bn' => 'দাম নেই', 'regular_price' => '']),
+        bookRow(['slug' => 'vol-5', 'title_bn' => 'খণ্ড ৫', 'pdf_file' => 'vol-1.pdf']),
+    ])])->assertOk();
+
+    $response->assertSee('যোগ হয়েছে: 2', false)->assertSee('ডুপ্লিকেট: 2', false)->assertSee('ভুল: 1', false)
+        ->assertSee('“missing.html” নামের ফাইল লাইব্রেরিতে নেই')->assertSee('অন্য বইয়ে ব্যবহৃত');
+
+    $book = Book::where('slug', 'vol-1')->first();
+    $pdf = BookFile::where('name_key', 'vol-1.pdf')->first();
+
+    expect($book->ebook_pdf_path)->toBe($pdf->path)->and($book->cover_url)->not->toBeNull()
+        ->and($pdf->book_id)->toBe($book->id)->and($book->authors)->toHaveCount(2)
+        ->and(Book::where('slug', 'vol-5')->first()->ebook_pdf_path)->toBeNull();
+
+    $spare = BookFile::where('name_key', 'spare.pdf')->first();
+    $other = Book::where('slug', 'vol-5')->first();
+
+    $this->actingAs($this->admin)->put("/admin/books/{$other->slug}", [
+        'slug' => 'vol-5', 'title' => ['bn' => 'খণ্ড ৫'], 'sale_formats' => 'both', 'regular_price' => 400, 'ebook_regular_price' => 200,
+        'status' => 'draft', 'library_pdf_id' => $spare->id,
+    ])->assertSessionHasNoErrors();
+
+    expect($other->fresh()->ebook_pdf_path)->toBe($spare->path)->and($spare->fresh()->book_id)->toBe($other->id);
+
+    $this->actingAs($this->admin)->put("/admin/books/{$other->slug}", [
+        'slug' => 'vol-5', 'title' => ['bn' => 'খণ্ড ৫'], 'sale_formats' => 'both', 'regular_price' => 400, 'ebook_regular_price' => 200,
+        'status' => 'draft', 'library_pdf_id' => $pdf->id,
+    ])->assertSessionHasErrors('library_pdf_id');
 });

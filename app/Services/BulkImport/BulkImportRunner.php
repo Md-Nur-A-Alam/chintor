@@ -37,7 +37,12 @@ class BulkImportRunner
             try {
                 $importer->handle($data, $dryRun);
                 $report->created++;
+
+                foreach ($importer->takeWarnings() as $warning) {
+                    $report->warn($number, $warning);
+                }
             } catch (RowRejected $reason) {
+                $importer->takeWarnings();
                 $report->reject($number, $reason);
             }
         }

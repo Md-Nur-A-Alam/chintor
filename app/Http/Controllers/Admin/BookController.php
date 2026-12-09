@@ -8,7 +8,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SaveBookRequest;
 use App\Models\Author;
 use App\Models\Book;
+use App\Models\BookFile;
 use App\Models\Program;
+use App\Services\BookFileLibrary;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -31,6 +33,7 @@ class BookController extends Controller
             'book' => new Book(['status' => PublishStatus::Draft, 'stock_quantity' => 0, 'language' => 'bn', 'sells_print' => true]),
             'programs' => Program::orderBy('sort_order')->get(),
             'volumes' => $this->volumeOptions(),
+            'libraryFiles' => $this->libraryFiles(),
         ]);
     }
 
@@ -45,6 +48,7 @@ class BookController extends Controller
         $this->syncAuthors($book, $request->authorNames());
         $this->syncBundle($book, $request->bundleBookIds());
         $book->update($this->ebookFiles($request, $book));
+        $this->applyLibraryPicks($request, $book);
 
         return to_route('admin.books.index')->with('status', 'বই যোগ হয়েছে।');
     }
@@ -55,6 +59,7 @@ class BookController extends Controller
             'book' => $book->load(['authors', 'bundleItems']),
             'programs' => Program::orderBy('sort_order')->get(),
             'volumes' => $this->volumeOptions($book),
+            'libraryFiles' => $this->libraryFiles($book),
         ]);
     }
 
@@ -69,6 +74,7 @@ class BookController extends Controller
         $this->syncAuthors($book, $request->authorNames());
         $this->syncBundle($book, $request->bundleBookIds());
         $book->update($this->ebookFiles($request, $book));
+        $this->applyLibraryPicks($request, $book);
 
         return back()->with('status', 'বইয়ের তথ্য আপডেট হয়েছে।');
     }
@@ -101,7 +107,10 @@ class BookController extends Controller
 
         foreach ($files as $column => [$field, $name]) {
             if ($request->boolean("{$field}_remove") && $paths[$column] !== null) {
-                Storage::disk('local')->delete($paths[$column]);
+                if (! app(BookFileLibrary::class)->isLibraryPath($paths[$column])) {
+                    Storage::disk('local')->delete($paths[$column]);
+                }
+
                 $paths[$column] = null;
             }
 
@@ -111,6 +120,49 @@ class BookController extends Controller
         }
 
         return $paths;
+    }
+
+    /**
+     * Library files a book can still pick (unused ones, plus its own), by kind.
+     *
+     * @return array<string, array<int, string>>
+     */
+    private function libraryFiles(?Book $book = null): array
+    {
+        return BookFile::query()
+            ->where(fn ($query) => $query->whereNull('book_id')->when($book?->exists, fn ($inner) => $inner->orWhere('book_id', $book->id)))
+            ->orderBy('name')
+            ->get()
+            ->groupBy('kind')
+            ->map(fn ($files) => $files->mapWithKeys(fn (BookFile $file): array => [$file->id => $file->name])->all())
+            ->all();
+    }
+
+    /**
+     * Link files picked from the file library, then free any library file
+     * this book no longer points to (replaced or removed by hand).
+     */
+    private function applyLibraryPicks(SaveBookRequest $request, Book $book): void
+    {
+        $library = app(BookFileLibrary::class);
+
+        foreach (['library_cover_id', 'library_pdf_id', 'library_html_id'] as $field) {
+            if ($request->filled($field)) {
+                $library->link($book, BookFile::findOrFail($request->integer($field)));
+            }
+        }
+
+        $book->refresh();
+
+        BookFile::query()->where('book_id', $book->id)->get()->each(function (BookFile $file) use ($book): void {
+            $stillUsed = match ($file->kind) {
+                BookFile::Cover => $book->cover_url === $file->url,
+                BookFile::Pdf => $book->ebook_pdf_path === $file->path,
+                default => $book->ebook_reader_path === $file->path,
+            };
+
+            $stillUsed || $file->update(['book_id' => null]);
+        });
     }
 
     /**

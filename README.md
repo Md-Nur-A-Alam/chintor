@@ -183,6 +183,25 @@ php artisan chintor:import-tutul-books "private-upload/Final books"
 - `--reset` যোগ করলে অ্যাডমিন থেকে দেওয়া দাম/স্টক/লেখা **মুছে ডিফল্টে ফিরে যায়** — শুধু ইচ্ছা করে দিন।
 - সফল হলে `private-upload` ফোল্ডারটি মুছে দিন (`rm -r private-upload`), কারণ ফাইল তখন `storage/`-এ আছে।
 
+#### ৩.২ বাল্ক আপলোড (ভিডিও, প্রশ্ন, বই) ও Hostinger-এর সীমা
+
+অ্যাডমিনে **শেখার ভিডিও / প্রশ্ন ব্যাংক / বই** — তিন জায়গাতেই "বাল্ক আপলোড" বাটন আছে। Excel (`.xlsx`), CSV বা JSON ফাইল দিলে যে সারি ঠিক সেটি যোগ হয়; ভুল বা ডুপ্লিকেট সারি বাদ যায় এবং সারি নম্বর ও কারণসহ দেখায়। "শুধু যাচাই করুন" টিক দিলে কিছু সেভ হয় না। বইয়ের কভার, PDF ও HTML ই-বুক আগে **বইয়ের ফাইল** পেজে (একসাথে বা ZIP করে) তুলে রাখতে হয়; পরে Excel-এ ফাইলের হুবহু নাম লিখলে বইয়ের সাথে জুড়ে যায়, না মিললে সতর্কতা দেখায় এবং বইয়ের এডিট পেজের ড্রপডাউন থেকে হাতে জোড়া যায়।
+
+সার্ভারে এর জন্য যা লাগে ও যা ভাঙতে পারে:
+
+| বিষয় | করণীয় / সমস্যা |
+|---|---|
+| নতুন প্যাকেজ (`openspout/openspout`) | `composer install --no-dev --optimize-autoloader` চালান (আপডেটে `composer.lock` বদলালে §৫-এর সারণি দেখুন) |
+| নতুন টেবিল (`book_files`) | `php artisan migrate --force` — আগে ব্যাকআপ (§৯) |
+| PHP `zip` এক্সটেনশন | ZIP খোলা ও Excel পড়া দুটোতেই লাগে। hPanel → Advanced → PHP Configuration → Extensions-এ `zip` টিক দিন। না থাকলে লগে `ZipArchive` / `ext-zip` ত্রুটি আসে |
+| আপলোড সীমা | বড় PDF/ZIP-এ "ফাইল আপলোড হয়নি" বা ৪১৩/খালি ফল এলে hPanel → PHP Configuration-এ `upload_max_filesize` ও `post_max_size` বাড়ান (PDF-এর জন্য ১২৮M যথেষ্ট), `max_file_uploads` ৫০+ |
+| সময়সীমা | একসাথে অনেক বড় ফাইল দিলে `max_execution_time` ছাড়াতে পারে — ছোট ছোট গুচ্ছে দিন |
+| সারির সীমা | একবারে সর্বোচ্চ ১০০০ সারি ও ২ MB। বেশি হলে ফাইল ভাগ করুন |
+| কভার কোথায় যায় | `public/uploads/book-covers/` (গিটে নেই — ব্যাকআপে রাখুন); PDF/HTML যায় `storage/app/private/book-library/` (প্রাইভেট) |
+| ফাইলের নাম | ইংরেজি অক্ষরে, স্পেস ছাড়া; বড়-ছোট হাতের তফাত ধরা হয় না। একই নামে আবার দিলে ফাইল বদলে যায়, বইয়ের সাথে জোড়া ঠিক থাকে |
+| বাংলা ভাঙা | Excel-এ সাধারণ `.xlsx` সেভ করুন; CSV খুললে বাংলা ভাঙতে পারে |
+| ডুপ্লিকেট কীভাবে ধরে | ভিডিও: YouTube ID; প্রশ্ন: লেখা (স্পেস/চিহ্ন বাদ দিয়ে); বই: slug বা বাংলা নাম — ফাইলের ভেতরে ও ডেটাবেসে দুই জায়গাতেই |
+
 ### ৪. `.env` ফাইলের প্রতিটি ঘর
 
 `.env` বদলালে **অবশ্যই** `php artisan optimize` (বা অন্তত `php artisan config:clear` তারপর `php artisan config:cache`) চালান — নইলে পুরনো মান ক্যাশে আটকে থাকে।
@@ -233,6 +252,7 @@ php artisan up
 | নতুন migration (`database/migrations`) | `php artisan migrate --force` (আগে ডেটাবেস ব্যাকআপ) |
 | `composer.json`/`composer.lock` | `composer install --no-dev --optimize-autoloader` তারপর `php artisan package:discover --ansi` |
 | `.env` | `.env` সম্পাদনা → `php artisan optimize` |
+| নতুন প্যাকেজ বা বাল্ক আপলোডের মতো ফিচার (নতুন টেবিল + প্যাকেজ) | `composer install --no-dev --optimize-autoloader` → `php artisan migrate --force` → `php artisan optimize` |
 | নতুন রোল/পারমিশন (`PermissionSeeder`/`RoleSeeder`) | `php artisan db:seed --force` |
 | অলিম্পিয়াড প্রশ্নের JSON | `php artisan chintor:import-olympiad` |
 | সমাধানের JSON (`olympiad-solutions`) | শুধু `git pull` (ফাইল সরাসরি পড়ে; ক্যাশ ফাইলের সময় দেখে নিজেই নতুন হয়) |

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AssessmentController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\BookController as AdminBookController;
+use App\Http\Controllers\Admin\BookFileController;
 use App\Http\Controllers\Admin\BulkImportController;
 use App\Http\Controllers\Admin\CampaignController;
 use App\Http\Controllers\Admin\ContactSettingsController;
@@ -271,6 +272,12 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
         });
 
         Route::resource('books', AdminBookController::class)->except('show')->middleware('can:books.manage');
+        Route::get('book-files', [BookFileController::class, 'index'])->name('book-files.index')->middleware('can:books.manage');
+        Route::post('book-files', [BookFileController::class, 'store'])->name('book-files.store')->middleware('can:books.manage');
+        Route::delete('book-files/{bookFile}', [BookFileController::class, 'destroy'])->name('book-files.destroy')->middleware('can:books.manage');
+        Route::get('bulk-import/{type}', [BulkImportController::class, 'show'])->name('bulk-import.show');
+        Route::post('bulk-import/{type}', [BulkImportController::class, 'import'])->name('bulk-import.import');
+        Route::get('bulk-import/{type}/sample.{format}', [BulkImportController::class, 'sample'])->name('bulk-import.sample');
 
         // Website: homepage builder and campaigns
         Route::middleware('can:homepage.manage')->group(function (): void {
@@ -284,9 +291,6 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
             Route::resource('learning-topics', LearningTopicController::class)->only(['index', 'store', 'update', 'destroy']);
             Route::resource('learning-videos', LearningVideoController::class)->except('show');
             Route::resource('questions', QuestionController::class)->except('show');
-            Route::get('bulk-import/{type}', [BulkImportController::class, 'show'])->name('bulk-import.show');
-            Route::post('bulk-import/{type}', [BulkImportController::class, 'import'])->name('bulk-import.import');
-            Route::get('bulk-import/{type}/sample.{format}', [BulkImportController::class, 'sample'])->name('bulk-import.sample');
             Route::resource('exams', ExamController::class)->except('show');
             Route::get('/exam-attempts', [ExamAttemptController::class, 'index'])->name('exam-attempts.index');
         });

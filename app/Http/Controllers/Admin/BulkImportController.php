@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\BulkImport\BookImporter;
 use App\Services\BulkImport\BulkImporter;
 use App\Services\BulkImport\BulkImportRunner;
 use App\Services\BulkImport\QuestionImporter;
@@ -28,6 +29,7 @@ class BulkImportController extends Controller
     private const Importers = [
         'videos' => VideoImporter::class,
         'questions' => QuestionImporter::class,
+        'books' => BookImporter::class,
     ];
 
     public function show(Request $request, string $type): View

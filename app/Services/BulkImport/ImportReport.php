@@ -15,11 +15,21 @@ class ImportReport
      */
     public array $rejected = [];
 
+    /**
+     * @var list<array{row: int, message: string}>
+     */
+    public array $warnings = [];
+
     public function __construct(public readonly bool $dryRun = false) {}
 
     public function reject(int $row, RowRejected $reason): void
     {
         $this->rejected[] = ['row' => $row, 'duplicate' => $reason->duplicate, 'message' => $reason->getMessage()];
+    }
+
+    public function warn(int $row, string $message): void
+    {
+        $this->warnings[] = ['row' => $row, 'message' => $message];
     }
 
     public function total(): int

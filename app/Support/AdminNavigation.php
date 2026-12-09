@@ -42,6 +42,7 @@ class AdminNavigation
                 ['label' => 'কোর্স', 'route' => 'admin.courses.index', 'icon' => 'play', 'permission' => 'catalog.manage', 'active' => 'admin.courses.*'],
                 ['label' => 'শিক্ষক', 'route' => 'admin.teachers.index', 'icon' => 'users', 'permission' => 'catalog.manage', 'active' => 'admin.teachers.*'],
                 ['label' => 'বই', 'route' => 'admin.books.index', 'icon' => 'book', 'permission' => 'books.manage', 'active' => 'admin.books.*'],
+                ['label' => 'বইয়ের ফাইল', 'route' => 'admin.book-files.index', 'icon' => 'file', 'permission' => 'books.manage', 'active' => 'admin.book-files.*'],
             ],
         ],
         [

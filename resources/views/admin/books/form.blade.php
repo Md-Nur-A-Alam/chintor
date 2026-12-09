@@ -73,6 +73,8 @@
                                 <x-form.checkbox name="ebook_pdf_remove" label="PDF সরিয়ে দিন" />
                             @endif
                             @error('ebook_pdf_file') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
+                            <x-form.select name="library_pdf_id" label="ফাইল লাইব্রেরি থেকে বাছুন" placeholder="— বাছুন —" :options="$libraryFiles['pdf'] ?? []" />
+                            @error('library_pdf_id') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
                         </div>
                         <div class="grid gap-2 rounded-2xl p-4 ring-1 ring-line ring-inset">
                             <label for="ebook-reader" class="text-sm font-semibold text-ink">অনলাইন রিডার (HTML ফাইল)</label>
@@ -82,6 +84,8 @@
                                 <x-form.checkbox name="ebook_reader_remove" label="রিডার সরিয়ে দিন" />
                             @endif
                             @error('ebook_reader_file') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
+                            <x-form.select name="library_html_id" label="ফাইল লাইব্রেরি থেকে বাছুন" placeholder="— বাছুন —" :options="$libraryFiles['html'] ?? []" />
+                            @error('library_html_id') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
                         </div>
                     </div>
                 @else
@@ -115,6 +119,8 @@
         <x-card title="ছবি">
             <div class="grid gap-4">
                 <x-form.image name="cover" label="কভার" :value="$book->cover_url" />
+                <x-form.select name="library_cover_id" label="কভার — ফাইল লাইব্রেরি থেকে বাছুন" placeholder="— বাছুন —" :options="$libraryFiles['cover'] ?? []" />
+                @error('library_cover_id') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
                 <x-form.textarea name="sample_pages" label="ভেতরের পাতার ছবি (প্রতি লাইনে একটি URL)" :value="$samplePagesText" rows="4" help="মিডিয়া লাইব্রেরিতে ছবি আপলোড করে URL কপি করে এখানে দিন।" />
             </div>
         </x-card>
