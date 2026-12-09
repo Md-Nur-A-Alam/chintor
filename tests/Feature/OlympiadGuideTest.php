@@ -2,6 +2,7 @@
 
 use App\Models\Book;
 use App\Models\OlympiadQuestion;
+use App\Support\OlympiadSolutions;
 
 /**
  * A two-question slice of the BdMO database in its real format (schema 1.1).
@@ -114,4 +115,22 @@ test('a topic page lists its questions and recommends the volume that teaches it
 
 test('an unknown topic is not found', function () {
     $this->get('/math-olympiad/topics/not-a-topic')->assertNotFound();
+});
+
+test('a solved question shows its worked solution, answer and notes', function () {
+    OlympiadQuestion::firstWhere('code', '2024-primary-national-q02')
+        ->update(['code' => '2026-junior-national-q01', 'year' => 2026]);
+
+    $this->get('/math-olympiad/questions')
+        ->assertSee('সমাধান ও উত্তর')
+        ->assertSee('c = 5/36')
+        ->assertSee('যা জানতে হবে');
+});
+
+test('a twin question shares the solution written for its original', function () {
+    $twin = OlympiadQuestion::firstWhere('code', '2024-primary-national-q02');
+    $twin->update(['code' => '2026-junior-regional-test-q01', 'year' => 2026, 'same_as' => ['2026-junior-national-q01']]);
+
+    expect(OlympiadSolutions::for($twin->fresh())['answer'])->toBe('c = 5/36')
+        ->and(OlympiadSolutions::for(OlympiadQuestion::firstWhere('code', '2024-primary-regional-dhaka-q01')))->toBeNull();
 });
