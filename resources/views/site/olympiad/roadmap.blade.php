@@ -133,19 +133,25 @@
             </div>
         </section>
 
-        {{-- Call to action --}}
-        <section class="container-page pb-16">
-            <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-teal-800 to-teal-950 p-8 text-white shadow-card sm:p-10">
-                <div aria-hidden="true" class="absolute -top-20 -right-20 size-72 rounded-full bg-coral-500/25 blur-3xl"></div>
-                <div class="relative max-w-2xl">
-                    <h2 class="text-2xl font-bold sm:text-3xl">{{ __('olympiad.roadmap.cta_title') }}</h2>
-                    <p class="mt-3 text-white/80">{{ __('olympiad.roadmap.cta_body') }}</p>
-                    <div class="mt-6 flex flex-wrap gap-3">
-                        <x-button :href="Localization::route('courses.index')" size="lg">{{ __('olympiad.roadmap.cta_courses') }} <x-icon name="arrow-right" class="size-5" /></x-button>
-                        <a href="{{ Localization::route('books.index') }}" class="inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-semibold text-white ring-1 ring-white/40 transition hover:bg-white/10">{{ __('olympiad.roadmap.cta_books') }}</a>
+        @if ($siteFeatures->enabled('courses') || $siteFeatures->enabled('books'))
+            {{-- Call to action --}}
+            <section class="container-page pb-16">
+                <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-teal-800 to-teal-950 p-8 text-white shadow-card sm:p-10">
+                    <div aria-hidden="true" class="absolute -top-20 -right-20 size-72 rounded-full bg-coral-500/25 blur-3xl"></div>
+                    <div class="relative max-w-2xl">
+                        <h2 class="text-2xl font-bold sm:text-3xl">{{ __('olympiad.roadmap.cta_title') }}</h2>
+                        <p class="mt-3 text-white/80">{{ __('olympiad.roadmap.cta_body') }}</p>
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            @if ($siteFeatures->enabled('courses'))
+                                <x-button :href="Localization::route('courses.index')" size="lg">{{ __('olympiad.roadmap.cta_courses') }} <x-icon name="arrow-right" class="size-5" /></x-button>
+                            @endif
+                            @if ($siteFeatures->enabled('books'))
+                                <a href="{{ Localization::route('books.index') }}" class="inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-semibold text-white ring-1 ring-white/40 transition hover:bg-white/10">{{ __('olympiad.roadmap.cta_books') }}</a>
+                            @endif
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        @endif
     </x-site.olympiad-shell>
 </x-layouts.app>

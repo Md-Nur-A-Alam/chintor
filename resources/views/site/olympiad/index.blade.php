@@ -128,7 +128,7 @@
                     <ul class="grid gap-3">
                         @foreach ($areaOrder as $area)
                             @php($share = $stats['areas'][$category][$area] ?? 0)
-                            @php($book = $books[$area] ?? null)
+                            @php($book = $siteFeatures->enabled('books') ? ($books[$area] ?? null) : null)
                             <li class="rounded-2xl bg-surface p-4 shadow-card ring-1 ring-line">
                                 <div class="flex items-center justify-between gap-3">
                                     <a href="{{ Localization::route('olympiad.questions', ['category' => $category, 'area' => $area]) }}" class="font-bold text-ink hover:text-accent-ink">{{ OlympiadConcepts::areaName($area) }}</a>

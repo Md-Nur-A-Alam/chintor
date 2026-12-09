@@ -11,7 +11,11 @@ use Illuminate\Support\Facades\Cache;
  *
  *   courses  programs, courses, enrolment, teachers and the "let's learn"
  *            lead wizard / free assessment. Off = the site presents itself
- *            as a book shop.
+ *            as a book shop (when books are on).
+ *   books    the book shop: books, orders, order tracking, e-book library
+ *            and the customer order pages. Off (with courses on) = a
+ *            course site; off with courses also off = a Math Olympiad
+ *            guide site.
  *   videos   the free video library (/learn).
  *   arena    the Exam Arena (/arena).
  *
@@ -33,6 +37,10 @@ class SiteFeatures
             'label' => 'কোর্স বিক্রি',
             'help' => 'প্রোগ্রাম, কোর্স, ভর্তি, শিক্ষক, “চলো একসাথে শিখি” ফর্ম ও ফ্রি অ্যাসেসমেন্ট। বন্ধ থাকলে ওয়েবসাইট বই বিক্রির সাইট হিসেবে দেখাবে।',
         ],
+        'books' => [
+            'label' => 'বই বিক্রি',
+            'help' => 'বইয়ের দোকান, অর্ডার, অর্ডার ট্র্যাকিং, ই-বুক লাইব্রেরি ও হোমপেজের বই সেকশন। কোর্সও বন্ধ থাকলে ওয়েবসাইট শুধু ম্যাথ অলিম্পিয়াড গাইড হিসেবে দেখাবে।',
+        ],
         'videos' => [
             'label' => 'ফ্রি শেখার ভিডিও',
             'help' => '/learn পেজ ও হোমপেজের ভিডিও সেকশন।',
@@ -50,6 +58,7 @@ class SiteFeatures
      */
     private const PATHS = [
         'courses' => ['/courses', '/programs', '/teachers', '/start', '/enrollments'],
+        'books' => ['/books', '/orders', '/track-order'],
         'videos' => ['/learn'],
         'arena' => ['/arena'],
     ];

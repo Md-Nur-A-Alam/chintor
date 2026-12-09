@@ -5,11 +5,12 @@
 @php
     $completion = $user->profileCompletion();
     $arenaOn = $siteFeatures->enabled('arena');
+    $booksOn = $siteFeatures->enabled('books');
     $whatsapp = PhoneNumber::whatsappUrl($siteContact['whatsapp'] ?? $siteContact['hotline'] ?? null);
 
     $stats = array_values(array_filter([
-        ['label' => __('account.dashboard.stats.orders'), 'value' => $orderCount, 'hint' => __('account.dashboard.stats.open_orders', ['count' => Localization::digits($openOrderCount)]), 'icon' => 'truck', 'url' => Localization::route('account.orders.index')],
-        ['label' => __('account.dashboard.stats.ebooks'), 'value' => $ebookCount, 'hint' => __('account.dashboard.stats.ebooks_hint'), 'icon' => 'book', 'url' => Localization::route('account.library')],
+        $booksOn ? ['label' => __('account.dashboard.stats.orders'), 'value' => $orderCount, 'hint' => __('account.dashboard.stats.open_orders', ['count' => Localization::digits($openOrderCount)]), 'icon' => 'truck', 'url' => Localization::route('account.orders.index')] : null,
+        $booksOn ? ['label' => __('account.dashboard.stats.ebooks'), 'value' => $ebookCount, 'hint' => __('account.dashboard.stats.ebooks_hint'), 'icon' => 'book', 'url' => Localization::route('account.library')] : null,
         $arenaOn ? ['label' => __('account.dashboard.stats.exams'), 'value' => $attemptCount, 'hint' => __('account.dashboard.stats.exams_hint'), 'icon' => 'target', 'url' => Localization::route('account.exams')] : null,
     ]));
 @endphp
@@ -42,7 +43,8 @@
             @endforeach
         </div>
 
-        <div @class(['grid gap-6', 'xl:grid-cols-2' => $arenaOn])>
+        <div @class(['grid gap-6', 'xl:grid-cols-2' => $arenaOn && $booksOn])>
+            @if ($booksOn)
             <x-card>
                 <div class="mb-4 flex items-center justify-between gap-3">
                     <h2 class="text-lg font-semibold text-ink">{{ __('account.dashboard.recent_orders') }}</h2>
@@ -69,6 +71,7 @@
                     </div>
                 @endforelse
             </x-card>
+            @endif
 
             @if ($arenaOn)
                 <x-card>
@@ -102,7 +105,9 @@
         </div>
 
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <a href="{{ Localization::route('books.index') }}" class="flex flex-col items-start gap-3 rounded-2xl bg-surface p-4 font-semibold text-ink ring-1 ring-line transition hover:ring-line-strong"><x-icon name="book" class="size-5 text-accent-ink" />{{ __('account.dashboard.quick.books') }}</a>
+            @if ($booksOn)
+                <a href="{{ Localization::route('books.index') }}" class="flex flex-col items-start gap-3 rounded-2xl bg-surface p-4 font-semibold text-ink ring-1 ring-line transition hover:ring-line-strong"><x-icon name="book" class="size-5 text-accent-ink" />{{ __('account.dashboard.quick.books') }}</a>
+            @endif
             <a href="{{ Localization::route('olympiad.index') }}" class="flex flex-col items-start gap-3 rounded-2xl bg-surface p-4 font-semibold text-ink ring-1 ring-line transition hover:ring-line-strong"><x-icon name="star" class="size-5 text-accent-ink" />{{ __('account.dashboard.quick.olympiad') }}</a>
             @if ($arenaOn)
                 <a href="{{ Localization::route('arena.index') }}" class="flex flex-col items-start gap-3 rounded-2xl bg-surface p-4 font-semibold text-ink ring-1 ring-line transition hover:ring-line-strong"><x-icon name="target" class="size-5 text-accent-ink" />{{ __('account.dashboard.quick.arena') }}</a>

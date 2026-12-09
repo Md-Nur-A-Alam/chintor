@@ -194,17 +194,19 @@
                 </ul>
             </nav>
 
-            {{-- Call to action --}}
-            <div class="rail-collapsed:hidden mt-3 rounded-2xl bg-gradient-to-br from-teal-800 to-teal-950 p-4 text-center text-white ring-1 ring-white/10">
-                <p class="font-bold">{{ __('olympiad.nav.cta_title') }}</p>
-                <p class="mt-1 text-xs leading-relaxed text-white/75">{{ __('olympiad.nav.cta_body') }}</p>
-                <a href="{{ $route('books.index') }}" class="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-accent px-3 text-sm font-semibold text-on-accent shadow-glow transition hover:bg-accent-hover">
-                    <x-icon name="book" class="size-4" /> {{ __('olympiad.nav.cta_button') }}
+            @if ($siteFeatures->enabled('books'))
+                {{-- Call to action --}}
+                <div class="rail-collapsed:hidden mt-3 rounded-2xl bg-gradient-to-br from-teal-800 to-teal-950 p-4 text-center text-white ring-1 ring-white/10">
+                    <p class="font-bold">{{ __('olympiad.nav.cta_title') }}</p>
+                    <p class="mt-1 text-xs leading-relaxed text-white/75">{{ __('olympiad.nav.cta_body') }}</p>
+                    <a href="{{ $route('books.index') }}" class="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-accent px-3 text-sm font-semibold text-on-accent shadow-glow transition hover:bg-accent-hover">
+                        <x-icon name="book" class="size-4" /> {{ __('olympiad.nav.cta_button') }}
+                    </a>
+                </div>
+                <a href="{{ $route('books.index') }}" aria-label="{{ __('olympiad.nav.cta_button') }}" class="mx-auto mt-3 hidden size-11 rail-collapsed:grid place-items-center rounded-2xl bg-accent text-on-accent shadow-glow transition hover:bg-accent-hover">
+                    <x-icon name="book" class="size-5" />
                 </a>
-            </div>
-            <a href="{{ $route('books.index') }}" aria-label="{{ __('olympiad.nav.cta_button') }}" class="mx-auto mt-3 hidden size-11 rail-collapsed:grid place-items-center rounded-2xl bg-accent text-on-accent shadow-glow transition hover:bg-accent-hover">
-                <x-icon name="book" class="size-5" />
-            </a>
+            @endif
         </aside>
     </div>
 

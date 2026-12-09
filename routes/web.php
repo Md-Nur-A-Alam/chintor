@@ -96,20 +96,23 @@ $publicRoutes = function (): void {
         Route::get('/start', [LeadController::class, 'create'])->name('start');
     });
 
-    Route::get('/books', [BookController::class, 'index'])->name('books.index');
-    Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
-    Route::get('/books/{book}/order', [OrderController::class, 'create'])->name('orders.create');
-    Route::post('/books/{book}/order', [OrderController::class, 'store'])
-        ->middleware('throttle:public-forms')
-        ->name('orders.store');
-    Route::get('/orders/{order:ulid}', [OrderController::class, 'success'])->name('orders.success');
-    Route::middleware(['auth:customer', 'customer'])->group(function (): void {
-        Route::get('/orders/{order:ulid}/ebooks/{book}', [EbookController::class, 'read'])->name('ebooks.read');
-        Route::get('/orders/{order:ulid}/ebooks/{book}/pdf', [EbookController::class, 'download'])->name('ebooks.download');
+    // Book shop (switchable in admin → Settings → Website sections)
+    Route::middleware('feature:books')->group(function (): void {
+        Route::get('/books', [BookController::class, 'index'])->name('books.index');
+        Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
+        Route::get('/books/{book}/order', [OrderController::class, 'create'])->name('orders.create');
+        Route::post('/books/{book}/order', [OrderController::class, 'store'])
+            ->middleware('throttle:public-forms')
+            ->name('orders.store');
+        Route::get('/orders/{order:ulid}', [OrderController::class, 'success'])->name('orders.success');
+        Route::middleware(['auth:customer', 'customer'])->group(function (): void {
+            Route::get('/orders/{order:ulid}/ebooks/{book}', [EbookController::class, 'read'])->name('ebooks.read');
+            Route::get('/orders/{order:ulid}/ebooks/{book}/pdf', [EbookController::class, 'download'])->name('ebooks.download');
+        });
+        Route::get('/track-order', [OrderController::class, 'track'])
+            ->middleware('throttle:public-forms')
+            ->name('orders.track');
     });
-    Route::get('/track-order', [OrderController::class, 'track'])
-        ->middleware('throttle:public-forms')
-        ->name('orders.track');
 
     // Customer accounts: phone number + password only (email is just a
     // profile detail). Forgotten passwords are reset by staff on a call.
@@ -123,10 +126,12 @@ $publicRoutes = function (): void {
 
     Route::middleware(['auth:customer', 'customer'])->prefix('account')->name('account.')->group(function (): void {
         Route::get('/', AccountDashboardController::class)->name('dashboard');
-        Route::get('/orders', [AccountOrderController::class, 'index'])->name('orders.index');
-        Route::post('/orders/claim', [AccountOrderController::class, 'claim'])->middleware('throttle:public-forms')->name('orders.claim');
-        Route::get('/orders/{order:reference}', [AccountOrderController::class, 'show'])->name('orders.show');
-        Route::get('/library', LibraryController::class)->name('library');
+        Route::middleware('feature:books')->group(function (): void {
+            Route::get('/orders', [AccountOrderController::class, 'index'])->name('orders.index');
+            Route::post('/orders/claim', [AccountOrderController::class, 'claim'])->middleware('throttle:public-forms')->name('orders.claim');
+            Route::get('/orders/{order:reference}', [AccountOrderController::class, 'show'])->name('orders.show');
+            Route::get('/library', LibraryController::class)->name('library');
+        });
         Route::get('/exams', AccountExamController::class)->middleware('feature:arena')->name('exams');
         Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');

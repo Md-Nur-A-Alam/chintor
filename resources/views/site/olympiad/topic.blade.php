@@ -25,7 +25,7 @@
         </div>
 
         <aside class="grid content-start gap-5 lg:sticky lg:top-28">
-            @if ($book)
+            @if ($book && $siteFeatures->enabled('books'))
                 <a href="{{ Localization::route('books.show', ['book' => $book]) }}" class="group flex gap-4 rounded-[1.5rem] bg-teal-900 p-5 text-white shadow-card">
                     @if ($book->cover_url)
                         <img src="{{ $book->cover_url }}" alt="" class="h-28 w-20 shrink-0 rounded-lg object-cover shadow-card transition group-hover:-rotate-3">

@@ -27,7 +27,8 @@ use Illuminate\Support\Facades\Cache;
  * Switched-off website parts (App\Services\SiteFeatures) hide their
  * sections and hero buttons. With course selling off the page becomes a
  * book shop: book-shop hero wording, and the books and Math Olympiad
- * guide sections move to the top.
+ * guide sections move to the top. With books off as well it becomes a
+ * Math Olympiad guide site (see isGuideOnly()).
  */
 class HomePageContent
 {
@@ -80,6 +81,8 @@ class HomePageContent
         'steps' => 'courses',
         'why' => 'courses',
         'teachers' => 'courses',
+        'books' => 'books',
+        'track_order' => 'books',
         'videos' => 'videos',
         'arena' => 'arena',
     ];
@@ -88,6 +91,16 @@ class HomePageContent
      * Shown first, in this order, when the site is a book shop.
      */
     private const BOOK_SHOP_LEAD_SECTIONS = ['books', 'olympiad'];
+
+    /**
+     * Shown first when neither courses nor books are sold.
+     */
+    private const GUIDE_LEAD_SECTIONS = ['olympiad'];
+
+    /**
+     * Sections whose wording or content only fits a site that sells courses or books.
+     */
+    private const SELLING_ONLY_SECTIONS = ['highlights', 'cta'];
 
     private const CACHE_KEY = 'settings.homepage';
 
@@ -98,7 +111,15 @@ class HomePageContent
      */
     public function isBookShop(): bool
     {
-        return ! $this->features->enabled('courses');
+        return ! $this->features->enabled('courses') && $this->features->enabled('books');
+    }
+
+    /**
+     * Neither courses nor books are sold: the site is the Math Olympiad guide.
+     */
+    public function isGuideOnly(): bool
+    {
+        return ! $this->features->enabled('courses') && ! $this->features->enabled('books');
     }
 
     /**
@@ -146,7 +167,11 @@ class HomePageContent
     {
         $hero = $this->all()['hero'];
         $words = $hero['rotating_words'] ?? [];
-        $wording = $this->isBookShop() ? 'site.home.book_shop' : 'site.home';
+        $wording = match (true) {
+            $this->isBookShop() => 'site.home.book_shop',
+            $this->isGuideOnly() => 'site.home.guide',
+            default => 'site.home',
+        };
 
         // Buttons into switched-off parts are dropped; with none left, the mode's defaults show.
         $buttons = array_values(array_filter(
@@ -237,6 +262,10 @@ class HomePageContent
                 continue;
             }
 
+            if ($this->isGuideOnly() && in_array($section['key'], self::SELLING_ONLY_SECTIONS, true)) {
+                continue;
+            }
+
             // The call-back band speaks about courses or books depending on the mode.
             $wordingKey = $section['key'] === 'cta' && $this->isBookShop() ? 'cta_books' : $section['key'];
             $subtitle = $this->text($section['subtitle'], "site.home.sections.{$wordingKey}.subtitle");
@@ -249,22 +278,23 @@ class HomePageContent
             ];
         }
 
-        if ($this->isBookShop()) {
-            usort($sections, fn (array $first, array $second): int => $this->bookShopRank($first['key']) <=> $this->bookShopRank($second['key']));
+        if ($this->isBookShop() || $this->isGuideOnly()) {
+            usort($sections, fn (array $first, array $second): int => $this->leadRank($first['key']) <=> $this->leadRank($second['key']));
         }
 
         return $sections;
     }
 
     /**
-     * Book-shop order: books and the olympiad guide first, the rest as saved
-     * (usort is stable, so equal ranks keep their saved order).
+     * Book-shop and guide-only order: the lead sections first, the rest as
+     * saved (usort is stable, so equal ranks keep their saved order).
      */
-    private function bookShopRank(string $key): int
+    private function leadRank(string $key): int
     {
-        $position = array_search($key, self::BOOK_SHOP_LEAD_SECTIONS, true);
+        $lead = $this->isBookShop() ? self::BOOK_SHOP_LEAD_SECTIONS : self::GUIDE_LEAD_SECTIONS;
+        $position = array_search($key, $lead, true);
 
-        return $position === false ? count(self::BOOK_SHOP_LEAD_SECTIONS) : $position;
+        return $position === false ? count($lead) : $position;
     }
 
     /**
@@ -278,6 +308,13 @@ class HomePageContent
             return [
                 ['label' => $this->bothLocales('site.cta.buy_books'), 'url' => '/books', 'style' => 'primary'],
                 ['label' => $this->bothLocales('site.nav.olympiad'), 'url' => '/math-olympiad', 'style' => 'secondary'],
+            ];
+        }
+
+        if ($this->isGuideOnly()) {
+            return [
+                ['label' => $this->bothLocales('site.nav.olympiad'), 'url' => '/math-olympiad', 'style' => 'primary'],
+                ['label' => $this->bothLocales('site.nav.olympiad_questions'), 'url' => '/math-olympiad/questions', 'style' => 'secondary'],
             ];
         }
 

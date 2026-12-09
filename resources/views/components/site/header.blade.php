@@ -6,6 +6,7 @@
 
     // Menu items follow admin → Settings → Website sections: switched-off parts never appear.
     $sellsCourses = $siteFeatures->enabled('courses');
+    $sellsBooks = $siteFeatures->enabled('books');
 
     $freeLearning = array_values(array_filter([
         $siteFeatures->enabled('videos') ? ['label' => __('site.nav.learn'), 'url' => Localization::route('learn.index'), 'active' => 'learn.*', 'icon' => 'play'] : null,
@@ -15,7 +16,7 @@
     $navigation = array_values(array_filter([
         $sellsCourses ? ['label' => __('site.nav.courses'), 'url' => Localization::route('courses.index'), 'active' => 'courses.*'] : null,
         ['label' => __('site.nav.olympiad'), 'url' => Localization::route('olympiad.index'), 'active' => 'olympiad.*'],
-        ['label' => __('site.nav.books'), 'url' => Localization::route('books.index'), 'active' => 'books.*'],
+        $sellsBooks ? ['label' => __('site.nav.books'), 'url' => Localization::route('books.index'), 'active' => 'books.*'] : null,
         count($freeLearning) === 1 ? $freeLearning[0] : null,
         $sellsCourses ? ['label' => __('site.nav.teachers'), 'url' => Localization::route('teachers.index'), 'active' => 'teachers.*'] : null,
     ]));
@@ -33,7 +34,9 @@
     // Main call to action: start learning (course site) or buy books (book shop).
     $primaryCta = $sellsCourses
         ? ['label' => __('site.cta.start_learning'), 'url' => Localization::route('start')]
-        : ['label' => __('site.cta.buy_books'), 'url' => Localization::route('books.index')];
+        : ($sellsBooks
+            ? ['label' => __('site.cta.buy_books'), 'url' => Localization::route('books.index')]
+            : ['label' => __('site.nav.olympiad'), 'url' => Localization::route('olympiad.index')]);
 @endphp
 
 <header
@@ -197,7 +200,9 @@
                 @foreach (count($freeLearning) > 1 ? [...$navigation, ...$freeLearning, $aboutLink] : [...$navigation, $aboutLink] as $item)
                     <li><a href="{{ $item['url'] }}" class="block rounded-xl px-3 py-3 text-lg font-medium text-ink hover:bg-surface-muted">{{ $item['label'] }}</a></li>
                 @endforeach
-                <li><a href="{{ Localization::route('orders.track') }}" class="block rounded-xl px-3 py-3 text-lg font-medium text-ink hover:bg-surface-muted">{{ __('site.nav.track_order') }}</a></li>
+                @if ($sellsBooks)
+                    <li><a href="{{ Localization::route('orders.track') }}" class="block rounded-xl px-3 py-3 text-lg font-medium text-ink hover:bg-surface-muted">{{ __('site.nav.track_order') }}</a></li>
+                @endif
                 @if ($customer)
                     <li><a href="{{ Localization::route('account.dashboard') }}" class="block rounded-xl px-3 py-3 text-lg font-medium text-ink hover:bg-surface-muted">{{ __('account.nav.my_account') }}</a></li>
                 @else

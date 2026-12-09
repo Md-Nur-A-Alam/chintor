@@ -19,7 +19,9 @@
             </details>
             <div class="mt-4 grid gap-2">
                 <x-button :href="Localization::route('olympiad.questions')" size="sm" class="w-full">{{ __('site.olympiad.browse_questions') }}</x-button>
-                <x-button :href="Localization::route('books.index')" variant="secondary" size="sm" class="w-full">{{ __('site.cta.explore_books') }}</x-button>
+                @if ($siteFeatures->enabled('books'))
+                    <x-button :href="Localization::route('books.index')" variant="secondary" size="sm" class="w-full">{{ __('site.cta.explore_books') }}</x-button>
+                @endif
             </div>
         </nav>
 

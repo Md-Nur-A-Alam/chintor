@@ -7,7 +7,9 @@
     $whatsappUrl = PhoneNumber::whatsappUrl($contact['whatsapp'], __('site.cta.whatsapp_message'));
     $primaryCta = $siteFeatures->enabled('courses')
         ? ['label' => __('site.cta.start_learning'), 'url' => Localization::route('start')]
-        : ['label' => __('site.cta.buy_books'), 'url' => Localization::route('books.index')];
+        : ($siteFeatures->enabled('books')
+            ? ['label' => __('site.cta.buy_books'), 'url' => Localization::route('books.index')]
+            : ['label' => __('site.nav.olympiad'), 'url' => Localization::route('olympiad.index')]);
 @endphp
 
 {{-- Mobile: always-visible action bar (call · WhatsApp · primary CTA). --}}

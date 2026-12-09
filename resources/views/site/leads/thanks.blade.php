@@ -23,7 +23,7 @@
             @endif
             @if ($siteFeatures->enabled('courses'))
                 <x-button :href="\App\Support\Localization::route('courses.index')" variant="ghost">{{ __('site.cta.explore_courses') }}</x-button>
-            @else
+            @elseif ($siteFeatures->enabled('books'))
                 <x-button :href="\App\Support\Localization::route('books.index')" variant="ghost">{{ __('site.cta.explore_books') }}</x-button>
             @endif
         </div>

@@ -14,8 +14,8 @@
 @php
     $menu = array_values(array_filter([
         ['label' => __('account.nav.dashboard'), 'route' => 'account.dashboard', 'icon' => 'home'],
-        ['label' => __('account.nav.orders'), 'route' => 'account.orders.*', 'url' => Localization::route('account.orders.index'), 'icon' => 'truck'],
-        ['label' => __('account.nav.library'), 'route' => 'account.library', 'icon' => 'book'],
+        $siteFeatures->enabled('books') ? ['label' => __('account.nav.orders'), 'route' => 'account.orders.*', 'url' => Localization::route('account.orders.index'), 'icon' => 'truck'] : null,
+        $siteFeatures->enabled('books') ? ['label' => __('account.nav.library'), 'route' => 'account.library', 'icon' => 'book'] : null,
         $siteFeatures->enabled('arena') ? ['label' => __('account.nav.exams'), 'route' => 'account.exams', 'icon' => 'target'] : null,
         ['label' => __('account.nav.profile'), 'route' => 'account.profile.*', 'url' => Localization::route('account.profile.edit'), 'icon' => 'user'],
     ]));

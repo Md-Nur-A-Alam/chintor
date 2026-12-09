@@ -127,7 +127,7 @@
             <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
                 @if ($siteFeatures->enabled('courses'))
                     <x-button :href="Localization::route('start', ['assessment' => 1])" size="lg">{{ __('site.cta.free_assessment') }}</x-button>
-                @else
+                @elseif ($siteFeatures->enabled('books'))
                     <x-button :href="Localization::route('books.index')" size="lg">{{ __('site.cta.explore_books') }}</x-button>
                 @endif
                 <x-button :href="Localization::route('arena.index')" variant="secondary" size="lg">{{ __('site.arena.try_again') }}</x-button>

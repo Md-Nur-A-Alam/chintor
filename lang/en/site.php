@@ -19,6 +19,7 @@ return [
 
     'nav' => [
         'olympiad' => 'Math Olympiad',
+        'olympiad_questions' => 'Question bank',
         'free_learning' => 'Free learning',
         'learn' => 'Free videos',
         'arena' => 'Exam Arena',
@@ -81,6 +82,11 @@ return [
             'eyebrow' => 'Primary maths olympiad · Class 3–5',
             'headline' => 'Maths through stories, olympiad through play',
             'subheadline' => '“Tutul’s Maths Notebook” — the whole primary olympiad preparation in four hand-lettered diary volumes. Printed copies by courier, e-books right after payment.',
+        ],
+        'guide' => [
+            'eyebrow' => 'Free Math Olympiad guide',
+            'headline' => 'Know what the Olympiad asks, before you start',
+            'subheadline' => 'Real BdMO questions from 2019–2026, a topic map, a learning path and step-by-step solutions — all in one place, free.',
         ],
         'book_stage' => [
             'courier' => 'Courier across Bangladesh',
