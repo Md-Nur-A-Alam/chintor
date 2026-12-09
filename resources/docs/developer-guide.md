@@ -134,12 +134,8 @@ vendor/bin/pint --dirty                  # format changed PHP files
 npm run build                            # production assets
 ```
 
-## 11. Deployment checklist (Hostinger)
+## 11. Deployment (Hostinger)
 
-1. Set `APP_ENV=production`, `APP_DEBUG=false`, a strong `APP_KEY`, and the database credentials in `.env`.
-2. Run `composer install --no-dev --optimize-autoloader`, then `php artisan migrate --force`, then `php artisan db:seed --force`.
-3. Run `npm run build` locally and upload `public/build` (shared hosting has no Node).
-4. Run `php artisan config:cache`, `php artisan route:cache`, and `php artisan view:cache`.
-5. Point the document root at `public/`. Move `public/assets/requirements` and the PSD/AI logo sources out of `public/`.
-6. Remove the demo staff accounts and demo content. Set real payment numbers and contact details.
-7. Keep `CHINTOR_DEV_SQL_WRITES` unset (off). Take a database backup before any manual change.
+The full step-by-step guide — first-time setup, every `.env` key, the update routine, command reference with consequences, backups, rollback, troubleshooting and a debugging flow — is the **"Hostinger-এ চালানো — ডেভেলপার গাইড"** section of the repository `README.md` (in Bangla). Keep that section as the single source of truth; do not copy it here.
+
+Short version of an update: `git pull` → (`composer install --no-dev --optimize-autoloader` if composer files changed) → (`php artisan migrate --force` if there are new migrations) → `php artisan optimize`. Upload a fresh `public/build` whenever CSS/JS or Tailwind classes changed. Keep `APP_DEBUG=false` and `CHINTOR_DEV_SQL_WRITES` unset in production.

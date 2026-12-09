@@ -16,7 +16,8 @@
         <div>
             @foreach ($guides as $name => $guide)
                 <x-card x-show="tab === @js($name)" x-cloak>
-                    <article class="prose-chintor">{!! $guide['html'] !!}</article>
+                    {{-- The long guide is written in Bangla only. --}}
+                    <!--no-translate--><article class="prose-chintor">{!! $guide['html'] !!}</article><!--/no-translate-->
                 </x-card>
             @endforeach
         </div>

@@ -2,6 +2,6 @@
     <x-admin.page-header title="ডেভেলপার গাইড" description="উৎস: resources/docs/developer-guide.md — কোড বদলালে এই ফাইলটিও আপডেট করুন।" />
 
     <x-card>
-        <article class="prose-chintor max-w-none">{!! $html !!}</article>
+        <!--no-translate--><article class="prose-chintor max-w-none">{!! $html !!}</article><!--/no-translate-->
     </x-card>
 </x-layouts.admin>

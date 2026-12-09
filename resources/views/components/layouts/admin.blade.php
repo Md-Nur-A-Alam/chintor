@@ -5,7 +5,7 @@
 ])
 
 <!DOCTYPE html>
-<html lang="bn" data-theme="light">
+<html lang="{{ app()->getLocale() }}" data-theme="light">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -96,6 +96,7 @@
                                 <x-icon name="help" class="size-4" /> নির্দেশিকা
                             </a>
                             <x-admin.notification-bell />
+                            <x-admin.language-switcher />
                             <div class="hidden sm:block"><x-theme-switcher /></div>
                             <form method="POST" action="{{ route('admin.logout') }}">
                                 @csrf
@@ -113,6 +114,7 @@
                 </div>
             </div>
         @else
+            <x-admin.language-switcher class="fixed top-4 right-4 z-50" />
             <main>{{ $slot }}</main>
         @endauth
 

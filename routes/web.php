@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\ExamController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\GuideController;
 use App\Http\Controllers\Admin\HomePageController;
+use App\Http\Controllers\Admin\LanguageController as AdminLanguageController;
 use App\Http\Controllers\Admin\LeadController as AdminLeadController;
 use App\Http\Controllers\Admin\LearningTopicController;
 use App\Http\Controllers\Admin\LearningVideoController;
@@ -59,6 +60,7 @@ use App\Http\Controllers\Site\OrderController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\ProgramController;
 use App\Http\Controllers\Site\TeacherController;
+use App\Http\Middleware\AdminLanguage;
 use App\Http\Middleware\CaptureMarketingAttribution;
 use App\Support\Localization;
 use Illuminate\Support\Facades\Route;
@@ -192,11 +194,13 @@ foreach (array_keys(Localization::supportedLocales()) as $locale) {
 
 /*
 |--------------------------------------------------------------------------
-| Admin panel (Bangla only, staff sign in with phone + password)
+| Admin panel (Bangla, with an English switch; staff sign in with phone + password)
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('admin')->name('admin.')->middleware('locale:bn')->group(function (): void {
+Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::class])->group(function (): void {
+    Route::post('/language', AdminLanguageController::class)->name('language');
+
     Route::middleware('guest')->group(function (): void {
         Route::get('/login', [LoginController::class, 'create'])->name('login');
         Route::post('/login', [LoginController::class, 'store'])->name('login.store');

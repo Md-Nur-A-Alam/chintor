@@ -16,7 +16,462 @@ composer run dev                            # সার্ভার + Vite এ�
 
 টেস্ট: `php artisan test --compact` · ফরম্যাট: `vendor/bin/pint --dirty`
 
-কোড লেখার নিয়ম ও কারিগরি বিস্তারিত: [resources/docs/developer-guide.md](resources/docs/developer-guide.md)। প্রোডাক্টের সিদ্ধান্ত: [public/assets/requirements/](public/assets/requirements/)।
+সার্ভারে (Hostinger) চালানো, আপডেট, ব্যাকআপ ও ডিবাগ: নিচের **Hostinger-এ চালানো — ডেভেলপার গাইড**। কোড লেখার নিয়ম ও কারিগরি বিস্তারিত: [resources/docs/developer-guide.md](resources/docs/developer-guide.md)। প্রোডাক্টের সিদ্ধান্ত: [public/assets/requirements/](public/assets/requirements/)।
+
+<!-- hostinger-guide:start -->
+## Hostinger-এ চালানো — ডেভেলপার গাইড (সেটআপ থেকে ডিবাগ পর্যন্ত)
+
+এই অংশটি দেখে আপনি নিজে হাতে সাইট সার্ভারে বসাতে, আপডেট দিতে, ব্যাকআপ নিতে এবং সমস্যা ধরে সারাতে পারবেন। প্রতিটি কমান্ডের পাশে লেখা আছে **কী করে**, **কখন চালাবেন**, আর **চালালে কী হয় (ঝুঁকি)**। এখানে কোনো পাসওয়ার্ড, আইপি বা ইউজারনেম লেখা নেই — সেগুলো hPanel-এ আছে। নিচে `<ssh-user>`, `<server-ip>`, `<db-name>` ইত্যাদি লেখা জায়গায় নিজের মান বসান।
+
+### ১. সার্ভারের ছবি (একবার বুঝে নিন)
+
+```text
+/home/<ssh-user>/domains/chintor.com/
+├── chintor/            ← GitHub থেকে নামানো পুরো প্রজেক্ট (git clone)। সব artisan কমান্ড এখান থেকে চলে
+│   ├── .env            ← পাসওয়ার্ড ও কী (গিটে নেই, সার্ভারেই হাতে বানানো)
+│   ├── public/         ← ওয়েবসাইটের আসল ডকুমেন্ট রুট
+│   │   └── build/      ← CSS/JS (গিটে নেই; নিজের কম্পিউটারে বানিয়ে আপলোড করা)
+│   ├── storage/        ← লগ, ক্যাশ, প্রাইভেট ই-বুক ফাইল (গিটে নেই)
+│   └── vendor/         ← composer-এর প্যাকেজ (গিটে নেই; composer install বানায়)
+└── public_html  ──►  chintor/public   (symlink; ব্রাউজার আসলে public/ ফোল্ডারই দেখে)
+```
+
+| বিষয় | মান / নিয়ম |
+|---|---|
+| হোস্টিং | Hostinger Premium shared hosting, PHP **৮.২+**, MySQL |
+| ডকুমেন্ট রুট | `public_html` → `chintor/public`-এর symlink। কখনো `chintor/` ফোল্ডার সরাসরি ওয়েবে খুলবেন না (তাহলে `.env` ফাঁস হতে পারে) |
+| নিষিদ্ধ ফাংশন | `proc_open` ও `exec` বন্ধ। ফলে ইন্টারেক্টিভ প্রশ্ন-করা কমান্ড, `php artisan storage:link` ও `composer`-এর post-script কাজ করে না (সমাধান নিচে) |
+| Node/npm | নেই। `npm run build` নিজের কম্পিউটারে চালিয়ে `public/build` আপলোড করতে হয় |
+| ডেটাবেস | hPanel → Databases → MySQL Databases থেকে বানানো; নাম ও ইউজার দুটোতেই `u…_` প্রিফিক্স থাকে |
+| গিটের শাখা | `feature/full-website` (সার্ভারে এই শাখাই `git pull` হয়) |
+
+### ২. সার্ভারে ঢোকা
+
+hPanel → Websites → Manage → **Advanced → SSH Access** থেকে IP, পোর্ট (Hostinger-এ সাধারণত `65002`) ও ইউজারনেম দেখুন। এখানেই SSH পাসওয়ার্ড রিসেট করা যায়।
+
+```bash
+ssh -p 65002 <ssh-user>@<server-ip>
+cd ~/domains/chintor.com/chintor
+```
+
+- **ভুল পাসওয়ার্ড বারবার দিলে** Hostinger আপনার আইপি কিছুক্ষণের জন্য ব্লক করে (ঢুকতে না পারা, "Connection refused/timed out")। তখন ১৫–৩০ মিনিট অপেক্ষা করুন বা hPanel থেকে SSH পাসওয়ার্ড রিসেট করুন। বারবার চেষ্টা করলে ব্লক আরও বাড়ে।
+- ফাইল আপলোড/ডাউনলোডের জন্য hPanel **File Manager** (ব্রাউজারে) বা FTP/SFTP ব্যবহার করুন। SSH-এ ফাইল দেখতে `ls -la`, সম্পাদনা করতে `nano ফাইলের-নাম` (সেভ: `Ctrl+O`, `Enter`; বের হওয়া: `Ctrl+X`)।
+- টার্মিনালে পেস্ট করতে ডান-ক্লিক বা `Ctrl+Shift+V`। পাসওয়ার্ড টাইপ করলে স্ক্রিনে কিছু দেখায় না — এটাই স্বাভাবিক।
+
+### ৩. প্রথমবার সেটআপ (শুধু একবার)
+
+> আপনার সাইট ইতিমধ্যে চালু। এই ধাপগুলো নতুন সার্ভারে আবার বসাতে বা বিপর্যয়ের পর পুনরুদ্ধারে লাগবে।
+
+**ধাপ ১ — ডেটাবেস বানান।** hPanel → Databases → MySQL Databases: নতুন ডেটাবেস, ইউজার ও পাসওয়ার্ড বানিয়ে ইউজারকে ডেটাবেসে "All privileges" দিন। নাম, ইউজার, পাসওয়ার্ড কোথাও নিরাপদে টুকে রাখুন। *(পাসওয়ার্ড ভুলে চ্যাট/স্ক্রিনশটে দেখালে সাথে সাথে বদলে নিন।)*
+
+**ধাপ ২ — কোড নামান।**
+
+```bash
+cd ~/domains/chintor.com
+git clone -b feature/full-website https://github.com/Md-Nur-A-Alam/chintor.git chintor
+cd chintor
+```
+
+রিপো প্রাইভেট হলে HTTPS ক্লোনে পাসওয়ার্ড নয়, **Personal Access Token** লাগে, অথবা **Deploy Key** ব্যবহার করুন (নিচে §১৩)।
+
+**ধাপ ৩ — প্যাকেজ নামান।**
+
+```bash
+composer install --no-dev --optimize-autoloader
+```
+
+শেষে `proc_open` সংক্রান্ত post-autoload ত্রুটি আসতে পারে — প্যাকেজ নামা হয়ে গেছে, শুধু শেষ স্ক্রিপ্ট চলেনি। হাতে চালান:
+
+```bash
+php artisan package:discover --ansi
+```
+
+**ধাপ ৪ — `.env` বানান।**
+
+```bash
+cp .env.example .env
+nano .env
+php artisan key:generate --force
+```
+
+`.env`-এর সব ঘরের মানে §৪-এ আছে। নিচের মানগুলো অবশ্যই ঠিক করুন:
+
+```ini
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://chintor.com
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=<db-name>
+DB_USERNAME=<db-user>
+DB_PASSWORD=<db-password>
+```
+
+**ধাপ ৫ — টেবিল ও শুরুর ডেটা।**
+
+```bash
+php artisan migrate --force
+php artisan db:seed --force
+php artisan chintor:import-olympiad
+```
+
+- `migrate` টেবিল বানায়। `db:seed` রোল ও পারমিশন বসায় (বারবার চালানো নিরাপদ)। `chintor:import-olympiad` অলিম্পিয়াডের প্রশ্ন ডেটাবেসে ঢোকায় (বারবার চালানো নিরাপদ)।
+- `--force` লাগে কারণ প্রোডাকশনে artisan নিশ্চিতকরণ চায়, আর `proc_open` বন্ধ থাকায় সেই প্রশ্ন দেখানো যায় না।
+
+**ধাপ ৬ — সুপার অ্যাডমিন।** ইন্টারেক্টিভ প্রশ্ন (`Laravel\Prompts\proc_open()` ত্রুটি) কাজ করে না, তাই সব অপশন দিন:
+
+```bash
+php artisan chintor:create-super-admin --name="আপনার নাম" --phone=01XXXXXXXXX --password='কমপক্ষে-১০-অক্ষরের-পাসওয়ার্ড'
+```
+
+প্রোডাকশনে পাসওয়ার্ড কমপক্ষে ১০ অক্ষর। কমান্ডটি হিস্ট্রিতে পাসওয়ার্ড রেখে যায় — চালানোর পর `history -c` চালান, আর লগইন করে পাসওয়ার্ড বদলে নিন।
+
+**ধাপ ৭ — আপলোড করা ছবির লিংক (`storage:link`-এর বিকল্প)।**
+
+```bash
+ln -s ../storage/app/public public/storage
+```
+
+(`php artisan storage:link` এখানে `exec` বন্ধ থাকায় ব্যর্থ হয়।) অ্যাডমিন থেকে আপলোড করা ছবি যায় `public/uploads/`-এ, যা গিটে যায় না — সেটি সার্ভারেই থাকে।
+
+**ধাপ ৮ — CSS/JS আপলোড।** নিজের কম্পিউটারে:
+
+```powershell
+npm install
+npm run build
+```
+
+তারপর `public/build/` ফোল্ডারের পুরো ভেতরটা hPanel File Manager/FTP দিয়ে সার্ভারের `chintor/public/build/`-এ আপলোড করুন (আগেরটা মুছে নতুন বসান)। এটা না করলে সাইট দেখতে ভাঙা দেখায় (স্টাইল নেই)।
+
+**ধাপ ৯ — `public_html`-কে `public/`-এ জুড়ুন।** hPanel-এ ডিফল্ট `public_html` থাকে একটি ফোল্ডার। সেটি সরিয়ে symlink বানান:
+
+```bash
+cd ~/domains/chintor.com
+mv public_html public_html_old
+ln -s chintor/public public_html
+```
+
+পরীক্ষা করে সব ঠিক থাকলে `public_html_old` মুছে ফেলুন। **ভুল হলে:** `rm public_html` (symlink মোছে, ফাইল নয়) তারপর `mv public_html_old public_html`।
+
+**ধাপ ১০ — ক্যাশ গরম করুন ও পরীক্ষা করুন।**
+
+```bash
+cd ~/domains/chintor.com/chintor
+php artisan optimize
+```
+
+ব্রাউজারে `https://chintor.com` ও `https://chintor.com/admin/login` খুলুন। সাইট হেলথ-চেক: `https://chintor.com/up` (সবুজ পেজ = অ্যাপ জীবিত)।
+
+**ধাপ ১১ — ওয়েবসাইটের সেটিং (ডেটাবেসে থাকে, গিটে নয়)।** লাইভ ডেটাবেস নতুন, তাই লোকালের সেটিং আসে না। অ্যাডমিনে ঢুকে করুন:
+
+1. **সেটিংস → ওয়েবসাইটের অংশ:** কোর্স / বই বিক্রি / ফ্রি ভিডিও / এক্সাম এরিনা চালু-বন্ধ।
+2. **ওয়েবসাইট → হোমপেজ:** হিরোর লেখা, পরিসংখ্যান, সেকশনের ক্রম।
+3. **সেটিংস → যোগাযোগ / পেমেন্ট অ্যাকাউন্ট / বিক্রয় সেটিংস / ছবি স্টোরেজ:** হেল্পলাইন, বিকাশ-নগদ নম্বর, ডেলিভারি চার্জ, রিফান্ড নীতি।
+4. **বই:** বই ও ই-বুকের ফাইল যোগ (নিচে §৩.১)।
+5. **ওয়েবসাইট → পেজ:** গোপনীয়তা নীতি, শর্তাবলি, রিফান্ড নীতি ইত্যাদির পেজ।
+
+#### ৩.১ বই ও ই-বুকের ফাইল তোলা
+
+ই-বুকের HTML/PDF ফাইল গিটে নেই (প্রাইভেট)। নিজের কম্পিউটারের `public/assets/Book/Final books` ফোল্ডারটি সার্ভারের **`chintor/private-upload/Final books`**-এ আপলোড করুন (`public/`-এর বাইরে, ওয়েব থেকে খোলা যায় না)। তারপর:
+
+```bash
+php artisan chintor:import-tutul-books "private-upload/Final books"
+```
+
+- চারটি খণ্ড ও সেট যোগ হয়, ই-বুকের ফাইল `storage/app/private/ebooks/` এ কপি হয়। **আবার চালালে** আগের মান (দাম, স্টক, লেখা) বদলায় না।
+- `--reset` যোগ করলে অ্যাডমিন থেকে দেওয়া দাম/স্টক/লেখা **মুছে ডিফল্টে ফিরে যায়** — শুধু ইচ্ছা করে দিন।
+- সফল হলে `private-upload` ফোল্ডারটি মুছে দিন (`rm -r private-upload`), কারণ ফাইল তখন `storage/`-এ আছে।
+
+### ৪. `.env` ফাইলের প্রতিটি ঘর
+
+`.env` বদলালে **অবশ্যই** `php artisan optimize` (বা অন্তত `php artisan config:clear` তারপর `php artisan config:cache`) চালান — নইলে পুরনো মান ক্যাশে আটকে থাকে।
+
+| ঘর | লাইভে মান | কী করে / ভুল হলে কী হয় |
+|---|---|---|
+| `APP_NAME` | `Chintor` | শিরোনামে দেখায় |
+| `APP_ENV` | `production` | `local` রাখলে ডিবাগ-মুখী আচরণ ও দুর্বল পাসওয়ার্ড নিয়ম চালু থাকে — লাইভে কখনো নয় |
+| `APP_KEY` | `key:generate` বানায় | সেশন ও এনক্রিপশনের চাবি। **বদলে ফেললে** সবার লগইন বাতিল হয় এবং ডেটাবেসে এনক্রিপ্ট করে রাখা মিডিয়া-ক্রেডেনশিয়াল (ImgBB/R2 key) পড়া যায় না — আবার সেটিংস থেকে দিতে হয়। ব্যাকআপ রাখুন |
+| `APP_DEBUG` | **`false`** | `true` হলে ত্রুটিতে পুরো কোড-পথ, কোয়েরি, এমনকি `.env`-এর মান ব্রাউজারে দেখে ফেলে — বিপজ্জনক। ডিবাগে অল্প সময়ের জন্য `true` করে কাজ শেষে `false` করুন |
+| `APP_URL` | `https://chintor.com` | লিংক ও ছবির URL বানাতে লাগে। ভুল হলে ছবি/লিংক ভাঙে |
+| `APP_LOCALE`, `APP_FALLBACK_LOCALE` | `bn` | ওয়েবসাইটের ডিফল্ট ভাষা |
+| `LOG_CHANNEL`, `LOG_LEVEL` | `stack`/`single`, `error` | লগ কোথায়/কত খুঁটিনাটি লিখবে। লাইভে `error` রাখুন, নইলে লগ ফাইল ফুলে ওঠে |
+| `DB_CONNECTION` | `mysql` | `sqlite` থাকলে সাইট খালি/ভুল ডেটাবেসে চলে |
+| `DB_HOST` | `localhost` (Hostinger-এ সাধারণত এটাই; hPanel-এ হোস্ট আলাদা দেখালে সেটা) | ভুল হলে "Connection refused"/"No such file" |
+| `DB_DATABASE`/`DB_USERNAME`/`DB_PASSWORD` | hPanel-এর মান | ভুল হলে "Access denied for user" |
+| `SESSION_DRIVER` | `database` | লগইন-সেশন ডেটাবেসে থাকে। `sessions` টেবিল না থাকলে সাইট ৫০০ দেয় |
+| `SESSION_LIFETIME` | `120` | নিষ্ক্রিয় থাকলে কত মিনিট পর লগআউট |
+| `CACHE_STORE` | `database` | ক্যাশ ডেটাবেসে (ওয়েবসাইট সেটিং-ও এখানে ক্যাশ হয়) |
+| `QUEUE_CONNECTION` | `database` | বর্তমানে কোনো কাজ কিউতে যায় না; ভবিষ্যতের জন্য |
+| `MAIL_*` | `log` | মেইল পাঠানো এখনো ব্যবহার হয় না; `log` মানে মেইল শুধু লগে লেখে |
+| `CHINTOR_TRADE_LICENSE`, `CHINTOR_TIN` | আসল নম্বর | ওয়েবসাইটের ফুটারে আইনি তথ্য। ফাঁকা থাকলে দেখায় না |
+| `CHINTOR_DEV_SQL_WRITES` | **ফাঁকা/অনুপস্থিত** | অ্যাডমিন → ডেভেলপার → ডেটাবেস কনসোলে write কোয়েরি (INSERT/UPDATE/DELETE) চালানোর অনুমতি। প্রোডাকশনে ডিফল্ট বন্ধ। শুধু পরিকল্পিত রক্ষণাবেক্ষণের সময় `true` করে পরে মুছে দিন |
+
+`.env` কখনো গিটে তুলবেন না, ইমেইলে/চ্যাটে পাঠাবেন না। ফাইলের অনুমতি: `chmod 600 .env`।
+
+### ৫. আপডেট দেওয়া (সবচেয়ে বেশি কাজে লাগবে)
+
+নিজের কম্পিউটারে কাজ শেষ → টেস্ট পাস → `git push` → তারপর সার্ভারে:
+
+```bash
+ssh -p 65002 <ssh-user>@<server-ip>
+cd ~/domains/chintor.com/chintor
+php artisan down --secret="maintenance-key"      # ঐচ্ছিক: বড় আপডেটে মেইনটেন্যান্স পেজ
+git pull
+composer install --no-dev --optimize-autoloader  # শুধু composer.json / composer.lock বদলালে
+php artisan migrate --force                       # শুধু নতুন migration থাকলে
+php artisan optimize
+php artisan up
+```
+
+**কোন পরিবর্তনে কী চালাবেন (সিদ্ধান্ত-তালিকা):**
+
+| কী বদলেছে | সার্ভারে করণীয় |
+|---|---|
+| শুধু PHP/Blade/lang | `git pull` → `php artisan optimize` |
+| CSS/JS/Tailwind ক্লাস/Blade-এ নতুন স্টাইল | উপরেরটা + কম্পিউটারে `npm run build` → `public/build` আপলোড |
+| নতুন migration (`database/migrations`) | `php artisan migrate --force` (আগে ডেটাবেস ব্যাকআপ) |
+| `composer.json`/`composer.lock` | `composer install --no-dev --optimize-autoloader` তারপর `php artisan package:discover --ansi` |
+| `.env` | `.env` সম্পাদনা → `php artisan optimize` |
+| নতুন রোল/পারমিশন (`PermissionSeeder`/`RoleSeeder`) | `php artisan db:seed --force` |
+| অলিম্পিয়াড প্রশ্নের JSON | `php artisan chintor:import-olympiad` |
+| সমাধানের JSON (`olympiad-solutions`) | শুধু `git pull` (ফাইল সরাসরি পড়ে; ক্যাশ ফাইলের সময় দেখে নিজেই নতুন হয়) |
+
+**মেইনটেন্যান্স মোড:** `php artisan down --secret="maintenance-key"` চালালে দর্শক "503" পেজ দেখে। আপনি `https://chintor.com/maintenance-key` খুললে একটি কুকি বসে এবং সাইট স্বাভাবিক দেখতে পান। `php artisan up` দিলে আবার সবার জন্য খোলে। **ভুলে `up` না দিলে সাইট বন্ধই থাকে।**
+
+**`git pull` ব্যর্থ হলে:**
+
+| বার্তা | মানে | সমাধান |
+|---|---|---|
+| `Your local changes … would be overwritten` | সার্ভারে কেউ ফাইল হাতে বদলেছে | `git status` দিয়ে দেখুন; দরকারি হলে `git stash`, তারপর `git pull`; লাগবে না হলে `git checkout -- <ফাইল>` |
+| `Authentication failed` | টোকেন/ডেপ্লয় কী ঠিক নেই | §১৩ |
+| `Not possible to fast-forward` | সার্ভারে আলাদা কমিট আছে | `git log --oneline -5` দেখুন; সাধারণত `git pull --rebase` |
+| `fatal: not a git repository` | ভুল ফোল্ডারে আছেন | `cd ~/domains/chintor.com/chintor` |
+
+### ৬. কমান্ড তালিকা — কোনটা কী করে, কখন চালাবেন
+
+সব কমান্ড `~/domains/chintor.com/chintor` থেকে চালাবেন।
+
+| কমান্ড | কী করে | কখন | চালালে কী হয় / ঝুঁকি |
+|---|---|---|---|
+| `php artisan optimize` | config, route, view, event ক্যাশ বানায় | প্রতিটি আপডেট/`.env` বদলের পর | সাইট দ্রুত হয়। ভুল `.env` ক্যাশ হয়ে যেতে পারে — তাই `.env` ঠিক করে চালান |
+| `php artisan optimize:clear` | সব ক্যাশ মুছে | অদ্ভুত আচরণে (পুরনো মান দেখাচ্ছে) | সাময়িক ধীর; নিরাপদ |
+| `php artisan config:clear` | শুধু config ক্যাশ মুছে | `.env` বদলেও কাজ না করলে | নিরাপদ |
+| `php artisan cache:clear` | অ্যাপ ক্যাশ মুছে (ডেটাবেসের `cache` টেবিল) | ডেটাবেসে সরাসরি সেটিং বদলালে, বা "অ্যাডমিনে বদলালাম কিন্তু সাইটে আসে না" | ওয়েবসাইট সেটিংস আবার ডেটাবেস থেকে পড়ে; নিরাপদ |
+| `php artisan view:clear` | কম্পাইল করা Blade মুছে | পেজ পুরনো দেখালে | নিরাপদ |
+| `php artisan route:clear` | রাউট ক্যাশ মুছে | নতুন রাউট ৪০৪ দিলে | নিরাপদ |
+| `php artisan migrate --force` | নতুন টেবিল/কলাম বসায় | নতুন migration এলে | **ডেটাবেস বদলায়।** আগে ব্যাকআপ নিন। ডেটা মোছে এমন migration থাকলে সাবধান |
+| `php artisan migrate:status` | কোন migration চলেছে দেখায় | সন্দেহে | শুধু দেখায়; নিরাপদ |
+| `php artisan migrate:rollback --force` | শেষ ব্যাচ ফেরায় | নতুন migration ভুল হলে (বিরল) | **ডেটা হারাতে পারে।** ব্যাকআপ ছাড়া নয় |
+| `php artisan migrate:fresh` / `db:wipe` | **সব টেবিল মুছে** | লাইভে **কখনো নয়** | সব ডেটা চলে যায় |
+| `php artisan db:seed --force` | রোল-পারমিশন বসায় | প্রথমবার ও নতুন পারমিশন এলে | বারবার নিরাপদ (আপডেট করে) |
+| `php artisan chintor:create-super-admin --name=… --phone=… --password=…` | সুপার অ্যাডমিন বানায় | প্রথমবার; আর সুপার অ্যাডমিনের পাসওয়ার্ড হারালে জরুরি উদ্ধারে | একই ফোন নম্বরে আবার চালালে ওই অ্যাকাউন্টের নাম ও পাসওয়ার্ড নতুন মানে বদলে যায় এবং অ্যাকাউন্ট সক্রিয় হয় — পুরনো পাসওয়ার্ড আর কাজ করে না |
+| `php artisan chintor:import-olympiad` | অলিম্পিয়াড প্রশ্ন ইমপোর্ট | প্রথমবার ও প্রশ্নের JSON বদলালে | বারবার নিরাপদ |
+| `php artisan chintor:import-tutul-books "<ফোল্ডার>"` | টুটুল বই যোগ | ই-বুক ফাইল তোলার পর | `--reset` ছাড়া নিরাপদ |
+| `php artisan admin:untranslated` | অ্যাডমিনে যে বাংলা লেখার ইংরেজি এখনো নেই তার তালিকা | অ্যাডমিনে নতুন লেখা যোগ করলে | শুধু দেখায় |
+| `php artisan down` / `up` | মেইনটেন্যান্স মোড চালু/বন্ধ | বড় আপডেটে | `down` অবস্থায় দর্শক সাইট দেখে না |
+| `php artisan route:list --path=admin` | কোন রাউট আছে দেখায় | ৪০৪/রাউট সন্দেহে | শুধু দেখায় |
+| `php artisan about` | PHP/Laravel সংস্করণ, ক্যাশের অবস্থা, ড্রাইভার | যেকোনো সমস্যার প্রথম পদক্ষেপ | শুধু দেখায় |
+| `php artisan env` | বর্তমান `APP_ENV` | `production` কিনা দেখতে | শুধু দেখায় |
+| `php artisan config:show database` | DB কনফিগ দেখায় (ক্যাশ থেকে) | DB সংযোগ ভুল সন্দেহে | **পাসওয়ার্ডও দেখাতে পারে** — স্ক্রিনশট দেবেন না |
+| `php artisan tinker --execute='echo App\Models\User::count();'` | এক লাইনের PHP চালায় | দ্রুত ডেটা দেখতে | `proc_open` বন্ধ থাকায় ইন্টারেক্টিভ `tinker` চলে না; `--execute` মাঝে মাঝে চলে। ডেটা বদলাবেন না |
+| `php artisan test` | টেস্ট চালায় | **লাইভ সার্ভারে নয়** | লাইভ ডেটাবেস নষ্ট করতে পারে। শুধু নিজের কম্পিউটারে চালান |
+| `git status` / `git log --oneline -5` / `git diff` | সার্ভারের কোড কোন অবস্থায় | `pull`-এর আগে-পরে | শুধু দেখায় |
+| `tail -n 100 storage/logs/laravel.log` | শেষ ১০০ লাইন লগ | যেকোনো ত্রুটিতে | শুধু দেখায় |
+| `du -sh storage/logs public/uploads storage/app` | ফোল্ডারের আকার | ডিস্ক ভরে যাচ্ছে সন্দেহে | শুধু দেখায় |
+
+### ৭. কাজ করে এমন সময়সূচি (কখন কী)
+
+| সময় | কাজ |
+|---|---|
+| প্রতিটি আপডেটে | `git pull` → (দরকারমতো `composer`/`migrate`) → `php artisan optimize` → সাইট খুলে দেখা |
+| প্রতি সপ্তাহে | ডেটাবেস ব্যাকআপ (§৯); অ্যাডমিনে এরর লগ দেখা |
+| প্রতি মাসে | `public/uploads` ও `storage/app/private` ব্যাকআপ; লগ ফাইলের আকার দেখা (বড় হলে খালি করা) |
+| বড় বদলের আগে | ডেটাবেস ব্যাকআপ → `down` → কাজ → `up` |
+| ক্রন/কিউ | **এখন লাগে না** — কোনো নির্ধারিত কাজ বা কিউ-জব নেই। ভবিষ্যতে লাগলে hPanel → Advanced → Cron Jobs-এ প্রতি মিনিটে: `cd ~/domains/chintor.com/chintor && php artisan schedule:run >> /dev/null 2>&1` |
+
+### ৮. সেটিং ডেটাবেসে থাকে — কেন লোকাল ও লাইভ আলাদা দেখায়
+
+ওয়েবসাইটের **ফিচার সুইচ** (কোর্স/বই/ভিডিও/এরিনা), **হোমপেজ** (হিরো, সেকশনের ক্রম), যোগাযোগ, পেমেন্ট নম্বর, বই, শিক্ষক, পেজ — সবই ডেটাবেসে (`settings` ও অন্য টেবিল)। কোডের সাথে গিটে যায় না। তাই:
+
+- লাইভ ডেটাবেস নতুন হলে সবকিছু ডিফল্টে থাকে (যেমন কোর্স-চালু); লোকালে কোর্স বন্ধ থাকলে সেখানে বইয়ের দোকানের চেহারা দেখায়। **লাইভকে লোকালের মতো করতে অ্যাডমিন থেকে সেই সেটিং দিন** (§৩ ধাপ ১১)।
+- ওয়েবসাইটের অংশ বদলালে সাথে সাথে কার্যকর হয়। না হলে `php artisan cache:clear`।
+- লোকাল ডেটাবেস লাইভে কপি করা **যাবে না** (লোকালের টেস্ট অর্ডার/গ্রাহক চলে আসবে)।
+
+### ৯. ব্যাকআপ ও পুনরুদ্ধার
+
+**কী কী ব্যাকআপ রাখতে হবে (তিনটিই):**
+
+| জিনিস | কোথায় | কেন |
+|---|---|---|
+| ডেটাবেস | MySQL | অর্ডার, গ্রাহক, সেটিং, বই, সবকিছু |
+| `public/uploads/` | সার্ভারে | অ্যাডমিন থেকে আপলোড করা ছবি (গিটে নেই) |
+| `storage/app/private/` | সার্ভারে | কেনা ই-বুকের ফাইল (গিটে নেই) |
+| `.env` | সার্ভারে | `APP_KEY` হারালে এনক্রিপ্ট করা ডেটা পড়া যায় না |
+
+**ডেটাবেস ব্যাকআপ:**
+
+```bash
+mkdir -p ~/backups
+mysqldump -u <db-user> -p <db-name> > ~/backups/chintor-$(date +%F).sql
+ls -lh ~/backups
+```
+
+(`-p` দিলে পাসওয়ার্ড জিজ্ঞেস করবে।) hPanel → Databases → phpMyAdmin → Export থেকেও নেওয়া যায়। ফাইলটি নিজের কম্পিউটারে/ক্লাউডে নামিয়ে রাখুন — সার্ভারে একা রাখলে সার্ভার গেলে ব্যাকআপও যায়।
+
+**ফাইল ব্যাকআপ:**
+
+```bash
+tar -czf ~/backups/files-$(date +%F).tar.gz public/uploads storage/app/private .env
+```
+
+**ডেটাবেস পুনরুদ্ধার (বিপজ্জনক — বর্তমান ডেটা মুছে পুরনোটা বসায়):**
+
+```bash
+mysql -u <db-user> -p <db-name> < ~/backups/chintor-2026-12-10.sql
+php artisan optimize:clear
+```
+
+**ফাইল পুনরুদ্ধার:** `tar -xzf ~/backups/files-তারিখ.tar.gz` (প্রজেক্ট ফোল্ডারের ভেতরে থেকে)।
+
+### ১০. রোলব্যাক (আপডেটে সাইট ভেঙে গেলে)
+
+```bash
+php artisan down
+git log --oneline -5                    # ভালো কমিটটির আইডি দেখুন
+git checkout <ভালো-কমিট-আইডি>          # সাময়িক পুরনো কোডে ফেরা (detached HEAD)
+composer install --no-dev --optimize-autoloader
+php artisan optimize:clear && php artisan optimize
+php artisan up
+```
+
+- আপডেটে **migration** চলে থাকলে কোড ফেরালেই ডেটাবেস ফেরে না — ব্যাকআপ থেকে ফেরাতে হতে পারে (§৯)। তাই migration-সহ আপডেটের আগে ব্যাকআপ জরুরি।
+- ঠিক হলে আবার সর্বশেষে ফিরতে: `git checkout feature/full-website && git pull`।
+
+### ১১. সমস্যা কীভাবে খুঁজে বের করবেন (ডিবাগ করার ধাপ)
+
+**সব সমস্যায় এই ক্রমে যান:**
+
+1. **ব্রাউজারে কী দেখাচ্ছে?** (৫০০ / ৪০৪ / ৪১৯ / ৫০৩ / সাদা পেজ / স্টাইল ছাড়া / অন্য কিছু) — স্ক্রিনশট রাখুন।
+2. **লগ দেখুন** — প্রায় সব ত্রুটির কারণ এখানে লেখা থাকে:
+
+   ```bash
+   tail -n 80 storage/logs/laravel.log
+   ```
+
+   অথবা অ্যাডমিন → **ডেভেলপার → এরর লগ**। শেষ ঘটনা সবচেয়ে নিচে। প্রতিটি এন্ট্রির প্রথম লাইনে ত্রুটির ধরন ও ফাইল-লাইন লেখা (যেমন `SQLSTATE[HY000] [1045] Access denied` = ডেটাবেসের পাসওয়ার্ড ভুল)। লগ খালি হলে অ্যাপ নয়, ওয়েবসার্ভার/PHP-র সমস্যা — hPanel → Websites → Manage-এর **Logs / Error log** দেখুন।
+3. **অ্যাপের স্বাস্থ্য:** `php artisan about`, `https://chintor.com/up`।
+4. **ক্যাশ সন্দেহ হলে:** `php artisan optimize:clear` তারপর `php artisan optimize`।
+5. **আরও বিস্তারিত দরকার হলে** — `.env`-এ **অল্প সময়ের জন্য** `APP_DEBUG=true` দিয়ে `php artisan config:clear` করে পেজ রিলোড করুন; ত্রুটির পুরো বিবরণ ব্রাউজারে আসবে। **কাজ শেষে সাথে সাথে** `APP_DEBUG=false` ও `php artisan optimize` — নইলে গোপন তথ্য ফাঁস হয়।
+6. **ডেটাবেস নিয়ে সন্দেহ:** অ্যাডমিন → ডেভেলপার → **ডেটাবেস কনসোল** (শুধু `SELECT`) দিয়ে ডেটা দেখুন; **স্কিমা/ডায়াগ্রাম** দিয়ে টেবিলের গড়ন।
+7. **স্টাফের সমস্যা:** ডেভেলপার → **স্টাফ অ্যাক্সেস** থেকে তাঁর প্রোফাইলে ঢুকে একই জিনিস দেখুন।
+
+**লক্ষণ → কারণ → সমাধান:**
+
+| লক্ষণ | সম্ভাব্য কারণ | সমাধান |
+|---|---|---|
+| পুরো সাইটে **৫০০** | লগে দেখুন: প্রায়ই `.env` ভুল, `APP_KEY` নেই, বা `storage/` লেখা যাচ্ছে না | লগ পড়ুন; `php artisan config:clear`; নিচের অনুমতি-সারণি |
+| `No application encryption key has been specified` | `APP_KEY` ফাঁকা | `php artisan key:generate --force` → `php artisan optimize` |
+| `SQLSTATE[HY000] [1045] Access denied` | DB ইউজার/পাসওয়ার্ড ভুল | `.env` ঠিক করুন → `php artisan config:clear` |
+| `SQLSTATE[HY000] [2002]` Connection refused | `DB_HOST` ভুল | hPanel-এ হোস্ট দেখুন; সাধারণত `localhost` |
+| `SQLSTATE[42S02] Base table or view not found` | `migrate` চালানো হয়নি | `php artisan migrate --force` |
+| `SQLSTATE[42S22] Unknown column` | নতুন কোডের migration বাকি | `php artisan migrate --force` |
+| `Class "…" not found` / `Target class … does not exist` | `composer install` হয়নি বা ক্যাশ পুরনো | `composer install --no-dev --optimize-autoloader`, `php artisan package:discover --ansi`, `php artisan optimize:clear` |
+| `Unable to locate file in Vite manifest` / সাইটে **স্টাইল নেই** | `public/build` আপলোড হয়নি বা পুরনো | নিজের কম্পিউটারে `npm run build` → পুরো `public/build` আপলোড; `php artisan view:clear` |
+| **৪১৯ Page Expired** (ফর্ম জমা দিলে) | সেশন/কুকি সমস্যা: `APP_URL` ভুল, ডোমেইন বদলেছে, `sessions` টেবিল নেই, পেজ অনেকক্ষণ খোলা ছিল | `APP_URL=https://chintor.com` ঠিক করুন; `php artisan config:clear`; ব্রাউজার কুকি মুছে আবার |
+| শুধু হোমপেজ খোলে, বাকি সব **৪০৪** | `.htaccess` নেই / mod_rewrite সমস্যা, বা `public_html` ভুল জায়গায় | `public/.htaccess` আছে কিনা দেখুন; `ls -la ~/domains/chintor.com/public_html` |
+| সব URL-এ `/public/` লাগছে | `public_html` symlink হয়নি | §৩ ধাপ ৯ |
+| আপলোড করা **ছবি দেখা যায় না** | `public/uploads` লেখা যায় না, `APP_URL` ভুল, বা ক্লাউড স্টোরেজে সমস্যা | অনুমতি দেখুন; অ্যাডমিন → সেটিংস → ছবি স্টোরেজ → সংযোগ পরীক্ষা |
+| **ই-বুক খুলছে না** | ফাইল `storage/app/private/ebooks/<বই-আইডি>/`-এ নেই, বা অর্ডারের পেমেন্ট যাচাই হয়নি | `ls storage/app/private/ebooks`; `chintor:import-tutul-books` আবার; অর্ডার যাচাই হয়েছে কিনা |
+| `The stream or file "…/laravel.log" could not be opened` | `storage/` লেখার অনুমতি নেই | `chmod -R 775 storage bootstrap/cache` |
+| অ্যাডমিনে বদলালাম, সাইটে আসছে না | ক্যাশ | `php artisan cache:clear` |
+| বদলানো `.env`-এর মান কাজ করছে না | config ক্যাশ পুরনো | `php artisan config:clear && php artisan config:cache` |
+| লগইন করা যাচ্ছে না (স্টাফ) | ভুল পাসওয়ার্ড / অ্যাকাউন্ট নিষ্ক্রিয় / বারবার ভুলে লক | অন্য অ্যাডমিন/ডেভেলপার দিয়ে পাসওয়ার্ড রিসেট বা সক্রিয় করুন |
+| গ্রাহক লগইন করতে পারছে না ("অনেকবার ভুল চেষ্টা") | রেট-লিমিট বা ৩-ডিভাইস লক | কিছুক্ষণ পর; অথবা অ্যাডমিন → গ্রাহক থেকে আনলক |
+| `Allowed memory size exhausted` | PHP মেমরি কম | hPanel → Advanced → PHP Configuration-এ `memory_limit` বাড়ান |
+| `Maximum execution time exceeded` / ৫০৪ | ভারী ইমপোর্ট | কমান্ড SSH-এ চালান, ব্রাউজারে নয় |
+| `Call to undefined function … proc_open/exec` | হোস্টিং বন্ধ রেখেছে | ইন্টারেক্টিভ কমান্ডে সব অপশন দিন; `ln -s` হাতে করুন |
+| সাইট **৫০৩** | `down` অবস্থায় আছে, বা হোস্টিংয়ের সীমা | `php artisan up`; hPanel-এ রিসোর্স ব্যবহার দেখুন |
+| `composer: command not found` | কম্পোজার নেই | `php ~/composer.phar …` বা Hostinger-এ `composer2` চেষ্টা করুন |
+| PHP সংস্করণ ভুল (`php -v` ৮.১ বা নিচে) | হোস্টিংয়ে পুরনো PHP | hPanel → Advanced → PHP Configuration → PHP **৮.২+** বাছুন; SSH-এও একই হয়েছে কিনা `php -v` দেখুন |
+
+**ফোল্ডার অনুমতি:** `storage/` ও `bootstrap/cache/` ওয়েব-ইউজারের লেখার যোগ্য হতে হবে।
+
+```bash
+chmod -R 775 storage bootstrap/cache
+mkdir -p public/uploads && chmod -R 775 public/uploads
+chmod 600 .env
+```
+
+**লগ ফাইল ফুলে গেলে:** `du -sh storage/logs`। বড় হলে অ্যাডমিন → এরর লগ → **লগ খালি করুন** (পুরনো লগ চিরতরে যায়, তাই আগে ডাউনলোড করে রাখুন), বা `: > storage/logs/laravel.log`।
+
+### ১২. নিরাপত্তা তালিকা (লাইভে যাওয়ার আগে ও পরে)
+
+- [ ] `APP_ENV=production`, `APP_DEBUG=false`
+- [ ] `.env`-এর অনুমতি `600`; গিটে নেই
+- [ ] `CHINTOR_DEV_SQL_WRITES` ফাঁকা
+- [ ] অ্যাডমিন পাসওয়ার্ড শক্ত ও ডেমো/টেস্ট স্টাফ অ্যাকাউন্ট মোছা
+- [ ] SSH/ডেটাবেসের পাসওয়ার্ড কখনো চ্যাট/স্ক্রিনশটে যায়নি (গেলে বদলে ফেলা)
+- [ ] SSL চালু (hPanel → Security → SSL; "Force HTTPS" চালু)
+- [ ] ব্যাকআপ নেওয়া আছে ও নিজের কম্পিউটারে কপি আছে
+- [ ] `public/` ফোল্ডারে কোনো প্রাইভেট ফাইল (SQL ডাম্প, e-book সোর্স, requirements) নেই
+- [ ] GitHub রিপো প্রাইভেট (§১৩) এবং সার্ভার তবুও `git pull` করতে পারছে
+
+### ১৩. গিটহাব রিপো প্রাইভেট করা (সার্ভার যাতে তবুও `pull` করতে পারে)
+
+রিপো প্রাইভেট করলে সার্ভারের `git pull` প্রমাণ ছাড়া ব্যর্থ হবে। তাই **আগে** ডেপ্লয় কী বসান, **তারপর** রিপো প্রাইভেট করুন।
+
+1. সার্ভারে কী বানান:
+
+   ```bash
+   ssh-keygen -t ed25519 -C "chintor-server-deploy" -f ~/.ssh/chintor_deploy -N ""
+   cat ~/.ssh/chintor_deploy.pub
+   ```
+
+2. GitHub → রিপো → **Settings → Deploy keys → Add deploy key**: এই পাবলিক কী পেস্ট করুন (**"Allow write access" টিক দেবেন না** — শুধু পড়ার অনুমতি যথেষ্ট ও নিরাপদ)।
+3. সার্ভারে SSH কনফিগ:
+
+   ```bash
+   printf 'Host github.com\n  IdentityFile ~/.ssh/chintor_deploy\n  IdentitiesOnly yes\n' >> ~/.ssh/config
+   chmod 600 ~/.ssh/config
+   ssh -T git@github.com
+   ```
+
+   ("successfully authenticated" দেখাবে।)
+4. রিমোট বদলান ও পরীক্ষা করুন:
+
+   ```bash
+   git remote set-url origin git@github.com:Md-Nur-A-Alam/chintor.git
+   git pull
+   ```
+
+5. এরপর GitHub → Settings → General → **Danger Zone → Change visibility → Private**।
+
+**পরিণাম:** রিপো প্রাইভেট হলে কোড আর সবাই দেখতে পাবে না; ডেপ্লয় কী ছাড়া কেউ ক্লোন করতে পারবে না। কী হারালে/ফাঁস হলে GitHub-এ ওই কী মুছে নতুন বানান।
+
+### ১৪. প্রতিদিনের ছোট চিট-শিট
+
+```bash
+# ঢোকা
+ssh -p 65002 <ssh-user>@<server-ip>
+cd ~/domains/chintor.com/chintor
+
+# আপডেট (সবচেয়ে সাধারণ)
+git pull && php artisan optimize
+
+# নতুন migration থাকলে
+php artisan migrate --force && php artisan optimize
+
+# কিছু ভাঙলে আগে এটা
+tail -n 80 storage/logs/laravel.log
+php artisan optimize:clear && php artisan optimize
+
+# ব্যাকআপ
+mysqldump -u <db-user> -p <db-name> > ~/backups/chintor-$(date +%F).sql
+```
+
+**সোনালি নিয়ম:** (১) লাইভে সরাসরি ফাইল সম্পাদনা নয় — নিজের কম্পিউটারে বদলে গিট দিয়ে পাঠান। (২) `migrate` ও ডেটাবেস বদলের আগে ব্যাকআপ। (৩) `.env` বদলালে `optimize`। (৪) `APP_DEBUG=true` কখনো রেখে যাবেন না। (৫) সমস্যায় আগে **লগ** পড়ুন, অনুমান নয়।
+<!-- hostinger-guide:end -->
 
 <!-- project-structure:start (resources/docs/project-structure.md থেকে কপি; ওই ফাইল বদলালে এটাও বদলান) -->
 ## প্রজেক্ট কাঠামো — কোন ফাইল/ফোল্ডার কী কাজে
