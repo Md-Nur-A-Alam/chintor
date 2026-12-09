@@ -1,0 +1,1309 @@
+{
+ "2020-junior-national-q01": {
+  "answer": "33",
+  "steps": [
+   "2ᵐ = n² − 1 = (n − 1)(n + 1)। দুটি গুণনীয়কই 2-এর ঘাত এবং তাদের পার্থক্য 2।",
+   "পার্থক্য 2 এমন 2-এর ঘাত কেবল 2 ও 4 → n = 3, 2ᵐ = 8 → m = 3।",
+   "10m + n = 30 + 3 = 33।"
+  ],
+  "topics": [
+   "expo",
+   "square",
+   "factors"
+  ],
+  "theorems": [
+   "বর্গের অন্তর: a² − b² = (a − b)(a + b)"
+  ],
+  "tricks": [
+   "দুটি 2-এর ঘাতের পার্থক্য 2 → 2 ও 4"
+  ]
+ },
+ "2020-junior-national-q02": {
+  "answer": "56",
+  "steps": [
+   "A(0, 0), B(w, 0), C(w, h), D(0, h) ধরি। E = (0, h/2), F = (0, 3h/4)।",
+   "CE রেখা y = 0-তে মেলে x = −w-এ → G(−w, 0)। BF রেখা y = h-এ মেলে x = −w/3-এ → H(−w/3, h)।",
+   "BC ভূমি (দৈর্ঘ্য h); G থেকে BC-র দূরত্ব 2w, H থেকে 4w/3। ক্ষেত্রফলের অনুপাত = 2w : 4w/3 = 3/2।",
+   "m = 3, n = 2 → 10m + 10n + mn = 30 + 20 + 6 = 56।"
+  ],
+  "topics": [
+   "coord",
+   "area",
+   "ratio"
+  ],
+  "theorems": [
+   "একই ভূমির ত্রিভুজের ক্ষেত্রফল উচ্চতার অনুপাতে"
+  ],
+  "tricks": [
+   "স্থানাঙ্ক বসানো"
+  ],
+  "figure": "<svg viewBox=\"0 0 320 152\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" class=\"mx-auto h-auto max-h-72 w-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" font-family=\"inherit\" font-size=\"14\"><line x1=\"160.0\" y1=\"126.0\" x2=\"294.0\" y2=\"126.0\"/><line x1=\"294.0\" y1=\"126.0\" x2=\"294.0\" y2=\"25.5\"/><line x1=\"294.0\" y1=\"25.5\" x2=\"160.0\" y2=\"25.5\"/><line x1=\"160.0\" y1=\"25.5\" x2=\"160.0\" y2=\"126.0\"/><line x1=\"26.0\" y1=\"126.0\" x2=\"160.0\" y2=\"126.0\"/><line x1=\"160.0\" y1=\"126.0\" x2=\"294.0\" y2=\"126.0\"/><line x1=\"160.0\" y1=\"25.5\" x2=\"115.3\" y2=\"25.5\"/><line x1=\"294.0\" y1=\"25.5\" x2=\"160.0\" y2=\"75.8\"/><line x1=\"160.0\" y1=\"75.8\" x2=\"26.0\" y2=\"126.0\"/><line x1=\"294.0\" y1=\"126.0\" x2=\"160.0\" y2=\"50.6\"/><line x1=\"160.0\" y1=\"50.6\" x2=\"115.3\" y2=\"25.5\"/><circle cx=\"160.0\" cy=\"126.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"157.1\" y=\"139.7\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">A</text><circle cx=\"294.0\" cy=\"126.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"306.8\" y=\"131.6\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">B</text><circle cx=\"294.0\" cy=\"25.5\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"307.1\" y=\"20.5\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">C</text><circle cx=\"160.0\" cy=\"25.5\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"156.8\" y=\"11.9\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">D</text><circle cx=\"160.0\" cy=\"75.8\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"146.5\" y=\"79.6\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">E</text><circle cx=\"160.0\" cy=\"50.6\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"153.7\" y=\"38.1\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">F</text><circle cx=\"26.0\" cy=\"126.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"12.9\" y=\"130.8\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">G</text><circle cx=\"115.3\" cy=\"25.5\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"104.6\" y=\"16.5\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">H</text></svg>"
+ },
+ "2020-junior-national-q03": {
+  "answer": "21",
+  "steps": [
+   "যোগফল s হওয়ার উপায় = (a, b) জোড়া যেখানে a + b = s, 1 ≤ a, b ≤ 20।",
+   "s ≤ 21 হলে উপায় s − 1, s ≥ 21 হলে 41 − s। সর্বোচ্চ s = 21-এ (20টি উপায়)।"
+  ],
+  "topics": [
+   "prob",
+   "count"
+  ],
+  "theorems": [
+   "সমসম্ভব ফলাফলে সম্ভাবনা = অনুকূল/মোট"
+  ],
+  "tricks": [
+   "প্রতিসাম্য: মাঝের মান সবচেয়ে সম্ভাব্য"
+  ]
+ },
+ "2020-junior-national-q04": {
+  "answer": "512",
+  "steps": [
+   "মোট 9টি চ্যালেঞ্জ হয়। প্রতিটিতে হেরে যে বিদায় নেয়, তার পুরস্কার নির্দিষ্ট (10ম, 9ম, …, 2য়)।",
+   "প্রতিটি চ্যালেঞ্জের ফল 2 রকম, এবং ভিন্ন ফলের ক্রম ভিন্ন পুরস্কার বণ্টন দেয়।",
+   "মোট 2⁹ = 512।"
+  ],
+  "topics": [
+   "count",
+   "game"
+  ],
+  "theorems": [
+   "গুণন নীতি"
+  ],
+  "tricks": [
+   "প্রতিটি ম্যাচকে দুই-বিকল্পের সিদ্ধান্ত ভাবা"
+  ]
+ },
+ "2020-junior-national-q05": {
+  "answer": "28",
+  "steps": [
+   "u = 1/z ধরি; z সর্বোচ্চ ⇔ u সর্বনিম্ন, শর্ত [3u] + [4u] = 5।",
+   "u < 3/4 হলে 4u < 3 → [4u] ≤ 2, আর 3u < 2.25 → [3u] ≤ 2, যোগফল ≤ 4।",
+   "u = 3/4-এ [2.25] + [3] = 2 + 3 = 5 ✓ → z = 4/3, 21z = 28।"
+  ],
+  "topics": [
+   "floor",
+   "ineq",
+   "maxmin"
+  ],
+  "theorems": [
+   "পূর্ণাংশ ফাংশন"
+  ],
+  "tricks": [
+   "চলক উল্টে নেওয়া (u = 1/z)"
+  ]
+ },
+ "2020-junior-national-q06": {
+  "answer": "220",
+  "steps": [
+   "BD কর্ণের সাপেক্ষে প্রতিফলনে A ও C অদলবদল হয়; ∠DAP = ∠DCP শর্তে P কর্ণ BD-র ওপর থাকে, ফলে AP = CP = 13.5।",
+   "কেন্দ্র O থেকে P-এর দূরত্ব t হলে BP = BO + t, DP = BO − t → 2t = 17, t = 8.5।",
+   "AO ⊥ BD → AP² = AO² + t² → 13.5² = s²/2 + 8.5² → s²/2 = 182.25 − 72.25 = 110।",
+   "ক্ষেত্রফল s² = 220।"
+  ],
+  "topics": [
+   "quad",
+   "pyth",
+   "angle"
+  ],
+  "theorems": [
+   "বর্গের কর্ণ পরস্পর লম্ব সমদ্বিখণ্ডক",
+   "পিথাগোরাসের উপপাদ্য"
+  ],
+  "tricks": [
+   "প্রতিসাম্য দিয়ে বিন্দুর অবস্থান"
+  ],
+  "figure": "<svg viewBox=\"0 0 320 320\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" class=\"mx-auto h-auto max-h-72 w-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" font-family=\"inherit\" font-size=\"14\"><line x1=\"26.0\" y1=\"294.0\" x2=\"294.0\" y2=\"294.0\"/><line x1=\"294.0\" y1=\"294.0\" x2=\"294.0\" y2=\"26.0\"/><line x1=\"294.0\" y1=\"26.0\" x2=\"26.0\" y2=\"26.0\"/><line x1=\"26.0\" y1=\"26.0\" x2=\"26.0\" y2=\"294.0\"/><line x1=\"26.0\" y1=\"294.0\" x2=\"51.4\" y2=\"51.4\"/><line x1=\"294.0\" y1=\"26.0\" x2=\"51.4\" y2=\"51.4\"/><line x1=\"294.0\" y1=\"294.0\" x2=\"51.4\" y2=\"51.4\"/><line x1=\"294.0\" y1=\"294.0\" x2=\"26.0\" y2=\"26.0\" stroke-dasharray=\"5 4\" stroke=\"#E25439\"/><circle cx=\"26.0\" cy=\"294.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"17.8\" y=\"305.4\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">A</text><circle cx=\"294.0\" cy=\"294.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"303.9\" y=\"303.9\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">B</text><circle cx=\"294.0\" cy=\"26.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"305.4\" y=\"17.8\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">C</text><circle cx=\"26.0\" cy=\"26.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"16.1\" y=\"16.1\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">D</text><circle cx=\"51.4\" cy=\"51.4\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"41.5\" y=\"41.5\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">P</text></svg>"
+ },
+ "2020-junior-national-q07": {
+  "answer": "24325",
+  "steps": [
+   "PQR = 100…999 (900টি), STU = 000…999 (1000টি)। শর্ত: STU ≡ −PQR (mod 37)।",
+   "1000 = 37 × 27 + 1: 000–999-এ প্রতিটি ভাগশেষ 27 বার, শুধু ভাগশেষ 0 আসে 28 বার।",
+   "PQR, 37-এর গুণিতক হলে (111, 148, …, 999 → 25টি) STU-র 28টি, অন্যথায় 27টি পছন্দ।",
+   "মোট 900 × 27 + 25 = 24325।"
+  ],
+  "topics": [
+   "remainder",
+   "divis",
+   "count"
+  ],
+  "theorems": [
+   "মডুলার গাণিতিক"
+  ],
+  "tricks": [
+   "প্রতি ভাগশেষ শ্রেণিতে কতগুলো সংখ্যা গোনা"
+  ]
+ },
+ "2020-junior-national-q08": {
+  "answer": "20°",
+  "steps": [
+   "∠A = 70°। চক্রীয় AFDC-তে বহিঃকোণ ∠BDF = ∠A = 70°; চক্রীয় ABDE-তে ∠CDE = ∠A = 70° → ∠FDE = 40°।",
+   "সাইন সূত্রে DF = AC·sin∠DAB/sin∠ADC এবং DE = AB·sin∠DAC/sin∠ADB; BD = DC হওয়ায় অনুপাত উপপাদ্যে AB·sin∠BAD = AC·sin∠DAC → DE = DF।",
+   "∠EOF = 2∠A = 140° = 180° − ∠EDF → D ও O একই বৃত্তে; OE = OF এবং DE = DF → DO হলো ∠FDE-র সমদ্বিখণ্ডক।",
+   "∠FDO = 40°/2 = 20°।"
+  ],
+  "topics": [
+   "cthm",
+   "circle",
+   "angle"
+  ],
+  "theorems": [
+   "চক্রীয় চতুর্ভুজের বহিঃকোণ = বিপরীত অন্তঃকোণ",
+   "কেন্দ্রস্থ কোণ = বৃত্তস্থ কোণের দ্বিগুণ",
+   "সাইন সূত্র"
+  ],
+  "tricks": [
+   "সমান দূরত্বের বিন্দু লম্বদ্বিখণ্ডকে থাকে"
+  ]
+ },
+ "2020-junior-national-q09": {
+  "answer": "11",
+  "steps": [
+   "ধরি এখন d টি ভিন্ন অশূন্য স্তূপ-মান আছে। k-এর ছোট মানগুলো (m টি) অপরিবর্তিত থাকে, k বা বড়গুলো (d − m টি) থেকে k বাদ যায় — প্রতিটি দলের ভেতরে মান আলাদাই থাকে, আর বড় দলের বড়জোর একটি 0 হয়।",
+   "তাই চালের পর ভিন্ন অশূন্য মান ≥ max(m, d − m − 1) ≥ ⌊d/2⌋। 2020 → 1010 → 505 → 252 → 126 → 63 → 31 → 15 → 7 → 3 → 1 → 0: অন্তত 11 চাল।",
+   "আবার প্রতিবার k = বড় অর্ধেক বেছে (1010, 505, …) 11 চালেই সব শেষ করা যায় — 2020-এর বাইনারিতে 11টি অঙ্ক।"
+  ],
+  "topics": [
+   "invar",
+   "optim",
+   "base"
+  ],
+  "theorems": [
+   "বাইনারি সংখ্যা পদ্ধতি"
+  ],
+  "tricks": [
+   "প্রতিবার সমস্যাকে অর্ধেক করা"
+  ]
+ },
+ "2020-junior-national-q10": {
+  "answer": "315",
+  "steps": [
+   "n-এর ভিত্তি-7 অঙ্ক dₖ…d₀ হলে শর্ত Σdᵢ10ⁱ = 2Σdᵢ7ⁱ → Σdᵢ(10ⁱ − 2·7ⁱ) = 0।",
+   "সহগ: i = 0 → −1, i = 1 → −4, i = 2 → 2, i = 3 → 314 …; চার অঙ্কে 314d₃ অন্য অঙ্ক দিয়ে পূরণ সম্ভব নয় (সর্বোচ্চ 6 + 24 = 30)। তাই সর্বোচ্চ তিন অঙ্ক: 2d₂ = 4d₁ + d₀।",
+   "d₂ = 6 নিয়ে 12 = 4d₁ + d₀ → বড় n-এর জন্য d₁ = 3, d₀ = 0 → (630)₇ = 6 × 49 + 3 × 7 = 315 এবং 630 = 2 × 315 ✓।"
+  ],
+  "topics": [
+   "base",
+   "dioph",
+   "maxmin"
+  ],
+  "theorems": [
+   "ভিত্তি পরিবর্তন"
+  ],
+  "tricks": [
+   "সহগের চিহ্ন দেখে অঙ্কসংখ্যা সীমিত করা"
+  ]
+ },
+ "2020-junior-national-q11": {
+  "answer": "7",
+  "steps": [
+   "n = 7: 59, 47, 41, 349 — সবই মৌলিক।",
+   "অন্য n-এর জন্য mod 7 দেখি: n² ≡ 1, 2, 4 হলে n² + 10, n² − 2 বা n² − 8-এর কোনো একটি 7 দিয়ে বিভাজ্য (n² ≡ 4 → n² + 10; n² ≡ 2 → n² − 2; n² ≡ 1 → n² − 8)।",
+   "তাই n নিজেই 7-এর গুণিতক → n = 7। যোগফল 7।"
+  ],
+  "topics": [
+   "prime",
+   "remainder"
+  ],
+  "theorems": [
+   "বর্গের ভাগশেষ (quadratic residues)"
+  ],
+  "tricks": [
+   "উপযুক্ত মডুলাস (7) বাছাই"
+  ]
+ },
+ "2020-junior-regional-all-q01": {
+  "answer": "2079",
+  "steps": [
+   "231 ÷ 1/3 = 231 × 3 = 693।",
+   "693 × 3 = 2079।"
+  ],
+  "topics": [
+   "frac",
+   "ops"
+  ],
+  "theorems": [
+   "ভগ্নাংশ দিয়ে ভাগ = উল্টো দিয়ে গুণ"
+  ],
+  "tricks": []
+ },
+ "2020-junior-regional-all-q02": {
+  "answer": "0",
+  "steps": [
+   "(2020 − 2019) + (2018 − 2017) + … + (2 − 1): 1010টি জোড়া, প্রতিটি 1 → S = 1010।",
+   "1010 ÷ 5 → ভাগশেষ 0।"
+  ],
+  "topics": [
+   "seq",
+   "remainder"
+  ],
+  "theorems": [],
+  "tricks": [
+   "জোড়ায় জোড়ায় সাজানো"
+  ]
+ },
+ "2020-junior-regional-all-q03": {
+  "answer": "57875",
+  "steps": [
+   "2310 + 5 = 2315।",
+   "2315 ÷ 1/5 = 11575; × 5 = 57875।"
+  ],
+  "topics": [
+   "frac",
+   "ops"
+  ],
+  "theorems": [
+   "ভগ্নাংশ দিয়ে ভাগ = উল্টো দিয়ে গুণ"
+  ],
+  "tricks": []
+ },
+ "2020-junior-regional-all-q04": {
+  "answer": "765",
+  "steps": [
+   "সারিগুলোতে 11, 12, …, 40টি আসন (30 সারি)।",
+   "যোগফল = 30 × (11 + 40)/2 = 765।"
+  ],
+  "topics": [
+   "seq"
+  ],
+  "theorems": [
+   "সমান্তর ধারার যোগফল n(a + l)/2"
+  ],
+  "tricks": []
+ },
+ "2020-junior-regional-all-q05": {
+  "answer": "1347",
+  "steps": [
+   "তিনটি ক্রমিক ধনাত্মক সংখ্যার যোগ (k − 1) + k + (k + 1) = 3k, k ≥ 2 → 6, 9, 12, …",
+   "2019 পর্যন্ত এমন সংখ্যা 6, 9, …, 2019 → 673 − 1 = 672টি।",
+   "লেখা যায় না: 2019 − 672 = 1347টি।"
+  ],
+  "topics": [
+   "consec",
+   "divis",
+   "count"
+  ],
+  "theorems": [],
+  "tricks": [
+   "মাঝের সংখ্যা k ধরে যোগফল 3k"
+  ]
+ },
+ "2020-junior-regional-all-q06": {
+  "answer": "1024",
+  "steps": [
+   "80-এর কম ঘন: 1, 8, 27, 64। 80 থেকে বিয়োগ: 79, 72, 53, 16।",
+   "কেবল 16 পূর্ণবর্গ → সংখ্যা দুটি 64 ও 16।",
+   "গুণফল 1024।"
+  ],
+  "topics": [
+   "square",
+   "ops"
+  ],
+  "theorems": [],
+  "tricks": [
+   "ছোট তালিকা পরীক্ষা"
+  ]
+ },
+ "2020-junior-regional-all-q07": {
+  "answer": "2টি",
+  "steps": [
+   "বাকি বন্ধুর সংখ্যা f, বাকি পায়রা r হলে 3f + 5 = r এবং 5f + 3 = r।",
+   "3f + 5 = 5f + 3 → f = 1, r = 8।",
+   "প্রথম বন্ধু নিয়েছে 10 − 8 = 2টি।"
+  ],
+  "topics": [
+   "eq"
+  ],
+  "theorems": [
+   "সরল সমীকরণ"
+  ],
+  "tricks": []
+ },
+ "2020-junior-regional-all-q08": {
+  "answer": "112",
+  "steps": [
+   "xy-এর চরম মান কোণ বিন্দুগুলোতে: (−8)(−4) = 32, (−8)(10) = −80, 2(−4) = −8, 2 × 10 = 20।",
+   "সর্বোচ্চ 32, সর্বনিম্ন −80 → পার্থক্য 112।"
+  ],
+  "topics": [
+   "maxmin",
+   "ineq"
+  ],
+  "theorems": [],
+  "tricks": [
+   "প্রান্তবিন্দু পরীক্ষা"
+  ]
+ },
+ "2020-junior-regional-all-q09": {
+  "answer": "90",
+  "steps": [
+   "2, 3, 5 দিয়ে বিভাজ্য → 30-এর গুণিতক: 30, 60, 90।",
+   "60, 4 দিয়ে বিভাজ্য — বাদ। সর্বোচ্চ 90।"
+  ],
+  "topics": [
+   "gcdlcm",
+   "divis"
+  ],
+  "theorems": [
+   "লসাগু"
+  ],
+  "tricks": []
+ },
+ "2020-junior-regional-all-q10": {
+  "answer": "10",
+  "steps": [
+   "আগে যোগফল 35, পরে 55 → বৃদ্ধি 20।",
+   "x-কে 3 দিয়ে গুণ করলে বাড়ে 2x → x = 10।"
+  ],
+  "topics": [
+   "avg",
+   "eq"
+  ],
+  "theorems": [
+   "গড় × সংখ্যা = যোগফল"
+  ],
+  "tricks": []
+ },
+ "2020-junior-regional-all-q11": {
+  "answer": "1",
+  "steps": [
+   "2 ≡ −1 এবং 5 ≡ −1 (mod 3)।",
+   "p বিজোড় → 2ᵖ + 5ᵖ ≡ −1 − 1 = −2 ≡ 1 (mod 3)।"
+  ],
+  "topics": [
+   "remainder",
+   "expo"
+  ],
+  "theorems": [
+   "মডুলার গাণিতিক"
+  ],
+  "tricks": [
+   "−1 দিয়ে ভাগশেষ লেখা"
+  ]
+ },
+ "2020-junior-regional-all-q12": {
+  "answer": "3",
+  "steps": [
+   "P থেকে S-এর দূরত্ব সর্বনিম্ন হয় যখন QR ও RS দুটোই P-এর দিকে একই রেখায়।",
+   "PS = 10 − 4 − 3 = 3।"
+  ],
+  "topics": [
+   "ineq",
+   "maxmin"
+  ],
+  "theorems": [
+   "ত্রিভুজ অসমতা"
+  ],
+  "tricks": [
+   "সব বিন্দু এক রেখায় রাখা"
+  ]
+ },
+ "2020-junior-regional-all-q13": {
+  "answer": "2",
+  "steps": [
+   "এক, দুই, তিন, চার অঙ্কের প্রিয় সংখ্যা 3 + 9 + 27 + 81 = 120 → প্রথম 120টি হলো ঠিক চার অঙ্ক পর্যন্ত সব।",
+   "mod 3-এ 1 ≡ 1, 4 ≡ 1, 6 ≡ 0; সংখ্যার ভাগশেষ = অঙ্কযোগের ভাগশেষ।",
+   "k অঙ্কের সব সংখ্যায় প্রতি স্থানে প্রতিটি অঙ্ক 3ᵏ⁻¹ বার → প্রতি স্থানে যোগ 11 × 3ᵏ⁻¹। k ≥ 2-এ তা 3-এর গুণিতক; k = 1-এ 11 ≡ 2।",
+   "ভাগশেষ 2।"
+  ],
+  "topics": [
+   "remainder",
+   "digits",
+   "count"
+  ],
+  "theorems": [
+   "3 দ্বারা বিভাজ্যতা"
+  ],
+  "tricks": [
+   "প্রতি স্থানে অঙ্কের প্রতিসম বণ্টন"
+  ]
+ },
+ "2020-junior-regional-all-q14": {
+  "answer": "8",
+  "steps": [
+   "থামার আগে সর্বোচ্চ কতগুলো তোলা যায়: কোনো রঙ 4টি নয় এবং কোনো রঙ 2-এর কম থাকতে হবে।",
+   "সর্বোচ্চ 3 + 3 + 1 = 7 (যেমন 3 নীল, 3 লাল, 1 সাদা)।",
+   "পরের বলটি যেকোনো রঙের হলে থামতে হয় → সর্বোচ্চ 8টি।"
+  ],
+  "topics": [
+   "pigeon",
+   "maxmin"
+  ],
+  "theorems": [
+   "পায়রার খোপ নীতি"
+  ],
+  "tricks": [
+   "সবচেয়ে খারাপ ক্ষেত্র (worst case) ভাবা"
+  ]
+ },
+ "2020-junior-regional-all-q15": {
+  "answer": "17",
+  "steps": [
+   "d উভয়কে ভাগ করলে 8(5n + 16) − 5(8n + 29) = 128 − 145 = −17-কেও ভাগ করে।",
+   "17 মৌলিক → d = 17 (যেমন n = 7: 51 = 3 × 17, 85 = 5 × 17)।"
+  ],
+  "topics": [
+   "gcdlcm",
+   "divis"
+  ],
+  "theorems": [
+   "ইউক্লিডীয় পদ্ধতি"
+  ],
+  "tricks": [
+   "n বাদ দিতে উপযুক্ত গুণিতক বিয়োগ"
+  ]
+ },
+ "2020-junior-regional-all-q16": {
+  "answer": "16",
+  "steps": [
+   "সাধারণ অন্তর d হলে 4060 − 20 = 4040 = (n − 1)d → d, 4040-এর ধনাত্মক ভাজক।",
+   "4040 = 2³ × 5 × 101 → ভাজক (3 + 1)(1 + 1)(1 + 1) = 16টি।"
+  ],
+  "topics": [
+   "seq",
+   "factors"
+  ],
+  "theorems": [
+   "সমান্তর অনুক্রমের n-তম পদ",
+   "ভাজক সংখ্যার সূত্র"
+  ],
+  "tricks": []
+ },
+ "2020-junior-regional-all-q17": {
+  "answer": "158",
+  "steps": [
+   "পার্থক্য: 1, 1, 2, 6, 24 = 0!, 1!, 2!, 3!, 4!।",
+   "পরের পার্থক্য 5! = 120 → 38 + 120 = 158।"
+  ],
+  "topics": [
+   "seq",
+   "factorial"
+  ],
+  "theorems": [
+   "ফ্যাক্টরিয়াল"
+  ],
+  "tricks": [
+   "পার্থক্যের ধারা দেখা"
+  ]
+ },
+ "2020-junior-regional-all-q18": {
+  "answer": "10",
+  "steps": [
+   "কর্ণ AC সামান্তরিকটিকে দুটি সমান ত্রিভুজে ভাগ করে: △ACD = ½ × AC × DE = ½ × 7 × 2 = 7।",
+   "সামান্তরিকের ক্ষেত্রফল = 14 = ভূমি AB × উচ্চতা CF = 6 × CF।",
+   "CF = 14/6 = 7/3 → a + b = 10।"
+  ],
+  "topics": [
+   "area",
+   "quad"
+  ],
+  "theorems": [
+   "সামান্তরিকের ক্ষেত্রফল = ভূমি × উচ্চতা"
+  ],
+  "tricks": [
+   "একই ক্ষেত্রফল দুইভাবে লেখা"
+  ],
+  "figure": "<svg viewBox=\"0 0 320 134\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" class=\"mx-auto h-auto max-h-72 w-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" font-family=\"inherit\" font-size=\"14\"><line x1=\"26.0\" y1=\"108.0\" x2=\"237.6\" y2=\"108.0\"/><line x1=\"237.6\" y1=\"108.0\" x2=\"294.0\" y2=\"25.8\"/><line x1=\"294.0\" y1=\"25.8\" x2=\"82.4\" y2=\"25.8\"/><line x1=\"82.4\" y1=\"25.8\" x2=\"26.0\" y2=\"108.0\"/><line x1=\"26.0\" y1=\"108.0\" x2=\"294.0\" y2=\"25.8\"/><line x1=\"82.4\" y1=\"25.8\" x2=\"100.6\" y2=\"85.1\"/><line x1=\"237.6\" y1=\"108.0\" x2=\"294.0\" y2=\"108.0\"/><line x1=\"294.0\" y1=\"108.0\" x2=\"294.0\" y2=\"25.8\"/><circle cx=\"26.0\" cy=\"108.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"12.3\" y=\"110.9\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">A</text><circle cx=\"237.6\" cy=\"108.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"250.2\" y=\"114.0\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">B</text><circle cx=\"294.0\" cy=\"25.8\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"306.9\" y=\"20.4\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">C</text><circle cx=\"82.4\" cy=\"25.8\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"70.2\" y=\"18.9\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">D</text><circle cx=\"294.0\" cy=\"108.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"307.6\" y=\"111.5\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">F</text><circle cx=\"100.6\" cy=\"85.1\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"86.7\" y=\"86.7\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">E</text></svg>"
+ },
+ "2020-junior-regional-all-q19": {
+  "answer": "203",
+  "steps": [
+   "2x + 5y = 2020 → 5y জোড় → y জোড়: y = 0, 2, …, 404।",
+   "প্রতিটি y-এর জন্য x = (2020 − 5y)/2 অঋণাত্মক পূর্ণসংখ্যা → 203 উপায়।",
+   "(দুই ধরনের নোটই অন্তত একটি করে লাগলে y = 0 ও y = 404 বাদ → 201।)"
+  ],
+  "topics": [
+   "dioph",
+   "money",
+   "count"
+  ],
+  "theorems": [
+   "রৈখিক ডায়োফ্যান্টাইন সমীকরণ"
+  ],
+  "tricks": [
+   "প্যারিটি দিয়ে চলক সীমিত"
+  ]
+ },
+ "2020-junior-regional-all-q20": {
+  "answer": "27",
+  "steps": [
+   "n = (a − b)(a + b), দুই গুণনীয়ক একই প্যারিটির এবং a > b ≥ 1।",
+   "বিজোড় n ≥ 3: 1 × n → সম্ভব (49টি: 3, 5, …, 99)। 4-এর গুণিতক n ≥ 8: 2 × (n/2) → সম্ভব (24টি: 8, …, 100)।",
+   "সম্ভব নয়: 4k + 2 আকার, আর 1 ও 4। মোট 100 − 49 − 24 = 27।"
+  ],
+  "topics": [
+   "square",
+   "factors",
+   "parity"
+  ],
+  "theorems": [
+   "বর্গের অন্তর: a² − b² = (a − b)(a + b)"
+  ],
+  "tricks": [
+   "mod 4 দিয়ে শ্রেণিবিভাগ"
+  ]
+ },
+ "2020-junior-regional-all-q21": {
+  "answer": "192",
+  "steps": [
+   "A(0, 0), B(8, 0), D(0, 6) ধরি → E(3, 6), F(6, 6)।",
+   "AF: y = x; BE: y = −6(x − 8)/5। ছেদ x = y = 48/11।",
+   "△AHB = ½ × 8 × 48/11 = 192/11 → x = 192।"
+  ],
+  "topics": [
+   "coord",
+   "area",
+   "similar"
+  ],
+  "theorems": [
+   "ত্রিভুজের ক্ষেত্রফল = ½ × ভূমি × উচ্চতা"
+  ],
+  "tricks": [
+   "স্থানাঙ্ক বসানো (বা EF ∥ AB থেকে সদৃশ ত্রিভুজ)"
+  ],
+  "figure": "<svg viewBox=\"0 0 320 253\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" class=\"mx-auto h-auto max-h-72 w-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" font-family=\"inherit\" font-size=\"14\"><polygon points=\"26.0,227.0 172.2,80.8 294.0,227.0\" fill=\"#FE704D\" fill-opacity=\"0.18\" stroke=\"none\"/><line x1=\"26.0\" y1=\"227.0\" x2=\"294.0\" y2=\"227.0\"/><line x1=\"294.0\" y1=\"227.0\" x2=\"294.0\" y2=\"26.0\"/><line x1=\"294.0\" y1=\"26.0\" x2=\"26.0\" y2=\"26.0\"/><line x1=\"26.0\" y1=\"26.0\" x2=\"26.0\" y2=\"227.0\"/><line x1=\"26.0\" y1=\"227.0\" x2=\"227.0\" y2=\"26.0\"/><line x1=\"294.0\" y1=\"227.0\" x2=\"126.5\" y2=\"26.0\"/><circle cx=\"26.0\" cy=\"227.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"15.9\" y=\"236.7\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">A</text><circle cx=\"294.0\" cy=\"227.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"303.6\" y=\"237.2\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">B</text><circle cx=\"294.0\" cy=\"26.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"306.5\" y=\"19.6\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">C</text><circle cx=\"26.0\" cy=\"26.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"13.3\" y=\"20.1\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">D</text><circle cx=\"126.5\" cy=\"26.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"119.2\" y=\"14.1\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">E</text><circle cx=\"227.0\" cy=\"26.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"236.5\" y=\"15.7\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">F</text><circle cx=\"172.2\" cy=\"80.8\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"178.9\" y=\"68.5\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">H</text></svg>"
+ },
+ "2020-junior-regional-all-q25": {
+  "answer": "2019",
+  "steps": [
+   "প্রথম a, শেষ a + 2019। যোগফল = 2020 × (2a + 2019)/2 = 1010 → 2a + 2019 = 1।",
+   "প্রথম ও শেষের পার্থক্য সবসময় 2019 (a = −1009, শেষ 1010)।"
+  ],
+  "topics": [
+   "consec",
+   "seq"
+  ],
+  "theorems": [
+   "সমান্তর ধারার যোগফল"
+  ],
+  "tricks": []
+ },
+ "2020-junior-regional-all-q31": {
+  "answer": "4",
+  "steps": [
+   "প্রথম দুটি যোগ: p + q = q + 2r − p → p = r।",
+   "তখন q = r + s − p = s।",
+   "রাশি = 1 + 1 + 1 + 1 = 4।"
+  ],
+  "topics": [
+   "eq",
+   "frac"
+  ],
+  "theorems": [],
+  "tricks": [
+   "সমীকরণ যোগ করে সরল করা"
+  ]
+ },
+ "2020-junior-regional-all-q32": {
+  "answer": "4",
+  "steps": [
+   "x + 1/x = 2 → (x − 1)² = 0 → x = 1।",
+   "রাশি = (1 + 1)(1 + 1) = 4।"
+  ],
+  "topics": [
+   "ident",
+   "expo"
+  ],
+  "theorems": [
+   "a + 1/a ≥ 2, সমতা a = 1-এ"
+  ],
+  "tricks": [
+   "বর্গ পূর্ণ করা"
+  ]
+ },
+ "2020-junior-regional-all-q33": {
+  "answer": "5",
+  "steps": [
+   "বাঁ ছক্কা: উপরে 5, সামনে-ডানে 6, সামনে-বাঁয়ে 3। ডান ছক্কাটি 3-এর উল্টো দিকে লেগে আছে → বাঁ ছক্কার স্পর্শতল 7 − 3 = 4।",
+   "দুটি ছক্কা একই রকম, তাই (উপর, ডান-সামনে, বাঁ-সামনে) = (5, 6, 3)-এর ঘূর্ণন (3, 5, 6); দুটি তলকে বিপরীত তলে বদলালে একই হাতের ছক্কা থাকে → (3, 2, 1)।",
+   "ডান ছক্কা: উপরে 3, সামনে 2 → বাঁ-সামনের (স্পর্শ) তল 1।",
+   "যোগফল 4 + 1 = 5।"
+  ],
+  "topics": [
+   "solid",
+   "logic"
+  ],
+  "theorems": [
+   "ছক্কার বিপরীত তলের যোগ 7"
+  ],
+  "tricks": [
+   "একটি কোণের তিন তলের চক্রক্রম মেলানো"
+  ]
+ },
+ "2020-junior-regional-all-q35": {
+  "answer": "271",
+  "steps": [
+   "0–999-এ 7 নেই এমন সংখ্যা (তিন অঙ্ক ধরে) 9³ = 729, এর মধ্যে 0 আছে → 1–999-এ 728টি; 1000-এও 7 নেই → 729টি।",
+   "অন্তত একটি 7: 1000 − 729 = 271।"
+  ],
+  "topics": [
+   "count",
+   "digits"
+  ],
+  "theorems": [
+   "পূরক গণনা",
+   "গুণন নীতি"
+  ],
+  "tricks": [
+   "উল্টো দিক থেকে গোনা"
+  ]
+ },
+ "2020-junior-selection-preliminary-q01": {
+  "answer": "15150",
+  "steps": [
+   "প্রথম 100টি 3-এর গুণিতক: 3, 6, …, 300।",
+   "যোগফল = 3 × (1 + … + 100) = 3 × 5050 = 15150।"
+  ],
+  "topics": [
+   "seq",
+   "divis"
+  ],
+  "theorems": [
+   "প্রথম n স্বাভাবিক সংখ্যার যোগফল"
+  ],
+  "tricks": []
+ },
+ "2020-junior-selection-preliminary-q02": {
+  "answer": "12",
+  "steps": [
+   "মৌলিক: 2, 3, 7 (6, 9, 10 যৌগিক)।",
+   "যোগফল 12।"
+  ],
+  "topics": [
+   "prime"
+  ],
+  "theorems": [],
+  "tricks": []
+ },
+ "2020-junior-selection-preliminary-q03": {
+  "answer": "3",
+  "steps": [
+   "সমকোণী ত্রিভুজে DA = DC হলে D অতিভুজ BC-এর মধ্যবিন্দু (পরিকেন্দ্র)।",
+   "D দিয়ে AB-এর সমান্তরাল রেখা AC-কে মধ্যবিন্দু E-তে কাটে → DE = AB/2 = 3।"
+  ],
+  "topics": [
+   "triangle",
+   "similar"
+  ],
+  "theorems": [
+   "মধ্যবিন্দু উপপাদ্য",
+   "সমকোণী ত্রিভুজে অতিভুজের মধ্যবিন্দু তিন শীর্ষ থেকে সমদূরবর্তী"
+  ],
+  "tricks": [],
+  "figure": "<svg viewBox=\"0 0 320 253\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" class=\"mx-auto h-auto max-h-72 w-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" font-family=\"inherit\" font-size=\"14\"><line x1=\"26.0\" y1=\"227.0\" x2=\"26.0\" y2=\"26.0\"/><line x1=\"26.0\" y1=\"26.0\" x2=\"294.0\" y2=\"227.0\"/><line x1=\"294.0\" y1=\"227.0\" x2=\"26.0\" y2=\"227.0\"/><line x1=\"160.0\" y1=\"126.5\" x2=\"26.0\" y2=\"227.0\"/><line x1=\"160.0\" y1=\"126.5\" x2=\"160.0\" y2=\"227.0\"/><circle cx=\"26.0\" cy=\"227.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"13.8\" y=\"233.9\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">A</text><circle cx=\"26.0\" cy=\"26.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"17.5\" y=\"14.9\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">B</text><circle cx=\"294.0\" cy=\"227.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"307.1\" y=\"231.9\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">C</text><circle cx=\"160.0\" cy=\"126.5\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"167.8\" y=\"114.9\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">D</text><circle cx=\"160.0\" cy=\"227.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"165.7\" y=\"239.8\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">E</text></svg>"
+ },
+ "2020-junior-selection-preliminary-q04": {
+  "answer": "198",
+  "steps": [
+   "abc − cba = (100a + 10b + c) − (100c + 10b + a) = 99(a − c)।",
+   "a − c = 2 → 198।"
+  ],
+  "topics": [
+   "digits",
+   "ops"
+  ],
+  "theorems": [
+   "স্থানীয় মান: 100a + 10b + c"
+  ],
+  "tricks": [
+   "মাঝের অঙ্ক কেটে যায়"
+  ]
+ },
+ "2020-junior-selection-preliminary-q05": {
+  "answer": "496",
+  "steps": [
+   "সবচেয়ে খারাপ ক্ষেত্রে প্রতিটি রঙের 99টি করে = 5 × 99 = 495টি তোলা যায়, কোনো রঙ 100 হয় না।",
+   "পরেরটি তুললে কোনো এক রঙ 100 হবেই → 496।"
+  ],
+  "topics": [
+   "pigeon",
+   "count"
+  ],
+  "theorems": [
+   "পায়রার খোপ নীতি"
+  ],
+  "tricks": [
+   "সবচেয়ে খারাপ ক্ষেত্র (worst case) ভাবা"
+  ]
+ },
+ "2020-junior-selection-preliminary-q06": {
+  "answer": "36",
+  "steps": [
+   "ঢাকা → সিলেট 3, সিলেট → সুনামগঞ্জ 2, ফেরার পথে 2 ও 3।",
+   "মোট 3 × 2 × 2 × 3 = 36।"
+  ],
+  "topics": [
+   "count",
+   "path"
+  ],
+  "theorems": [
+   "গুণন নীতি"
+  ],
+  "tricks": []
+ },
+ "2020-junior-selection-preliminary-q07": {
+  "answer": "22",
+  "steps": [
+   "k-তম রেখা আগের রেখাগুলোকে বর্গের ভেতরে সর্বোচ্চ k − 1 বিন্দুতে কেটে সর্বোচ্চ k টি নতুন অঞ্চল তৈরি করে।",
+   "অঞ্চল = 1 + (1 + 2 + … + 6) = 1 + 21 = 22 (সব ছেদবিন্দু বর্গের ভেতরে রেখে)।"
+  ],
+  "topics": [
+   "count",
+   "graph"
+  ],
+  "theorems": [
+   "n রেখায় সর্বোচ্চ অঞ্চল 1 + n + C(n, 2)"
+  ],
+  "tricks": [
+   "একটি করে রেখা যোগ করে গোনা"
+  ]
+ },
+ "2020-junior-selection-preliminary-q08": {
+  "answer": "511225",
+  "steps": [
+   "পূর্ণবর্গ 5 ও 11 দিয়ে বিভাজ্য → 25 ও 121 দিয়ে বিভাজ্য → মূলটি 55-এর গুণিতক।",
+   "510000 < N < 520000 → 714.1 < √N < 721.1। এর মধ্যে 55-এর গুণিতক কেবল 715।",
+   "715² = 511225 → 51b2cd আকারে মেলে (b = 1, c = 2, d = 5)। যোগফল 511225।"
+  ],
+  "topics": [
+   "square",
+   "divis",
+   "digits"
+  ],
+  "theorems": [
+   "পূর্ণবর্গ মৌলিক p দিয়ে বিভাজ্য হলে p² দিয়েও বিভাজ্য"
+  ],
+  "tricks": [
+   "বর্গমূলের পরিসর থেকে খোঁজা"
+  ]
+ },
+ "2020-junior-selection-preliminary-q09": {
+  "answer": "505",
+  "steps": [
+   "ট্রাপিজিয়ামের কর্ণদ্বয়ের মধ্যবিন্দু সংযোজক রেখা সমান্তরাল বাহুর সমান্তরাল এবং তার দৈর্ঘ্য = (বড় বাহু − ছোট বাহু)/2।",
+   "(কারণ: AD-এর মধ্যবিন্দু M নিলে △ACD-তে MP ∥ DC ও MP = CD/2, △DAB-তে MQ ∥ AB ও MQ = AB/2; M, Q, P একই রেখায় → PQ = MP − MQ।)",
+   "PQ = (2020 − 1010)/2 = 505।"
+  ],
+  "topics": [
+   "quad",
+   "similar"
+  ],
+  "theorems": [
+   "মধ্যবিন্দু উপপাদ্য"
+  ],
+  "tricks": [
+   "একটি বাহুর মধ্যবিন্দু দিয়ে দুটি মধ্যরেখা"
+  ],
+  "figure": "<svg viewBox=\"0 0 320 152\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" class=\"mx-auto h-auto max-h-72 w-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" font-family=\"inherit\" font-size=\"14\"><line x1=\"93.0\" y1=\"25.5\" x2=\"227.0\" y2=\"25.5\"/><line x1=\"227.0\" y1=\"25.5\" x2=\"294.0\" y2=\"126.0\"/><line x1=\"294.0\" y1=\"126.0\" x2=\"26.0\" y2=\"126.0\"/><line x1=\"26.0\" y1=\"126.0\" x2=\"93.0\" y2=\"25.5\"/><line x1=\"93.0\" y1=\"25.5\" x2=\"294.0\" y2=\"126.0\"/><line x1=\"227.0\" y1=\"25.5\" x2=\"26.0\" y2=\"126.0\"/><line x1=\"193.5\" y1=\"75.8\" x2=\"126.5\" y2=\"75.8\"/><circle cx=\"26.0\" cy=\"126.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"12.9\" y=\"130.9\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">D</text><circle cx=\"294.0\" cy=\"126.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"307.1\" y=\"130.9\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">C</text><circle cx=\"227.0\" cy=\"25.5\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"238.2\" y=\"17.1\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">B</text><circle cx=\"93.0\" cy=\"25.5\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"81.8\" y=\"17.1\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">A</text><circle cx=\"193.5\" cy=\"75.8\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"207.5\" y=\"75.8\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">P</text><circle cx=\"126.5\" cy=\"75.8\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"112.5\" y=\"75.8\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">Q</text></svg>"
+ },
+ "2020-junior-selection-preliminary-q10": {
+  "answer": "6",
+  "steps": [
+   "বৃত্তগুলোর ব্যাসার্ধ 1, 2, 3, 4, 5, 6। বাইরে থেকে রঙ: 6–5 সাদা, 5–4 কালো, 4–3 সাদা, 3–2 কালো, 2–1 সাদা, ভেতরের 1 কালো।",
+   "সাদা = π(36 − 25 + 16 − 9 + 4 − 1) = 21π; কালো = π(25 − 16 + 9 − 4 + 1) = 15π।",
+   "পার্থক্য 6π → x = 6।"
+  ],
+  "topics": [
+   "area",
+   "circle"
+  ],
+  "theorems": [
+   "বৃত্তের ক্ষেত্রফল πr²"
+  ],
+  "tricks": [
+   "বলয়ের ক্ষেত্রফল = π(R² − r²)"
+  ],
+  "figure": "<svg viewBox=\"0 0 320 320\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" class=\"mx-auto h-auto max-h-72 w-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" font-family=\"inherit\" font-size=\"14\"><circle cx=\"239.0\" cy=\"239.0\" r=\"22.3\"/><circle cx=\"223.2\" cy=\"223.2\" r=\"44.7\"/><circle cx=\"207.4\" cy=\"207.4\" r=\"67.0\"/><circle cx=\"191.6\" cy=\"191.6\" r=\"89.3\"/><circle cx=\"175.8\" cy=\"175.8\" r=\"111.7\"/><circle cx=\"160.0\" cy=\"160.0\" r=\"134.0\"/></svg>"
+ },
+ "2020-primary-national-q01": {
+  "answer": "113 টাকা",
+  "steps": [
+   "3J + 4H = 53 এবং 5J + 2H = 37। দ্বিতীয়টি দ্বিগুণ: 10J + 4H = 74।",
+   "বিয়োগ: 7J = 21 → J = 3, H = 11।",
+   "10H + J = 110 + 3 = 113।"
+  ],
+  "topics": [
+   "eq",
+   "money"
+  ],
+  "theorems": [
+   "সহ-সমীকরণ"
+  ],
+  "tricks": [
+   "অপনয়ন পদ্ধতি"
+  ]
+ },
+ "2020-primary-national-q02": {
+  "answer": "205",
+  "steps": [
+   "1, 2, …, 204 বাছলে সবচেয়ে বড় পাঁচটির যোগ 200 + … + 204 = 1010 ≤ 1012 — তাই 204টি যথেষ্ট নয়।",
+   "205টি আলাদা সংখ্যার বড় পাঁচটি অন্তত 201, 202, 203, 204, 205 → যোগ ≥ 1015 > 1012।",
+   "উত্তর 205।"
+  ],
+  "topics": [
+   "pigeon",
+   "ineq"
+  ],
+  "theorems": [],
+  "tricks": [
+   "সবচেয়ে খারাপ ক্ষেত্র: ছোট সংখ্যাগুলো আগে"
+  ]
+ },
+ "2020-primary-national-q03": {
+  "answer": "213",
+  "steps": [
+   "লাল শার্টের লোকটি মি. ব্লুকে উত্তর দিচ্ছে, তাই মি. ব্লু লাল পরেননি; নীলও নয় → মি. ব্লু সবুজ।",
+   "লাল শার্ট মি. রেডের হতে পারে না → মি. গ্রিন লাল, মি. রেড নীল।",
+   "100 × 2 + 10 × 1 + 3 = 213।"
+  ],
+  "topics": [
+   "logic"
+  ],
+  "theorems": [],
+  "tricks": [
+   "বাদ দেওয়ার পদ্ধতি"
+  ]
+ },
+ "2020-primary-national-q04": {
+  "answer": "110°",
+  "steps": [
+   "AB = AC → ∠B = ∠C = (180° − 40°)/2 = 70°।",
+   "∠ACD = 180° − 70° = 110° (সরল কোণ; বা বহিঃস্থ কোণ = 40° + 70°)।"
+  ],
+  "topics": [
+   "angle",
+   "triangle"
+  ],
+  "theorems": [
+   "সমদ্বিবাহু ত্রিভুজের ভূমিকোণ সমান",
+   "বহিঃস্থ কোণ উপপাদ্য"
+  ],
+  "tricks": [],
+  "figure": "<svg viewBox=\"0 0 320 278\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" class=\"mx-auto h-auto max-h-72 w-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" font-family=\"inherit\" font-size=\"14\"><line x1=\"108.5\" y1=\"25.2\" x2=\"26.0\" y2=\"252.0\"/><line x1=\"26.0\" y1=\"252.0\" x2=\"190.9\" y2=\"252.0\"/><line x1=\"190.9\" y1=\"252.0\" x2=\"108.5\" y2=\"25.2\"/><line x1=\"190.9\" y1=\"252.0\" x2=\"294.0\" y2=\"252.0\"/><path d=\"M100.9,45.9 A22,22 0 0 0 116.0,45.9\" stroke=\"#E25439\" stroke-width=\"1.3\"/><text x=\"108.5\" y=\"65.2\" fill=\"#E25439\" stroke=\"none\" font-size=\"12\" text-anchor=\"middle\" dominant-baseline=\"middle\">40°</text><path d=\"M212.9,252.0 A22,22 0 0 0 183.4,231.3\" stroke=\"#E25439\" stroke-width=\"1.3\"/><text x=\"213.9\" y=\"219.2\" fill=\"#E25439\" stroke=\"none\" font-size=\"12\" text-anchor=\"middle\" dominant-baseline=\"middle\">?</text><circle cx=\"108.5\" cy=\"25.2\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"104.8\" y=\"11.7\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">A</text><circle cx=\"26.0\" cy=\"252.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"13.2\" y=\"257.6\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">B</text><circle cx=\"190.9\" cy=\"252.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"198.4\" y=\"263.8\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">C</text><circle cx=\"294.0\" cy=\"252.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"307.0\" y=\"257.3\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">D</text></svg>"
+ },
+ "2020-primary-national-q05": {
+  "answer": "5550",
+  "steps": [
+   "30-এর গুণিতক → শেষ অঙ্ক 0 এবং অঙ্কযোগ 3-এর গুণিতক।",
+   "অঙ্কগুলো 0 বা 5 → 5-এর সংখ্যা 3-এর গুণিতক, অন্তত তিনটি।",
+   "সবচেয়ে ছোট: 5550।"
+  ],
+  "topics": [
+   "divis",
+   "digits"
+  ],
+  "theorems": [
+   "3 ও 10 দ্বারা বিভাজ্যতা"
+  ],
+  "tricks": []
+ },
+ "2020-primary-national-q06": {
+  "answer": "13টি",
+  "steps": [
+   "দাম p পয়সা। ⌊5p/100⌋ = 13 → 260 ≤ p < 280।",
+   "⌊6p/100⌋ = 16 → 266.7 ≤ p < 283.3 → p ≥ 267।",
+   "p = 267, …, 279 → 13টি।"
+  ],
+  "topics": [
+   "floor",
+   "ineq",
+   "money"
+  ],
+  "theorems": [],
+  "tricks": [
+   "দুই শর্তের পরিসর ছেদ করা"
+  ]
+ },
+ "2020-primary-national-q07": {
+  "answer": "666",
+  "steps": [
+   "2-এর কোনো ঘাত 3-এর গুণিতক নয় (ভাগশেষ 1 বা 2)।",
+   "N, 3-এর গুণিতক হলে যেকোনো চালের পর তা আর 3-এর গুণিতক থাকে না; না হলে 1 বা 2 তুলে প্রতিপক্ষকে 3-এর গুণিতক দেওয়া যায়।",
+   "তাই 3-এর গুণিতক হারানো অবস্থান। 1–999-এ বাকিগুলো: 999 − 333 = 666।"
+  ],
+  "topics": [
+   "game",
+   "remainder"
+  ],
+  "theorems": [
+   "জয়-পরাজয় অবস্থান (winning/losing positions)"
+  ],
+  "tricks": [
+   "ছোট N দেখে ধাঁচ খোঁজা"
+  ]
+ },
+ "2020-primary-national-q08": {
+  "answer": "2880",
+  "steps": [
+   "তিনটি পাশাপাশি সংখ্যা উল্টালে কেবল প্রথম ও তৃতীয়টি জায়গা বদলায় — অর্থাৎ i ও i + 2 অবস্থানের অদলবদল।",
+   "তাই বিজোড় অবস্থানের সংখ্যা (1, 3, 5, 7, 9) বিজোড় অবস্থানেই, জোড়গুলো জোড়েই থাকে; আর প্রতিটি দলের ভেতরে পাশাপাশি অদলবদলে যেকোনো বিন্যাস সম্ভব।",
+   "মোট 5! × 4! = 120 × 24 = 2880 (দুই চালে আদি ক্রমেও ফেরা যায়)।"
+  ],
+  "topics": [
+   "perm",
+   "invar"
+  ],
+  "theorems": [
+   "বিন্যাস n!"
+  ],
+  "tricks": [
+   "অবস্থানের প্যারিটি অপরিবর্তনীয়"
+  ]
+ },
+ "2020-primary-national-q09": {
+  "answer": "1240",
+  "steps": [
+   "g = গসাগু(n, n + 675) = গসাগু(n, 675)। তখন p = n/g, q = (n + 675)/g → q − p = 675/g।",
+   "g, 675-এর যেকোনো ভাজক হতে পারে (n = g নিলেই), তাই q − p-ও 675-এর সব ভাজক।",
+   "675 = 3³ × 5² → ভাজকের যোগফল (1 + 3 + 9 + 27)(1 + 5 + 25) = 40 × 31 = 1240।"
+  ],
+  "topics": [
+   "gcdlcm",
+   "factors",
+   "frac"
+  ],
+  "theorems": [
+   "গসাগু(a, a + b) = গসাগু(a, b)",
+   "ভাজকের যোগফলের সূত্র"
+  ],
+  "tricks": []
+ },
+ "2020-primary-national-q10": {
+  "answer": "1020100",
+  "steps": [
+   "ম্যান্টেলের উপপাদ্য: ত্রিভুজবিহীন গ্রাফে n শীর্ষে সর্বোচ্চ ⌊n²/4⌋ টি ধার।",
+   "বিন্দুগুলো 1010 + 1010 দুই দলে ভাগ করে কেবল দুই দলের মধ্যে যোগ করলে কোনো ত্রিভুজ হয় না: 1010 × 1010 = 1020100।"
+  ],
+  "topics": [
+   "graph",
+   "maxmin"
+  ],
+  "theorems": [
+   "ম্যান্টেলের উপপাদ্য"
+  ],
+  "tricks": [
+   "দ্বিভাজিত (bipartite) গ্রাফ"
+  ]
+ },
+ "2020-primary-national-q11": {
+  "answer": "132 বার",
+  "steps": [
+   "ঘণ্টার কাঁটার কোণ h হলে মিনিটের কাঁটা 12h (mod 360°)। কাঁটা অদলবদলেও বৈধ সময় হলে h ≡ 12 × 12h → 143h ≡ 0 (mod 360°) → 12 ঘণ্টায় 143টি মুহূর্ত।",
+   "এর মধ্যে কাঁটা দুটি মিলে থাকার 11টি মুহূর্তে কোনো দ্বিধা নেই।",
+   "দ্বিধার মুহূর্ত 143 − 11 = 132।"
+  ],
+  "topics": [
+   "clock",
+   "remainder"
+  ],
+  "theorems": [
+   "ঘড়ির কাঁটার গতি: ঘণ্টা 0.5°/মিনিট, মিনিট 6°/মিনিট"
+  ],
+  "tricks": [
+   "কাঁটা অদলবদল করে সমীকরণ"
+  ]
+ },
+ "2020-primary-regional-all-q03": {
+  "answer": "1",
+  "steps": [
+   "a = (2020 − 2019) + … + (2 − 1) = 1010 × 1 = 1010।",
+   "b = 1 + (3 − 2) + (5 − 4) + … + (2019 − 2018) = 1 + 1009 = 1010।",
+   "a ÷ b = 1।"
+  ],
+  "topics": [
+   "seq",
+   "ops"
+  ],
+  "theorems": [],
+  "tricks": [
+   "জোড়ায় জোড়ায় সাজানো"
+  ]
+ },
+ "2020-primary-regional-all-q04": {
+  "answer": "20",
+  "steps": [
+   "0 থেকে 50 পর্যন্ত 6টি দাগ → 5টি সমান ভাগ → প্রতি ভাগ 10।",
+   "x তৃতীয় দাগে, অর্থাৎ 0 থেকে 2 ভাগ দূরে → 20।"
+  ],
+  "topics": [
+   "ratio",
+   "ops"
+  ],
+  "theorems": [],
+  "tricks": [
+   "ব্যবধান গোনা, দাগ নয়"
+  ]
+ },
+ "2020-primary-regional-all-q05": {
+  "answer": "2020",
+  "steps": [
+   "বাঁ দিক: 50/10 = 5।",
+   "ডান দিক: (2018 + … + 2022)/x = 10100/x = 5 → x = 2020।"
+  ],
+  "topics": [
+   "avg",
+   "frac"
+  ],
+  "theorems": [],
+  "tricks": [
+   "মাঝের পদ × পদসংখ্যা"
+  ]
+ },
+ "2020-primary-regional-all-q07": {
+  "answer": "4 একক",
+  "steps": [
+   "পরিধি 2πr = 4π → r = 2।",
+   "বৃত্তের ভেতরে সবচেয়ে বড় রেখাংশ ব্যাস = 4।"
+  ],
+  "topics": [
+   "circle",
+   "perim"
+  ],
+  "theorems": [
+   "বৃত্তের পরিধি 2πr",
+   "ব্যাস বৃহত্তম জ্যা"
+  ],
+  "tricks": []
+ },
+ "2020-primary-regional-all-q08": {
+  "answer": "25",
+  "steps": [
+   "n × n টাইলে দুই কর্ণ প্রতিটি n টি টাইল ছোঁয়।",
+   "n বিজোড় হলে মাঝের টাইলটি দুবার গোনা → 2n − 1; n জোড় হলে 2n।",
+   "9 বিজোড় → 2n − 1 = 9 → n = 5 → 25টি টাইল।"
+  ],
+  "topics": [
+   "grid",
+   "count"
+  ],
+  "theorems": [],
+  "tricks": [
+   "মাঝের টাইল দুবার গোনা হয় কিনা"
+  ]
+ },
+ "2020-primary-regional-all-q09": {
+  "answer": "5",
+  "steps": [
+   "পরিবারে মেয়ে: স্বর্গর 2 বোন; ছেলে: স্বর্গ + 4 ভাই = 5।",
+   "মনীষার বোন x = 1, ভাই y = 5 → xy = 5।"
+  ],
+  "topics": [
+   "logic",
+   "ops"
+  ],
+  "theorems": [],
+  "tricks": [
+   "নিজেকে বাদ দিয়ে গোনা"
+  ]
+ },
+ "2020-primary-regional-all-q10": {
+  "answer": "78",
+  "steps": [
+   "যোগফল 12 × 12 = 144।",
+   "বাকি 11টি আলাদা সংখ্যা যত ছোট সম্ভব: 1 + … + 11 = 66।",
+   "সর্বোচ্চ 144 − 66 = 78।"
+  ],
+  "topics": [
+   "avg",
+   "maxmin"
+  ],
+  "theorems": [
+   "গড় × সংখ্যা = যোগফল"
+  ],
+  "tricks": [
+   "বাকিগুলো ক্ষুদ্রতম রাখা"
+  ]
+ },
+ "2020-primary-regional-all-q11": {
+  "answer": "20",
+  "steps": [
+   "△APD + △PBC = ½ × AD × (AP + PB) = ½ × আয়তের ক্ষেত্রফল।",
+   "আয়ত = 2 × (7 + 13) = 40।",
+   "△DPC = ½ × DC × AD = 20।"
+  ],
+  "topics": [
+   "area",
+   "quad"
+  ],
+  "theorems": [
+   "একই ভূমি ও উচ্চতার ত্রিভুজ আয়তের অর্ধেক"
+  ],
+  "tricks": [],
+  "figure": "<svg viewBox=\"0 0 320 219\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" class=\"mx-auto h-auto max-h-72 w-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" font-family=\"inherit\" font-size=\"14\"><polygon points=\"26.0,25.5 119.8,193.0 294.0,25.5\" fill=\"#FE704D\" fill-opacity=\"0.18\" stroke=\"none\"/><line x1=\"26.0\" y1=\"193.0\" x2=\"294.0\" y2=\"193.0\"/><line x1=\"294.0\" y1=\"193.0\" x2=\"294.0\" y2=\"25.5\"/><line x1=\"294.0\" y1=\"25.5\" x2=\"26.0\" y2=\"25.5\"/><line x1=\"26.0\" y1=\"25.5\" x2=\"26.0\" y2=\"193.0\"/><line x1=\"26.0\" y1=\"25.5\" x2=\"119.8\" y2=\"193.0\"/><line x1=\"119.8\" y1=\"193.0\" x2=\"294.0\" y2=\"25.5\"/><circle cx=\"26.0\" cy=\"193.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"13.6\" y=\"199.6\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">A</text><circle cx=\"294.0\" cy=\"193.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"306.7\" y=\"199.0\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">B</text><circle cx=\"294.0\" cy=\"25.5\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"305.4\" y=\"17.4\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">C</text><circle cx=\"26.0\" cy=\"25.5\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"15.1\" y=\"16.8\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">D</text><circle cx=\"119.8\" cy=\"193.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"113.7\" y=\"205.6\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">P</text></svg>"
+ },
+ "2020-primary-regional-all-q12": {
+  "answer": "19টি",
+  "steps": [
+   "মোট 36 ম্যাচে জয় = পরাজয়ের দ্বিগুণ → জয় 24, পরাজয় 12।",
+   "আগে 5টি জয় → আরও 24 − 5 = 19টি জিততে হবে।"
+  ],
+  "topics": [
+   "ratio",
+   "eq"
+  ],
+  "theorems": [],
+  "tricks": [
+   "মোট থেকে অনুপাত"
+  ]
+ },
+ "2020-primary-regional-all-q14": {
+  "answer": "6",
+  "steps": [
+   "বর্গের বাহু s হলে সাদা অংশ (চারটি বর্গ) = 4s², উচ্চতা AD = 4s।",
+   "কালো : সাদা = 1 : 3 → কালো = 4s²/3, আয়তের ক্ষেত্রফল = 16s²/3 → প্রস্থ = (16s²/3)/(4s) = 4s/3।",
+   "পরিসীমা 2(4s + 4s/3) = 32s/3 = 64 → s = 6। EF = 6।"
+  ],
+  "topics": [
+   "area",
+   "perim",
+   "ratio"
+  ],
+  "theorems": [
+   "আয়তের ক্ষেত্রফল ও পরিসীমা"
+  ],
+  "tricks": [
+   "এক চলকে সব দৈর্ঘ্য লেখা"
+  ],
+  "figure": "<svg viewBox=\"0 0 320 856\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" class=\"mx-auto h-auto max-h-72 w-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" font-family=\"inherit\" font-size=\"14\"><polygon points=\"26.0,26.0 59.5,26.0 59.5,830.0 26.0,830.0\" fill=\"#044647\" fill-opacity=\"0.18\" stroke=\"none\"/><polygon points=\"260.5,26.0 294.0,26.0 294.0,830.0 260.5,830.0\" fill=\"#044647\" fill-opacity=\"0.18\" stroke=\"none\"/><line x1=\"26.0\" y1=\"26.0\" x2=\"294.0\" y2=\"26.0\"/><line x1=\"294.0\" y1=\"26.0\" x2=\"294.0\" y2=\"830.0\"/><line x1=\"294.0\" y1=\"830.0\" x2=\"26.0\" y2=\"830.0\"/><line x1=\"26.0\" y1=\"830.0\" x2=\"26.0\" y2=\"26.0\"/><line x1=\"59.5\" y1=\"26.0\" x2=\"59.5\" y2=\"830.0\"/><line x1=\"260.5\" y1=\"26.0\" x2=\"260.5\" y2=\"830.0\"/><line x1=\"59.5\" y1=\"227.0\" x2=\"260.5\" y2=\"227.0\"/><line x1=\"59.5\" y1=\"428.0\" x2=\"260.5\" y2=\"428.0\"/><line x1=\"59.5\" y1=\"629.0\" x2=\"260.5\" y2=\"629.0\"/><circle cx=\"26.0\" cy=\"26.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"21.6\" y=\"12.7\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">A</text><circle cx=\"294.0\" cy=\"26.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"298.4\" y=\"12.7\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">B</text><circle cx=\"294.0\" cy=\"830.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"298.4\" y=\"843.3\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">C</text><circle cx=\"26.0\" cy=\"830.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"21.6\" y=\"843.3\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">D</text><circle cx=\"59.5\" cy=\"26.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"56.1\" y=\"12.4\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">E</text><circle cx=\"260.5\" cy=\"26.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"263.9\" y=\"12.4\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">F</text><circle cx=\"59.5\" cy=\"830.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"56.1\" y=\"843.6\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">M</text><circle cx=\"260.5\" cy=\"830.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"263.9\" y=\"843.6\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">N</text><circle cx=\"59.5\" cy=\"227.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"53.2\" y=\"214.5\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">G</text><circle cx=\"260.5\" cy=\"227.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"266.8\" y=\"214.5\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">H</text><circle cx=\"59.5\" cy=\"428.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"45.5\" y=\"428.0\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">I</text><circle cx=\"260.5\" cy=\"428.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"274.5\" y=\"428.0\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">J</text><circle cx=\"59.5\" cy=\"629.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"53.2\" y=\"641.5\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">K</text><circle cx=\"260.5\" cy=\"629.0\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/><text x=\"266.8\" y=\"641.5\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">L</text></svg>"
+ },
+ "2020-primary-regional-all-q16": {
+  "answer": "111145",
+  "steps": [
+   "20 = 2² × 5 → অঙ্কগুলো {4, 5} বা {2, 2, 5} (বাকি 1)।",
+   "{4, 5}: যোগ 9, আরও চারটি 1 → 6 অঙ্ক; {2, 2, 5}: আরও চারটি 1 → 7 অঙ্ক।",
+   "কম অঙ্ক ভালো, এবং ছোট অঙ্ক সামনে: 111145।"
+  ],
+  "topics": [
+   "digits",
+   "factors",
+   "maxmin"
+  ],
+  "theorems": [],
+  "tricks": [
+   "আগে অঙ্কসংখ্যা কমানো, তারপর ছোট অঙ্ক সামনে"
+  ]
+ },
+ "2020-primary-regional-all-q20": {
+  "answer": "49",
+  "steps": [
+   "বড় বর্গের বাহু 40/4 = 10, ছোটটির 12/4 = 3।",
+   "ডান পাশে ছোট ও মাঝের বর্গ উপর-নিচে মিলে বড় বর্গের উচ্চতা পূরণ করে → মাঝের বাহু = 10 − 3 = 7।",
+   "ক্ষেত্রফল 7² = 49।"
+  ],
+  "topics": [
+   "area",
+   "perim",
+   "quad"
+  ],
+  "theorems": [
+   "বর্গের পরিসীমা 4a, ক্ষেত্রফল a²"
+  ],
+  "tricks": [
+   "উচ্চতা মিলিয়ে বাহু"
+  ],
+  "figure": "<svg viewBox=\"0 0 320 209\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" class=\"mx-auto h-auto max-h-72 w-full\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" font-family=\"inherit\" font-size=\"14\"><line x1=\"26.0\" y1=\"183.0\" x2=\"183.6\" y2=\"183.0\"/><line x1=\"183.6\" y1=\"183.0\" x2=\"183.6\" y2=\"25.4\"/><line x1=\"183.6\" y1=\"25.4\" x2=\"26.0\" y2=\"25.4\"/><line x1=\"26.0\" y1=\"25.4\" x2=\"26.0\" y2=\"183.0\"/><line x1=\"183.6\" y1=\"183.0\" x2=\"294.0\" y2=\"183.0\"/><line x1=\"294.0\" y1=\"183.0\" x2=\"294.0\" y2=\"72.6\"/><line x1=\"294.0\" y1=\"72.6\" x2=\"230.9\" y2=\"72.6\"/><line x1=\"230.9\" y1=\"72.6\" x2=\"230.9\" y2=\"25.4\"/><line x1=\"230.9\" y1=\"25.4\" x2=\"183.6\" y2=\"25.4\"/><line x1=\"183.6\" y1=\"72.6\" x2=\"230.9\" y2=\"72.6\"/><text x=\"13.8\" y=\"189.9\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">A</text><text x=\"183.6\" y=\"197.0\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">B</text><text x=\"183.6\" y=\"11.4\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">C</text><text x=\"13.2\" y=\"19.8\" fill=\"currentColor\" stroke=\"none\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"middle\">D</text></svg>"
+ },
+ "2020-primary-selection-preliminary-q01": {
+  "answer": "13 ইঞ্চি",
+  "steps": [
+   "63 − 50 = 13।"
+  ],
+  "topics": [
+   "ops",
+   "age"
+  ],
+  "theorems": [],
+  "tricks": []
+ },
+ "2020-primary-selection-preliminary-q02": {
+  "answer": "65",
+  "steps": [
+   "সারি k-তে k টি সংখ্যা; প্রথম 4 সারিতে 1 + 2 + 3 + 4 = 10টি।",
+   "পঞ্চম সারি: 11, 12, 13, 14, 15 → যোগফল 65।"
+  ],
+  "topics": [
+   "seq"
+  ],
+  "theorems": [
+   "ত্রিভুজাকার সংখ্যা n(n + 1)/2"
+  ],
+  "tricks": []
+ },
+ "2020-primary-selection-preliminary-q03": {
+  "answer": "180°",
+  "steps": [
+   "দুটি সম্পূরক কোণের যোগ 180°, দুটি পূরক কোণের যোগ 90° — প্রশ্নে দুই জোড়া করে ধরা হয়েছে: 2 × 180° − 2 × 90° = 180°।"
+  ],
+  "topics": [
+   "angle"
+  ],
+  "theorems": [
+   "সম্পূরক কোণ 180°, পূরক কোণ 90°"
+  ],
+  "tricks": []
+ },
+ "2020-primary-selection-preliminary-q04": {
+  "answer": "1024",
+  "steps": [
+   "প্রতি সেকেন্ডে প্রতিটি ব্যাকটেরিয়া নিজেসহ 4টি হয় → সংখ্যা 4 গুণ।",
+   "5 সেকেন্ড পর 4⁵ = 1024।"
+  ],
+  "topics": [
+   "expo",
+   "seq"
+  ],
+  "theorems": [
+   "গুণোত্তর অনুক্রম"
+  ],
+  "tricks": []
+ },
+ "2020-primary-selection-preliminary-q05": {
+  "answer": "8টি",
+  "steps": [
+   "1010 = 2 × 5 × 101।",
+   "ভাজক সংখ্যা (1 + 1)(1 + 1)(1 + 1) = 8।"
+  ],
+  "topics": [
+   "factors",
+   "prime"
+  ],
+  "theorems": [
+   "ভাজক সংখ্যার সূত্র"
+  ],
+  "tricks": []
+ },
+ "2020-primary-selection-preliminary-q07": {
+  "answer": "2 সেকেন্ড",
+  "steps": [
+   "পরিধি 2π × 3 = 6π মিটার।",
+   "সময় = 6π ÷ 3π = 2 সেকেন্ড।"
+  ],
+  "topics": [
+   "circle",
+   "speed"
+  ],
+  "theorems": [
+   "বৃত্তের পরিধি 2πr",
+   "সময় = দূরত্ব ÷ বেগ"
+  ],
+  "tricks": []
+ },
+ "2020-primary-selection-preliminary-q09": {
+  "answer": "41",
+  "steps": [
+   "সবচেয়ে খারাপ ক্ষেত্রে আগে সব 20টি আপেল ও 20টি লেবু ওঠে = 40।",
+   "পরেরটি অবশ্যই কমলা → 41।"
+  ],
+  "topics": [
+   "pigeon",
+   "count"
+  ],
+  "theorems": [
+   "পায়রার খোপ নীতি"
+  ],
+  "tricks": [
+   "সবচেয়ে খারাপ ক্ষেত্র (worst case) ভাবা"
+  ]
+ }
+}
