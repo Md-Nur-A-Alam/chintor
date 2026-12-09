@@ -129,6 +129,8 @@
                 </section>
             @endif
 
+            @include('site.books.partials.reviews')
+
             <section class="mt-10 flex flex-col items-start gap-4 rounded-[1.5rem] bg-teal-900 p-6 text-white sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <p class="text-lg font-bold">{{ __('site.book.olympiad_cta_title') }}</p>

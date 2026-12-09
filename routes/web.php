@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AssessmentController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\BookController as AdminBookController;
 use App\Http\Controllers\Admin\BookFileController;
+use App\Http\Controllers\Admin\BookReviewController as AdminBookReviewController;
 use App\Http\Controllers\Admin\BulkImportController;
 use App\Http\Controllers\Admin\CampaignController;
 use App\Http\Controllers\Admin\ContactSettingsController;
@@ -51,6 +52,7 @@ use App\Http\Controllers\Site\Account\ProfileController;
 use App\Http\Controllers\Site\Account\RegisterController;
 use App\Http\Controllers\Site\ArenaController;
 use App\Http\Controllers\Site\BookController;
+use App\Http\Controllers\Site\BookReviewController;
 use App\Http\Controllers\Site\CourseController;
 use App\Http\Controllers\Site\EbookController;
 use App\Http\Controllers\Site\EnrollmentController;
@@ -108,6 +110,10 @@ $publicRoutes = function (): void {
         Route::post('/books/{book}/order', [OrderController::class, 'store'])
             ->middleware('throttle:public-forms')
             ->name('orders.store');
+        Route::middleware(['auth:customer', 'customer'])->group(function (): void {
+            Route::post('/books/{book}/reviews', [BookReviewController::class, 'store'])->middleware('throttle:public-forms')->name('books.reviews.store');
+            Route::delete('/books/{book}/reviews', [BookReviewController::class, 'destroy'])->name('books.reviews.destroy');
+        });
         Route::get('/orders/{order:ulid}', [OrderController::class, 'success'])->name('orders.success');
         Route::middleware(['auth:customer', 'customer'])->group(function (): void {
             Route::get('/orders/{order:ulid}/ebooks/{book}', [EbookController::class, 'read'])->name('ebooks.read');
@@ -272,6 +278,9 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
         });
 
         Route::resource('books', AdminBookController::class)->except('show')->middleware('can:books.manage');
+        Route::get('book-reviews', [AdminBookReviewController::class, 'index'])->name('book-reviews.index')->middleware('can:books.manage');
+        Route::put('book-reviews/{bookReview}', [AdminBookReviewController::class, 'update'])->name('book-reviews.update')->middleware('can:books.manage');
+        Route::delete('book-reviews/{bookReview}', [AdminBookReviewController::class, 'destroy'])->name('book-reviews.destroy')->middleware('can:books.manage');
         Route::get('book-files', [BookFileController::class, 'index'])->name('book-files.index')->middleware('can:books.manage');
         Route::post('book-files', [BookFileController::class, 'store'])->name('book-files.store')->middleware('can:books.manage');
         Route::delete('book-files/{bookFile}', [BookFileController::class, 'destroy'])->name('book-files.destroy')->middleware('can:books.manage');

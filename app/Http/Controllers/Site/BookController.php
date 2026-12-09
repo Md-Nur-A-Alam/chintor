@@ -26,6 +26,9 @@ class BookController extends Controller
 
         $book->load(['authors', 'program', 'bundleItems']);
 
-        return view('site.books.show', compact('book'));
+        $reviews = $book->reviews()->visible()->with('user')->orderByDesc('is_featured')->latest('id')->get();
+        $myReview = auth('customer')->check() ? $book->reviews()->where('user_id', auth('customer')->id())->first() : null;
+
+        return view('site.books.show', compact('book', 'reviews', 'myReview'));
     }
 }

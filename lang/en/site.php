@@ -422,6 +422,25 @@ return [
         'not_ready' => 'Not sure yet?',
     ],
 
+    'review' => [
+        'title' => 'Reader reviews',
+        'none' => 'No reviews yet. Be the first to write one!',
+        'average' => 'Average :rating / 5 (:count reviews)',
+        'verified' => 'Verified buyer',
+        'featured' => 'Featured review',
+        'write' => 'Share your opinion',
+        'edit' => 'Edit your review',
+        'rating' => 'Your rating',
+        'opinion' => 'Your opinion',
+        'photo' => 'Add a photo (optional)',
+        'remove_photo' => 'Remove photo',
+        'submit' => 'Submit review',
+        'delete' => 'Delete my review',
+        'login' => 'Log in to write a review',
+        'saved' => 'Your review was saved. Thank you!',
+        'deleted' => 'Your review was deleted.',
+        'stars' => ':count stars',
+    ],
     'book' => [
         'formats' => ['print' => 'Printed copy', 'ebook' => 'E-book'],
         'format_notes' => [
