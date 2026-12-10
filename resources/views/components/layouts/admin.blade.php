@@ -28,8 +28,9 @@
             <div
                 x-data="{ sidebarOpen: false, collapsed: localStorage.getItem('adminSidebarCollapsed') === '1' }"
                 x-init="$watch('collapsed', value => localStorage.setItem('adminSidebarCollapsed', value ? '1' : '0'))"
-                x-bind:class="collapsed ? 'lg:grid-cols-[4.5rem_1fr]' : 'lg:grid-cols-[16rem_1fr]'"
-                class="transition-[grid-template-columns] duration-200 lg:grid lg:grid-cols-[16rem_1fr]"
+                x-bind:style="{ gridTemplateColumns: collapsed ? '4.5rem minmax(0, 1fr)' : '16rem minmax(0, 1fr)' }"
+                style="grid-template-columns: 16rem minmax(0, 1fr)"
+                class="transition-[grid-template-columns] duration-200 lg:grid"
             >
                 {{-- Sidebar: a drawer on phones; on large screens it folds down to an icon rail. --}}
                 <aside
@@ -61,7 +62,7 @@
                                                 'text-ink-muted hover:bg-surface-muted hover:text-ink' => ! $item['active'],
                                             ])
                                         >
-                                            <x-icon :name="$item['icon']" class="size-4 shrink-0" />
+                                            <x-icon :name="$item['icon']" class="size-4 shrink-0" x-bind:class="collapsed && 'lg:size-5'" />
                                             <span class="whitespace-nowrap" x-bind:class="collapsed && 'lg:hidden'">{{ $item['label'] }}</span>
                                         </a>
                                     </li>
