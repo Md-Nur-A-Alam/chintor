@@ -169,7 +169,7 @@ cd ~/domains/chintor.com/chintor
 php artisan optimize
 ```
 
-ব্রাউজারে `https://chintor.com` ও `https://chintor.com/admin/login` খুলুন। সাইট হেলথ-চেক: `https://chintor.com/up` (সবুজ পেজ = অ্যাপ জীবিত)।
+ব্রাউজারে `https://chintor.com` খুলুন, তারপর `https://chintor.com/login`-এ স্টাফ হিসেবে লগইন করলে সরাসরি অ্যাডমিন প্যানেলে যাবেন (আলাদা অ্যাডমিন লগইন পেজ নেই)। সাইট হেলথ-চেক: `https://chintor.com/up` (সবুজ পেজ = অ্যাপ জীবিত)।
 
 **ধাপ ১১ — ওয়েবসাইটের সেটিং (ডেটাবেসে থাকে, গিটে নয়)।** লাইভ ডেটাবেস নতুন, তাই লোকালের সেটিং আসে না। অ্যাডমিনে ঢুকে করুন:
 
@@ -562,8 +562,8 @@ chintor/
 | `app/Services/BulkImport` | ভিডিও, প্রশ্ন ও বইয়ের JSON/Excel ইম্পোর্ট (`BulkImportRunner` + প্রতিটির `*Importer`)। |
 | `app/Services/BookFileLibrary.php`, `CouponChecker.php` | বইয়ের ফাইল লাইব্রেরি; কুপন যাচাই ও ছাড় হিসাব। |
 | `app/Http/Controllers/Admin/ProfileController.php` | স্টাফের নিজের প্রোফাইল (আগে শুধু-দেখা কার্ড, "এডিট" চাপলে ছবি, নাম, ইমেইল, পাসওয়ার্ড; লগইন নম্বর লক)। গ্রাহকেরটা `Site/Account/ProfileController`। |
-| `app/Http/Controllers/Admin/Auth/PasswordResetRequestController.php` | স্টাফের "পাসওয়ার্ড ভুলে গেছেন?" অনুরোধ: সুপার অ্যাডমিন ও ডেভেলপারকে নোটিফিকেশন; রিসেট করেন তাঁরাই। |
-| `resources/views/components/site/auth-slider.blade.php` | গ্রাহকের লগইন ও সাইন আপ এক কার্ডে (ল্যাপটপে স্লাইডিং প্যানেল, মোবাইলে ট্যাব)। স্টাফের লগইনের ছাঁচ `components/auth/staff-shell.blade.php`। |
+| `app/Http/Controllers/Site/Account/PasswordResetRequestController.php` | "পাসওয়ার্ড ভুলে গেছেন?" অনুরোধ (স্টাফ ও গ্রাহক): সুপার অ্যাডমিন/ডেভেলপার বা অর্ডার-স্টাফকে নোটিফিকেশন; রিসেট করেন তাঁরাই। |
+| `resources/views/components/site/auth-slider.blade.php` | লগইন ও সাইন আপ এক কার্ডে — স্টাফ ও গ্রাহক দুজনেরই একমাত্র লগইন পেজ (ল্যাপটপে স্লাইডিং প্যানেল, মোবাইলে ট্যাব)। অ্যাডমিনে আলাদা লগইন নেই; `/admin/login` শুধু এখানে পাঠায়। |
 | `app/Http/Controllers/Admin/CacheController.php` | হেডারের "ক্যাশ রিফ্রেশ" বাটন (`optimize:clear` + `optimize`)। `git pull` করে না। |
 | `app/Http/Controllers/Admin/MediaController.php` | মিডিয়া পেজ: ছবি + প্রোফাইল ছবি + বইয়ের ফাইল এক তালিকায়, ধরন অনুযায়ী গোনা ও ফিল্টার (ছবি, PDF, HTML)। |
 | `resources/views/components/layouts/admin.blade.php` | অ্যাডমিন লেআউট: ছোট-বড় হওয়া সাইডবার (প্রস্থ ১৬rem / ৪.৫rem রেল, পছন্দ `localStorage`-এ), হেডার, প্রোফাইল বক্স। |

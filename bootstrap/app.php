@@ -24,11 +24,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'feature' => EnsureFeatureEnabled::class,
         ]);
 
-        // Staff go to the admin login; customers to the website's own
-        // login, in the language of the page they came from.
-        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('admin', 'admin/*')
-            ? route('admin.login')
-            : Localization::route('account.login', locale: Localization::localeOfPath($request->path())));
+        // Staff and customers sign in on the same website login page, in
+        // the language of the page they came from (the admin panel is Bangla).
+        $middleware->redirectGuestsTo(fn (Request $request) => Localization::route('account.login', locale: $request->is('admin', 'admin/*') ? 'bn' : Localization::localeOfPath($request->path())));
         $middleware->redirectUsersTo(fn (Request $request) => $request->is('admin', 'admin/*')
             ? route('admin.dashboard')
             : Localization::route('account.dashboard', locale: Localization::localeOfPath($request->path())));

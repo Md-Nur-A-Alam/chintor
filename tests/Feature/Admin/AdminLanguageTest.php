@@ -36,14 +36,6 @@ test('choosing English is remembered in a cookie and translates the pages', func
         ->assertDontSee('ওয়েবসাইটের অংশ');
 });
 
-test('the login page can be switched to English too', function () {
-    $this->withCookie(AdminLanguage::Cookie, 'en')
-        ->get('/admin/login')
-        ->assertOk()
-        ->assertSee('Staff sign-in')
-        ->assertDontSee('স্টাফ লগইন');
-});
-
 test('only supported languages are accepted', function () {
     $this->post('/admin/language', ['locale' => 'fr'])->assertSessionHasErrors('locale');
 });

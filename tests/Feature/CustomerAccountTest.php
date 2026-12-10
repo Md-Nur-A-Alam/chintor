@@ -86,7 +86,8 @@ test('an email address is never accepted for signing in', function () {
 
 test('forgotten passwords are handled by phone, not email', function () {
     $this->get('/forgot-password')->assertOk()->assertSee(__('account.password_reset.subtitle'));
-    $this->post('/forgot-password', ['email' => 'rahim@example.com'])->assertMethodNotAllowed();
+    // Only a phone number is accepted; an email address is not a way to reset anything.
+    $this->post('/forgot-password', ['email' => 'rahim@example.com'])->assertSessionHasErrors('phone');
 });
 
 test('wrong passwords and switched-off accounts cannot sign in', function (array $account, string $password) {
@@ -104,7 +105,7 @@ test('wrong passwords and switched-off accounts cannot sign in', function (array
 test('a customer session never opens the admin panel', function () {
     $this->actingAs(customerAccount(), 'customer')
         ->get('/admin')
-        ->assertRedirect(route('admin.login'));
+        ->assertRedirect(route('account.login'));
 });
 
 test('guests are sent to the login page of their language', function () {

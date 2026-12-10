@@ -23,10 +23,11 @@
 
     <x-admin.table>
         <x-slot:head>
-            <tr><th class="px-4 py-3">স্টাফ</th><th class="px-4 py-3">রোল</th><th class="px-4 py-3">শেষ লগইন</th><th class="px-4 py-3 text-right">অ্যাকশন</th></tr>
+            <tr><th class="px-4 py-3">ছবি</th><th class="px-4 py-3">স্টাফ</th><th class="px-4 py-3">রোল</th><th class="px-4 py-3">শেষ লগইন</th><th class="px-4 py-3 text-right">অ্যাকশন</th></tr>
         </x-slot:head>
         @foreach ($users as $user)
             <tr>
+                <td class="w-px px-4 py-3"><x-avatar :user="$user" shape="rect" size="h-12 w-10" class="text-lg" /></td>
                 <td class="px-4 py-3"><p class="font-semibold text-ink">{{ $user->name }}</p><p class="text-xs text-ink-subtle">{{ $user->phone }} · {{ $user->office_id }}</p></td>
                 <td class="px-4 py-3"><div class="flex flex-wrap gap-1">@foreach ($user->roles as $role)<x-badge>{{ $role->label }}</x-badge>@endforeach @unless ($user->is_active)<x-badge tone="danger">নিষ্ক্রিয়</x-badge>@endunless</div></td>
                 <td class="px-4 py-3 text-ink-muted">{{ $user->last_login_at?->diffForHumans() ?? '—' }}</td>

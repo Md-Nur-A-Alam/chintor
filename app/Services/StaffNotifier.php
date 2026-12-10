@@ -114,10 +114,24 @@ class StaffNotifier
     }
 
     /**
-     * A staff member asked, from the login page, for a new password.
+     * Someone asked, from the login page, for a new password. For a staff
+     * member the super admins and developers are told (they reset it from
+     * Developer tools → Staff access); for a customer, the staff who handle
+     * orders (they reset it from the customer's page).
      */
     public function passwordResetRequested(User $user): void
     {
+        if ($user->isCustomer()) {
+            $this->toPermission('orders.manage', new StaffAlert(
+                title: "গ্রাহকের পাসওয়ার্ড রিসেটের অনুরোধ: {$user->name}",
+                body: "{$user->phone} · ফোন করে নতুন পাসওয়ার্ড জানান।",
+                url: route('admin.customers.index', ['search' => $user->phone]),
+                icon: 'key',
+            ));
+
+            return;
+        }
+
         $recipients = User::query()
             ->where('type', User::TypeStaff)
             ->where('is_active', true)

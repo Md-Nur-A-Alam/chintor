@@ -25,7 +25,7 @@ class EnsureActiveStaff
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect()->route('admin.login')->withErrors([
+            return redirect()->route('account.login')->withErrors([
                 'phone' => 'আপনার অ্যাকাউন্টটি এখন সক্রিয় নেই।',
             ]);
         }

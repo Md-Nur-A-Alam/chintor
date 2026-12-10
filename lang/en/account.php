@@ -83,6 +83,10 @@ return [
             'We give you a temporary password. Log in with it, then set your own from your profile.',
         ],
         'whatsapp_message' => 'Hello, I forgot the password of my Chintor account. Account mobile number: ',
+        'request_title' => 'Or send a request',
+        'request_text' => 'Enter your mobile number. We will contact you with a new password.',
+        'request_submit' => 'Send request',
+        'request_sent' => 'Request sent. We will contact you soon with a new password.',
         'back' => 'Back to log in',
     ],
 

@@ -21,6 +21,7 @@
     <x-admin.table :paginator="$users">
         <x-slot:head>
             <tr>
+                <th class="px-4 py-3">ছবি</th>
                 <th class="px-4 py-3">নাম</th>
                 <th class="px-4 py-3">ফোন</th>
                 <th class="px-4 py-3">রোল</th>
@@ -31,6 +32,7 @@
 
         @forelse ($users as $user)
             <tr class="hover:bg-surface-muted/50">
+                <td class="w-px px-4 py-3"><x-avatar :user="$user" shape="rect" size="h-12 w-10" class="text-lg" /></td>
                 <td class="px-4 py-3">
                     <p class="font-semibold text-ink">{{ $user->name }}</p>
                     <p class="text-xs text-ink-subtle">{{ collect([$user->office_id, $user->designation])->filter()->join(' · ') }}</p>
@@ -60,7 +62,7 @@
                 </td>
             </tr>
         @empty
-            <tr><td colspan="5" class="px-4 py-10 text-center text-ink-subtle">কোনো স্টাফ পাওয়া যায়নি।</td></tr>
+            <tr><td colspan="6" class="px-4 py-10 text-center text-ink-subtle">কোনো স্টাফ পাওয়া যায়নি।</td></tr>
         @endforelse
     </x-admin.table>
 </x-layouts.admin>

@@ -20,7 +20,7 @@ test('the command creates a super admin who can sign in by phone', function () {
         ->and($admin->office_id)->toBe('CNT-01')
         ->and(Role::count())->toBe(count(RoleSeeder::ROLES));
 
-    $this->post('/admin/login', ['phone' => '01712345678', 'password' => 'local-pass'])
+    $this->post('/login', ['phone' => '01712345678', 'password' => 'local-pass'])
         ->assertRedirect(route('admin.dashboard'));
 });
 

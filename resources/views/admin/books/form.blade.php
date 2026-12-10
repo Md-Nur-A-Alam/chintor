@@ -3,6 +3,8 @@
 @php
     $isEditing = $book->exists;
     $samplePagesText = implode("\n", $book->sample_pages ?? []);
+    $samplePagesList = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) old('sample_pages', $samplePagesText)) ?: [])));
+    $previewVideosText = (string) old('preview_videos', implode("\n", $book->preview_videos ?? []));
     $saleFormats = old('sale_formats', match (true) {
         $book->sells_print && $book->sells_ebook => 'both',
         $book->sells_ebook => 'ebook',
@@ -75,8 +77,7 @@
                 @unless ($book->is_bundle)
                     <div class="grid gap-4 md:grid-cols-2">
                         <div class="grid gap-2 rounded-2xl p-4 ring-1 ring-line ring-inset">
-                            <label for="ebook-pdf" class="text-sm font-semibold text-ink">PDF ফাইল (ডাউনলোডের জন্য)</label>
-                            <input id="ebook-pdf" type="file" name="ebook_pdf_file" accept="application/pdf" class="text-sm text-ink-muted">
+                            <x-form.file name="ebook_pdf_file" label="PDF ফাইল (ডাউনলোডের জন্য)" accept="application/pdf" />
                             @if ($book->ebook_pdf_path)
                                 <p class="text-xs text-brand">আপলোড করা আছে: {{ basename($book->ebook_pdf_path) }}</p>
                                 <x-form.checkbox name="ebook_pdf_remove" label="PDF সরিয়ে দিন" />
@@ -86,8 +87,7 @@
                             @error('library_pdf_id') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
                         </div>
                         <div class="grid gap-2 rounded-2xl p-4 ring-1 ring-line ring-inset">
-                            <label for="ebook-reader" class="text-sm font-semibold text-ink">অনলাইন রিডার (HTML ফাইল)</label>
-                            <input id="ebook-reader" type="file" name="ebook_reader_file" accept=".html,.htm,text/html" class="text-sm text-ink-muted">
+                            <x-form.file name="ebook_reader_file" label="অনলাইন রিডার (HTML ফাইল)" accept=".html,.htm,text/html" />
                             @if ($book->ebook_reader_path)
                                 <p class="text-xs text-brand">আপলোড করা আছে: {{ basename($book->ebook_reader_path) }}</p>
                                 <x-form.checkbox name="ebook_reader_remove" label="রিডার সরিয়ে দিন" />
@@ -125,27 +125,134 @@
             </div>
         </x-card>
 
-        <x-card title="ছবি">
-            <div class="grid gap-4">
-                <x-form.image name="cover" label="কভার" :value="$book->cover_url" />
-                <x-form.select name="library_cover_id" label="কভার — ফাইল লাইব্রেরি থেকে বাছুন" placeholder="— বাছুন —" :options="$libraryFiles['cover'] ?? []" />
-                @error('library_cover_id') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
-                <div class="grid gap-2">
-                    <label class="text-sm font-medium text-ink" for="sample_images">ভেতরের পাতার ছবি আপলোড (সর্বোচ্চ ১০টি, একসাথে একাধিক বাছা যায়)</label>
-                    <input id="sample_images" type="file" name="sample_images[]" accept="image/jpeg,image/png,image/webp" multiple class="text-sm text-ink-muted">
-                    @error('sample_images') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
-                    @error('sample_images.*') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
+        <x-card title="ছবি, ভিডিও ও প্রিভিউ" description="বইয়ের পেজের গ্যালারিতে কভার, ভিডিও ও ভেতরের পাতা এই ক্রমে দেখায়।">
+            <div class="grid gap-6">
+                <div class="grid gap-3">
+                    <x-form.image name="cover" label="কভার" :value="$book->cover_url" />
+                    <details class="rounded-xl bg-surface-muted/60 p-3 ring-1 ring-line ring-inset" @if ($errors->has('library_cover_id')) open @endif>
+                        <summary class="cursor-pointer text-sm font-semibold text-ink">অথবা ফাইল লাইব্রেরি থেকে কভার বাছুন</summary>
+                        <div class="mt-3">
+                            <x-form.select name="library_cover_id" label="লাইব্রেরির কভার" placeholder="— বাছুন —" :options="$libraryFiles['cover'] ?? []" />
+                            @error('library_cover_id') <p class="mt-1 text-sm text-accent-ink">{{ $message }}</p> @enderror
+                        </div>
+                    </details>
                 </div>
-                <x-form.textarea name="sample_pages" label="এখন যে পাতাগুলো আছে (প্রতি লাইনে একটি URL — মুছতে লাইন কেটে দিন, ক্রম বদলাতে উপর-নিচ করুন)" :value="$samplePagesText" rows="4" />
-                <x-form.textarea name="preview_videos" label="ভিডিও প্রিভিউ — ইউটিউব লিংক (ঐচ্ছিক; প্রতি লাইনে একটি, সর্বোচ্চ ৫টি)" :value="old('preview_videos', implode("\n", $book->preview_videos ?? []))" rows="2" />
-                <div class="grid gap-2">
-                    <label class="text-sm font-medium text-ink" for="preview_pdf_file">অথবা ভেতরের পাতার প্রিভিউ PDF (সর্বোচ্চ ২০ MB)</label>
-                    <input id="preview_pdf_file" type="file" name="preview_pdf_file" accept="application/pdf" class="text-sm text-ink-muted">
-                    @error('preview_pdf_file') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
+
+                {{-- Preview video links, with a live check and player so staff see what visitors will. --}}
+                <div
+                    x-data="{
+                        text: @js($previewVideosText),
+                        playing: null,
+                        get items() {
+                            return this.text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => ({ line, id: this.idOf(line) }));
+                        },
+                        idOf(url) {
+                            const idPattern = /^[A-Za-z0-9_-]{11}$/;
+                            if (idPattern.test(url)) { return url; }
+                            try {
+                                const link = new URL(url);
+                                const host = link.hostname.replace(/^(www\.|m\.|music\.)/, '');
+                                let found;
+                                if (host === 'youtu.be') {
+                                    found = link.pathname.match(/^\/([A-Za-z0-9_-]{11})/);
+                                    return found ? found[1] : null;
+                                }
+                                if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+                                    found = link.pathname.match(/^\/(?:embed|shorts|live|v)\/([A-Za-z0-9_-]{11})/);
+                                    if (found) { return found[1]; }
+                                    const value = link.searchParams.get('v');
+                                    return value && idPattern.test(value) ? value : null;
+                                }
+                            } catch (error) {}
+                            return null;
+                        },
+                    }"
+                    class="grid gap-3 rounded-2xl p-4 ring-1 ring-line ring-inset"
+                >
+                    <div>
+                        <label for="field-preview_videos" class="text-sm font-semibold text-ink">ভিডিও প্রিভিউ — ইউটিউব লিংক (ঐচ্ছিক)</label>
+                        <p class="mt-0.5 text-xs text-ink-subtle">প্রতি লাইনে একটি লিংক, সর্বোচ্চ ৫টি। নিচে সাথে সাথে প্রিভিউ দেখাবে; আনলিস্টেড ভিডিওও চলে।</p>
+                    </div>
+                    <textarea id="field-preview_videos" name="preview_videos" rows="2" x-model="text" placeholder="https://www.youtube.com/watch?v=..." class="w-full rounded-xl bg-surface px-3.5 py-2.5 text-ink ring-1 ring-line-strong outline-none ring-inset placeholder:text-ink-subtle focus:ring-2 focus:ring-focus"></textarea>
+                    @error('preview_videos') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
+
+                    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" x-show="items.length" x-cloak>
+                        <template x-for="(item, index) in items" x-bind:key="index + item.line">
+                            <div>
+                                <template x-if="item.id">
+                                    <div class="overflow-hidden rounded-xl bg-black ring-1 ring-line">
+                                        <div class="relative aspect-video">
+                                            <template x-if="playing === item.id">
+                                                <iframe x-bind:src="'https://www.youtube-nocookie.com/embed/' + item.id + '?autoplay=1&rel=0'" title="ভিডিও প্রিভিউ" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen class="absolute inset-0 size-full"></iframe>
+                                            </template>
+                                            <template x-if="playing !== item.id">
+                                                <button type="button" x-on:click="playing = item.id" class="group absolute inset-0 cursor-pointer" aria-label="প্রিভিউ চালান">
+                                                    <img x-bind:src="'https://i.ytimg.com/vi/' + item.id + '/hqdefault.jpg'" alt="" class="size-full object-cover opacity-90">
+                                                    <span class="absolute inset-0 grid place-items-center"><span class="grid size-12 place-items-center rounded-full bg-brand text-brand-ink shadow-card transition group-hover:scale-110"><svg viewBox="0 0 24 24" class="size-6 translate-x-0.5" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>
+                                                </button>
+                                            </template>
+                                        </div>
+                                        <p class="bg-surface-muted px-3 py-1.5 text-xs font-semibold text-brand">✓ সঠিক লিংক — <span x-text="index + 1"></span> নম্বর ভিডিও</p>
+                                    </div>
+                                </template>
+                                <template x-if="! item.id">
+                                    <p class="rounded-xl bg-accent-soft px-3 py-2.5 text-sm font-medium text-accent-ink">✕ এটা ইউটিউব লিংক নয়: <span class="break-all" x-text="item.line"></span></p>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                {{-- Look-inside page images as thumbnails: remove, reorder, open. --}}
+                <div
+                    x-data="{
+                        pages: @js($samplePagesList),
+                        remove(index) { this.pages.splice(index, 1); },
+                        move(index, by) {
+                            const target = index + by;
+                            if (target < 0 || target >= this.pages.length) { return; }
+                            [this.pages[index], this.pages[target]] = [this.pages[target], this.pages[index]];
+                        },
+                    }"
+                    class="grid gap-3 rounded-2xl p-4 ring-1 ring-line ring-inset"
+                >
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="text-sm font-semibold text-ink">ভেতরের পাতার ছবি</p>
+                        <span class="rounded-full bg-surface-muted px-2.5 py-0.5 text-xs font-semibold text-ink-muted" x-text="pages.length + ' / ১০'"></span>
+                    </div>
+
+                    <p x-show="! pages.length" class="text-sm text-ink-subtle">এখনো কোনো পাতা যোগ করা হয়নি।</p>
+                    <div class="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6" x-show="pages.length" x-cloak>
+                        <template x-for="(url, index) in pages" x-bind:key="index + url">
+                            <div class="relative aspect-[3/4] overflow-hidden rounded-lg bg-white ring-1 ring-line">
+                                <a x-bind:href="url" target="_blank" rel="noopener" class="block size-full" aria-label="বড় করে দেখুন"><img x-bind:src="url" alt="" loading="lazy" class="size-full object-cover object-top"></a>
+                                <span class="pointer-events-none absolute top-1 left-1 grid size-6 place-items-center rounded-full bg-black/65 text-xs font-bold text-white" x-text="index + 1"></span>
+                                <button type="button" x-on:click="remove(index)" class="absolute top-1 right-1 grid size-6 cursor-pointer place-items-center rounded-full bg-accent text-sm font-bold text-white shadow-card hover:opacity-90" aria-label="ছবিটি মুছুন">×</button>
+                                <div class="absolute inset-x-1 bottom-1 flex justify-between">
+                                    <button type="button" x-on:click="move(index, -1)" x-bind:disabled="index === 0" class="grid size-7 cursor-pointer place-items-center rounded-full bg-black/65 text-white disabled:opacity-30" aria-label="আগে নিন"><x-icon name="chevron-left" class="size-4" /></button>
+                                    <button type="button" x-on:click="move(index, 1)" x-bind:disabled="index === pages.length - 1" class="grid size-7 cursor-pointer place-items-center rounded-full bg-black/65 text-white disabled:opacity-30" aria-label="পরে নিন"><x-icon name="chevron-right" class="size-4" /></button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    <textarea name="sample_pages" hidden x-effect="$el.value = pages.join('\n')"></textarea>
+                    <p class="text-xs text-ink-subtle">× চাপলে ছবিটি সরে (সেভ করলে কার্যকর হয়); তীর দিয়ে ক্রম বদলান।</p>
+
+                    <x-form.file name="sample_images[]" id="sample_images" label="নতুন পাতার ছবি যোগ করুন (সব মিলিয়ে সর্বোচ্চ ১০টি; একসাথে একাধিক বাছা যায়)" accept="image/jpeg,image/png,image/webp" multiple />
+                </div>
+
+                <div class="grid gap-3 rounded-2xl p-4 ring-1 ring-line ring-inset">
+                    <p class="text-sm font-semibold text-ink">প্রিভিউ PDF (ঐচ্ছিক)</p>
+                    <p class="-mt-2 text-xs text-ink-subtle">ছবির সাথে বা ছবির বদলে দেওয়া যায়। বইয়ের পেজে "ভেতরের পাতা পড়ে দেখুন" বাটনে খোলে।</p>
                     @if ($book->preview_pdf_path)
-                        <p class="text-sm text-ink-muted"><a href="{{ $book->previewPdfUrl() }}" target="_blank" class="font-semibold text-accent-ink underline">বর্তমান প্রিভিউ PDF</a>
-                            · <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="preview_pdf_remove" value="1"> মুছে ফেলুন</label></p>
+                        <div class="flex flex-wrap items-center gap-3 rounded-xl bg-brand-soft/50 p-3 ring-1 ring-line ring-inset">
+                            <x-icon name="file" class="size-5 text-brand" />
+                            <span class="text-sm font-semibold text-ink">একটি প্রিভিউ PDF আপলোড করা আছে</span>
+                            <x-button :href="$book->previewPdfUrl()" variant="secondary" size="sm" target="_blank" rel="noopener"><x-icon name="eye" class="size-4" /> দেখুন</x-button>
+                            <label class="ml-auto inline-flex cursor-pointer items-center gap-2 text-sm text-ink-muted"><input type="checkbox" name="preview_pdf_remove" value="1" class="size-4 accent-[var(--accent)]"> মুছে ফেলুন</label>
+                        </div>
                     @endif
+                    <x-form.file name="preview_pdf_file" :label="$book->preview_pdf_path ? 'নতুন PDF দিয়ে বদলান (সর্বোচ্চ ২০ MB)' : 'PDF বাছুন (সর্বোচ্চ ২০ MB)'" accept="application/pdf" />
                 </div>
             </div>
         </x-card>

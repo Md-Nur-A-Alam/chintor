@@ -3,30 +3,17 @@
 namespace App\Http\Controllers\Admin\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\LoginRequest;
+use App\Support\Localization;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\View\View;
 
+/**
+ * Staff sign in on the website's own login page (Site\Account\LoginController),
+ * so the admin panel only needs to sign them out, back to the website.
+ */
 class LoginController extends Controller
 {
-    public function create(): View
-    {
-        return view('admin.auth.login');
-    }
-
-    public function store(LoginRequest $request): RedirectResponse
-    {
-        $request->authenticate();
-
-        $request->session()->regenerate();
-
-        $request->user()->forceFill(['last_login_at' => now()])->save();
-
-        return redirect()->intended(route('admin.dashboard'));
-    }
-
     public function destroy(Request $request): RedirectResponse
     {
         Auth::logout();
@@ -34,6 +21,6 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login');
+        return redirect(Localization::route('home'));
     }
 }

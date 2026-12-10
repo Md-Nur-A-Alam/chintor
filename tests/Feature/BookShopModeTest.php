@@ -213,3 +213,17 @@ test('staff can add YouTube preview videos to a book and the book page shows the
 
     $this->actingAs($admin)->put(route('admin.books.update', $book), [...$payload, 'preview_videos' => 'https://example.com/not-youtube'])->assertSessionHasErrors('preview_videos');
 });
+
+test('the book form shows the video field with its saved links and styled file pickers', function () {
+    $this->seed([PermissionSeeder::class, RoleSeeder::class]);
+    $admin = User::factory()->withRole(Role::SuperAdmin)->create();
+    $book = Book::factory()->create(['preview_videos' => ['https://youtu.be/dQw4w9WgXcQ'], 'sample_pages' => ['https://example.com/a.webp', 'https://example.com/b.webp']]);
+
+    $this->actingAs($admin)->get(route('admin.books.edit', $book))
+        ->assertOk()
+        ->assertSee('ভিডিও প্রিভিউ — ইউটিউব লিংক')
+        ->assertSee('dQw4w9WgXcQ', false)
+        ->assertSee('b.webp', false)
+        ->assertSee('ফাইল বাছুন')
+        ->assertDontSee('rows="2" />', false);
+});

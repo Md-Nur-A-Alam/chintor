@@ -118,3 +118,11 @@ test('deleting a staff member keeps the record (soft delete) and admins cannot d
     $this->actingAs($this->admin)->delete("/admin/users/{$this->admin->id}")->assertSessionHasErrors('user');
     $this->assertNotSoftDeleted($this->admin);
 });
+
+test('the staff list shows each member\'s picture before the name', function () {
+    $this->admin->update(['avatar_url' => 'https://example.com/me.webp']);
+
+    $this->actingAs($this->admin)->get(route('admin.users.index'))
+        ->assertOk()
+        ->assertSee('https://example.com/me.webp', false);
+});

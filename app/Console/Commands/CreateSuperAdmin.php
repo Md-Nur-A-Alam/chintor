@@ -82,7 +82,7 @@ class CreateSuperAdmin extends Command
 
         $admin->roles()->syncWithoutDetaching([Role::where('name', Role::SuperAdmin)->value('id')]);
 
-        $this->components->info("Super admin ready: {$admin->name} ({$admin->phone}). Sign in at /admin/login.");
+        $this->components->info("Super admin ready: {$admin->name} ({$admin->phone}). Sign in at /login.");
 
         return self::SUCCESS;
     }

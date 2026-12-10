@@ -3,7 +3,6 @@
 use App\Http\Controllers\Admin\AnalyticsSettingsController;
 use App\Http\Controllers\Admin\AssessmentController;
 use App\Http\Controllers\Admin\Auth\LoginController;
-use App\Http\Controllers\Admin\Auth\PasswordResetRequestController;
 use App\Http\Controllers\Admin\BookController as AdminBookController;
 use App\Http\Controllers\Admin\BookFileController;
 use App\Http\Controllers\Admin\BookReviewController as AdminBookReviewController;
@@ -54,6 +53,7 @@ use App\Http\Controllers\Site\Account\ExamController as AccountExamController;
 use App\Http\Controllers\Site\Account\LibraryController;
 use App\Http\Controllers\Site\Account\LoginController as CustomerLoginController;
 use App\Http\Controllers\Site\Account\OrderController as AccountOrderController;
+use App\Http\Controllers\Site\Account\PasswordResetRequestController;
 use App\Http\Controllers\Site\Account\ProfileController;
 use App\Http\Controllers\Site\Account\RegisterController;
 use App\Http\Controllers\Site\ArenaController;
@@ -140,6 +140,7 @@ $publicRoutes = function (): void {
         Route::get('/register', [RegisterController::class, 'create'])->name('account.register');
         Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:public-forms')->name('account.register.store');
         Route::get('/forgot-password', [CustomerLoginController::class, 'forgotPassword'])->name('account.password.request');
+        Route::post('/forgot-password', [PasswordResetRequestController::class, 'store'])->middleware('throttle:public-forms')->name('account.password.email');
     });
 
     Route::middleware(['auth:customer', 'customer'])->prefix('account')->name('account.')->group(function (): void {
@@ -221,10 +222,8 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
     Route::post('/language', AdminLanguageController::class)->name('language');
 
     Route::middleware('guest')->group(function (): void {
-        Route::get('/login', [LoginController::class, 'create'])->name('login');
-        Route::post('/login', [LoginController::class, 'store'])->name('login.store');
-        Route::get('/forgot-password', [PasswordResetRequestController::class, 'create'])->name('password.request');
-        Route::post('/forgot-password', [PasswordResetRequestController::class, 'store'])->middleware('throttle:public-forms')->name('password.email');
+        // Staff sign in on the website's own login page; this address only forwards old bookmarks there.
+        Route::get('/login', fn () => redirect()->route('account.login'))->name('login');
     });
 
     Route::middleware(['auth', 'staff'])->group(function (): void {
