@@ -137,6 +137,7 @@ class MediaController extends Controller
         abort_unless($request->user()->can('media.manage'), 403);
 
         $url = $media->url;
+        $imgbbDeleteUrl = $media->provider === Media::ProviderImgbb ? $media->delete_url : null;
 
         try {
             $storage->delete($media);
@@ -146,8 +147,14 @@ class MediaController extends Controller
 
         $cleared = $url ? $usage->clear($url) : 0;
 
-        return back()->with('status', $cleared > 0
+        $message = $cleared > 0
             ? 'ছবিটি মুছে ফেলা হয়েছে এবং ওয়েবসাইটের '.$cleared.'টি জায়গা থেকেও সরানো হয়েছে।'
-            : 'ছবিটি মুছে ফেলা হয়েছে।');
+            : 'ছবিটি মুছে ফেলা হয়েছে।';
+
+        if ($imgbbDeleteUrl !== null) {
+            $message .= ' ImgBB নিজে থেকে ছবি মুছতে দেয় না, তাই ছবিটি ImgBB-তে এখনো আছে। পুরোপুরি মুছতে এই লিংক খুলে ডিলিট চাপুন: '.$imgbbDeleteUrl;
+        }
+
+        return back()->with('status', $message);
     }
 }

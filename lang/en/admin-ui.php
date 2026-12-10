@@ -1501,4 +1501,5 @@ return [
     'ডেটাবেসের মাইগ্রেশন এখান থেকে চলে না' => 'Database migrations do not run from here',
     'থেকে নতুন কোড নামায় (git pull) এবং ক্যাশ পরিষ্কার করে নতুন করে বানায়' => 'pulls the new code (git pull) and clears and rebuilds the cache',
     'নতুন কোড নামিয়ে (git pull) ক্যাশ রিফ্রেশ করবেন?' => 'Pull the new code (git pull) and refresh the cache?',
+    'ImgBB নিজে থেকে ছবি মুছতে দেয় না, তাই ছবিটি ImgBB-তে এখনো আছে। পুরোপুরি মুছতে এই লিংক খুলে ডিলিট চাপুন:' => 'ImgBB does not let us delete images, so the image is still on ImgBB. Open this link and press delete to remove it for good:',
 ];

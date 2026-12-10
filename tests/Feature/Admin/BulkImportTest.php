@@ -373,3 +373,10 @@ test('the media page counts files by type', function () {
 
     $this->actingAs($this->admin)->get(route('admin.media.index'))->assertOk()->assertSee('WebP')->assertSee('HTML ই-বুক')->assertSee('মোট ফাইল');
 });
+
+test('deleting an ImgBB image tells staff it must be removed from ImgBB by hand', function () {
+    $media = Media::forceCreate(['provider' => 'imgbb', 'path' => 'abc', 'url' => 'https://i.ibb.co/abc/qr.png', 'delete_url' => 'https://ibb.co/abc/hash', 'original_name' => 'qr.png', 'mime_type' => 'image/png', 'size' => 1000]);
+
+    $this->actingAs($this->admin)->delete(route('admin.media.destroy', $media))
+        ->assertSessionHas('status', fn (string $status): bool => str_contains($status, 'https://ibb.co/abc/hash'));
+});
