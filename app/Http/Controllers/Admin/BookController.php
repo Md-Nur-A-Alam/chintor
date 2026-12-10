@@ -149,7 +149,7 @@ class BookController extends Controller
         $path = $book->preview_pdf_path;
 
         if ($request->boolean('preview_pdf_remove') && $path !== null) {
-            Storage::disk('uploads')->delete($path);
+            app(BookFileLibrary::class)->isLibraryPath($path) || Storage::disk('uploads')->delete($path);
             $path = null;
         }
 
@@ -196,6 +196,8 @@ class BookController extends Controller
             $stillUsed = match ($file->kind) {
                 BookFile::Cover => $book->cover_url === $file->url,
                 BookFile::Pdf => $book->ebook_pdf_path === $file->path,
+                BookFile::Sample => in_array($file->url, $book->sample_pages ?? [], true),
+                BookFile::Preview => $book->preview_pdf_path === $file->path,
                 default => $book->ebook_reader_path === $file->path,
             };
 

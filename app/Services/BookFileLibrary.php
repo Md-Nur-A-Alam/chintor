@@ -113,7 +113,7 @@ class BookFileLibrary
 
         BookFile::updateOrCreate(
             ['kind' => $kind, 'name_key' => $key],
-            ['name' => $name, 'disk' => $rules['disk'], 'path' => $path, 'url' => $kind === BookFile::Cover ? $disk->url($path) : null, 'size' => $size],
+            ['name' => $name, 'disk' => $rules['disk'], 'path' => $path, 'url' => $rules['disk'] === 'uploads' ? $disk->url($path) : null, 'size' => $size],
         );
 
         $result['stored'][] = $name;
@@ -130,9 +130,17 @@ class BookFileLibrary
      */
     public function link(Book $book, BookFile $file): void
     {
+        if ($file->kind === BookFile::Sample) {
+            $file->update(['book_id' => $book->id]);
+            $book->update(['sample_pages' => array_slice(array_values(array_unique([...($book->sample_pages ?? []), $file->url])), 0, 10)]);
+
+            return;
+        }
+
         $column = match ($file->kind) {
             BookFile::Cover => 'cover_url',
             BookFile::Pdf => 'ebook_pdf_path',
+            BookFile::Preview => 'preview_pdf_path',
             default => 'ebook_reader_path',
         };
 

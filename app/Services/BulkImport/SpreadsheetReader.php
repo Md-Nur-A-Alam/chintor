@@ -134,7 +134,11 @@ class SpreadsheetReader
         $clean = [];
 
         foreach ($data as $key => $value) {
-            $clean[strtolower(trim((string) $key))] = is_scalar($value) ? trim((string) $value) : '';
+            $clean[strtolower(trim((string) $key))] = match (true) {
+                is_scalar($value) => trim((string) $value),
+                is_array($value) && array_is_list($value) => implode('|', array_filter(array_map(fn (mixed $item): string => is_scalar($item) ? trim((string) $item) : '', $value), fn (string $item): bool => $item !== '')),
+                default => '',
+            };
         }
 
         return $clean;

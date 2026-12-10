@@ -29,6 +29,15 @@ class BookImporter extends BulkImporter
      */
     private array $knownTitles = [];
 
+    /**
+     * Books deleted from the admin panel (soft-deleted), by slug. Importing
+     * the same slug again brings the book back instead of being rejected,
+     * so its orders and links stay intact.
+     *
+     * @var array<string, Book>
+     */
+    private array $trashed = [];
+
     public function __construct(private readonly BookFileLibrary $library) {}
 
     public function key(): string
@@ -53,8 +62,17 @@ class BookImporter extends BulkImporter
             'title_bn' => 'বইয়ের বাংলা নাম',
             'title_en' => '(ঐচ্ছিক) ইংরেজি নাম',
             'subtitle_bn' => '(ঐচ্ছিক) বাংলা উপশিরোনাম',
+            'subtitle_en' => '(ঐচ্ছিক) ইংরেজি উপশিরোনাম',
             'description_bn' => '(ঐচ্ছিক) বাংলা বিবরণ',
             'description_en' => '(ঐচ্ছিক) ইংরেজি বিবরণ',
+            'contents_bn' => '(ঐচ্ছিক) সূচিপত্র, প্রতিটি আইটেম | চিহ্ন দিয়ে আলাদা (JSON-এ তালিকা দিলেও হয়)',
+            'contents_en' => '(ঐচ্ছিক) ইংরেজি সূচিপত্র',
+            'highlights_bn' => '(ঐচ্ছিক) বইয়ের বিশেষত্ব — ক্রেতা কেন নেবে, | দিয়ে আলাদা',
+            'highlights_en' => '(ঐচ্ছিক) ইংরেজি বিশেষত্ব',
+            'learnings_bn' => '(ঐচ্ছিক) এই বই থেকে কী শিখবে / উদ্দেশ্য, | দিয়ে আলাদা',
+            'learnings_en' => '(ঐচ্ছিক) ইংরেজি — কী শিখবে',
+            'audience_bn' => '(ঐচ্ছিক) কাদের জন্য, | দিয়ে আলাদা',
+            'audience_en' => '(ঐচ্ছিক) ইংরেজি — কাদের জন্য',
             'authors' => '(ঐচ্ছিক) লেখক, কমা দিয়ে আলাদা',
             'pages' => '(ঐচ্ছিক) পৃষ্ঠা সংখ্যা',
             'class_from' => '(ঐচ্ছিক) শ্রেণি থেকে, ০–১২',
@@ -69,10 +87,16 @@ class BookImporter extends BulkImporter
             'ebook_discounted_price' => '(ঐচ্ছিক) ই-বুকের ছাড়ের দাম',
             'ebook_discount_starts_at' => '(ঐচ্ছিক) ই-বুকের ছাড় শুরুর সময়',
             'ebook_discount_ends_at' => '(ঐচ্ছিক) ই-বুকের ছাড় শেষের সময়',
+            'is_bundle' => '(ঐচ্ছিক) yes হলে এটি একাধিক খণ্ডের সেট',
+            'part_of' => '(ঐচ্ছিক) এই বইটি যে সেটের অংশ, সেই সেটের slug (সেটের সারি ফাইলে আগে থাকতে হবে)',
+            'is_featured' => '(ঐচ্ছিক) yes হলে তালিকায় বাছাই করা হিসেবে আগে দেখায়',
+            'sort_order' => '(ঐচ্ছিক) ক্রম, ছোট সংখ্যা আগে (যেমন 1, 2, 3)',
             'status' => '(ঐচ্ছিক) draft / published — ফাঁকা থাকলে draft',
             'cover_file' => '(ঐচ্ছিক) কভার ছবির ফাইলের নাম, হুবহু (যেমন vol-5.jpg)',
             'pdf_file' => '(ঐচ্ছিক) PDF ফাইলের নাম',
             'html_file' => '(ঐচ্ছিক) HTML ই-বুকের ফাইলের নাম',
+            'sample_files' => '(ঐচ্ছিক) ভেতরের পাতার ছবির ফাইলের নাম, সর্বোচ্চ ১০টি, | দিয়ে আলাদা (JSON-এ তালিকা)',
+            'preview_pdf_file' => '(ঐচ্ছিক) প্রিভিউ PDF-এর ফাইলের নাম',
         ];
     }
 
@@ -83,8 +107,17 @@ class BookImporter extends BulkImporter
             'title_bn' => 'তুতুলের অঙ্ক খাতা — খণ্ড ৫',
             'title_en' => 'Tutul’s Maths Notebook — Volume 5',
             'subtitle_bn' => 'নতুন খণ্ড',
+            'subtitle_en' => 'New volume',
             'description_bn' => 'বইয়ের সংক্ষিপ্ত বিবরণ।',
             'description_en' => '',
+            'contents_bn' => 'প্রথম অধ্যায়|দ্বিতীয় অধ্যায়',
+            'contents_en' => 'First chapter|Second chapter',
+            'highlights_bn' => 'হাতে লেখা ডায়েরির মতো পাতা|প্রতি অধ্যায়ে ট্রিকস কার্ড',
+            'highlights_en' => '',
+            'learnings_bn' => 'দ্রুত হিসাবের কৌশল|অলিম্পিয়াডের আসল প্রশ্ন',
+            'learnings_en' => '',
+            'audience_bn' => '৩য়–৫ম শ্রেণির শিক্ষার্থী|অলিম্পিয়াডের প্রস্তুতি নিতে চায় যারা',
+            'audience_en' => '',
             'authors' => 'মো. নূর এ আলম',
             'pages' => '240',
             'class_from' => '3',
@@ -99,17 +132,24 @@ class BookImporter extends BulkImporter
             'ebook_discounted_price' => '',
             'ebook_discount_starts_at' => '',
             'ebook_discount_ends_at' => '',
+            'is_bundle' => '',
+            'part_of' => '',
+            'is_featured' => 'yes',
+            'sort_order' => '6',
             'status' => 'draft',
             'cover_file' => 'tutul-khondo-5-cover.jpg',
             'pdf_file' => 'tutul-khondo-5.pdf',
             'html_file' => 'tutul-khondo-5.html',
+            'sample_files' => 'tutul-khondo-5-p1.webp|tutul-khondo-5-p2.webp',
+            'preview_pdf_file' => 'tutul-khondo-5-preview.pdf',
         ]];
     }
 
     public function prepare(): void
     {
-        $this->knownSlugs = Book::withTrashed()->pluck('slug')->mapWithKeys(fn (string $slug): array => [$slug => true])->all();
-        $this->knownTitles = Book::withTrashed()->get()->mapWithKeys(fn (Book $book): array => [self::titleKey((string) $book->translate('title', 'bn')) => true])->all();
+        $this->knownSlugs = Book::pluck('slug')->mapWithKeys(fn (string $slug): array => [$slug => true])->all();
+        $this->knownTitles = Book::get()->mapWithKeys(fn (Book $book): array => [self::titleKey((string) $book->translate('title', 'bn')) => true])->all();
+        $this->trashed = Book::onlyTrashed()->get()->keyBy('slug')->all();
     }
 
     public function handle(array $row, bool $dryRun): void
@@ -193,9 +233,17 @@ class BookImporter extends BulkImporter
 
         $files = [];
 
-        foreach (['cover_file' => BookFile::Cover, 'pdf_file' => BookFile::Pdf, 'html_file' => BookFile::Html] as $column => $kind) {
-            $name = $row[$column] ?? '';
+        $fileNames = [];
 
+        foreach (['cover_file' => BookFile::Cover, 'pdf_file' => BookFile::Pdf, 'html_file' => BookFile::Html, 'preview_pdf_file' => BookFile::Preview] as $column => $kind) {
+            $fileNames[] = [$column, $kind, $row[$column] ?? ''];
+        }
+
+        foreach (array_slice(self::items($row['sample_files'] ?? ''), 0, 10) as $name) {
+            $fileNames[] = ['sample_files', BookFile::Sample, $name];
+        }
+
+        foreach ($fileNames as [$column, $kind, $name]) {
             if ($name === '') {
                 continue;
             }
@@ -218,11 +266,25 @@ class BookImporter extends BulkImporter
             return;
         }
 
-        $book = Book::create([
+        $setSlug = Str::slug($row['part_of'] ?? '');
+        $set = $setSlug === '' ? null : Book::where('slug', $setSlug)->first();
+
+        if ($setSlug !== '' && $set === null && ! $dryRun) {
+            $this->warn("part_of: “{$setSlug}” নামের সেট পাওয়া যায়নি — বইটি সেটে জোড়া হয়নি।");
+        }
+
+        $attributes = [
             'slug' => $slug,
             'title' => TranslatableInput::text(['bn' => $title, 'en' => $row['title_en'] ?? '']),
-            'subtitle' => TranslatableInput::text(['bn' => $row['subtitle_bn'] ?? '']),
+            'subtitle' => TranslatableInput::text(['bn' => $row['subtitle_bn'] ?? '', 'en' => $row['subtitle_en'] ?? '']),
             'description' => TranslatableInput::text(['bn' => $row['description_bn'] ?? '', 'en' => $row['description_en'] ?? '']),
+            'table_of_contents' => self::list($row, 'contents'),
+            'highlights' => self::list($row, 'highlights'),
+            'learnings' => self::list($row, 'learnings'),
+            'audience' => self::list($row, 'audience'),
+            'is_bundle' => $this->truthy($row['is_bundle'] ?? '', false),
+            'is_featured' => $this->truthy($row['is_featured'] ?? '', false),
+            'sort_order' => (int) ($row['sort_order'] ?? 0),
             'pages' => $numbers['pages'],
             'class_from' => $numbers['class_from'],
             'class_to' => $numbers['class_to'],
@@ -237,13 +299,53 @@ class BookImporter extends BulkImporter
             ...$windows,
             'status' => PublishStatus::from($status),
             'published_at' => $status === 'published' ? now() : null,
-        ]);
+        ];
+
+        $trashed = $this->trashed[$slug] ?? null;
+
+        if ($trashed !== null) {
+            $trashed->restore();
+            $trashed->fill([...$attributes, 'cover_url' => null, 'sample_pages' => [], 'preview_pdf_path' => null])->save();
+            BookFile::query()->where('book_id', $trashed->id)->update(['book_id' => null]);
+            unset($this->trashed[$slug]);
+            $book = $trashed;
+        } else {
+            $book = Book::create($attributes);
+        }
 
         $this->attachAuthors($book, (string) ($row['authors'] ?? ''));
 
         foreach ($files as $file) {
             $this->library->link($book, $file);
         }
+
+        if ($set !== null && $set->id !== $book->id) {
+            $set->bundleItems()->syncWithoutDetaching([$book->id => ['sort_order' => $set->bundleItems()->count()]]);
+        }
+    }
+
+    /**
+     * Items of a "a|b|c" cell (a line break works too).
+     *
+     * @return list<string>
+     */
+    private static function items(string $cell): array
+    {
+        return array_values(array_filter(array_map('trim', preg_split('/[|\n]+/u', $cell) ?: []), fn (string $item): bool => $item !== ''));
+    }
+
+    /**
+     * A translatable list built from <prefix>_bn and <prefix>_en cells.
+     *
+     * @param  array<string, string>  $row
+     * @return array{bn: list<string>, en: list<string>}|null
+     */
+    private static function list(array $row, string $prefix): ?array
+    {
+        $bn = self::items($row["{$prefix}_bn"] ?? '');
+        $en = self::items($row["{$prefix}_en"] ?? '');
+
+        return $bn === [] && $en === [] ? null : ['bn' => $bn, 'en' => $en];
     }
 
     /**

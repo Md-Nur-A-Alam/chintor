@@ -205,3 +205,36 @@ test('bulk books can set when a discount runs, and reject a bad or reversed time
     expect($book->discount_ends_at->year)->toBe(2099)->and($book->discountEndsAt(BookFormat::Print))->not->toBeNull()
         ->and(Book::where('slug', 'sale-2')->exists())->toBeFalse();
 });
+
+test('bulk books can fill the selling points, preview files and a set, and bring back deleted books', function () {
+    Storage::fake('uploads');
+    Storage::fake('local');
+
+    $this->actingAs($this->admin)->post('/admin/book-files', ['kind' => 'sample', 'files' => [UploadedFile::fake()->create('p1.webp', 20, 'image/webp'), UploadedFile::fake()->create('p2.webp', 20, 'image/webp')]]);
+    $this->actingAs($this->admin)->post('/admin/book-files', ['kind' => 'preview', 'files' => [UploadedFile::fake()->create('preview.pdf', 20, 'application/pdf')]]);
+
+    $old = Book::factory()->create(['slug' => 'vol-1', 'title' => ['bn' => 'পুরোনো খণ্ড', 'en' => null]]);
+    $old->delete();
+
+    $base = ['sale_formats' => 'print', 'regular_price' => 500, 'ebook_regular_price' => '', 'status' => 'published'];
+
+    $this->actingAs($this->admin)->post('/admin/bulk-import/books', ['file' => jsonUpload([
+        [...$base, 'slug' => 'the-set', 'title_bn' => 'সেট', 'is_bundle' => 'yes', 'sort_order' => 1],
+        [...$base, 'slug' => 'vol-1', 'title_bn' => 'খণ্ড ১', 'part_of' => 'the-set', 'sort_order' => 2,
+            'highlights_bn' => ['প্রথম বিশেষত্ব', 'দ্বিতীয়'], 'learnings_bn' => 'একটি|দুটি', 'audience_bn' => ['৩য় শ্রেণি'],
+            'sample_files' => ['p1.webp', 'p2.webp'], 'preview_pdf_file' => 'preview.pdf'],
+    ])])->assertOk();
+
+    $volume = Book::where('slug', 'vol-1')->first();
+    $set = Book::where('slug', 'the-set')->first();
+
+    expect($volume->id)->toBe($old->id)
+        ->and($volume->translate('title', 'bn'))->toBe('খণ্ড ১')
+        ->and($volume->highlights['bn'])->toBe(['প্রথম বিশেষত্ব', 'দ্বিতীয়'])
+        ->and($volume->learnings['bn'])->toBe(['একটি', 'দুটি'])
+        ->and($volume->audience['bn'])->toBe(['৩য় শ্রেণি'])
+        ->and($volume->sample_pages)->toHaveCount(2)
+        ->and($volume->previewPdfUrl())->not->toBeNull()
+        ->and($set->is_bundle)->toBeTrue()
+        ->and($set->bundleItems->pluck('id')->all())->toBe([$volume->id]);
+});
