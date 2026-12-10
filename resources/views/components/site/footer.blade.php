@@ -40,8 +40,8 @@
 @endphp
 
 <footer class="mt-16 border-t border-line bg-surface">
-    <div class="container-page grid grid-cols-1 gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.2fr]">
-        <div class="max-w-sm">
+    <div class="container-page grid grid-cols-2 gap-x-6 gap-y-8 py-10 sm:gap-x-8 md:grid-cols-3 lg:gap-10 lg:py-12 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.2fr]">
+        <div class="col-span-2 max-w-sm md:col-span-3 lg:col-span-1">
             <x-logo class="h-11 w-auto" />
             <p class="mt-4 text-sm leading-relaxed text-ink-muted">{{ $sellsCourses || ! $sellsBooks ? __('site.footer.about') : __('site.footer.about_books') }}</p>
 
@@ -69,7 +69,7 @@
             </nav>
         @endforeach
 
-        <div>
+        <div class="col-span-2 md:col-span-3 lg:col-span-1">
             <h2 class="text-sm font-semibold text-ink">{{ __('site.footer.contact') }}</h2>
             <ul class="mt-4 grid gap-3 text-sm text-ink-muted">
                 @if ($contact['hotline'])

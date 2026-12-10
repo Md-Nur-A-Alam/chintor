@@ -79,7 +79,7 @@
 
         {{ $head ?? '' }}
     </head>
-    <body class="flex min-h-dvh flex-col pb-20 md:pb-0">
+    <body class="flex min-h-dvh flex-col">
         <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2 focus:shadow-card">
             {{ __('site.skip_to_content') }}
         </a>
