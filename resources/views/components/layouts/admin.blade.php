@@ -88,13 +88,20 @@
                                 <span class="block truncate text-xs text-ink-subtle">{{ auth()->user()->roles->pluck('label')->join(', ') ?: 'প্রোফাইল এডিট' }}</span>
                             </span>
                         </a>
-
-                        <button type="button" x-on:click="collapsed = ! collapsed" class="hidden min-h-10 cursor-pointer items-center gap-3 rounded-xl px-3 text-sm font-medium text-ink-muted hover:bg-surface-muted hover:text-ink lg:flex" x-bind:class="collapsed && 'lg:justify-center lg:px-0'" x-bind:title="collapsed ? 'সাইডবার খুলুন' : 'সাইডবার ছোট করুন'" x-bind:aria-expanded="(! collapsed).toString()">
-                            <x-icon name="menu" class="size-4 shrink-0" />
-                            <span class="whitespace-nowrap" x-bind:class="collapsed && 'lg:hidden'" x-text="collapsed ? 'সাইডবার খুলুন' : 'সাইডবার ছোট করুন'">সাইডবার ছোট করুন</span>
-                        </button>
                     </div>
                 </aside>
+
+                {{-- Fold / unfold arrow sitting on the sidebar's edge (large screens). --}}
+                <button
+                    type="button"
+                    x-on:click="collapsed = ! collapsed"
+                    x-bind:style="collapsed ? 'left: 3.625rem' : 'left: 15.125rem'"
+                    x-bind:title="collapsed ? 'সাইডবার খুলুন' : 'সাইডবার ছোট করুন'"
+                    class="fixed top-[1.125rem] z-50 hidden size-7 cursor-pointer place-items-center rounded-full bg-surface text-ink-muted shadow-card ring-1 ring-line transition-[left] duration-200 hover:bg-accent-soft hover:text-accent-ink lg:grid"
+                >
+                    <x-icon name="chevron-left" class="size-4 transition-transform" x-bind:class="collapsed && 'rotate-180'" />
+                    <span class="sr-only" x-text="collapsed ? 'সাইডবার খুলুন' : 'সাইডবার ছোট করুন'">সাইডবার ছোট করুন</span>
+                </button>
 
                 <div x-show="sidebarOpen" x-cloak x-on:click="sidebarOpen = false" class="fixed inset-0 z-30 bg-black/40 lg:hidden"></div>
 
