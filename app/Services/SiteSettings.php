@@ -21,6 +21,8 @@ class SiteSettings
 
     public const ChatButtonKey = 'chat_button';
 
+    public const AnalyticsKey = 'analytics';
+
     /**
      * @var array{client_secret: ?string}
      */
@@ -29,6 +31,8 @@ class SiteSettings
     ];
 
     private const CONTACT_CACHE_KEY = 'settings.contact';
+
+    private const ANALYTICS_CACHE_KEY = 'settings.analytics';
 
     private const CHAT_CACHE_KEY = 'settings.chat_button';
 
@@ -59,6 +63,19 @@ class SiteSettings
         'email' => null,
         'office_hours' => '09:00-22:00',
         'address' => null,
+    ];
+
+    /**
+     * Visitor tracking and Google verification. Nothing is sent to Google
+     * until a measurement ID is saved and tracking is switched on.
+     *
+     * @var array{enabled: bool, measurement_id: ?string, search_console_token: ?string, skip_staff: bool}
+     */
+    public const ANALYTICS_DEFAULTS = [
+        'enabled' => false,
+        'measurement_id' => null,
+        'search_console_token' => null,
+        'skip_staff' => true,
     ];
 
     /**
@@ -124,6 +141,32 @@ class SiteSettings
         );
 
         Cache::forget(self::CONTACT_CACHE_KEY);
+    }
+
+    /**
+     * @return array{enabled: bool, measurement_id: ?string, search_console_token: ?string, skip_staff: bool}
+     */
+    public function analytics(): array
+    {
+        $stored = Cache::rememberForever(
+            self::ANALYTICS_CACHE_KEY,
+            fn (): array => Setting::firstWhere('key', self::AnalyticsKey)?->value ?? [],
+        );
+
+        return [...self::ANALYTICS_DEFAULTS, ...array_intersect_key($stored, self::ANALYTICS_DEFAULTS)];
+    }
+
+    /**
+     * @param  array<string, mixed>  $values
+     */
+    public function updateAnalytics(array $values, ?int $updatedBy = null): void
+    {
+        Setting::updateOrCreate(
+            ['key' => self::AnalyticsKey],
+            ['value' => array_intersect_key($values, self::ANALYTICS_DEFAULTS), 'updated_by' => $updatedBy],
+        );
+
+        Cache::forget(self::ANALYTICS_CACHE_KEY);
     }
 
     /**

@@ -14,6 +14,32 @@
 @endphp
 
 <x-layouts.app :title="$book->translate('seo_title') ?: $book->translate('title')" :description="$book->translate('seo_description') ?: $book->translate('description')" :image="$book->cover_url ? url($book->cover_url) : null">
+    @php
+        $offers = collect($formats)->map(fn ($format) => [
+            '@type' => 'Offer',
+            'price' => $book->pricesFor($format)['discounted'] ?: $book->pricesFor($format)['regular'],
+            'priceCurrency' => 'BDT',
+            'availability' => 'https://schema.org/InStock',
+            'itemOffered' => ['@type' => 'Book', 'bookFormat' => $format === BookFormat::Ebook ? 'https://schema.org/EBook' : 'https://schema.org/Hardcover'],
+            'url' => Localization::route('books.show', ['book' => $book]),
+        ])->values()->all();
+        $bookSchema = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'Book',
+            'name' => $book->translate('title'),
+            'description' => $book->translate('description'),
+            'image' => $book->cover_url,
+            'isbn' => $book->isbn,
+            'numberOfPages' => $book->pages,
+            'inLanguage' => 'bn',
+            'author' => $book->authors->map(fn ($author) => ['@type' => 'Person', 'name' => $author->translate('name')])->all() ?: null,
+            'offers' => $offers ?: null,
+            'aggregateRating' => $reviews->count() > 0 ? ['@type' => 'AggregateRating', 'ratingValue' => round($reviews->avg('rating'), 1), 'reviewCount' => $reviews->count()] : null,
+        ]);
+    @endphp
+    <x-slot:head>
+        <script type="application/ld+json">{!! json_encode($bookSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    </x-slot:head>
     <div class="container-page grid gap-10 py-10 lg:grid-cols-[24rem_1fr] lg:py-14">
         <div class="lg:sticky lg:top-28 lg:self-start">
             <div class="animate-pop overflow-hidden rounded-[1.5rem] bg-surface-muted shadow-card ring-1 ring-line">

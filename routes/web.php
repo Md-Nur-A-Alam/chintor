@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AnalyticsSettingsController;
 use App\Http\Controllers\Admin\AssessmentController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\BookController as AdminBookController;
@@ -64,6 +65,7 @@ use App\Http\Controllers\Site\OlympiadController;
 use App\Http\Controllers\Site\OrderController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\ProgramController;
+use App\Http\Controllers\Site\SitemapController;
 use App\Http\Controllers\Site\TeacherController;
 use App\Http\Middleware\AdminLanguage;
 use App\Http\Middleware\CaptureMarketingAttribution;
@@ -191,6 +193,9 @@ $publicRoutes = function (): void {
     }
 };
 
+Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
+
 foreach (array_keys(Localization::supportedLocales()) as $locale) {
     $group = Route::middleware(["locale:{$locale}", CaptureMarketingAttribution::class]);
 
@@ -249,6 +254,8 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
         Route::middleware('can:settings.manage')->prefix('settings')->name('settings.')->group(function (): void {
             Route::get('/contact', [ContactSettingsController::class, 'edit'])->name('contact.edit');
             Route::put('/contact', [ContactSettingsController::class, 'update'])->name('contact.update');
+            Route::get('/analytics', [AnalyticsSettingsController::class, 'edit'])->name('analytics.edit');
+            Route::put('/analytics', [AnalyticsSettingsController::class, 'update'])->name('analytics.update');
             Route::get('/chat-button', [ChatButtonSettingsController::class, 'edit'])->name('chat-button.edit');
             Route::put('/chat-button', [ChatButtonSettingsController::class, 'update'])->name('chat-button.update');
             Route::get('/media', [MediaSettingsController::class, 'edit'])->name('media.edit');

@@ -75,6 +75,8 @@
 
         <script type="application/ld+json">{!! json_encode($organization, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 
+        <x-site.analytics :noindex="$noindex" />
+
         {{ $head ?? '' }}
     </head>
     <body class="flex min-h-dvh flex-col pb-20 md:pb-0">
