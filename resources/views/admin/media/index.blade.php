@@ -5,24 +5,6 @@
 <x-layouts.admin title="মিডিয়া">
     <x-admin.page-header title="মিডিয়া লাইব্রেরি" description="ছবি আপলোড করুন, প্রিভিউ দেখুন ও URL কপি করুন।" />
 
-    <section class="mb-6 rounded-card border-2 border-accent bg-surface p-4 shadow-card">
-        <form method="POST" action="{{ route('admin.media.store') }}" enctype="multipart/form-data" x-data="{ chosen: '' }" class="grid items-center gap-3 md:grid-cols-[minmax(0,1fr)_auto_auto]">
-            @csrf
-            <div>
-                <h2 class="text-lg font-bold text-ink">ছবি আপলোড</h2>
-                <p class="mt-0.5 text-sm text-ink-muted">এখন জমা হবে: {{ $providerLabels[$activeProvider] }} · JPG, PNG, WebP, GIF · সর্বোচ্চ ৫ MB</p>
-            </div>
-            <input id="media-image" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" required class="sr-only" x-on:change="chosen = $el.files[0]?.name ?? ''">
-            <label for="media-image" class="inline-flex min-h-11 max-w-64 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-ink ring-1 ring-line-strong ring-inset hover:bg-surface-muted">
-                <x-icon name="upload" class="size-4 shrink-0" /> <span class="truncate" x-text="chosen || 'ফাইল বাছুন'">ফাইল বাছুন</span>
-            </label>
-            <x-button type="submit">আপলোড</x-button>
-            @error('image')
-                <p class="text-sm text-accent-ink md:col-span-3">{{ $message }}</p>
-            @enderror
-        </form>
-    </section>
-
     @php
         $digits = fn (int $number): string => \App\Support\Localization::digits($number);
         $imageTypeLabels = ['webp' => 'WebP', 'jpg' => 'JPG', 'png' => 'PNG', 'gif' => 'GIF'];
@@ -36,7 +18,27 @@
         ];
     @endphp
 
-    <x-admin.stats :items="$cards" compact class="mb-6 max-w-3xl sm:grid-cols-5!" />
+    <div class="mb-6 grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_auto]">
+        <section class="min-w-0 rounded-card border-2 border-accent bg-surface p-4 shadow-card">
+            <form method="POST" action="{{ route('admin.media.store') }}" enctype="multipart/form-data" x-data="{ chosen: '' }" class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+                @csrf
+                <div class="sm:col-span-2">
+                    <h2 class="text-lg font-bold text-ink">ছবি আপলোড</h2>
+                    <p class="mt-0.5 text-sm text-ink-muted">এখন জমা হবে: {{ $providerLabels[$activeProvider] }} · JPG, PNG, WebP, GIF · সর্বোচ্চ ৫ MB</p>
+                </div>
+                <input id="media-image" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" required class="sr-only" x-on:change="chosen = $el.files[0]?.name ?? ''">
+                <label for="media-image" class="inline-flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-ink ring-1 ring-line-strong ring-inset hover:bg-surface-muted">
+                    <x-icon name="upload" class="size-4 shrink-0" /> <span class="truncate" x-text="chosen || 'ফাইল বাছুন'">ফাইল বাছুন</span>
+                </label>
+                <x-button type="submit">আপলোড</x-button>
+                @error('image')
+                    <p class="text-sm text-accent-ink sm:col-span-2">{{ $message }}</p>
+                @enderror
+            </form>
+        </section>
+
+        <x-admin.stats :items="$cards" compact class="grid-cols-5! gap-2 xl:w-[35rem] xl:items-stretch" />
+    </div>
 
     <nav class="mb-4 flex flex-wrap gap-2" aria-label="ফিল্টার">
         @foreach (['all' => 'সব', 'images' => 'ছবি', 'avatars' => 'প্রোফাইল ছবি', 'pdf' => 'PDF', 'html' => 'HTML ই-বুক', 'books' => 'বইয়ের ফাইল'] as $key => $label)
