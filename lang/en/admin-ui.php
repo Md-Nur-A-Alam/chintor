@@ -1494,4 +1494,11 @@ return [
     'ক্যাশ রিফ্রেশ — git pull-এর পর চাপুন' => 'Refresh cache — press after git pull',
     'ছবিটি মুছে ফেলা হয়েছে এবং ওয়েবসাইটের' => 'The image was deleted and removed from',
     'টি জায়গা থেকেও সরানো হয়েছে' => 'place(s) on the website too',
+    'আপডেট' => 'Update',
+    'ক্যাশ রিফ্রেশ হয়েছে' => 'Cache refreshed',
+    'ক্যাশ রিফ্রেশ হয়েছে, কিন্তু নতুন কোড নামানো যায়নি' => 'Cache refreshed, but the new code could not be pulled',
+    'ডেটাবেসের নতুন মাইগ্রেশন বাকি আছে — টার্মিনালে php artisan migrate --force চালান' => 'New database migrations are waiting — run php artisan migrate --force in the terminal',
+    'ডেটাবেসের মাইগ্রেশন এখান থেকে চলে না' => 'Database migrations do not run from here',
+    'থেকে নতুন কোড নামায় (git pull) এবং ক্যাশ পরিষ্কার করে নতুন করে বানায়' => 'pulls the new code (git pull) and clears and rebuilds the cache',
+    'নতুন কোড নামিয়ে (git pull) ক্যাশ রিফ্রেশ করবেন?' => 'Pull the new code (git pull) and refresh the cache?',
 ];
