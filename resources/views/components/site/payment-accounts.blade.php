@@ -73,8 +73,8 @@
                 </div>
 
                 @if ($account->qr_code_url)
-                    <figure class="justify-self-center">
-                        <img src="{{ $account->qr_code_url }}" alt="{{ __('site.checkout.qr_alt', ['method' => $account->method->label()]) }}" class="size-40 rounded-xl bg-white object-contain p-2 ring-1 ring-line" loading="lazy" width="160" height="160">
+                    <figure class="justify-self-center sm:justify-self-end">
+                        <img src="{{ $account->qr_code_url }}" alt="{{ __('site.checkout.qr_alt', ['method' => $account->method->label()]) }}" class="size-60 max-w-full rounded-2xl bg-white object-contain p-3 ring-1 ring-line sm:size-72" loading="lazy" width="288" height="288">
                         <figcaption class="mt-1 text-center text-xs text-ink-subtle">{{ __('site.checkout.qr_caption') }}</figcaption>
                     </figure>
                 @endif
