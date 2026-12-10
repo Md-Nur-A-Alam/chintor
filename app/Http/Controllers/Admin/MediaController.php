@@ -8,6 +8,7 @@ use App\Models\BookFile;
 use App\Models\Media;
 use App\Services\Media\MediaStorage;
 use App\Services\Media\MediaStorageException;
+use App\Services\Media\MediaUsage;
 use App\Support\YouTube;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -31,16 +32,41 @@ class MediaController extends Controller
                 'avatars' => Media::where('collection', 'avatars')->count(),
                 'books' => BookFile::count(),
             ],
-            'stats' => [
-                'total' => Media::count(),
-                'size' => (int) Media::sum('size'),
-                'providers' => Media::query()->selectRaw('provider, count(*) as total')->groupBy('provider')->pluck('total', 'provider')->all(),
-                'extensions' => Media::query()->pluck('mime_type')->map(fn (?string $mime): string => strtoupper(str_replace(['image/', 'jpeg'], ['', 'jpg'], (string) $mime)) ?: '—')->countBy()->sortDesc()->all(),
-            ],
+            'stats' => $this->typeStats(),
             'activeProvider' => $storage->activeProvider(),
             'youtubeUrl' => $youtubeUrl,
             'youtubeIsValid' => YouTube::isValid($youtubeUrl),
         ]);
+    }
+
+    /**
+     * File counts by type across the whole library (images and book files).
+     *
+     * @return array{total: int, size: int, types: array<string, int>}
+     */
+    private function typeStats(): array
+    {
+        $types = ['webp' => 0, 'jpg' => 0, 'png' => 0, 'gif' => 0, 'pdf' => 0, 'html' => 0];
+        $normalize = fn (string $extension): string => match (strtolower($extension)) {
+            'jpeg', 'jpg' => 'jpg',
+            'htm', 'html' => 'html',
+            default => strtolower($extension),
+        };
+
+        $media = Media::query()->get(['mime_type', 'original_name', 'size']);
+        $files = BookFile::query()->get(['name', 'size']);
+
+        foreach ($media as $item) {
+            $extension = $item->mime_type ? $normalize(str_replace('image/', '', $item->mime_type)) : $normalize(pathinfo((string) $item->original_name, PATHINFO_EXTENSION));
+            $types[$extension] = ($types[$extension] ?? 0) + 1;
+        }
+
+        foreach ($files as $file) {
+            $extension = $normalize(pathinfo($file->name, PATHINFO_EXTENSION));
+            $types[$extension] = ($types[$extension] ?? 0) + 1;
+        }
+
+        return ['total' => $media->count() + $files->count(), 'size' => (int) $media->sum('size') + (int) $files->sum('size'), 'types' => $types];
     }
 
     /**
@@ -106,9 +132,11 @@ class MediaController extends Controller
         return back()->with('status', "ছবি আপলোড হয়েছে ({$media->provider})।");
     }
 
-    public function destroy(Request $request, Media $media, MediaStorage $storage): RedirectResponse
+    public function destroy(Request $request, Media $media, MediaStorage $storage, MediaUsage $usage): RedirectResponse
     {
         abort_unless($request->user()->can('media.manage'), 403);
+
+        $url = $media->url;
 
         try {
             $storage->delete($media);
@@ -116,6 +144,10 @@ class MediaController extends Controller
             return back()->withErrors(['image' => $exception->getMessage()]);
         }
 
-        return back()->with('status', 'ছবিটি মুছে ফেলা হয়েছে।');
+        $cleared = $url ? $usage->clear($url) : 0;
+
+        return back()->with('status', $cleared > 0
+            ? 'ছবিটি মুছে ফেলা হয়েছে এবং ওয়েবসাইটের '.$cleared.'টি জায়গা থেকেও সরানো হয়েছে।'
+            : 'ছবিটি মুছে ফেলা হয়েছে।');
     }
 }

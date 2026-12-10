@@ -6,30 +6,32 @@
     <x-admin.page-header title="মিডিয়া লাইব্রেরি" description="ছবি আপলোড করুন, প্রিভিউ দেখুন ও URL কপি করুন।" />
 
     @php
-        $mediaMb = fn (int $bytes): string => \App\Support\Localization::digits(number_format($bytes / 1024 / 1024, 1)).' MB';
-        $providerCards = collect($stats['providers'])->map(fn (int $count, string $provider): array => ['label' => $providerLabels[$provider] ?? $provider, 'value' => \App\Support\Localization::digits($count), 'hint' => 'ছবি এখানে জমা']);
-        $bookFileCard = ['label' => 'বইয়ের ফাইল', 'value' => \App\Support\Localization::digits($counts['books']), 'hint' => 'লাইব্রেরিতে'];
+        $digits = fn (int $number): string => \App\Support\Localization::digits($number);
+        $typeLabels = ['webp' => 'WebP', 'jpg' => 'JPG', 'png' => 'PNG', 'gif' => 'GIF', 'pdf' => 'PDF', 'html' => 'HTML ই-বুক'];
+        $typeCards = collect($typeLabels)->map(fn (string $label, string $type): array => ['label' => $label, 'value' => $digits($stats['types'][$type] ?? 0), 'hint' => 'ফাইল'])->values()->all();
+        $totalMb = $digits((int) round($stats['size'] / 1024 / 1024)).' MB';
     @endphp
 
-    <x-admin.stats :items="[['label' => 'মোট ছবি', 'value' => \App\Support\Localization::digits($stats['total']), 'hint' => $mediaMb($stats['size'])], ...collect($stats['extensions'])->map(fn (int $count, string $type): array => ['label' => $type, 'value' => \App\Support\Localization::digits($count), 'hint' => 'ফরম্যাট'])->values()->all(), ...$providerCards->values()->all(), $bookFileCard]" class="mb-6 xl:grid-cols-6" />
+    <x-admin.stats :items="[['label' => 'মোট ফাইল', 'value' => $digits($stats['total']), 'hint' => $totalMb], ...$typeCards]" compact class="mb-6" />
 
-    <div class="mb-6 grid gap-6 lg:grid-cols-2">
-        <x-card title="ছবি আপলোড" :description="'এখন জমা হবে: '.$providerLabels[$activeProvider].' · JPG, PNG, WebP, GIF · সর্বোচ্চ ৫ MB'">
-            <form method="POST" action="{{ route('admin.media.store') }}" enctype="multipart/form-data" class="grid gap-3">
+    <div class="mb-6 grid gap-6 lg:grid-cols-[1.7fr_1fr]">
+        <section class="rounded-card bg-surface p-5 shadow-card ring-1 ring-line">
+            <form method="POST" action="{{ route('admin.media.store') }}" enctype="multipart/form-data" x-data="{ chosen: '' }" class="grid items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
                 @csrf
-                <input
-                    type="file"
-                    name="image"
-                    accept="image/jpeg,image/png,image/webp,image/gif"
-                    required
-                    class="block w-full cursor-pointer rounded-xl bg-surface-muted text-sm text-ink-muted ring-1 ring-line ring-inset file:mr-3 file:cursor-pointer file:rounded-xl file:border-0 file:bg-brand file:px-4 file:py-2.5 file:font-semibold file:text-brand-ink"
-                >
+                <div>
+                    <h2 class="text-lg font-bold text-ink">ছবি আপলোড</h2>
+                    <p class="mt-0.5 text-sm text-ink-muted">এখন জমা হবে: {{ $providerLabels[$activeProvider] }} · JPG, PNG, WebP, GIF · সর্বোচ্চ ৫ MB</p>
+                </div>
+                <input id="media-image" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" required class="sr-only" x-on:change="chosen = $el.files[0]?.name ?? ''">
+                <label for="media-image" class="inline-flex min-h-11 max-w-56 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-ink ring-1 ring-line-strong ring-inset hover:bg-surface-muted">
+                    <x-icon name="upload" class="size-4 shrink-0" /> <span class="truncate" x-text="chosen || 'ফাইল বাছুন'">ফাইল বাছুন</span>
+                </label>
+                <x-button type="submit">আপলোড</x-button>
                 @error('image')
-                    <p class="text-sm text-accent-ink">{{ $message }}</p>
+                    <p class="text-sm text-accent-ink sm:col-span-3">{{ $message }}</p>
                 @enderror
-                <div><x-button type="submit" size="sm"><x-icon name="upload" class="size-4" /> আপলোড</x-button></div>
             </form>
-        </x-card>
+        </section>
 
         <x-card title="YouTube প্রিভিউ" description="Unlisted ভিডিওর লিংক দিয়ে দেখে নিন সাইটে কেমন দেখাবে।">
             <form method="GET" class="flex gap-2">

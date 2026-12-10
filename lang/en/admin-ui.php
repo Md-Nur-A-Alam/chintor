@@ -1492,4 +1492,6 @@ return [
     'ক্যাশ রিফ্রেশ করা যায়নি' => 'Could not refresh the cache',
     'ক্যাশ রিফ্রেশ হয়েছে — নতুন কোড এখন চালু' => 'Cache refreshed — the new code is live',
     'ক্যাশ রিফ্রেশ — git pull-এর পর চাপুন' => 'Refresh cache — press after git pull',
+    'ছবিটি মুছে ফেলা হয়েছে এবং ওয়েবসাইটের' => 'The image was deleted and removed from',
+    'টি জায়গা থেকেও সরানো হয়েছে' => 'place(s) on the website too',
 ];

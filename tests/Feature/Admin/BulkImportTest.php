@@ -6,6 +6,7 @@ use App\Models\BookFile;
 use App\Models\LearningTopic;
 use App\Models\LearningVideo;
 use App\Models\Media;
+use App\Models\PaymentAccount;
 use App\Models\Question;
 use App\Models\Role;
 use App\Models\User;
@@ -277,7 +278,7 @@ test('the file library and media pages show counts by type and size', function (
 
     $this->actingAs($this->admin)->get(route('admin.book-files.index'))->assertOk()
         ->assertSee('মোট ফাইল')->assertSee('WEBP: ১')->assertSee('PNG: ১')->assertSee('PDF: ১');
-    $this->actingAs($this->admin)->get(route('admin.media.index'))->assertOk()->assertSee('মোট ছবি');
+    $this->actingAs($this->admin)->get(route('admin.media.index'))->assertOk()->assertSee('মোট ফাইল');
 });
 
 test('the media page lists library files and profile pictures with source tabs', function () {
@@ -332,4 +333,27 @@ test('an admin can refresh the cache from the header button', function () {
     Artisan::shouldReceive('call')->once()->with('optimize');
 
     $this->actingAs($this->admin)->post(route('admin.cache.refresh'))->assertSessionHas('status');
+});
+
+test('deleting a media image also clears it from the payment QR code that used it', function () {
+    Storage::fake('uploads');
+
+    $media = Media::forceCreate(['provider' => 'local', 'path' => 'images/qr.png', 'url' => '/uploads/images/qr.png', 'original_name' => 'qr.png', 'mime_type' => 'image/png', 'size' => 1000]);
+    Storage::disk('uploads')->put('images/qr.png', 'x');
+    $account = PaymentAccount::factory()->create(['qr_code_url' => '/uploads/images/qr.png']);
+    $other = PaymentAccount::factory()->create(['qr_code_url' => '/uploads/images/other.png']);
+
+    $this->actingAs($this->admin)->delete(route('admin.media.destroy', $media))->assertSessionHas('status');
+
+    Storage::disk('uploads')->assertMissing('images/qr.png');
+    expect($account->refresh()->qr_code_url)->toBeNull()->and($other->refresh()->qr_code_url)->toBe('/uploads/images/other.png');
+});
+
+test('the media page counts files by type', function () {
+    Storage::fake('uploads');
+    Media::forceCreate(['provider' => 'local', 'path' => 'a.webp', 'url' => '/a.webp', 'original_name' => 'a.webp', 'mime_type' => 'image/webp', 'size' => 1]);
+    Media::forceCreate(['provider' => 'local', 'path' => 'b.jpg', 'url' => '/b.jpg', 'original_name' => 'b.jpg', 'mime_type' => 'image/jpeg', 'size' => 1]);
+    BookFile::create(['kind' => 'pdf', 'name' => 'x.pdf', 'name_key' => 'x.pdf', 'disk' => 'local', 'path' => 'p/x.pdf', 'size' => 1]);
+
+    $this->actingAs($this->admin)->get(route('admin.media.index'))->assertOk()->assertSee('WebP')->assertSee('HTML ই-বুক')->assertSee('মোট ফাইল');
 });
