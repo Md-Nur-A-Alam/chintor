@@ -59,3 +59,15 @@ test('book pages carry structured data with price and the average review rating'
 
     $this->get("/books/{$book->slug}")->assertOk()->assertSee('"@type":"Book"', false)->assertSee('"ratingValue":4.5', false)->assertSee('"priceCurrency":"BDT"', false);
 });
+
+test('the share-card description set in admin shows on the website, and falls back to the default when cleared', function () {
+    $this->actingAs($this->admin)->put('/admin/settings/analytics', ['share_description_bn' => 'আমাদের নতুন শেয়ার বর্ণনা'])->assertSessionHasNoErrors();
+    auth()->logout();
+
+    $this->get('/')->assertSee('content="আমাদের নতুন শেয়ার বর্ণনা"', false);
+
+    $this->actingAs($this->admin)->put('/admin/settings/analytics', ['share_description_bn' => ''])->assertSessionHasNoErrors();
+    auth()->logout();
+
+    $this->get('/')->assertDontSee('আমাদের নতুন শেয়ার বর্ণনা')->assertSee(__('site.meta_description'));
+});

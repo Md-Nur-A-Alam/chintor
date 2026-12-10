@@ -2,11 +2,14 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesImageInput;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class UpdateAnalyticsSettingsRequest extends FormRequest
 {
+    use HandlesImageInput;
+
     public function authorize(): bool
     {
         return $this->user()?->can('marketing.settings') ?? false;
@@ -44,6 +47,9 @@ class UpdateAnalyticsSettingsRequest extends FormRequest
             'skip_staff' => ['boolean'],
             'measurement_id' => [Rule::requiredIf($this->boolean('enabled')), 'nullable', 'regex:/^G-[A-Z0-9]{6,14}$/'],
             'search_console_token' => ['nullable', 'regex:/^[A-Za-z0-9_-]{20,100}$/'],
+            'share_description_bn' => ['nullable', 'string', 'max:300'],
+            'share_description_en' => ['nullable', 'string', 'max:300'],
+            ...self::imageRules('share_image'),
         ];
     }
 

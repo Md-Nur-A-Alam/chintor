@@ -12,9 +12,9 @@
     $locales = Localization::supportedLocales();
     $brand = __('site.brand');
     $pageTitle = $title ? "{$title} | {$brand}" : "{$brand} — ".__('site.tagline');
-    $pageDescription = $description ?? __('site.meta_description');
+    $pageDescription = $description ?? ($analytics['share_description_'.($locale === 'en' ? 'en' : 'bn')] ?? null) ?: __('site.meta_description');
     $canonicalUrl = url()->current();
-    $shareImage = $image ?? asset('assets/logo/square%20logo.png');
+    $shareImage = $image ?? (filled($analytics['share_image_url'] ?? null) ? url($analytics['share_image_url']) : asset('assets/logo/square%20logo.png'));
 
     $contact = $siteContact;
     $sameAs = array_values(array_filter([$contact['facebook_url'], $contact['youtube_url'], $contact['instagram_url']]));

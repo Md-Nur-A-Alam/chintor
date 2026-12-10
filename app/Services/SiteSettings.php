@@ -76,6 +76,9 @@ class SiteSettings
         'measurement_id' => null,
         'search_console_token' => null,
         'skip_staff' => true,
+        'share_description_bn' => null,
+        'share_description_en' => null,
+        'share_image_url' => null,
     ];
 
     /**
@@ -144,7 +147,7 @@ class SiteSettings
     }
 
     /**
-     * @return array{enabled: bool, measurement_id: ?string, search_console_token: ?string, skip_staff: bool}
+     * @return array{enabled: bool, measurement_id: ?string, search_console_token: ?string, skip_staff: bool, share_description_bn: ?string, share_description_en: ?string, share_image_url: ?string}
      */
     public function analytics(): array
     {

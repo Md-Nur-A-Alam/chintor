@@ -1506,4 +1506,8 @@ return [
     'সব ক্যাশ পুরো পরিষ্কার করে (optimize:clear), তারপর নতুন করে বানায় (optimize)। সার্ভারে git pull করার পর এই বাটন একবার চাপুন, তাহলে নতুন কোড সাথে সাথে চালু হবে। ডেটাবেসের মাইগ্রেশন এখান থেকে চলে না।' => 'Clears every cache completely (optimize:clear), then rebuilds it (optimize). Press it once after git pull on the server and the new code goes live at once. Database migrations do not run from here.',
     'ক্যাশ রিফ্রেশ হয়েছে — নতুন কোড এখন চালু।' => 'Cache refreshed — the new code is live.',
     'লিংক ব্যবহৃত' => 'YouTube links in use',
+    'লিংক শেয়ার করলে যা দেখাবে' => 'What shows when the link is shared',
+    'WhatsApp, Facebook বা Google-এ সাইটের লিংক দিলে নিচের লেখা ও ছবি কার্ড হিসেবে আসে। ফাঁকা রাখলে সাইটের ডিফল্ট লেখা ও লোগো দেখাবে। বইয়ের ও কোর্সের নিজস্ব পেজ নিজের বর্ণনা ব্যবহার করে।' => 'When the site link is posted on WhatsApp, Facebook or Google, this text and image appear as the card. Left empty, the site default text and logo show. Book and course pages use their own descriptions.',
+    'বর্ণনা (বাংলা)' => 'Description (Bangla)',
+    'শেয়ার ছবি' => 'Share image',
 ];
