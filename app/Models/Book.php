@@ -7,6 +7,7 @@ use App\Enums\OrderStatus;
 use App\Enums\PublishStatus;
 use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\Publishable;
+use App\Support\YouTube;
 use Carbon\CarbonInterface;
 use Database\Factories\BookFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -62,6 +63,7 @@ class Book extends Model
         'cover_url',
         'sample_pages',
         'preview_pdf_path',
+        'preview_videos',
         'pages',
         'edition',
         'published_year',
@@ -282,6 +284,16 @@ class Book extends Model
         return $this->preview_pdf_path ? Storage::disk('uploads')->url($this->preview_pdf_path) : null;
     }
 
+    /**
+     * YouTube video IDs of the optional preview videos, in the order entered.
+     *
+     * @return list<string>
+     */
+    public function previewVideoIds(): array
+    {
+        return array_values(array_unique(array_filter(array_map(fn (string $url): ?string => YouTube::videoId($url), $this->preview_videos ?? []))));
+    }
+
     protected function casts(): array
     {
         return [
@@ -293,6 +305,7 @@ class Book extends Model
             'learnings' => 'array',
             'highlights' => 'array',
             'sample_pages' => 'array',
+            'preview_videos' => 'array',
             'seo_title' => 'array',
             'seo_description' => 'array',
             'status' => PublishStatus::class,

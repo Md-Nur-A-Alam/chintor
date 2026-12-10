@@ -6,6 +6,7 @@ use App\Enums\PublishStatus;
 use App\Http\Controllers\Admin\Concerns\HandlesImageInput;
 use App\Models\Book;
 use App\Support\TranslatableInput;
+use App\Support\YouTube;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -49,6 +50,7 @@ class SaveBookRequest extends FormRequest
             'highlights.*' => ['nullable', 'string', 'max:5000'],
             'authors' => ['nullable', 'string', 'max:500'],
             'sample_pages' => ['nullable', 'string', 'max:5000'],
+            'preview_videos' => ['nullable', 'string', 'max:2000'],
             'sample_images' => ['nullable', 'array', 'max:10'],
             'sample_images.*' => ['file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'preview_pdf_file' => ['nullable', 'file', 'mimes:pdf', 'max:20480'],
@@ -120,6 +122,14 @@ class SaveBookRequest extends FormRequest
             if (count($this->samplePageUrls()) + count($this->file('sample_images', [])) > 10) {
                 $validator->errors()->add('sample_images', 'ভেতরের পাতার ছবি সব মিলিয়ে সর্বোচ্চ ১০টি রাখা যাবে।');
             }
+
+            $videoLines = $this->previewVideoLines();
+
+            if (count($videoLines) > 5) {
+                $validator->errors()->add('preview_videos', 'ভিডিও সর্বোচ্চ ৫টি দেওয়া যাবে।');
+            } elseif (array_filter($videoLines, fn (string $line): bool => ! YouTube::isValid($line)) !== []) {
+                $validator->errors()->add('preview_videos', 'প্রতি লাইনে একটি করে সঠিক ইউটিউব লিংক দিন।');
+            }
         }];
     }
 
@@ -157,6 +167,7 @@ class SaveBookRequest extends FormRequest
             'learnings' => TranslatableInput::lines($this->validated('learnings')),
             'highlights' => TranslatableInput::lines($this->validated('highlights')),
             'sample_pages' => $this->samplePageUrls(),
+            'preview_videos' => $this->previewVideoLines(),
             'seo_title' => TranslatableInput::text($this->validated('seo_title')),
             'seo_description' => TranslatableInput::text($this->validated('seo_description')),
             'status' => $status,
@@ -189,6 +200,16 @@ class SaveBookRequest extends FormRequest
     public function authorNames(): array
     {
         return array_values(array_filter(array_map('trim', explode(',', (string) $this->validated('authors')))));
+    }
+
+    /**
+     * @return list<string> One YouTube link per line, blanks dropped.
+     */
+    public function previewVideoLines(): array
+    {
+        $lines = preg_split('/\R/', (string) $this->input('preview_videos')) ?: [];
+
+        return array_values(array_filter(array_map('trim', $lines), fn (string $line): bool => $line !== ''));
     }
 
     /**

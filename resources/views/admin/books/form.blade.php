@@ -137,6 +137,7 @@
                     @error('sample_images.*') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
                 </div>
                 <x-form.textarea name="sample_pages" label="এখন যে পাতাগুলো আছে (প্রতি লাইনে একটি URL — মুছতে লাইন কেটে দিন, ক্রম বদলাতে উপর-নিচ করুন)" :value="$samplePagesText" rows="4" />
+                <x-form.textarea name="preview_videos" label="ভিডিও প্রিভিউ — ইউটিউব লিংক (ঐচ্ছিক; প্রতি লাইনে একটি, সর্বোচ্চ ৫টি)" :value="old('preview_videos', implode("\n", $book->preview_videos ?? []))" rows="2" />
                 <div class="grid gap-2">
                     <label class="text-sm font-medium text-ink" for="preview_pdf_file">অথবা ভেতরের পাতার প্রিভিউ PDF (সর্বোচ্চ ২০ MB)</label>
                     <input id="preview_pdf_file" type="file" name="preview_pdf_file" accept="application/pdf" class="text-sm text-ink-muted">

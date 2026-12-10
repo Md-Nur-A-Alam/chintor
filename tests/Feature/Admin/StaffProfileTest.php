@@ -55,3 +55,11 @@ test('changing the password needs the current one', function () {
 
     expect(Hash::check('new-secret-1', $this->staff->fresh()->password))->toBeTrue();
 });
+
+test('the profile opens as a read-only identity card with an edit button', function () {
+    $this->actingAs($this->staff)->get(route('admin.profile.edit'))
+        ->assertOk()
+        ->assertSee($this->staff->name)
+        ->assertSee('প্রোফাইল এডিট করুন')
+        ->assertSee($this->staff->phone);
+});

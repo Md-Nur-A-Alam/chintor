@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AnalyticsSettingsController;
 use App\Http\Controllers\Admin\AssessmentController;
 use App\Http\Controllers\Admin\Auth\LoginController;
+use App\Http\Controllers\Admin\Auth\PasswordResetRequestController;
 use App\Http\Controllers\Admin\BookController as AdminBookController;
 use App\Http\Controllers\Admin\BookFileController;
 use App\Http\Controllers\Admin\BookReviewController as AdminBookReviewController;
@@ -222,6 +223,8 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
     Route::middleware('guest')->group(function (): void {
         Route::get('/login', [LoginController::class, 'create'])->name('login');
         Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+        Route::get('/forgot-password', [PasswordResetRequestController::class, 'create'])->name('password.request');
+        Route::post('/forgot-password', [PasswordResetRequestController::class, 'store'])->middleware('throttle:public-forms')->name('password.email');
     });
 
     Route::middleware(['auth', 'staff'])->group(function (): void {

@@ -65,6 +65,15 @@ return [
         ],
     ],
 
+    'slider' => [
+        'new_title' => 'New to Chintor?',
+        'new_text' => 'Open an account in 30 seconds and keep your orders, e-books and results in one place.',
+        'back_title' => 'Welcome back!',
+        'back_text' => 'Already have an account? Log in to see your orders and e-books.',
+        'tab_login' => 'Log in',
+        'tab_register' => 'New account',
+    ],
+
     'password_reset' => [
         'title' => 'Forgot your password?',
         'subtitle' => 'No worries. Give us a call and you will have a new password in a few minutes.',

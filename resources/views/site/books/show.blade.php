@@ -54,7 +54,13 @@
     @endphp
 
     @php
-        $slides = array_values(array_filter([$book->cover_url, ...$samplePages]));
+        $videoSlides = array_map(fn (string $id): array => ['type' => 'video', 'id' => $id, 'src' => \App\Support\YouTube::thumbnailUrl($id), 'embed' => \App\Support\YouTube::embedUrl($id), 'watch' => \App\Support\YouTube::watchUrl($id)], $book->previewVideoIds());
+        $toImage = fn (string $src): array => ['type' => 'image', 'src' => $src];
+        $slides = array_values([
+            ...($book->cover_url ? [$toImage($book->cover_url)] : []),
+            ...$videoSlides,
+            ...array_map($toImage, array_values(array_filter($samplePages))),
+        ]);
         $rowSpan = $hasWhy ? 'lg:row-span-3' : 'lg:row-span-2';
     @endphp
 
@@ -66,6 +72,7 @@
                     i: 0,
                     slides: @js($slides),
                     zoom: false,
+                    playing: false,
                     ox: 50,
                     oy: 50,
                     pdf: false,
@@ -77,7 +84,7 @@
                         this.oy = ((event.clientY - box.top) / box.height) * 100;
                         this.zoom = true;
                     },
-                    step(by) { this.zoom = false; this.i = (this.i + by + this.slides.length) % this.slides.length; },
+                    step(by) { this.zoom = false; this.playing = false; this.i = (this.i + by + this.slides.length) % this.slides.length; },
                 }"
                 class="mx-auto w-full max-w-sm md:max-w-none"
             >
@@ -85,18 +92,38 @@
                     @if ($slides === [])
                         <div class="grid size-full place-items-center bg-gradient-to-br from-teal-700 to-teal-950 p-8 text-center text-2xl font-bold text-white">{{ $book->translate('title') }}</div>
                     @else
-                        <div class="size-full md:cursor-zoom-in" x-on:mousemove="move($event)" x-on:mouseleave="zoom = false">
+                        <div x-show="slides[i].type === 'image'" class="size-full md:cursor-zoom-in" x-on:mousemove="move($event)" x-on:mouseleave="zoom = false">
                             <img
-                                src="{{ $slides[0] }}"
+                                src="{{ $slides[0]['src'] }}"
                                 alt="{{ $book->translate('title') }}"
                                 fetchpriority="high"
-                                x-bind:src="slides[i]"
+                                x-bind:src="slides[i].type === 'image' ? slides[i].src : slides[0].src"
                                 x-bind:class="i === 0 ? '' : 'bg-white !object-contain'"
                                 x-bind:style="zoom ? `transform: scale(2); transform-origin: ${ox}% ${oy}%` : 'transform: none'"
                                 class="size-full select-none object-cover"
                                 draggable="false"
                             >
                         </div>
+                        @if ($videoSlides !== [])
+                            <div x-show="slides[i].type === 'video'" x-cloak class="grid size-full place-items-center bg-black">
+                                <template x-if="slides[i].type === 'video' && ! playing">
+                                    <button type="button" x-on:click="playing = true" class="group relative size-full cursor-pointer" aria-label="{{ __('site.book.play_video') }}">
+                                        <img x-bind:src="slides[i].src" alt="" class="size-full object-cover opacity-90" draggable="false">
+                                        <span class="absolute inset-0 grid place-items-center">
+                                            <span class="grid size-16 place-items-center rounded-full bg-brand text-brand-ink shadow-card transition group-hover:scale-110">
+                                                <svg viewBox="0 0 24 24" class="size-7 translate-x-0.5" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                            </span>
+                                        </span>
+                                    </button>
+                                </template>
+                                <template x-if="slides[i].type === 'video' && playing">
+                                    <div class="flex size-full flex-col">
+                                        <iframe x-bind:src="slides[i].embed" title="{{ $book->translate('title') }}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen class="min-h-0 w-full flex-1"></iframe>
+                                        <a x-bind:href="slides[i].watch" target="_blank" rel="noopener" class="bg-black px-3 py-2 text-center text-xs font-semibold text-white hover:underline">{{ __('site.book.watch_on_youtube') }}</a>
+                                    </div>
+                                </template>
+                            </div>
+                        @endif
                     @endif
 
                     @if (count($slides) > 1)
@@ -114,12 +141,15 @@
                         @foreach ($slides as $n => $src)
                             <button
                                 type="button"
-                                x-on:click="zoom = false; i = {{ $n }}"
+                                x-on:click="zoom = false; playing = false; i = {{ $n }}"
                                 x-bind:class="i === {{ $n }} ? 'ring-2 ring-brand' : 'ring-1 ring-line opacity-70 hover:opacity-100'"
-                                class="aspect-[3/4] cursor-pointer overflow-hidden rounded-lg bg-white"
-                                aria-label="{{ $n === 0 ? $book->translate('title') : __('site.book.look_inside').' '.Localization::digits($n) }}"
+                                aria-label="{{ $src['type'] === 'video' ? __('site.book.play_video') : ($n === 0 ? $book->translate('title') : __('site.book.look_inside').' '.Localization::digits($n)) }}"
+                                class="relative aspect-[3/4] cursor-pointer overflow-hidden rounded-lg bg-white"
                             >
-                                <img src="{{ $src }}" alt="" loading="lazy" draggable="false" class="pointer-events-none size-full object-cover object-top">
+                                <img src="{{ $src['src'] }}" alt="" loading="lazy" draggable="false" class="pointer-events-none size-full object-cover object-top">
+                                @if ($src['type'] === 'video')
+                                    <span class="absolute inset-0 grid place-items-center bg-black/30"><span class="grid size-8 place-items-center rounded-full bg-brand text-brand-ink"><svg viewBox="0 0 24 24" class="size-4 translate-x-px" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>
+                                @endif
                             </button>
                         @endforeach
                     </div>

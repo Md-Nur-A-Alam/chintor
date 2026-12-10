@@ -2,6 +2,8 @@
 
 use App\Models\Role;
 use App\Models\User;
+use Database\Seeders\PermissionSeeder;
+use Database\Seeders\RoleSeeder;
 
 function staffMember(array $attributes = []): User
 {
@@ -108,4 +110,39 @@ test('a super admin passes every authorization check', function () {
 
     expect($superAdmin->can('payments.verify'))->toBeTrue()
         ->and($salesExecutive->can('payments.verify'))->toBeFalse();
+});
+
+test('a staff member can ask for a password reset and the developer and super admin are notified', function () {
+    $this->seed([PermissionSeeder::class, RoleSeeder::class]);
+    $staff = staffMember();
+    $developer = User::factory()->withRole(Role::Developer)->create();
+    $superAdmin = User::factory()->withRole(Role::SuperAdmin)->create();
+    $other = User::factory()->withRole(Role::Marketing)->create();
+
+    $this->get(route('admin.password.request'))->assertOk()->assertSee('পাসওয়ার্ড রিসেটের অনুরোধ');
+    $this->post(route('admin.password.email'), ['phone' => '01712345678'])->assertSessionHas('status');
+
+    expect($developer->notifications()->count())->toBe(1)
+        ->and($superAdmin->notifications()->count())->toBe(1)
+        ->and($other->notifications()->count())->toBe(0)
+        ->and($developer->notifications()->first()->data['title'])->toContain($staff->name);
+
+    // A repeat within a few minutes does not flood the inbox.
+    $this->post(route('admin.password.email'), ['phone' => '01712345678']);
+    expect($developer->notifications()->count())->toBe(1);
+});
+
+test('the reset request page gives the same answer for an unknown number', function () {
+    $this->seed([PermissionSeeder::class, RoleSeeder::class]);
+    $developer = User::factory()->withRole(Role::Developer)->create();
+
+    $known = staffMember();
+    $first = $this->post(route('admin.password.email'), ['phone' => '01712345678'])->getSession()->get('status');
+    $second = $this->post(route('admin.password.email'), ['phone' => '01999999999'])->getSession()->get('status');
+
+    expect($second)->toBe($first)->and($developer->notifications()->count())->toBe(1);
+});
+
+test('the staff login page links to the reset request page', function () {
+    $this->get(route('admin.login'))->assertOk()->assertSee(route('admin.password.request'), false);
 });

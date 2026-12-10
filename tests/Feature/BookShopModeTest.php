@@ -196,3 +196,20 @@ test('staff can upload a preview PDF and page images, and the book page offers t
     $tooMany = array_map(fn (int $n) => UploadedFile::fake()->create("p{$n}.jpg", 20, 'image/jpeg'), range(1, 11));
     $this->actingAs($admin)->put(route('admin.books.update', $book), [...$payload, 'preview_pdf_file' => null, 'sample_images' => $tooMany])->assertSessionHasErrors('sample_images');
 });
+
+test('staff can add YouTube preview videos to a book and the book page shows them', function () {
+    $this->seed([PermissionSeeder::class, RoleSeeder::class]);
+    $admin = User::factory()->withRole(Role::SuperAdmin)->create();
+    $book = Book::factory()->create();
+
+    $payload = [
+        'slug' => $book->slug, 'title' => ['bn' => 'ভিডিও বই', 'en' => ''], 'sale_formats' => 'print', 'regular_price' => 300, 'stock_quantity' => 5, 'status' => 'published',
+    ];
+
+    $this->actingAs($admin)->put(route('admin.books.update', $book), [...$payload, 'preview_videos' => "https://youtu.be/dQw4w9WgXcQ\nhttps://www.youtube.com/watch?v=aqz-KE-bpKQ"])->assertSessionHasNoErrors();
+
+    expect($book->fresh()->previewVideoIds())->toBe(['dQw4w9WgXcQ', 'aqz-KE-bpKQ']);
+    $this->get(route('books.show', $book))->assertOk()->assertSee('i.ytimg.com/vi/dQw4w9WgXcQ', false);
+
+    $this->actingAs($admin)->put(route('admin.books.update', $book), [...$payload, 'preview_videos' => 'https://example.com/not-youtube'])->assertSessionHasErrors('preview_videos');
+});

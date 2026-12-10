@@ -466,6 +466,8 @@ return [
             'none_found' => 'No books match these filters. Try changing them.',
         ],
         'preview_pdf' => 'Read a preview',
+        'play_video' => 'Watch the video',
+        'watch_on_youtube' => 'Watch on YouTube',
         'close' => 'Close',
         'read_more' => 'Read more',
         'sold' => ':count+ copies sold',

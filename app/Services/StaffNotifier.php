@@ -114,6 +114,26 @@ class StaffNotifier
     }
 
     /**
+     * A staff member asked, from the login page, for a new password.
+     */
+    public function passwordResetRequested(User $user): void
+    {
+        $recipients = User::query()
+            ->where('type', User::TypeStaff)
+            ->where('is_active', true)
+            ->with('roles')
+            ->get()
+            ->filter(fn (User $candidate): bool => $candidate->hasFullAccess());
+
+        Notification::send($recipients, new StaffAlert(
+            title: "পাসওয়ার্ড রিসেটের অনুরোধ: {$user->name}",
+            body: "{$user->phone} · নতুন পাসওয়ার্ড দিয়ে তাকে জানান।",
+            url: route('admin.developer.staff'),
+            icon: 'key',
+        ));
+    }
+
+    /**
      * Active staff who hold the permission directly through a role, plus admins.
      */
     public function toPermission(string $permission, StaffAlert $alert): void

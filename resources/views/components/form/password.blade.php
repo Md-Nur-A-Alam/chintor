@@ -4,11 +4,12 @@
     'help' => null,
     'required' => true,
     'errorBag' => 'default',
+    'id' => null,
 ])
 
 {{-- Password input with a show/hide button (typing a password on a phone is error-prone). --}}
 @php
-    $id = 'field-'.str_replace(['[', ']', '.'], ['-', '', '-'], $name);
+    $id ??= 'field-'.str_replace(['[', ']', '.'], ['-', '', '-'], $name);
     $error = $errors->getBag($errorBag)->first($name);
 @endphp
 
