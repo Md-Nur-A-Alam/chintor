@@ -18,6 +18,7 @@ return [
     'taka' => '৳',
 
     'nav' => [
+        'home' => 'Home',
         'olympiad' => 'Math Olympiad',
         'olympiad_questions' => 'Question bank',
         'free_learning' => 'Free learning',

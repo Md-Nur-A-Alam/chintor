@@ -21,6 +21,9 @@
         $sellsCourses ? ['label' => __('site.nav.teachers'), 'url' => Localization::route('teachers.index'), 'active' => 'teachers.*'] : null,
     ]));
 
+    // "Home" comes first, so visitors who do not know the logo is a link can still find it.
+    $homeLink = ['label' => __('site.nav.home'), 'url' => Localization::route('home'), 'active' => 'home'];
+
     // "About us" always comes last, after the free-learning dropdown.
     $aboutLink = ['label' => __('site.nav.about'), 'url' => Localization::route('pages.show', ['page' => 'about']), 'active' => null];
 
@@ -52,6 +55,18 @@
         {{-- Seven menu items need about 1280px; below that the menu button is used. --}}
         <nav aria-label="{{ __('site.nav.label') }}" class="hidden xl:block">
             <ul class="flex items-center gap-1">
+                <li>
+                    <a
+                        href="{{ $homeLink['url'] }}"
+                        @if ($isActive('home')) aria-current="page" @endif
+                        @class([
+                            'rounded-full whitespace-nowrap px-3 py-2 text-[0.95rem] font-medium transition-colors hover:bg-surface-muted hover:text-ink',
+                            'text-ink' => $isActive('home'),
+                            'text-ink-muted' => ! $isActive('home'),
+                        ])
+                    >{{ $homeLink['label'] }}</a>
+                </li>
+
                 {{-- Programs dropdown, built from the database --}}
                 @if ($sellsCourses)
                 <li x-data="{ open: false }" x-on:click.outside="open = false" class="relative">
@@ -182,6 +197,9 @@
     {{-- Mobile menu --}}
     <div id="mobile-menu" x-show="menuOpen" x-cloak x-transition.opacity.duration.150ms class="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-canvas xl:hidden">
         <nav aria-label="{{ __('site.nav.label') }}" class="container-page py-4">
+            <a href="{{ $homeLink['url'] }}" class="mb-3 flex items-center gap-3 rounded-xl border-b border-line px-3 py-3 text-lg font-semibold text-ink hover:bg-surface-muted">
+                <x-icon name="home" class="size-5 text-brand" /> {{ $homeLink['label'] }}
+            </a>
             @if ($sellsCourses)
                 <p class="px-3 pb-1 text-xs font-semibold tracking-wide text-ink-subtle">{{ __('site.nav.programs') }}</p>
                 <ul class="mb-3 grid gap-1 border-b border-line pb-3">
