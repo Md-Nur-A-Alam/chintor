@@ -40,7 +40,7 @@
 @endphp
 
 <footer class="mt-16 border-t border-line bg-surface">
-    <div class="container-page grid grid-cols-2 gap-x-6 gap-y-8 py-10 sm:gap-x-8 md:grid-cols-3 lg:gap-10 lg:py-12 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.2fr]">
+    <div class="container-page grid grid-cols-2 gap-x-6 gap-y-6 py-8 sm:gap-x-8 md:grid-cols-3 lg:gap-10 lg:py-12 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.2fr]">
         <div class="col-span-2 max-w-sm md:col-span-3 lg:col-span-1">
             <x-logo class="h-11 w-auto" />
             <p class="mt-4 text-sm leading-relaxed text-ink-muted">{{ $sellsCourses || ! $sellsBooks ? __('site.footer.about') : __('site.footer.about_books') }}</p>
@@ -58,20 +58,35 @@
             @endif
         </div>
 
+        {{-- Phones: Explore on the left, Company + Policies stacked on the right so both columns are about as tall. --}}
         @foreach ($columns as $heading => $links)
+            @if ($loop->first)
             <nav aria-label="{{ $heading }}">
                 <h2 class="text-sm font-semibold text-ink">{{ $heading }}</h2>
-                <ul class="mt-4 grid gap-2.5 text-sm">
+                <ul class="mt-3 grid gap-2 text-sm">
                     @foreach ($links as $label => $url)
                         <li><a href="{{ $url }}" class="text-ink-muted hover:text-ink">{{ $label }}</a></li>
                     @endforeach
                 </ul>
             </nav>
+            @endif
         @endforeach
+        <div class="grid content-start gap-6 md:contents">
+            @foreach (array_slice($columns, 1, null, true) as $heading => $links)
+                <nav aria-label="{{ $heading }}">
+                    <h2 class="text-sm font-semibold text-ink">{{ $heading }}</h2>
+                    <ul class="mt-3 grid gap-2 text-sm">
+                        @foreach ($links as $label => $url)
+                            <li><a href="{{ $url }}" class="text-ink-muted hover:text-ink">{{ $label }}</a></li>
+                        @endforeach
+                    </ul>
+                </nav>
+            @endforeach
+        </div>
 
         <div class="col-span-2 md:col-span-3 lg:col-span-1">
             <h2 class="text-sm font-semibold text-ink">{{ __('site.footer.contact') }}</h2>
-            <ul class="mt-4 grid gap-3 text-sm text-ink-muted">
+            <ul class="mt-3 grid gap-2.5 text-sm text-ink-muted sm:grid-cols-2 lg:grid-cols-1">
                 @if ($contact['hotline'])
                     <li>
                         <a href="tel:{{ PhoneNumber::forTelLink($contact['hotline']) }}" class="flex items-center gap-2 hover:text-ink">
@@ -88,8 +103,8 @@
                 @endif
                 @if ($contact['email'])
                     <li>
-                        <a href="mailto:{{ $contact['email'] }}" class="flex items-center gap-2 hover:text-ink">
-                            <x-icon name="mail" class="size-4" /> {{ $contact['email'] }}
+                        <a href="mailto:{{ $contact['email'] }}" class="flex items-center gap-2 break-all hover:text-ink">
+                            <x-icon name="mail" class="size-4 shrink-0" /> {{ $contact['email'] }}
                         </a>
                     </li>
                 @endif
@@ -102,11 +117,11 @@
             </ul>
 
             @if ($contact['address'])
-                <address class="mt-3 text-sm leading-relaxed text-ink-muted not-italic">{{ $contact['address'] }}</address>
+                <address class="mt-2 text-sm leading-relaxed text-ink-muted not-italic">{{ $contact['address'] }}</address>
             @endif
 
-            <h2 class="mt-6 text-sm font-semibold text-ink">{{ __('site.footer.we_accept') }}</h2>
-            <p class="mt-2 text-sm text-ink-muted">{{ __('site.footer.payment_methods') }}</p>
+            <h2 class="mt-4 text-sm font-semibold text-ink">{{ __('site.footer.we_accept') }}</h2>
+            <p class="mt-1.5 text-sm text-ink-muted">{{ __('site.footer.payment_methods') }}</p>
         </div>
     </div>
 
