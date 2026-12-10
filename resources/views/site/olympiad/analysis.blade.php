@@ -7,7 +7,7 @@
         <div class="prose-chintor mt-4 max-w-3xl text-sm">{!! $intro !!}</div>
     </x-site.page-hero>
 
-    <div class="container-page grid gap-10 py-10 lg:grid-cols-[16rem_1fr] lg:py-14">
+    <div class="container-page grid grid-cols-1 gap-10 py-10 lg:grid-cols-[16rem_1fr] lg:py-14">
         <nav aria-label="{{ __('site.olympiad.contents') }}" class="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto">
             <details class="rounded-2xl bg-surface p-4 shadow-card ring-1 ring-line" open>
                 <summary class="cursor-pointer font-bold text-ink lg:pointer-events-none lg:list-none">{{ __('site.olympiad.contents') }}</summary>

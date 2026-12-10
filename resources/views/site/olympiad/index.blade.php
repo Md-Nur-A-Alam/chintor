@@ -56,7 +56,7 @@
 
     {{-- How BdMO works --}}
     <x-site.section id="how" :eyebrow="__('site.olympiad.eyebrow')" :title="__('site.olympiad.how_title')" :subtitle="__('site.olympiad.how_subtitle')">
-        <div class="grid gap-6 lg:grid-cols-[1fr_1.6fr]">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.6fr]">
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
                 @foreach (['primary', 'junior'] as $category)
                     <div data-reveal style="--reveal-index: {{ $loop->index }}" class="rounded-[1.5rem] bg-gradient-to-br p-6 text-white shadow-card {{ $category === 'primary' ? 'from-coral-600 to-coral-800' : 'from-teal-700 to-teal-900' }}">

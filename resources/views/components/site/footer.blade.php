@@ -40,7 +40,7 @@
 @endphp
 
 <footer class="mt-16 border-t border-line bg-surface">
-    <div class="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.2fr]">
+    <div class="container-page grid grid-cols-1 gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.2fr]">
         <div class="max-w-sm">
             <x-logo class="h-11 w-auto" />
             <p class="mt-4 text-sm leading-relaxed text-ink-muted">{{ $sellsCourses || ! $sellsBooks ? __('site.footer.about') : __('site.footer.about_books') }}</p>

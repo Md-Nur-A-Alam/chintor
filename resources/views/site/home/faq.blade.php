@@ -9,7 +9,7 @@
     @php($whatsappUrl = PhoneNumber::whatsappUrl($siteContact['whatsapp'], __('site.cta.whatsapp_message')))
 
     <x-site.section :eyebrow="$section['eyebrow']" :title="$section['title']" :subtitle="$section['subtitle']" :band="$section['band']">
-        <div class="grid items-start gap-8 lg:grid-cols-[1.6fr_1fr]">
+        <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.6fr_1fr]">
             <div data-reveal>
                 <x-site.faq-list :faqs="$faqs" />
             </div>

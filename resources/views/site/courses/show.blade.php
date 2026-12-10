@@ -83,7 +83,7 @@
         </ul>
     </nav>
 
-    <div class="container-page grid gap-10 py-10 lg:grid-cols-[1fr_22rem] lg:items-start">
+    <div class="container-page grid grid-cols-1 gap-10 py-10 lg:grid-cols-[1fr_22rem] lg:items-start">
         <div class="grid min-w-0 gap-12">
             {{-- Explainer video (required before a course can be published) --}}
             <x-youtube :url="$course->explainer_video_url" :title="$course->translate('title')" />

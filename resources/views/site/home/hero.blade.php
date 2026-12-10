@@ -23,7 +23,7 @@
     <div aria-hidden="true" class="bg-aurora animate-aurora pointer-events-none absolute -inset-[10%]"></div>
     <div aria-hidden="true" class="bg-dots pointer-events-none absolute inset-0"></div>
 
-    <div class="container-page relative grid items-center gap-14 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-24">
+    <div class="container-page relative grid grid-cols-1 items-center gap-14 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-24">
         <div class="text-center lg:text-left">
             @if ($hero['eyebrow'] !== '')
                 <p class="animate-rise inline-flex items-center gap-2 rounded-full bg-surface-raised px-3.5 py-1.5 text-sm font-semibold text-ink shadow-card ring-1 ring-line">

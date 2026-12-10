@@ -88,7 +88,7 @@
                 taka(amount) { return '৳' + Number(amount).toLocaleString(@js(app()->getLocale() === 'bn' ? 'bn-BD' : 'en-IN')) },
             }"
             x-init="$watch('quantity', () => { if (couponCode.trim() !== '') { applyCoupon(); } })"
-            class="mt-8 grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start"
+            class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_22rem] lg:items-start"
         >
             @csrf
             <input type="hidden" name="format" value="{{ $format->value }}">

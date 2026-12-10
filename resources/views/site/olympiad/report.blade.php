@@ -199,7 +199,7 @@
                 <h2 class="text-2xl font-bold text-ink">{{ __('olympiad.report.coverage.title') }}</h2>
                 <p class="mt-1 text-ink-muted">{{ __('olympiad.report.coverage.hint') }}</p>
 
-                <div class="mt-5 grid gap-6 lg:grid-cols-[1fr_17rem]">
+                <div class="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_17rem]">
                     <div>
                         <svg viewBox="0 0 600 250" class="w-full" role="img" aria-label="{{ __('olympiad.report.coverage.title') }}">
                             @foreach ([0, 0.25, 0.5, 0.75, 1] as $tick)

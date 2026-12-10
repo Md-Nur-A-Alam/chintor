@@ -14,7 +14,7 @@
 <x-layouts.app :title="__('site.arena.title')" :description="__('site.arena.subtitle')">
     <x-site.page-hero :title="__('site.arena.title')" :subtitle="__('site.arena.subtitle')" />
 
-    <div class="container-page grid gap-12 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
+    <div class="container-page grid grid-cols-1 gap-12 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
         {{-- Ready-made exams --}}
         <section aria-labelledby="ready-exams">
             <h2 id="ready-exams" class="text-2xl font-bold text-ink sm:text-3xl">{{ __('site.arena.ready_exams') }}</h2>

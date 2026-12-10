@@ -76,7 +76,7 @@
             <div class="h-1 bg-surface-muted"><div class="h-full bg-accent transition-[width] duration-300" x-bind:style="`width: ${total ? (done / total) * 100 : 0}%`"></div></div>
         </div>
 
-        <div class="container-page grid gap-8 py-8 lg:grid-cols-[1fr_16rem]">
+        <div class="container-page grid grid-cols-1 gap-8 py-8 lg:grid-cols-[1fr_16rem]">
             <ol class="grid gap-6">
                 @foreach ($questions as $index => $question)
                     <li id="q-{{ $index + 1 }}" class="scroll-mt-40 rounded-[1.5rem] bg-surface p-5 shadow-card ring-1 ring-line sm:p-7">

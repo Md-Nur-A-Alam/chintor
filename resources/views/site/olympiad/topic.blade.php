@@ -15,7 +15,7 @@
 <x-site.olympiad-shell active="topics">
     <x-site.page-hero :eyebrow="__('site.olympiad.title').' · '.OlympiadConcepts::areaName($area)" :title="$name" :subtitle="__('site.olympiad.topic_lead', ['area' => OlympiadConcepts::areaName($area), 'count' => Localization::digits($questions->total())])" />
 
-    <div class="container-page grid gap-10 py-10 lg:grid-cols-[1fr_20rem] lg:py-14">
+    <div class="container-page grid grid-cols-1 gap-10 py-10 lg:grid-cols-[1fr_20rem] lg:py-14">
         <div class="min-w-0">
             @foreach ($questions as $question)
                 <x-reveal :index="$loop->index" class="mb-5">@include('site.olympiad.partials.question-card', ['question' => $question])</x-reveal>

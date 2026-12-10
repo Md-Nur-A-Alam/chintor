@@ -180,7 +180,7 @@
 
 
     {{-- Details run full width; the pages inside the book sit beside them instead of leaving a blank column. --}}
-    <div id="details" @class(['container-page grid gap-10 pb-14', 'lg:grid-cols-[1fr_21rem]' => $hasPreview])>
+    <div id="details" @class(['container-page grid grid-cols-1 gap-10 pb-14', 'lg:grid-cols-[1fr_21rem]' => $hasPreview])>
         <div class="min-w-0">
             @if ($book->is_bundle && $book->bundleItems->isNotEmpty())
                 <section>

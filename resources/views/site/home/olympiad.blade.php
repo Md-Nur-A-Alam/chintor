@@ -8,7 +8,7 @@
 --}}
 @if ($olympiadStats && $olympiadStats['questions'] > 0)
     <x-site.section :eyebrow="$section['eyebrow']" :title="$section['title']" :subtitle="$section['subtitle']" :band="$section['band']" :action-url="Localization::route('olympiad.index')">
-        <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1.1fr_0.9fr]">
             <div data-reveal class="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-teal-700 via-teal-800 to-teal-950 p-8 text-white shadow-card sm:p-10">
                 <div aria-hidden="true" class="absolute -right-20 -bottom-20 -z-10 size-72 rounded-full bg-coral-500/30 blur-3xl"></div>
                 <dl class="grid grid-cols-3 gap-4">
@@ -32,7 +32,7 @@
                 @endif
             </div>
 
-            <div class="grid gap-4">
+            <div class="grid grid-cols-1 gap-4">
                 @foreach ([
                     ['route' => 'olympiad.index', 'icon' => 'target', 'title' => __('site.olympiad.title'), 'body' => __('site.olympiad.how_title')],
                     ['route' => 'olympiad.questions', 'icon' => 'file', 'title' => __('site.olympiad.questions_title'), 'body' => __('site.olympiad.questions_subtitle')],

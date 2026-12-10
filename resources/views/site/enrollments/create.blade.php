@@ -19,7 +19,7 @@
             method="POST"
             action="{{ Localization::route('enrollments.store', ['course' => $course]) }}"
             x-data="{ plans: @js($plans), plan: @js((string) old('course_variation_id', $selectedVariationId)), payLater: @js((bool) old('pay_later', false)) }"
-            class="mt-8 grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start"
+            class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_22rem] lg:items-start"
         >
             @csrf
             <div class="hidden" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>

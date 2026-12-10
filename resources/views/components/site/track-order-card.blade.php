@@ -12,7 +12,7 @@
 <div {{ $attributes->class(['relative isolate overflow-hidden rounded-[2rem] bg-surface p-6 shadow-card ring-1 ring-line sm:p-8']) }}>
     <div aria-hidden="true" class="absolute -top-16 -left-16 -z-10 size-48 rounded-full bg-brand-soft blur-2xl"></div>
 
-    <div class="grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:items-center">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.5fr] lg:items-center">
         <div class="flex items-start gap-4">
             <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
                 <x-icon name="truck" class="size-6" />
