@@ -14,11 +14,13 @@
             ['label' => 'ছবি', 'value' => $digits($counts['images']), 'hint' => $imageBreakdown ?: 'ফাইল', 'href' => route('admin.media.index', ['source' => 'images']), 'active' => $source === 'images'],
             ['label' => 'PDF', 'value' => $digits($counts['pdf']), 'hint' => 'ফাইল', 'href' => route('admin.media.index', ['source' => 'pdf']), 'active' => $source === 'pdf'],
             ['label' => 'HTML ই-বুক', 'value' => $digits($counts['html']), 'hint' => 'ফাইল', 'href' => route('admin.media.index', ['source' => 'html']), 'active' => $source === 'html'],
-            ['label' => 'ভিডিও', 'value' => $digits($stats['videos']), 'hint' => 'YouTube লিংক ব্যবহৃত'],
+            ['label' => 'ভিডিও', 'value' => $digits($stats['videos']), 'hint' => 'লিংক ব্যবহৃত'],
         ];
     @endphp
 
-    <div class="mb-6 grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_auto]">
+    <div class="mb-6 grid items-stretch gap-4 xl:grid-cols-[auto_minmax(0,1fr)]">
+        <x-admin.stats :items="$cards" compact class="grid-cols-3! gap-2 sm:grid-cols-5! xl:w-[36rem] [&>*]:aspect-auto! [&>*]:min-h-24 [&>*]:break-words" />
+
         <section class="min-w-0 rounded-card border-2 border-accent bg-surface p-4 shadow-card">
             <form method="POST" action="{{ route('admin.media.store') }}" enctype="multipart/form-data" x-data="{ chosen: '' }" class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
                 @csrf
@@ -36,8 +38,6 @@
                 @enderror
             </form>
         </section>
-
-        <x-admin.stats :items="$cards" compact class="grid-cols-5! gap-2 xl:w-[35rem] xl:items-stretch" />
     </div>
 
     <nav class="mb-4 flex flex-wrap gap-2" aria-label="ফিল্টার">
