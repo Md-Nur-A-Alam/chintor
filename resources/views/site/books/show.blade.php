@@ -64,61 +64,62 @@
             <div
                 x-data="{
                     i: 0,
-                    count: {{ count($slides) }},
+                    slides: @js($slides),
                     zoom: false,
                     ox: 50,
                     oy: 50,
                     pdf: false,
+                    canHover: window.matchMedia('(hover: hover)').matches,
                     move(event) {
+                        if (! this.canHover) { return; }
                         const box = event.currentTarget.getBoundingClientRect();
                         this.ox = ((event.clientX - box.left) / box.width) * 100;
                         this.oy = ((event.clientY - box.top) / box.height) * 100;
+                        this.zoom = true;
                     },
-                    step(by) { this.i = (this.i + by + this.count) % this.count; },
+                    step(by) { this.zoom = false; this.i = (this.i + by + this.slides.length) % this.slides.length; },
                 }"
                 class="mx-auto w-full max-w-sm md:max-w-none"
             >
-                <div
-                    class="group relative aspect-[3/4] overflow-hidden rounded-[1.25rem] bg-surface-muted shadow-card ring-1 ring-line md:cursor-zoom-in"
-                    x-on:mouseenter="zoom = true"
-                    x-on:mouseleave="zoom = false"
-                    x-on:mousemove="move($event)"
-                >
-                    @forelse ($slides as $n => $src)
-                        <img
-                            src="{{ $src }}"
-                            alt="{{ $book->translate('title') }}{{ $n > 0 ? ' — '.__('site.book.look_inside').' '.Localization::digits($n) : '' }}"
-                            @if ($n > 0) x-cloak @else fetchpriority="high" @endif
-                            x-show="i === {{ $n }}"
-                            x-bind:style="zoom ? `transform: scale(2); transform-origin: ${ox}% ${oy}%` : ''"
-                            @class(['absolute inset-0 size-full transition-transform duration-200', 'object-cover' => $n === 0, 'bg-white object-contain' => $n > 0])
-                        >
-                    @empty
+                <div class="relative aspect-[3/4] overflow-hidden rounded-[1.25rem] bg-surface-muted shadow-card ring-1 ring-line">
+                    @if ($slides === [])
                         <div class="grid size-full place-items-center bg-gradient-to-br from-teal-700 to-teal-950 p-8 text-center text-2xl font-bold text-white">{{ $book->translate('title') }}</div>
-                    @endforelse
+                    @else
+                        <div class="size-full md:cursor-zoom-in" x-on:mousemove="move($event)" x-on:mouseleave="zoom = false">
+                            <img
+                                src="{{ $slides[0] }}"
+                                alt="{{ $book->translate('title') }}"
+                                fetchpriority="high"
+                                x-bind:src="slides[i]"
+                                x-bind:class="i === 0 ? '' : 'bg-white !object-contain'"
+                                x-bind:style="zoom ? `transform: scale(2); transform-origin: ${ox}% ${oy}%` : 'transform: none'"
+                                class="size-full select-none object-cover"
+                                draggable="false"
+                            >
+                        </div>
+                    @endif
 
                     @if (count($slides) > 1)
-                        <button type="button" x-on:click="step(-1)" class="absolute top-1/2 left-2 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-surface/90 text-ink shadow-card ring-1 ring-line hover:bg-surface" aria-label="{{ __('site.book.prev_page') }}">
+                        <button type="button" x-on:click="step(-1)" class="absolute top-1/2 left-2 z-10 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-surface/90 text-ink shadow-card ring-1 ring-line hover:bg-surface" aria-label="{{ __('site.book.prev_page') }}">
                             <x-icon name="arrow-right" class="size-5 rotate-180" />
                         </button>
-                        <button type="button" x-on:click="step(1)" class="absolute top-1/2 right-2 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-surface/90 text-ink shadow-card ring-1 ring-line hover:bg-surface" aria-label="{{ __('site.book.next_page') }}">
+                        <button type="button" x-on:click="step(1)" class="absolute top-1/2 right-2 z-10 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-surface/90 text-ink shadow-card ring-1 ring-line hover:bg-surface" aria-label="{{ __('site.book.next_page') }}">
                             <x-icon name="arrow-right" class="size-5" />
                         </button>
                     @endif
                 </div>
 
                 @if (count($slides) > 1)
-                    <div class="mt-3 flex gap-2 overflow-x-auto pb-1">
+                    <div class="mt-3 grid grid-cols-6 gap-2">
                         @foreach ($slides as $n => $src)
                             <button
                                 type="button"
-                                x-on:click="i = {{ $n }}"
-                                x-on:mouseenter="i = {{ $n }}"
-                                x-bind:class="i === {{ $n }} ? 'ring-2 ring-brand' : 'ring-1 ring-line opacity-75 hover:opacity-100'"
-                                class="aspect-[3/4] w-14 shrink-0 cursor-pointer overflow-hidden rounded-lg bg-white"
+                                x-on:click="zoom = false; i = {{ $n }}"
+                                x-bind:class="i === {{ $n }} ? 'ring-2 ring-brand' : 'ring-1 ring-line opacity-70 hover:opacity-100'"
+                                class="aspect-[3/4] cursor-pointer overflow-hidden rounded-lg bg-white"
                                 aria-label="{{ $n === 0 ? $book->translate('title') : __('site.book.look_inside').' '.Localization::digits($n) }}"
                             >
-                                <img src="{{ $src }}" alt="" loading="lazy" class="size-full object-cover object-top">
+                                <img src="{{ $src }}" alt="" loading="lazy" draggable="false" class="pointer-events-none size-full object-cover object-top">
                             </button>
                         @endforeach
                     </div>
@@ -142,7 +143,7 @@
                 @endif
             </div>
 
-        <div class="min-w-0">
+        <div class="flex min-w-0 flex-col">
             @if ($sellsCourses && $book->program)
                 <a href="{{ Localization::route('programs.show', ['program' => $book->program]) }}" class="text-sm font-semibold text-accent-ink hover:underline">{{ $book->program->translate('name') }}</a>
             @endif
@@ -183,10 +184,27 @@
             </ul>
 
             @if ($book->translate('description'))
-                <p class="mt-4 line-clamp-3 leading-relaxed text-ink-muted">{{ $book->translate('description') }}</p>
-                @if ($hasDetails)
-                    <a href="#details" class="mt-1 inline-block text-sm font-semibold text-accent-ink hover:underline">{{ __('site.book.read_more') }}</a>
-                @endif
+                <div
+                    x-data="{
+                        more: false,
+                        atEnd: false,
+                        check() {
+                            const box = this.$refs.box;
+                            this.more = box.scrollHeight > box.clientHeight + 4;
+                            this.atEnd = box.scrollTop + box.clientHeight >= box.scrollHeight - 4;
+                        },
+                        scrollMore() { this.$refs.box.scrollBy({ top: this.$refs.box.clientHeight * 0.8, behavior: 'smooth' }); },
+                    }"
+                    x-init="$nextTick(() => check())"
+                    x-on:resize.window="check()"
+                    class="mt-4 flex min-h-0 flex-1 flex-col"
+                >
+                    <div class="relative md:min-h-40 md:flex-1">
+                        <div x-ref="box" x-on:scroll.passive="check()" class="max-h-64 overflow-y-auto pr-2 leading-relaxed text-ink-muted md:absolute md:inset-0 md:max-h-none">{!! nl2br(e($book->translate('description'))) !!}</div>
+                        <div x-show="more && ! atEnd" x-cloak class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-canvas to-transparent"></div>
+                    </div>
+                    <button type="button" x-show="more && ! atEnd" x-cloak x-on:click="scrollMore()" class="mt-1 cursor-pointer self-start text-sm font-semibold text-accent-ink hover:underline">{{ __('site.book.read_more') }}</button>
+                </div>
             @endif
         </div>
 
@@ -273,13 +291,6 @@
                             </a>
                         @endforeach
                     </div>
-                </section>
-            @endif
-
-            @if ($book->translate('description'))
-                <section id="about" class="mt-10 first:mt-0">
-                    <h2 class="text-2xl font-bold text-ink">{{ __('site.book.about') }}</h2>
-                    <div class="mt-3 leading-relaxed text-ink-muted">{!! nl2br(e($book->translate('description'))) !!}</div>
                 </section>
             @endif
 
