@@ -306,3 +306,22 @@ test('the library stat squares filter the file list, including files not yet use
     $this->actingAs($this->admin)->get(route('admin.book-files.index', ['kind' => 'cover']))->assertSee('used-cover.webp')->assertDontSee('loose-book.pdf');
     expect($used->exists)->toBeTrue();
 });
+
+test('the book list switches a book between printed copy, e-book or both', function () {
+    $book = Book::factory()->create(['sells_print' => true, 'sells_ebook' => false, 'ebook_regular_price' => 300]);
+
+    $this->actingAs($this->admin)->get(route('admin.books.index'))->assertOk()->assertSee('হার্ড কপি')->assertSee('ই-বুক');
+
+    $this->actingAs($this->admin)->patch(route('admin.books.formats', $book), ['sells_print' => 1, 'sells_ebook' => 1])->assertSessionHas('status');
+    expect($book->refresh()->sells_print)->toBeTrue()->and($book->sells_ebook)->toBeTrue();
+
+    $this->actingAs($this->admin)->patch(route('admin.books.formats', $book), ['sells_ebook' => 1]);
+    expect($book->refresh()->sells_print)->toBeFalse()->and($book->sells_ebook)->toBeTrue();
+
+    $this->actingAs($this->admin)->patch(route('admin.books.formats', $book))->assertSessionHasErrors('general');
+    expect($book->refresh()->sells_ebook)->toBeTrue();
+
+    $noPrice = Book::factory()->create(['sells_ebook' => false, 'ebook_regular_price' => null]);
+    $this->actingAs($this->admin)->patch(route('admin.books.formats', $noPrice), ['sells_print' => 1, 'sells_ebook' => 1])->assertSessionHasErrors('general');
+    expect($noPrice->refresh()->sells_ebook)->toBeFalse();
+});

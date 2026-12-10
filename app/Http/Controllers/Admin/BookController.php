@@ -14,6 +14,7 @@ use App\Services\BookFileLibrary;
 use App\Services\Media\MediaStorage;
 use App\Services\Media\MediaStorageException;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -82,6 +83,27 @@ class BookController extends Controller
         $this->applyLibraryPicks($request, $book);
 
         return back()->with('status', 'বইয়ের তথ্য আপডেট হয়েছে।');
+    }
+
+    /**
+     * Quick switch from the book list: sell the printed copy, the e-book or both.
+     */
+    public function updateFormats(Request $request, Book $book): RedirectResponse
+    {
+        $sellsPrint = $request->boolean('sells_print');
+        $sellsEbook = $request->boolean('sells_ebook');
+
+        if (! $sellsPrint && ! $sellsEbook) {
+            return back()->withErrors(['general' => 'কমপক্ষে একটি ফরম্যাট (হার্ড কপি বা ই-বুক) চালু রাখুন।']);
+        }
+
+        if ($sellsEbook && $book->ebook_regular_price === null) {
+            return back()->withErrors(['general' => 'ই-বুকের দাম দেওয়া নেই। আগে বইটি এডিট করে ই-বুকের দাম দিন।']);
+        }
+
+        $book->update(['sells_print' => $sellsPrint, 'sells_ebook' => $sellsEbook]);
+
+        return back()->with('status', '“'.$book->translate('title', 'bn').'” বইয়ের ফরম্যাট সেভ হয়েছে।');
     }
 
     public function destroy(Book $book): RedirectResponse

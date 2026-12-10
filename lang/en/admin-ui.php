@@ -1483,4 +1483,8 @@ return [
     'প্রোফাইল ছবি' => 'Profile picture',
     'জোড়া হয়নি' => 'Not linked',
     'ভেতরের পাতা' => 'Inside pages',
+    'আগে বইটি এডিট করে ই-বুকের দাম দিন' => 'Edit the book first and set the e-book price',
+    'ই-বুকের দাম দেওয়া নেই' => 'The e-book price is not set',
+    'কমপক্ষে একটি ফরম্যাট (হার্ড কপি বা ই-বুক) চালু রাখুন' => 'Keep at least one format (printed copy or e-book) on',
+    'বইয়ের ফরম্যাট সেভ হয়েছে' => 'book format saved',
 ];

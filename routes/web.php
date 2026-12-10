@@ -294,6 +294,7 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
             Route::resource('teachers', AdminTeacherController::class)->except('show');
         });
 
+        Route::patch('books/{book}/formats', [AdminBookController::class, 'updateFormats'])->middleware('can:books.manage')->name('books.formats');
         Route::resource('books', AdminBookController::class)->except('show')->middleware('can:books.manage');
         Route::get('book-reviews', [AdminBookReviewController::class, 'index'])->name('book-reviews.index')->middleware('can:books.manage');
         Route::put('book-reviews/{bookReview}', [AdminBookReviewController::class, 'update'])->name('book-reviews.update')->middleware('can:books.manage');

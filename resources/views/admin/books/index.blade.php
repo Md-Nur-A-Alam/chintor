@@ -12,6 +12,7 @@
             <tr>
                 <th class="px-4 py-3">বই</th>
                 <th class="px-4 py-3">দাম</th>
+                <th class="px-4 py-3">ফরম্যাট</th>
                 <th class="px-4 py-3">স্টক</th>
                 <th class="px-4 py-3">অবস্থা</th>
                 <th class="px-4 py-3 text-right">অ্যাকশন</th>
@@ -32,6 +33,25 @@
                     </div>
                 </td>
                 <td class="px-4 py-3"><x-price :regular="$book->regular_price" :discounted="$book->pricesFor(\App\Enums\BookFormat::Print)['discounted']" size="sm" :show-saving="false" /></td>
+                <td class="px-4 py-3">
+                    <form
+                        method="POST"
+                        action="{{ route('admin.books.formats', $book) }}"
+                        x-data="{ print: @js((bool) $book->sells_print), ebook: @js((bool) $book->sells_ebook), savedPrint: @js((bool) $book->sells_print), savedEbook: @js((bool) $book->sells_ebook) }"
+                        class="grid gap-1.5"
+                    >
+                        @csrf @method('PATCH')
+                        <label class="flex cursor-pointer items-center gap-2 text-sm text-ink">
+                            <input type="checkbox" name="sells_print" value="1" x-model="print" class="size-4 rounded accent-[var(--brand)]"> হার্ড কপি
+                        </label>
+                        <label class="flex cursor-pointer items-center gap-2 text-sm text-ink">
+                            <input type="checkbox" name="sells_ebook" value="1" x-model="ebook" class="size-4 rounded accent-[var(--brand)]"> ই-বুক
+                        </label>
+                        <div x-show="print !== savedPrint || ebook !== savedEbook" x-cloak>
+                            <x-button type="submit" size="sm">সেভ</x-button>
+                        </div>
+                    </form>
+                </td>
                 <td class="px-4 py-3"><x-badge :tone="$book->stock_quantity > 0 ? 'success' : 'danger'">{{ $book->stock_quantity }}</x-badge></td>
                 <td class="px-4 py-3"><x-badge :tone="$book->status->tone()">{{ $book->status->label() }}</x-badge></td>
                 <td class="px-4 py-3 text-right">
@@ -45,7 +65,7 @@
                 </td>
             </tr>
         @empty
-            <tr><td colspan="5" class="px-4 py-10 text-center text-ink-subtle">এখনো কোনো বই যোগ করা হয়নি।</td></tr>
+            <tr><td colspan="6" class="px-4 py-10 text-center text-ink-subtle">এখনো কোনো বই যোগ করা হয়নি।</td></tr>
         @endforelse
     </x-admin.table>
 </x-layouts.admin>
