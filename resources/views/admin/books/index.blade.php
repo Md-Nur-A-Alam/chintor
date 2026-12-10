@@ -35,7 +35,13 @@
                 <td class="px-4 py-3"><x-badge :tone="$book->stock_quantity > 0 ? 'success' : 'danger'">{{ $book->stock_quantity }}</x-badge></td>
                 <td class="px-4 py-3"><x-badge :tone="$book->status->tone()">{{ $book->status->label() }}</x-badge></td>
                 <td class="px-4 py-3 text-right">
-                    <x-button :href="route('admin.books.edit', $book)" variant="ghost" size="sm"><x-icon name="pencil" class="size-4" /> এডিট</x-button>
+                    <div class="flex items-center justify-end gap-1">
+                        <x-button :href="route('admin.books.edit', $book)" variant="ghost" size="sm"><x-icon name="pencil" class="size-4" /> এডিট</x-button>
+                        <form method="POST" action="{{ route('admin.books.destroy', $book) }}" onsubmit="return confirm('“{{ $book->translate('title', 'bn') }}” বইটি মুছে ফেলবেন? সাইট থেকে সরে যাবে; পুরোনো অর্ডারের তথ্য থাকবে।')">
+                            @csrf @method('DELETE')
+                            <x-button type="submit" variant="ghost" size="sm" class="text-accent-ink" aria-label="মুছুন"><x-icon name="trash" class="size-4" /> মুছুন</x-button>
+                        </form>
+                    </div>
                 </td>
             </tr>
         @empty

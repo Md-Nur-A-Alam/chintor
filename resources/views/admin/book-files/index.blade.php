@@ -39,6 +39,14 @@
         @endforeach
     </div>
 
+    @if ($files->total() > 0)
+        <form method="POST" action="{{ route('admin.book-files.destroy-all') }}" class="mb-3 flex justify-end" onsubmit="return confirm(@js($kind ? 'এই ধরনের সব ফাইল মুছে ফেলবেন? বইয়ে ব্যবহৃত হলে বই থেকেও সরে যাবে।' : 'লাইব্রেরির সব ফাইল মুছে ফেলবেন? বইয়ে ব্যবহৃত হলে বই থেকেও সরে যাবে।'))">
+            @csrf @method('DELETE')
+            <input type="hidden" name="kind" value="{{ $kind }}">
+            <x-button type="submit" variant="ghost" size="sm" class="text-accent-ink"><x-icon name="trash" class="size-4" /> {{ $kind ? 'এই ধরনের সব ফাইল মুছুন' : 'সব ফাইল মুছুন' }}</x-button>
+        </form>
+    @endif
+
     <x-admin.table>
         <x-slot:head>
             <tr><th class="px-4 py-3">ফাইল</th><th class="px-4 py-3">ধরন</th><th class="px-4 py-3">আকার</th><th class="px-4 py-3">অবস্থা</th><th class="px-4 py-3 text-right">অ্যাকশন</th></tr>
@@ -53,9 +61,7 @@
                 </td>
                 <td class="px-4 py-3">
                     <div class="flex justify-end">
-                        @unless ($file->book_id)
-                            <form method="POST" action="{{ route('admin.book-files.destroy', $file) }}" onsubmit="return confirm('মুছে ফেলবেন?')">@csrf @method('DELETE')<x-button type="submit" variant="ghost" size="sm" class="text-accent-ink" aria-label="মুছুন"><x-icon name="trash" class="size-4" /></x-button></form>
-                        @endunless
+                        <form method="POST" action="{{ route('admin.book-files.destroy', $file) }}" onsubmit="return confirm(@js($file->book_id ? 'ফাইলটি এখন “'.$file->book?->translate('title', 'bn').'” বইয়ে ব্যবহৃত। মুছলে বই থেকেও এই ফাইল সরে যাবে। মুছবেন?' : 'মুছে ফেলবেন?'))">@csrf @method('DELETE')<x-button type="submit" variant="ghost" size="sm" class="text-accent-ink" aria-label="মুছুন"><x-icon name="trash" class="size-4" /></x-button></form>
                     </div>
                 </td>
             </tr>

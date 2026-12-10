@@ -8,6 +8,7 @@ use App\Models\LearningVideo;
 use App\Models\Question;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\BookFileLibrary;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Http\UploadedFile;
@@ -237,4 +238,30 @@ test('bulk books can fill the selling points, preview files and a set, and bring
         ->and($volume->previewPdfUrl())->not->toBeNull()
         ->and($set->is_bundle)->toBeTrue()
         ->and($set->bundleItems->pluck('id')->all())->toBe([$volume->id]);
+});
+
+test('library files can be deleted even when a book uses them, and the book list has a delete button', function () {
+    Storage::fake('uploads');
+    Storage::fake('local');
+
+    $this->actingAs($this->admin)->post('/admin/book-files', ['kind' => 'cover', 'files' => [UploadedFile::fake()->create('vol-1.jpg', 20, 'image/jpeg')]]);
+    $this->actingAs($this->admin)->post('/admin/book-files', ['kind' => 'sample', 'files' => [UploadedFile::fake()->create('p1.webp', 20, 'image/webp')]]);
+
+    $book = Book::factory()->create();
+    $cover = BookFile::where('kind', 'cover')->first();
+    $sample = BookFile::where('kind', 'sample')->first();
+    app(BookFileLibrary::class)->link($book, $cover);
+    app(BookFileLibrary::class)->link($book, $sample);
+    $book->delete();
+
+    $this->actingAs($this->admin)->delete(route('admin.book-files.destroy', $cover))->assertSessionHas('status');
+    expect(BookFile::count())->toBe(1)->and(Book::withTrashed()->find($book->id)->cover_url)->toBeNull();
+
+    $this->actingAs($this->admin)->delete(route('admin.book-files.destroy-all'))->assertSessionHas('status');
+    expect(BookFile::count())->toBe(0)->and(Book::withTrashed()->find($book->id)->sample_pages)->toBe([]);
+
+    $live = Book::factory()->create();
+    $this->actingAs($this->admin)->get(route('admin.books.index'))->assertSee(route('admin.books.destroy', $live), false);
+    $this->actingAs($this->admin)->delete(route('admin.books.destroy', $live));
+    expect(Book::find($live->id))->toBeNull();
 });

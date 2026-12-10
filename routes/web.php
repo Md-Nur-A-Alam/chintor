@@ -301,6 +301,7 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
         Route::delete('book-reviews/{bookReview}', [AdminBookReviewController::class, 'destroy'])->name('book-reviews.destroy')->middleware('can:books.manage');
         Route::get('book-files', [BookFileController::class, 'index'])->name('book-files.index')->middleware('can:books.manage');
         Route::post('book-files', [BookFileController::class, 'store'])->name('book-files.store')->middleware('can:books.manage');
+        Route::delete('book-files', [BookFileController::class, 'destroyAll'])->name('book-files.destroy-all')->middleware('can:books.manage');
         Route::delete('book-files/{bookFile}', [BookFileController::class, 'destroy'])->name('book-files.destroy')->middleware('can:books.manage');
         Route::get('bulk-import/{type}', [BulkImportController::class, 'show'])->name('bulk-import.show');
         Route::post('bulk-import/{type}', [BulkImportController::class, 'import'])->name('bulk-import.import');
