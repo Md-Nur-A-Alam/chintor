@@ -8,9 +8,10 @@
     @php
         $mediaMb = fn (int $bytes): string => \App\Support\Localization::digits(number_format($bytes / 1024 / 1024, 1)).' MB';
         $providerCards = collect($stats['providers'])->map(fn (int $count, string $provider): array => ['label' => $providerLabels[$provider] ?? $provider, 'value' => \App\Support\Localization::digits($count), 'hint' => 'ছবি এখানে জমা']);
+        $bookFileCard = ['label' => 'বইয়ের ফাইল', 'value' => \App\Support\Localization::digits($counts['books']), 'hint' => 'লাইব্রেরিতে'];
     @endphp
 
-    <x-admin.stats :items="[['label' => 'মোট ছবি', 'value' => \App\Support\Localization::digits($stats['total']), 'hint' => $mediaMb($stats['size'])], ...collect($stats['extensions'])->map(fn (int $count, string $type): array => ['label' => $type, 'value' => \App\Support\Localization::digits($count), 'hint' => 'ফরম্যাট'])->values()->all(), ...$providerCards->values()->all()]" class="mb-6 xl:grid-cols-6" />
+    <x-admin.stats :items="[['label' => 'মোট ছবি', 'value' => \App\Support\Localization::digits($stats['total']), 'hint' => $mediaMb($stats['size'])], ...collect($stats['extensions'])->map(fn (int $count, string $type): array => ['label' => $type, 'value' => \App\Support\Localization::digits($count), 'hint' => 'ফরম্যাট'])->values()->all(), ...$providerCards->values()->all(), $bookFileCard]" class="mb-6 xl:grid-cols-6" />
 
     <div class="mb-6 grid gap-6 lg:grid-cols-2">
         <x-card title="ছবি আপলোড" :description="'এখন জমা হবে: '.$providerLabels[$activeProvider].' · JPG, PNG, WebP, GIF · সর্বোচ্চ ৫ MB'">
@@ -47,33 +48,60 @@
         </x-card>
     </div>
 
+    <nav class="mb-4 flex flex-wrap gap-2" aria-label="ফিল্টার">
+        @foreach (['all' => 'সব', 'images' => 'ছবি', 'avatars' => 'প্রোফাইল ছবি', 'books' => 'বইয়ের ফাইল'] as $key => $label)
+            <a
+                href="{{ route('admin.media.index', $key === 'all' ? [] : ['source' => $key]) }}"
+                @class([
+                    'inline-flex min-h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold ring-1 ring-inset',
+                    'bg-brand text-brand-ink ring-transparent' => $source === $key,
+                    'bg-surface text-ink-muted ring-line hover:text-ink' => $source !== $key,
+                ])
+            >{{ $label }} <span class="text-xs opacity-80">{{ \App\Support\Localization::digits($counts[$key]) }}</span></a>
+        @endforeach
+    </nav>
+
     @if ($mediaItems->isEmpty())
-        <x-card><p class="py-8 text-center text-ink-subtle">এখনো কোনো ছবি আপলোড হয়নি।</p></x-card>
+        <x-card><p class="py-8 text-center text-ink-subtle">এখনো কোনো ফাইল আপলোড হয়নি।</p></x-card>
     @else
         <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             @foreach ($mediaItems as $item)
                 <li x-data="{ copied: false }" class="overflow-hidden rounded-card bg-surface shadow-card ring-1 ring-line">
-                    <a href="{{ $item->url }}" target="_blank" rel="noopener" class="block aspect-square bg-surface-muted">
-                        <img src="{{ $item->url }}" alt="{{ $item->original_name }}" loading="lazy" class="size-full object-cover">
-                    </a>
+                    @if ($item['image'])
+                        <a href="{{ $item['url'] }}" target="_blank" rel="noopener" class="block aspect-square bg-surface-muted">
+                            <img src="{{ $item['url'] }}" alt="{{ $item['name'] }}" loading="lazy" class="size-full object-cover">
+                        </a>
+                    @else
+                        <div class="grid aspect-square place-items-center bg-surface-muted text-center text-ink-muted">
+                            <div class="grid justify-items-center gap-2 p-3">
+                                <x-icon name="file" class="size-10" />
+                                <span class="text-xs font-semibold uppercase">{{ pathinfo($item['name'], PATHINFO_EXTENSION) }}</span>
+                            </div>
+                        </div>
+                    @endif
                     <div class="grid gap-2 p-3">
                         <div class="flex items-center justify-between gap-2">
-                            <p class="truncate text-xs text-ink-muted" title="{{ $item->original_name }}">{{ $item->original_name }}</p>
-                            <x-badge>{{ $providerLabels[$item->provider] ?? $item->provider }}</x-badge>
+                            <p class="truncate text-xs text-ink-muted" title="{{ $item['name'] }}">{{ $item['name'] }}</p>
+                            <x-badge>{{ $item['badge'] === 'book' ? 'বই' : ($providerLabels[$item['badge']] ?? $item['badge']) }}</x-badge>
                         </div>
+                        <p class="text-xs text-ink-subtle">{{ $item['label'] }} · {{ \App\Support\Localization::digits(number_format($item['size'] / 1024 / 1024, 2)) }} MB</p>
                         <div class="flex gap-1.5">
-                            <button
-                                type="button"
-                                x-on:click="navigator.clipboard.writeText(@js($item->url)); copied = true; setTimeout(() => copied = false, 1500)"
-                                class="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold ring-1 ring-line ring-inset hover:bg-surface-muted"
-                            >
-                                <x-icon name="copy" class="size-3.5" />
-                                <span x-text="copied ? 'কপি হয়েছে' : 'URL কপি'">URL কপি</span>
-                            </button>
-                            <form method="POST" action="{{ route('admin.media.destroy', $item) }}" onsubmit="return confirm('ছবিটি মুছে ফেলবেন?')">
+                            @if ($item['url'])
+                                <button
+                                    type="button"
+                                    x-on:click="navigator.clipboard.writeText(@js($item['url'])); copied = true; setTimeout(() => copied = false, 1500)"
+                                    class="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold ring-1 ring-line ring-inset hover:bg-surface-muted"
+                                >
+                                    <x-icon name="copy" class="size-3.5" />
+                                    <span x-text="copied ? 'কপি হয়েছে' : 'URL কপি'">URL কপি</span>
+                                </button>
+                            @else
+                                <span class="inline-flex flex-1 items-center justify-center rounded-lg px-2 py-1.5 text-xs text-ink-subtle ring-1 ring-line ring-inset">প্রাইভেট ফাইল</span>
+                            @endif
+                            <form method="POST" action="{{ $item['delete'] }}" onsubmit="return confirm('ফাইলটি মুছে ফেলবেন?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="grid size-8 cursor-pointer place-items-center rounded-lg text-accent-ink ring-1 ring-line ring-inset hover:bg-accent-soft" title="মুছুন">
+                                <button type="submit" class="grid size-8 cursor-pointer place-items-center rounded-lg text-accent-ink ring-1 ring-line ring-inset hover:bg-accent-soft">
                                     <x-icon name="trash" class="size-3.5" />
                                     <span class="sr-only">মুছুন</span>
                                 </button>

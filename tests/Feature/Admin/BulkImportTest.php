@@ -5,6 +5,7 @@ use App\Models\Book;
 use App\Models\BookFile;
 use App\Models\LearningTopic;
 use App\Models\LearningVideo;
+use App\Models\Media;
 use App\Models\Question;
 use App\Models\Role;
 use App\Models\User;
@@ -276,4 +277,18 @@ test('the file library and media pages show counts by type and size', function (
     $this->actingAs($this->admin)->get(route('admin.book-files.index'))->assertOk()
         ->assertSee('মোট ফাইল')->assertSee('WEBP: ১')->assertSee('PNG: ১')->assertSee('PDF: ১');
     $this->actingAs($this->admin)->get(route('admin.media.index'))->assertOk()->assertSee('মোট ছবি');
+});
+
+test('the media page lists library files and profile pictures with source tabs', function () {
+    Storage::fake('uploads');
+    Storage::fake('local');
+
+    $this->actingAs($this->admin)->post('/admin/book-files', ['kind' => 'cover', 'files' => [UploadedFile::fake()->create('cover-one.webp', 20, 'image/webp')]]);
+    $this->actingAs($this->admin)->post('/admin/book-files', ['kind' => 'pdf', 'files' => [UploadedFile::fake()->create('book-one.pdf', 20, 'application/pdf')]]);
+    Media::forceCreate(['provider' => 'local', 'path' => 'avatars/a.jpg', 'url' => '/uploads/avatars/a.jpg', 'original_name' => 'me.jpg', 'mime_type' => 'image/jpeg', 'size' => 1000, 'collection' => 'avatars']);
+
+    $this->actingAs($this->admin)->get(route('admin.media.index'))->assertOk()
+        ->assertSee('cover-one.webp')->assertSee('book-one.pdf')->assertSee('me.jpg')->assertSee('প্রাইভেট ফাইল');
+    $this->actingAs($this->admin)->get(route('admin.media.index', ['source' => 'avatars']))->assertSee('me.jpg')->assertDontSee('cover-one.webp');
+    $this->actingAs($this->admin)->get(route('admin.media.index', ['source' => 'books']))->assertSee('cover-one.webp')->assertDontSee('me.jpg');
 });

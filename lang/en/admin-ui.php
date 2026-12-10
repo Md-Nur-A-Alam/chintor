@@ -1476,4 +1476,9 @@ return [
     'লাইব্রেরির সব ফাইল মুছে ফেলবেন? বইয়ে ব্যবহৃত হলে বই থেকেও সরে যাবে' => 'Delete every file in the library? Books using them lose the link too',
     'যেমন: হাতে লেখা ডায়েরির মতো পাতা' => 'For example: pages like a hand-written diary',
     'যেমন: ৩য়–৫ম শ্রেণির শিক্ষার্থী' => 'For example: students of class 3 to 5',
+    'এখনো কোনো ফাইল আপলোড হয়নি' => 'No files uploaded yet',
+    'প্রাইভেট ফাইল' => 'Private file',
+    'ফাইলটি মুছে ফেলবেন?' => 'Delete this file?',
+    'লাইব্রেরিতে' => 'In the library',
+    'প্রোফাইল ছবি' => 'Profile picture',
 ];

@@ -113,6 +113,7 @@ class MediaStorage
             'size' => $file->getSize(),
             'width' => $width,
             'height' => $height,
+            'collection' => $directory,
             'uploaded_by' => $uploadedBy,
         ]);
     }
