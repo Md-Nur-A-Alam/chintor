@@ -1,4 +1,5 @@
 @use('App\Models\BookFile')
+@use('App\Support\Localization')
 
 <x-layouts.admin title="বইয়ের ফাইল লাইব্রেরি">
     <x-admin.page-header title="বইয়ের ফাইল লাইব্রেরি" description="কভার ছবি, PDF ও HTML ই-বুক একসাথে আপলোড করুন। পরে বাল্ক বই-আপলোডের Excel-এ ফাইলের হুবহু নাম লিখলে বইয়ের সাথে নিজে থেকে জুড়ে যাবে; না মিললে বইয়ের এডিট পেজ থেকে হাতে জুড়ুন।">
@@ -14,6 +15,21 @@
         </div>
     @endif
     @if (session('error'))<div class="mb-4 rounded-2xl bg-accent-soft p-4 text-sm font-semibold text-accent-ink">{{ session('error') }}</div>@endif
+
+    @php
+        $mb = fn (int $bytes): string => Localization::digits(number_format($bytes / 1024 / 1024, $bytes > 0 && $bytes < 1048576 ? 2 : 1)).' MB';
+        $extensionCounts = collect($stats['extensions'])->map(fn (int $count, string $extension): string => strtoupper($extension).': '.Localization::digits($count))->implode(' · ');
+        $cards = [
+            ['label' => 'মোট ফাইল', 'value' => Localization::digits($stats['total']), 'hint' => $mb($stats['size'])],
+            ['label' => 'ব্যবহার হয়নি', 'value' => Localization::digits($stats['unused']), 'hint' => 'বইয়ের সাথে জোড়া হয়নি'],
+            ...collect(BookFile::Kinds)->map(fn (array $info, string $key): array => ['label' => $info['label'], 'value' => Localization::digits($stats['kinds'][$key]['count'] ?? 0), 'hint' => $mb($stats['kinds'][$key]['size'] ?? 0)])->values()->all(),
+        ];
+    @endphp
+
+    <x-admin.stats :items="$cards" class="mb-2 xl:grid-cols-7" />
+    @if ($extensionCounts !== '')
+        <p class="mb-6 text-sm text-ink-muted">ফরম্যাট অনুযায়ী: {{ $extensionCounts }}</p>
+    @endif
 
     <section class="mb-6 rounded-card bg-surface p-5 shadow-card ring-1 ring-line">
         <h2 class="text-lg font-bold text-ink">ফাইল আপলোড</h2>

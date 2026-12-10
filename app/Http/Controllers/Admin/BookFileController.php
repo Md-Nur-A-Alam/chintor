@@ -26,7 +26,26 @@ class BookFileController extends Controller
         return view('admin.book-files.index', [
             'files' => BookFile::query()->with('book')->when($kind, fn ($query) => $query->where('kind', $kind))->latest('id')->paginate(40)->withQueryString(),
             'kind' => $kind,
+            'stats' => $this->stats(),
         ]);
+    }
+
+    /**
+     * Counts and sizes of the library, for the cards on top of the list.
+     *
+     * @return array{total: int, size: int, unused: int, kinds: array<string, array{count: int, size: int}>, extensions: array<string, int>}
+     */
+    private function stats(): array
+    {
+        $files = BookFile::query()->get(['kind', 'name', 'size', 'book_id']);
+
+        return [
+            'total' => $files->count(),
+            'size' => (int) $files->sum('size'),
+            'unused' => $files->whereNull('book_id')->count(),
+            'kinds' => $files->groupBy('kind')->map(fn ($group): array => ['count' => $group->count(), 'size' => (int) $group->sum('size')])->all(),
+            'extensions' => $files->countBy(fn (BookFile $file): string => strtolower(pathinfo($file->name, PATHINFO_EXTENSION)))->sortDesc()->all(),
+        ];
     }
 
     public function store(Request $request, BookFileLibrary $library): RedirectResponse

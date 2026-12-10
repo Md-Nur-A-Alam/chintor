@@ -20,6 +20,12 @@ class MediaController extends Controller
 
         return view('admin.media.index', [
             'mediaItems' => Media::query()->with('uploader')->latest()->paginate(24),
+            'stats' => [
+                'total' => Media::count(),
+                'size' => (int) Media::sum('size'),
+                'providers' => Media::query()->selectRaw('provider, count(*) as total')->groupBy('provider')->pluck('total', 'provider')->all(),
+                'extensions' => Media::query()->pluck('mime_type')->map(fn (?string $mime): string => strtoupper(str_replace(['image/', 'jpeg'], ['', 'jpg'], (string) $mime)) ?: '—')->countBy()->sortDesc()->all(),
+            ],
             'activeProvider' => $storage->activeProvider(),
             'youtubeUrl' => $youtubeUrl,
             'youtubeIsValid' => YouTube::isValid($youtubeUrl),

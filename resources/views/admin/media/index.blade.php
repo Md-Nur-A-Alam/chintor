@@ -5,6 +5,13 @@
 <x-layouts.admin title="মিডিয়া">
     <x-admin.page-header title="মিডিয়া লাইব্রেরি" description="ছবি আপলোড করুন, প্রিভিউ দেখুন ও URL কপি করুন।" />
 
+    @php
+        $mediaMb = fn (int $bytes): string => \App\Support\Localization::digits(number_format($bytes / 1024 / 1024, 1)).' MB';
+        $providerCards = collect($stats['providers'])->map(fn (int $count, string $provider): array => ['label' => $providerLabels[$provider] ?? $provider, 'value' => \App\Support\Localization::digits($count), 'hint' => 'ছবি এখানে জমা']);
+    @endphp
+
+    <x-admin.stats :items="[['label' => 'মোট ছবি', 'value' => \App\Support\Localization::digits($stats['total']), 'hint' => $mediaMb($stats['size'])], ...collect($stats['extensions'])->map(fn (int $count, string $type): array => ['label' => $type, 'value' => \App\Support\Localization::digits($count), 'hint' => 'ফরম্যাট'])->values()->all(), ...$providerCards->values()->all()]" class="mb-6 xl:grid-cols-6" />
+
     <div class="mb-6 grid gap-6 lg:grid-cols-2">
         <x-card title="ছবি আপলোড" :description="'এখন জমা হবে: '.$providerLabels[$activeProvider].' · JPG, PNG, WebP, GIF · সর্বোচ্চ ৫ MB'">
             <form method="POST" action="{{ route('admin.media.store') }}" enctype="multipart/form-data" class="grid gap-3">

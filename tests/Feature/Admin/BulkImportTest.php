@@ -265,3 +265,15 @@ test('library files can be deleted even when a book uses them, and the book list
     $this->actingAs($this->admin)->delete(route('admin.books.destroy', $live));
     expect(Book::find($live->id))->toBeNull();
 });
+
+test('the file library and media pages show counts by type and size', function () {
+    Storage::fake('uploads');
+    Storage::fake('local');
+
+    $this->actingAs($this->admin)->post('/admin/book-files', ['kind' => 'sample', 'files' => [UploadedFile::fake()->create('a.webp', 20, 'image/webp'), UploadedFile::fake()->create('b.png', 20, 'image/png')]]);
+    $this->actingAs($this->admin)->post('/admin/book-files', ['kind' => 'pdf', 'files' => [UploadedFile::fake()->create('c.pdf', 20, 'application/pdf')]]);
+
+    $this->actingAs($this->admin)->get(route('admin.book-files.index'))->assertOk()
+        ->assertSee('মোট ফাইল')->assertSee('WEBP: ১')->assertSee('PNG: ১')->assertSee('PDF: ১');
+    $this->actingAs($this->admin)->get(route('admin.media.index'))->assertOk()->assertSee('মোট ছবি');
+});
