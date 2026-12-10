@@ -16,23 +16,7 @@
     @endif
     @if (session('error'))<div class="mb-4 rounded-2xl bg-accent-soft p-4 text-sm font-semibold text-accent-ink">{{ session('error') }}</div>@endif
 
-    @php
-        $mb = fn (int $bytes): string => Localization::digits(number_format($bytes / 1024 / 1024, $bytes > 0 && $bytes < 1048576 ? 2 : 1)).' MB';
-        $extensionCounts = collect($stats['extensions'])->map(fn (int $count, string $extension): string => strtoupper($extension).': '.Localization::digits($count))->implode(' · ');
-        $shortLabels = ['cover' => 'কভার ছবি', 'pdf' => 'ই-বুক PDF', 'html' => 'HTML ই-বুক', 'sample' => 'ভেতরের পাতা', 'preview' => 'প্রিভিউ PDF'];
-        $cards = [
-            ['label' => 'মোট ফাইল', 'value' => Localization::digits($stats['total']), 'hint' => $mb($stats['size']), 'href' => route('admin.book-files.index'), 'active' => $kind === null && ! $unused],
-            ['label' => 'ব্যবহার হয়নি', 'value' => Localization::digits($stats['unused']), 'hint' => 'জোড়া হয়নি', 'href' => route('admin.book-files.index', ['unused' => 1]), 'active' => $unused],
-            ...collect(BookFile::Kinds)->map(fn (array $info, string $key): array => ['label' => $shortLabels[$key] ?? $info['label'], 'value' => Localization::digits($stats['kinds'][$key]['count'] ?? 0), 'hint' => $mb($stats['kinds'][$key]['size'] ?? 0), 'href' => route('admin.book-files.index', ['kind' => $key]), 'active' => $kind === $key])->values()->all(),
-        ];
-    @endphp
-
-    <x-admin.stats :items="$cards" compact class="mb-2" />
-    @if ($extensionCounts !== '')
-        <p class="mb-4 text-sm text-ink-muted">ফরম্যাট অনুযায়ী: {{ $extensionCounts }}</p>
-    @endif
-
-    <section class="mb-6 rounded-card bg-surface p-4 shadow-card ring-1 ring-line">
+    <section class="mb-6 rounded-card border-2 border-accent bg-surface p-4 shadow-card">
         <form method="POST" action="{{ route('admin.book-files.store') }}" enctype="multipart/form-data" x-data="{ chosen: 0 }" class="grid items-center gap-3 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1.4fr)_auto_auto]">
             @csrf
             <div>
@@ -53,6 +37,22 @@
             @error('files.*')<p class="text-sm font-semibold text-accent-ink lg:col-span-4">{{ $message }}</p>@enderror
         </form>
     </section>
+
+    @php
+        $mb = fn (int $bytes): string => Localization::digits(number_format($bytes / 1024 / 1024, $bytes > 0 && $bytes < 1048576 ? 2 : 1)).' MB';
+        $extensionCounts = collect($stats['extensions'])->map(fn (int $count, string $extension): string => strtoupper($extension).': '.Localization::digits($count))->implode(' · ');
+        $shortLabels = ['cover' => 'কভার ছবি', 'pdf' => 'ই-বুক PDF', 'html' => 'HTML ই-বুক', 'sample' => 'ভেতরের পাতা', 'preview' => 'প্রিভিউ PDF'];
+        $cards = [
+            ['label' => 'মোট ফাইল', 'value' => Localization::digits($stats['total']), 'hint' => $mb($stats['size']), 'href' => route('admin.book-files.index'), 'active' => $kind === null && ! $unused],
+            ['label' => 'ব্যবহার হয়নি', 'value' => Localization::digits($stats['unused']), 'hint' => 'জোড়া হয়নি', 'href' => route('admin.book-files.index', ['unused' => 1]), 'active' => $unused],
+            ...collect(BookFile::Kinds)->map(fn (array $info, string $key): array => ['label' => $shortLabels[$key] ?? $info['label'], 'value' => Localization::digits($stats['kinds'][$key]['count'] ?? 0), 'hint' => $mb($stats['kinds'][$key]['size'] ?? 0), 'href' => route('admin.book-files.index', ['kind' => $key]), 'active' => $kind === $key])->values()->all(),
+        ];
+    @endphp
+
+    <x-admin.stats :items="$cards" compact class="mb-2" />
+    @if ($extensionCounts !== '')
+        <p class="mb-6 text-sm text-ink-muted">ফরম্যাট অনুযায়ী: {{ $extensionCounts }}</p>
+    @endif
 
     <div class="mb-3 flex flex-wrap gap-2 text-sm">
         <a href="{{ route('admin.book-files.index') }}" @class(['rounded-full px-3 py-1 ring-1 ring-line', 'bg-brand text-white' => $kind === null && ! $unused])>সব</a>
