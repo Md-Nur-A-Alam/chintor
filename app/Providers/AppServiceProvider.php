@@ -80,6 +80,7 @@ class AppServiceProvider extends ServiceProvider
                 $view->with([
                     'customer' => Auth::guard('customer')->user(),
                     'siteContact' => $settings->contact(),
+                    'chatButton' => $settings->chatButton(),
                     'siteLegal' => $settings->legal(),
                     'siteFeatures' => app(SiteFeatures::class),
                 ]);

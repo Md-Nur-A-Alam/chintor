@@ -44,6 +44,7 @@ return [
         'call' => 'Call us',
         'whatsapp' => 'WhatsApp',
         'whatsapp_message' => "Hello, I'd like to know about Chintor's courses.",
+        'whatsapp_book_message' => "Hello, I'd like to know about this book: :title",
         'chat_on_whatsapp' => 'Chat on WhatsApp',
         'enroll_now' => 'Enroll now',
         'order_now' => 'Order now',

@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\BookFileController;
 use App\Http\Controllers\Admin\BookReviewController as AdminBookReviewController;
 use App\Http\Controllers\Admin\BulkImportController;
 use App\Http\Controllers\Admin\CampaignController;
+use App\Http\Controllers\Admin\ChatButtonSettingsController;
 use App\Http\Controllers\Admin\ContactSettingsController;
 use App\Http\Controllers\Admin\CourseBatchController;
 use App\Http\Controllers\Admin\CourseController as AdminCourseController;
@@ -248,6 +249,8 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
         Route::middleware('can:settings.manage')->prefix('settings')->name('settings.')->group(function (): void {
             Route::get('/contact', [ContactSettingsController::class, 'edit'])->name('contact.edit');
             Route::put('/contact', [ContactSettingsController::class, 'update'])->name('contact.update');
+            Route::get('/chat-button', [ChatButtonSettingsController::class, 'edit'])->name('chat-button.edit');
+            Route::put('/chat-button', [ChatButtonSettingsController::class, 'update'])->name('chat-button.update');
             Route::get('/media', [MediaSettingsController::class, 'edit'])->name('media.edit');
             Route::put('/media', [MediaSettingsController::class, 'update'])->name('media.update');
             Route::post('/media/test', [MediaSettingsController::class, 'test'])->name('media.test');

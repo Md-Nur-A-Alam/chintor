@@ -19,6 +19,8 @@ class SiteSettings
 
     public const RefundPolicyKey = 'refund_policy';
 
+    public const ChatButtonKey = 'chat_button';
+
     /**
      * @var array{client_secret: ?string}
      */
@@ -27,6 +29,8 @@ class SiteSettings
     ];
 
     private const CONTACT_CACHE_KEY = 'settings.contact';
+
+    private const CHAT_CACHE_KEY = 'settings.chat_button';
 
     private const REFUND_CACHE_KEY = 'settings.refund_policy';
 
@@ -55,6 +59,26 @@ class SiteSettings
         'email' => null,
         'office_hours' => '09:00-22:00',
         'address' => null,
+    ];
+
+    /**
+     * The floating WhatsApp / chat button.
+     *
+     * @var array{enabled: bool, number: ?string, message_bn: ?string, message_en: ?string, book_message: bool, icon_url: ?string, size: string, side: string, shape: string, color: string, glow: bool, devices: string}
+     */
+    public const CHAT_BUTTON_DEFAULTS = [
+        'enabled' => true,
+        'number' => null,
+        'message_bn' => null,
+        'message_en' => null,
+        'book_message' => true,
+        'icon_url' => null,
+        'size' => 'md',
+        'side' => 'right',
+        'shape' => 'circle',
+        'color' => '#25D366',
+        'glow' => true,
+        'devices' => 'all',
     ];
 
     /**
@@ -100,6 +124,32 @@ class SiteSettings
         );
 
         Cache::forget(self::CONTACT_CACHE_KEY);
+    }
+
+    /**
+     * @return array{enabled: bool, number: ?string, message_bn: ?string, message_en: ?string, book_message: bool, icon_url: ?string, size: string, side: string, shape: string, color: string, glow: bool, devices: string}
+     */
+    public function chatButton(): array
+    {
+        $stored = Cache::rememberForever(
+            self::CHAT_CACHE_KEY,
+            fn (): array => Setting::firstWhere('key', self::ChatButtonKey)?->value ?? [],
+        );
+
+        return [...self::CHAT_BUTTON_DEFAULTS, ...array_intersect_key($stored, self::CHAT_BUTTON_DEFAULTS)];
+    }
+
+    /**
+     * @param  array<string, mixed>  $values
+     */
+    public function updateChatButton(array $values, ?int $updatedBy = null): void
+    {
+        Setting::updateOrCreate(
+            ['key' => self::ChatButtonKey],
+            ['value' => array_intersect_key($values, self::CHAT_BUTTON_DEFAULTS), 'updated_by' => $updatedBy],
+        );
+
+        Cache::forget(self::CHAT_CACHE_KEY);
     }
 
     /**

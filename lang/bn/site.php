@@ -44,6 +44,7 @@ return [
         'call' => 'কল করুন',
         'whatsapp' => 'WhatsApp',
         'whatsapp_message' => 'আসসালামু আলাইকুম, চিন্তরের কোর্স সম্পর্কে জানতে চাই।',
+        'whatsapp_book_message' => 'আসসালামু আলাইকুম, এই বইটি সম্পর্কে জানতে চাই: :title',
         'chat_on_whatsapp' => 'WhatsApp-এ কথা বলুন',
         'enroll_now' => 'এখনই ভর্তি হও',
         'order_now' => 'অর্ডার করুন',

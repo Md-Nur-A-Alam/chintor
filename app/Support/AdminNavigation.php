@@ -78,6 +78,7 @@ class AdminNavigation
                 ['label' => 'স্টাফ', 'route' => 'admin.users.index', 'icon' => 'shield', 'permission' => 'users.manage', 'active' => 'admin.users.*'],
                 ['label' => 'ওয়েবসাইটের অংশ', 'route' => 'admin.settings.website-sections.edit', 'icon' => 'switch', 'permission' => 'settings.manage', 'active' => 'admin.settings.website-sections.*'],
                 ['label' => 'যোগাযোগ', 'route' => 'admin.settings.contact.edit', 'icon' => 'phone', 'permission' => 'settings.manage', 'active' => 'admin.settings.contact.*'],
+                ['label' => 'চ্যাট বাটন', 'route' => 'admin.settings.chat-button.edit', 'icon' => 'message', 'permission' => 'settings.manage', 'active' => 'admin.settings.chat-button.*'],
                 ['label' => 'বিক্রয় সেটিংস', 'route' => 'admin.settings.sales.edit', 'icon' => 'refund', 'permission' => 'settings.manage', 'active' => 'admin.settings.sales.*'],
                 ['label' => 'পেমেন্ট অ্যাকাউন্ট', 'route' => 'admin.payment-accounts.index', 'icon' => 'wallet', 'permission' => 'settings.manage', 'active' => 'admin.payment-accounts.*'],
                 ['label' => 'ছবি স্টোরেজ', 'route' => 'admin.settings.media.edit', 'icon' => 'cloud', 'permission' => 'settings.manage', 'active' => 'admin.settings.media.*'],
