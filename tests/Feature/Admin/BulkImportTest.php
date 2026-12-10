@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\BookFormat;
 use App\Models\Book;
 use App\Models\BookFile;
 use App\Models\LearningTopic;
@@ -201,6 +202,6 @@ test('bulk books can set when a discount runs, and reject a bad or reversed time
 
     $book = Book::where('slug', 'sale-1')->first();
 
-    expect($book->discount_ends_at->year)->toBe(2099)->and($book->discountEndsAt(AppnumsBookFormat::Print))->not->toBeNull()
+    expect($book->discount_ends_at->year)->toBe(2099)->and($book->discountEndsAt(BookFormat::Print))->not->toBeNull()
         ->and(Book::where('slug', 'sale-2')->exists())->toBeFalse();
 });
