@@ -2,6 +2,14 @@
 
 ক্লাস ৩–৮-এর শিক্ষার্থীদের জন্য গণিত অলিম্পিয়াড প্রস্তুতি, টুটুল সিরিজের বই (ছাপা ও ই-বুক) এবং কোর্সের ওয়েবসাইট ও অ্যাডমিন প্যানেল। Laravel 12 · Blade · Tailwind CSS 4 · Alpine.js · Pest।
 
+### কী কী আছে (এক নজরে)
+
+- **ওয়েবসাইট:** হোমপেজ (অ্যাডমিন থেকে সাজানো), কোর্স ও প্রোগ্রাম, বইয়ের শপ (ছাপা + ই-বুক, সেট, কুপন, রিভিউ), ম্যাথ অলিম্পিয়াড গাইড ও প্রশ্নভাণ্ডার, এক্সাম এরিনা, শেখার ভিডিও, ফ্রি অ্যাসেসমেন্ট ও "চলো একসাথে শিখি" ফর্ম। বাংলা ও ইংরেজি।
+- **গ্রাহকের অ্যাকাউন্ট:** ফোন নম্বরে লগইন (সর্বোচ্চ ৩টি ডিভাইস), প্রোফাইল ও ছবি (লগইন নম্বর বদলানো যায় না), অর্ডার, ই-বুক পড়া।
+- **অ্যাডমিন প্যানেল:** রোলভিত্তিক (সুপার অ্যাডমিন, ম্যানেজার, মার্কেটিং, সেলস, কোর্স কোঅর্ডিনেটর, শিক্ষক, ডেভেলপার)। লিড, অ্যাসেসমেন্ট, এনরোলমেন্ট, বইয়ের অর্ডার, পেমেন্ট যাচাই, ক্যাটালগ, কুপন, রিভিউ, বইয়ের ফাইল লাইব্রেরি, মিডিয়া, বাল্ক ইম্পোর্ট, হোমপেজ, ক্যাম্পেইন, সেটিংস (যোগাযোগ, চ্যাট বাটন, অ্যানালিটিক্স ও লিংক-শেয়ার কার্ড, মিডিয়া স্টোরেজ), নিজের প্রোফাইল, ছোট-বড় হওয়া সাইডবার, ক্যাশ রিফ্রেশ বাটন, অ্যাডমিনের ভাষা বাংলা/ইংরেজি।
+- **ডেভেলপার টুল:** ডেটাবেস কনসোল, ER ডায়াগ্রাম, এরর লগ, স্টাফ অ্যাক্সেস।
+- **ডকুমেন্ট:** ডেভেলপার গাইড `resources/docs/developer-guide.md` (অ্যাডমিন → ডেভেলপার → গাইডেও দেখা যায়), স্টাফ গাইড `resources/docs/guides/*.md` (অ্যাডমিনের "নির্দেশিকা"), স্কিমা `public/assets/requirements/database-schema.md`, পরিবর্তনের তালিকা `CHANGELOG.md`। **নতুন ফিচার, টেবিল বা কলাম যোগ করলে এই ফাইলগুলো একই কমিটে হালনাগাদ করুন।**
+
 ## লোকালি চালানো
 
 ```bash
@@ -256,6 +264,10 @@ php artisan up
 | নতুন রোল/পারমিশন (`PermissionSeeder`/`RoleSeeder`) | `php artisan db:seed --force` |
 | অলিম্পিয়াড প্রশ্নের JSON | `php artisan chintor:import-olympiad` |
 | সমাধানের JSON (`olympiad-solutions`) | শুধু `git pull` (ফাইল সরাসরি পড়ে; ক্যাশ ফাইলের সময় দেখে নিজেই নতুন হয়) |
+
+**অ্যাডমিন প্যানেলের "ক্যাশ রিফ্রেশ" বাটন:** হেডারে আছে। এটা `php artisan optimize:clear` তারপর `php artisan optimize` চালায় (সাথে PHP opcache রিসেট) এবং নতুন মাইগ্রেশন বাকি থাকলে সতর্ক করে। `git pull` **করে না** (সব স্টাফের হাতে কোড বদলানোর ক্ষমতা থাকা ঠিক নয়, আর রিপো প্রাইভেট হলে সার্ভারে প্রমাণ ছাড়া pull চলে না)। তাই নিয়ম: সার্ভারে `git pull` → অ্যাডমিনে "ক্যাশ রিফ্রেশ"। মাইগ্রেশন ও `composer` এখনো টার্মিনালে।
+
+**লোকালে (নিজের পিসিতে) সতর্কতা:** লোকাল অ্যাডমিনে "ক্যাশ রিফ্রেশ" চাপলে বা `php artisan optimize` দিলে `bootstrap/cache/config.php` তৈরি হয়। ওটা থাকলে **টেস্ট চালালে আসল লোকাল ডেটাবেস মুছে যায়** (১০ ডিসেম্বর ২০২৬-এ এভাবেই `chintor_db` খালি হয়েছিল)। টেস্টের আগে সবসময় `php artisan config:clear` চালান। ডেটাবেস খালি হলে ফেরাতে: `php artisan migrate --seed`, `php artisan chintor:create-super-admin`, `php artisan chintor:import-tutul-books`, `php artisan chintor:import-olympiad`, তারপর অ্যাডমিন → বাল্ক ইম্পোর্টে ভিডিও/বইয়ের JSON।
 
 **মেইনটেন্যান্স মোড:** `php artisan down --secret="maintenance-key"` চালালে দর্শক "503" পেজ দেখে। আপনি `https://chintor.com/maintenance-key` খুললে একটি কুকি বসে এবং সাইট স্বাভাবিক দেখতে পান। `php artisan up` দিলে আবার সবার জন্য খোলে। **ভুলে `up` না দিলে সাইট বন্ধই থাকে।**
 
@@ -546,6 +558,14 @@ chintor/
 | `app/Services` | `OrderPlacement`, `PaymentVerification`, `LeadCapture`, `EnrollmentRequests`, `CustomerDevices` (৩-ডিভাইস সীমা), `SiteSettings`, `SiteFeatures` (ফিচার সুইচ), `HomePageContent`, `Media/*` (ছবি আপলোড: R2 / ImgBB / লোকাল)। |
 | `app/Support` | `Localization` (ভাষা ও বাংলা অঙ্ক), `Money`, `PhoneNumber`, `Districts`/`Upazilas`, `AdminNavigation` (অ্যাডমিন মেনু), `OlympiadConcepts` (৬৫টি টপিক), `OlympiadGuide`, `OlympiadQuestionSearch`, `OlympiadSolutions`, `OlympiadAnalysis`। |
 | `app/Console/Commands` | `chintor:import-olympiad`, `chintor:import-tutul-books`, `chintor:create-super-admin`। |
+| `app/Services/Media/MediaUsage.php` | মিডিয়া থেকে ছবি মুছলে ওই ছবির ঠিকানা যেসব টেবিলে (QR, কভার, প্রোফাইল ছবি…) বসানো আছে সেখান থেকেও সরায়। |
+| `app/Services/BulkImport` | ভিডিও, প্রশ্ন ও বইয়ের JSON/Excel ইম্পোর্ট (`BulkImportRunner` + প্রতিটির `*Importer`)। |
+| `app/Services/BookFileLibrary.php`, `CouponChecker.php` | বইয়ের ফাইল লাইব্রেরি; কুপন যাচাই ও ছাড় হিসাব। |
+| `app/Http/Controllers/Admin/ProfileController.php` | স্টাফের নিজের প্রোফাইল (ছবি, নাম, ইমেইল, পাসওয়ার্ড; লগইন নম্বর লক)। গ্রাহকেরটা `Site/Account/ProfileController`। |
+| `app/Http/Controllers/Admin/CacheController.php` | হেডারের "ক্যাশ রিফ্রেশ" বাটন (`optimize:clear` + `optimize`)। `git pull` করে না। |
+| `app/Http/Controllers/Admin/MediaController.php` | মিডিয়া পেজ: ছবি + প্রোফাইল ছবি + বইয়ের ফাইল এক তালিকায়, ধরন অনুযায়ী গোনা ও ফিল্টার (ছবি, PDF, HTML)। |
+| `resources/views/components/layouts/admin.blade.php` | অ্যাডমিন লেআউট: ছোট-বড় হওয়া সাইডবার (প্রস্থ ১৬rem / ৪.৫rem রেল, পছন্দ `localStorage`-এ), হেডার, প্রোফাইল বক্স। |
+| `resources/views/components/avatar.blade.php` | প্রোফাইল ছবি, না থাকলে নামের প্রথম অক্ষর ব্র্যান্ড রঙে। স্টাফ ও গ্রাহক দুই জায়গায় একই। |
 | `resources/views/site` | পাবলিক পেজ; `site/olympiad/` = প্রশ্নভাণ্ডার, টপিক ম্যাপ, লার্নিং পাথ, রিপোর্ট, রোডম্যাপ। |
 | `resources/views/admin` | অ্যাডমিন পেজ, মডিউল অনুযায়ী ফোল্ডার। |
 | `resources/views/components` | পুনর্ব্যবহারযোগ্য অংশ: `site/` (পাবলিক), `admin/`, `form/` (ইনপুট), `icon`, `button`, `card`… |

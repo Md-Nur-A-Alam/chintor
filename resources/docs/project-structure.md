@@ -50,6 +50,14 @@ chintor/
 | `app/Services` | `OrderPlacement`, `PaymentVerification`, `LeadCapture`, `EnrollmentRequests`, `CustomerDevices` (৩-ডিভাইস সীমা), `SiteSettings`, `SiteFeatures` (ফিচার সুইচ), `HomePageContent`, `Media/*` (ছবি আপলোড: R2 / ImgBB / লোকাল)। |
 | `app/Support` | `Localization` (ভাষা ও বাংলা অঙ্ক), `Money`, `PhoneNumber`, `Districts`/`Upazilas`, `AdminNavigation` (অ্যাডমিন মেনু), `OlympiadConcepts` (৬৫টি টপিক), `OlympiadGuide`, `OlympiadQuestionSearch`, `OlympiadSolutions`, `OlympiadAnalysis`। |
 | `app/Console/Commands` | `chintor:import-olympiad`, `chintor:import-tutul-books`, `chintor:create-super-admin`। |
+| `app/Services/Media/MediaUsage.php` | মিডিয়া থেকে ছবি মুছলে ওই ছবির ঠিকানা যেসব টেবিলে (QR, কভার, প্রোফাইল ছবি…) বসানো আছে সেখান থেকেও সরায়। |
+| `app/Services/BulkImport` | ভিডিও, প্রশ্ন ও বইয়ের JSON/Excel ইম্পোর্ট (`BulkImportRunner` + প্রতিটির `*Importer`)। |
+| `app/Services/BookFileLibrary.php`, `CouponChecker.php` | বইয়ের ফাইল লাইব্রেরি; কুপন যাচাই ও ছাড় হিসাব। |
+| `app/Http/Controllers/Admin/ProfileController.php` | স্টাফের নিজের প্রোফাইল (ছবি, নাম, ইমেইল, পাসওয়ার্ড; লগইন নম্বর লক)। গ্রাহকেরটা `Site/Account/ProfileController`। |
+| `app/Http/Controllers/Admin/CacheController.php` | হেডারের "ক্যাশ রিফ্রেশ" বাটন (`optimize:clear` + `optimize`)। `git pull` করে না। |
+| `app/Http/Controllers/Admin/MediaController.php` | মিডিয়া পেজ: ছবি + প্রোফাইল ছবি + বইয়ের ফাইল এক তালিকায়, ধরন অনুযায়ী গোনা ও ফিল্টার (ছবি, PDF, HTML)। |
+| `resources/views/components/layouts/admin.blade.php` | অ্যাডমিন লেআউট: ছোট-বড় হওয়া সাইডবার (প্রস্থ ১৬rem / ৪.৫rem রেল, পছন্দ `localStorage`-এ), হেডার, প্রোফাইল বক্স। |
+| `resources/views/components/avatar.blade.php` | প্রোফাইল ছবি, না থাকলে নামের প্রথম অক্ষর ব্র্যান্ড রঙে। স্টাফ ও গ্রাহক দুই জায়গায় একই। |
 | `resources/views/site` | পাবলিক পেজ; `site/olympiad/` = প্রশ্নভাণ্ডার, টপিক ম্যাপ, লার্নিং পাথ, রিপোর্ট, রোডম্যাপ। |
 | `resources/views/admin` | অ্যাডমিন পেজ, মডিউল অনুযায়ী ফোল্ডার। |
 | `resources/views/components` | পুনর্ব্যবহারযোগ্য অংশ: `site/` (পাবলিক), `admin/`, `form/` (ইনপুট), `icon`, `button`, `card`… |
