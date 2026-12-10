@@ -501,6 +501,8 @@ return [
         'in_stock' => 'In stock',
         'out_of_stock' => 'Out of stock',
         'look_inside' => 'Look inside',
+        'prev_page' => 'Previous image',
+        'next_page' => 'Next image',
         'contents' => 'Contents',
         'about' => 'About the book',
         'delivery_note' => 'Courier delivery across Bangladesh. Books are shipped after the payment is verified.',

@@ -53,19 +53,96 @@
         $hasDetails = $book->translate('description') || $contents !== [] || ($book->is_bundle && $book->bundleItems->isNotEmpty());
     @endphp
 
-    {{-- First screen: what the book is, who wrote it, what people say, the price and the buy button. --}}
-    <section class="container-page grid items-start gap-6 py-6 sm:gap-8 lg:grid-cols-[14rem_1fr] lg:py-10 xl:grid-cols-[16rem_1fr_22rem]">
-        <div class="mx-auto w-full max-w-[9.5rem] sm:max-w-[14rem] lg:max-w-none xl:col-start-1 xl:row-span-2 xl:row-start-1">
-            <div class="animate-pop overflow-hidden rounded-[1.25rem] bg-surface-muted shadow-card ring-1 ring-line">
-                @if ($book->cover_url)
-                    <img src="{{ $book->cover_url }}" alt="{{ $book->translate('title') }}" class="w-full object-cover" width="600" height="848" fetchpriority="high">
-                @else
-                    <div class="grid aspect-[3/4] place-items-center bg-gradient-to-br from-teal-700 to-teal-950 p-8 text-center text-2xl font-bold text-white">{{ $book->translate('title') }}</div>
+    @php
+        $slides = array_values(array_filter([$book->cover_url, ...$samplePages]));
+        $rowSpan = $hasWhy ? 'lg:row-span-3' : 'lg:row-span-2';
+    @endphp
+
+    {{-- Gallery on the left, details beneath it, and the whole buy box sticks on the right while the page scrolls. --}}
+    <div class="container-page grid grid-cols-1 items-start gap-x-8 gap-y-8 py-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:py-10">
+        <section class="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:col-start-1 lg:row-start-1">
+            <div
+                x-data="{
+                    i: 0,
+                    count: {{ count($slides) }},
+                    zoom: false,
+                    ox: 50,
+                    oy: 50,
+                    pdf: false,
+                    move(event) {
+                        const box = event.currentTarget.getBoundingClientRect();
+                        this.ox = ((event.clientX - box.left) / box.width) * 100;
+                        this.oy = ((event.clientY - box.top) / box.height) * 100;
+                    },
+                    step(by) { this.i = (this.i + by + this.count) % this.count; },
+                }"
+                class="mx-auto w-full max-w-sm md:max-w-none"
+            >
+                <div
+                    class="group relative aspect-[3/4] overflow-hidden rounded-[1.25rem] bg-surface-muted shadow-card ring-1 ring-line md:cursor-zoom-in"
+                    x-on:mouseenter="zoom = true"
+                    x-on:mouseleave="zoom = false"
+                    x-on:mousemove="move($event)"
+                >
+                    @forelse ($slides as $n => $src)
+                        <img
+                            src="{{ $src }}"
+                            alt="{{ $book->translate('title') }}{{ $n > 0 ? ' — '.__('site.book.look_inside').' '.Localization::digits($n) : '' }}"
+                            @if ($n > 0) x-cloak @else fetchpriority="high" @endif
+                            x-show="i === {{ $n }}"
+                            x-bind:style="zoom ? `transform: scale(2); transform-origin: ${ox}% ${oy}%` : ''"
+                            @class(['absolute inset-0 size-full transition-transform duration-200', 'object-cover' => $n === 0, 'bg-white object-contain' => $n > 0])
+                        >
+                    @empty
+                        <div class="grid size-full place-items-center bg-gradient-to-br from-teal-700 to-teal-950 p-8 text-center text-2xl font-bold text-white">{{ $book->translate('title') }}</div>
+                    @endforelse
+
+                    @if (count($slides) > 1)
+                        <button type="button" x-on:click="step(-1)" class="absolute top-1/2 left-2 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-surface/90 text-ink shadow-card ring-1 ring-line hover:bg-surface" aria-label="{{ __('site.book.prev_page') }}">
+                            <x-icon name="arrow-right" class="size-5 rotate-180" />
+                        </button>
+                        <button type="button" x-on:click="step(1)" class="absolute top-1/2 right-2 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-surface/90 text-ink shadow-card ring-1 ring-line hover:bg-surface" aria-label="{{ __('site.book.next_page') }}">
+                            <x-icon name="arrow-right" class="size-5" />
+                        </button>
+                    @endif
+                </div>
+
+                @if (count($slides) > 1)
+                    <div class="mt-3 flex gap-2 overflow-x-auto pb-1">
+                        @foreach ($slides as $n => $src)
+                            <button
+                                type="button"
+                                x-on:click="i = {{ $n }}"
+                                x-on:mouseenter="i = {{ $n }}"
+                                x-bind:class="i === {{ $n }} ? 'ring-2 ring-brand' : 'ring-1 ring-line opacity-75 hover:opacity-100'"
+                                class="aspect-[3/4] w-14 shrink-0 cursor-pointer overflow-hidden rounded-lg bg-white"
+                                aria-label="{{ $n === 0 ? $book->translate('title') : __('site.book.look_inside').' '.Localization::digits($n) }}"
+                            >
+                                <img src="{{ $src }}" alt="" loading="lazy" class="size-full object-cover object-top">
+                            </button>
+                        @endforeach
+                    </div>
+                @endif
+
+                @if ($previewPdf)
+                    <button type="button" x-on:click="pdf = true" class="mt-4 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-brand-ink hover:opacity-90">
+                        <x-icon name="book" class="size-4" /> {{ __('site.book.preview_pdf') }}
+                    </button>
+                    <template x-teleport="body">
+                        <div x-show="pdf" x-cloak x-on:keydown.escape.window="pdf = false" class="fixed inset-0 z-[100] grid place-items-center bg-black/70 p-3" role="dialog" aria-modal="true">
+                            <div x-on:click.outside="pdf = false" class="flex h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-surface shadow-card">
+                                <div class="flex shrink-0 items-center justify-between gap-3 border-b border-line px-4 py-2.5">
+                                    <p class="truncate font-bold text-ink">{{ $book->translate('title') }}</p>
+                                    <button type="button" x-on:click="pdf = false" class="shrink-0 cursor-pointer rounded-full px-3 py-1 text-sm font-semibold text-ink ring-1 ring-line-strong ring-inset">{{ __('site.book.close') }}</button>
+                                </div>
+                                <template x-if="pdf"><iframe src="{{ $previewPdf }}#toolbar=0&navpanes=0" title="{{ __('site.book.look_inside') }}" class="w-full min-h-0 flex-1"></iframe></template>
+                            </div>
+                        </div>
+                    </template>
                 @endif
             </div>
-        </div>
 
-        <div class="xl:col-start-2 xl:row-start-1">
+        <div class="min-w-0">
             @if ($sellsCourses && $book->program)
                 <a href="{{ Localization::route('programs.show', ['program' => $book->program]) }}" class="text-sm font-semibold text-accent-ink hover:underline">{{ $book->program->translate('name') }}</a>
             @endif
@@ -113,7 +190,9 @@
             @endif
         </div>
 
-        <aside class="lg:col-span-2 xl:sticky xl:top-24 xl:col-span-1 xl:col-start-3 xl:row-span-2 xl:row-start-1">
+        </section>
+
+        <aside class="lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:self-start {{ $rowSpan }}">
             {{-- One buy box: switch between the formats on sale --}}
             @if ($formats === [])
                 <p class="rounded-2xl bg-surface-muted p-5 font-semibold text-accent-ink">{{ __('site.book.out_of_stock') }}</p>
@@ -159,29 +238,28 @@
                 @endforeach
             </ul>
         </aside>
+
         @if ($hasWhy)
-            <div class="grid gap-4 lg:col-span-2 xl:col-span-1 xl:col-start-2 xl:row-start-2">
+            <section class="lg:col-start-1 lg:row-start-2">
                 <h2 class="text-2xl font-bold text-ink">{{ __('site.book.why') }}</h2>
-                @foreach (['highlights' => $highlights, 'learnings' => $learnings, 'audience' => $audience] as $key => $items)
-                    @if ($items !== [])
-                        <div class="rounded-[1.25rem] bg-surface p-5 ring-1 ring-line">
-                            <h3 class="font-bold text-ink">{{ __("site.book.{$key}") }}</h3>
-                            <ul class="mt-3 grid gap-2.5">
-                                @foreach ($items as $item)
-                                    <li class="flex gap-2.5 text-ink-muted"><x-icon name="check" class="mt-1 size-4 shrink-0 text-brand" /> <span>{{ $item }}</span></li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-                @endforeach
-            </div>
+                <div class="mt-4 grid gap-4 md:grid-cols-3">
+                    @foreach (['highlights' => $highlights, 'learnings' => $learnings, 'audience' => $audience] as $key => $items)
+                        @if ($items !== [])
+                            <div class="rounded-[1.25rem] bg-surface p-5 ring-1 ring-line">
+                                <h3 class="font-bold text-ink">{{ __("site.book.{$key}") }}</h3>
+                                <ul class="mt-3 grid gap-2.5">
+                                    @foreach ($items as $item)
+                                        <li class="flex gap-2.5 text-ink-muted"><x-icon name="check" class="mt-1 size-4 shrink-0 text-brand" /> <span>{{ $item }}</span></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+            </section>
         @endif
-    </section>
 
-
-    {{-- Details run full width; the pages inside the book sit beside them instead of leaving a blank column. --}}
-    <div id="details" @class(['container-page grid grid-cols-1 gap-10 pb-14', 'lg:grid-cols-[1fr_21rem]' => $hasPreview])>
-        <div class="min-w-0">
+        <div id="details" class="min-w-0 lg:col-start-1">
             @if ($book->is_bundle && $book->bundleItems->isNotEmpty())
                 <section>
                     <h2 class="text-2xl font-bold text-ink">{{ __('site.book.bundle_contents', ['count' => Localization::digits($book->bundleItems->count())]) }}</h2>
@@ -229,34 +307,5 @@
                 <x-button :href="Localization::route('olympiad.index')" class="shrink-0">{{ __('site.nav.olympiad') }} <x-icon name="arrow-right" class="size-4" /></x-button>
             </section>
         </div>
-
-        @if ($hasPreview)
-            <aside id="preview" x-data="{ pdf: false }" class="lg:sticky lg:top-28 lg:self-start">
-                <h2 class="text-xl font-bold text-ink">{{ __('site.book.look_inside') }}</h2>
-                @if ($previewPdf)
-                    <button type="button" x-on:click="pdf = true" class="mt-3 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-brand-ink hover:opacity-90">
-                        <x-icon name="book" class="size-4" /> {{ __('site.book.preview_pdf') }}
-                    </button>
-                    <div x-show="pdf" x-cloak x-on:keydown.escape.window="pdf = false" class="fixed inset-0 z-50 grid place-items-center bg-black/70 p-3" role="dialog" aria-modal="true">
-                        <div x-on:click.outside="pdf = false" class="flex h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-surface shadow-card">
-                            <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
-                                <p class="font-bold text-ink">{{ $book->translate('title') }}</p>
-                                <button type="button" x-on:click="pdf = false" class="cursor-pointer rounded-full px-3 py-1 text-sm font-semibold text-ink ring-1 ring-line-strong ring-inset">{{ __('site.book.close') }}</button>
-                            </div>
-                            <template x-if="pdf"><iframe src="{{ $previewPdf }}#toolbar=0&navpanes=0" title="{{ __('site.book.look_inside') }}" class="w-full flex-1"></iframe></template>
-                        </div>
-                    </div>
-                @endif
-                @if ($samplePages !== [])
-                    <div class="mt-3 grid grid-cols-3 gap-2 lg:grid-cols-2">
-                        @foreach ($samplePages as $pageUrl)
-                            <a href="{{ $pageUrl }}" target="_blank" rel="noopener" class="block aspect-[3/4] overflow-hidden rounded-xl bg-surface ring-1 ring-line transition hover:ring-line-strong">
-                                <img src="{{ $pageUrl }}" alt="" loading="lazy" class="size-full object-cover object-top">
-                            </a>
-                        @endforeach
-                    </div>
-                @endif
-            </aside>
-        @endif
     </div>
 </x-layouts.app>
