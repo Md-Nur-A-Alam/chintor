@@ -95,6 +95,14 @@
                             <a href="{{ route('admin.guide') }}" class="hidden items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-ink-muted hover:bg-surface-muted hover:text-ink md:inline-flex">
                                 <x-icon name="help" class="size-4" /> নির্দেশিকা
                             </a>
+                            @can('settings.manage')
+                                <form method="POST" action="{{ route('admin.cache.refresh') }}" onsubmit="return confirm('ক্যাশ রিফ্রেশ করবেন? (git pull-এর পর নতুন কোড চালু করতে)')">
+                                    @csrf
+                                    <button type="submit" class="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-medium text-ink-muted ring-1 ring-line ring-inset hover:bg-surface-muted hover:text-ink" title="ক্যাশ রিফ্রেশ — git pull-এর পর চাপুন">
+                                        <x-icon name="switch" class="size-4" /> <span class="hidden md:inline">ক্যাশ রিফ্রেশ</span>
+                                    </button>
+                                </form>
+                            @endcan
                             <x-admin.notification-bell />
                             <x-admin.language-switcher />
                             <div class="hidden sm:block"><x-theme-switcher /></div>

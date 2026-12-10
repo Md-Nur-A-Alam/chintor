@@ -1487,4 +1487,9 @@ return [
     'ই-বুকের দাম দেওয়া নেই' => 'The e-book price is not set',
     'কমপক্ষে একটি ফরম্যাট (হার্ড কপি বা ই-বুক) চালু রাখুন' => 'Keep at least one format (printed copy or e-book) on',
     'বইয়ের ফরম্যাট সেভ হয়েছে' => 'book format saved',
+    'ক্যাশ রিফ্রেশ' => 'Refresh cache',
+    'ক্যাশ রিফ্রেশ করবেন? (git pull-এর পর নতুন কোড চালু করতে' => 'Refresh the cache? (to activate new code after git pull',
+    'ক্যাশ রিফ্রেশ করা যায়নি' => 'Could not refresh the cache',
+    'ক্যাশ রিফ্রেশ হয়েছে — নতুন কোড এখন চালু' => 'Cache refreshed — the new code is live',
+    'ক্যাশ রিফ্রেশ — git pull-এর পর চাপুন' => 'Refresh cache — press after git pull',
 ];

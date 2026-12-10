@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\BookController as AdminBookController;
 use App\Http\Controllers\Admin\BookFileController;
 use App\Http\Controllers\Admin\BookReviewController as AdminBookReviewController;
 use App\Http\Controllers\Admin\BulkImportController;
+use App\Http\Controllers\Admin\CacheController;
 use App\Http\Controllers\Admin\CampaignController;
 use App\Http\Controllers\Admin\ChatButtonSettingsController;
 use App\Http\Controllers\Admin\ContactSettingsController;
@@ -273,6 +274,8 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
         });
 
         Route::resource('coupons', CouponController::class)->except('show')->middleware('can:coupons.manage');
+
+        Route::post('cache/refresh', CacheController::class)->middleware('can:settings.manage')->name('cache.refresh');
 
         Route::middleware('can:settings.manage')->group(function (): void {
             Route::resource('payment-accounts', PaymentAccountController::class)->except('show');

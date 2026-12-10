@@ -13,6 +13,7 @@ use App\Services\BookFileLibrary;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
@@ -324,4 +325,11 @@ test('the book list switches a book between printed copy, e-book or both', funct
     $noPrice = Book::factory()->create(['sells_ebook' => false, 'ebook_regular_price' => null]);
     $this->actingAs($this->admin)->patch(route('admin.books.formats', $noPrice), ['sells_print' => 1, 'sells_ebook' => 1])->assertSessionHasErrors('general');
     expect($noPrice->refresh()->sells_ebook)->toBeFalse();
+});
+
+test('an admin can refresh the cache from the header button', function () {
+    Artisan::shouldReceive('call')->once()->with('optimize:clear');
+    Artisan::shouldReceive('call')->once()->with('optimize');
+
+    $this->actingAs($this->admin)->post(route('admin.cache.refresh'))->assertSessionHas('status');
 });
