@@ -40,8 +40,7 @@
         .cd-dot { width: .5rem; height: .5rem; border-radius: 9999px; background: currentColor; animation: cd-blink 1.2s ease-in-out infinite; flex: none; }
         @keyframes cd-blink { 50% { opacity: .25; transform: scale(.7); } }
         @keyframes cd-pulse { 50% { transform: scale(1.06); } }
-        .cd-box[data-level="calm"] { --cd-bg: var(--brand); --cd-fg: var(--brand-ink); }
-        .cd-box[data-level="warm"], .cd-box[data-level="hot"] { --cd-bg: var(--accent); --cd-fg: #fff; }
+        .cd-box[data-level="calm"], .cd-box[data-level="warm"], .cd-box[data-level="hot"] { --cd-bg: var(--accent); --cd-fg: #fff; }
         .cd-box[data-level="hot"] .cd-pulse { animation: cd-pulse 1s ease-in-out infinite; }
         @media (prefers-reduced-motion: reduce) {
             .cd-flip .ft, .cd-flip .fb { display: none; }

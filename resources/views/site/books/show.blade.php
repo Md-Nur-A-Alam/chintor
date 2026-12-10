@@ -54,8 +54,8 @@
     @endphp
 
     {{-- First screen: what the book is, who wrote it, what people say, the price and the buy button. --}}
-    <section class="container-page grid items-start gap-6 py-6 sm:gap-8 lg:grid-cols-[19rem_1fr] lg:py-10 xl:grid-cols-[21rem_1fr]">
-        <div class="mx-auto w-full max-w-[9.5rem] sm:max-w-[14rem] lg:max-w-none">
+    <section class="container-page grid items-start gap-6 py-6 sm:gap-8 lg:grid-cols-[14rem_1fr] lg:py-10 xl:grid-cols-[16rem_1fr_22rem]">
+        <div class="mx-auto w-full max-w-[9.5rem] sm:max-w-[14rem] lg:max-w-none xl:col-start-1 xl:row-span-2 xl:row-start-1">
             <div class="animate-pop overflow-hidden rounded-[1.25rem] bg-surface-muted shadow-card ring-1 ring-line">
                 @if ($book->cover_url)
                     <img src="{{ $book->cover_url }}" alt="{{ $book->translate('title') }}" class="w-full object-cover" width="600" height="848" fetchpriority="high">
@@ -65,7 +65,7 @@
             </div>
         </div>
 
-        <div>
+        <div class="xl:col-start-2 xl:row-start-1">
             @if ($sellsCourses && $book->program)
                 <a href="{{ Localization::route('programs.show', ['program' => $book->program]) }}" class="text-sm font-semibold text-accent-ink hover:underline">{{ $book->program->translate('name') }}</a>
             @endif
@@ -111,12 +111,14 @@
                     <a href="#details" class="mt-1 inline-block text-sm font-semibold text-accent-ink hover:underline">{{ __('site.book.read_more') }}</a>
                 @endif
             @endif
+        </div>
 
+        <aside class="lg:col-span-2 xl:sticky xl:top-24 xl:col-span-1 xl:col-start-3 xl:row-span-2 xl:row-start-1">
             {{-- One buy box: switch between the formats on sale --}}
             @if ($formats === [])
-                <p class="mt-6 rounded-2xl bg-surface-muted p-5 font-semibold text-accent-ink">{{ __('site.book.out_of_stock') }}</p>
+                <p class="rounded-2xl bg-surface-muted p-5 font-semibold text-accent-ink">{{ __('site.book.out_of_stock') }}</p>
             @else
-                <div x-data="{ format: @js($formats[0]->value) }" class="mt-6 rounded-[1.25rem] bg-surface p-4 shadow-card ring-1 ring-line sm:p-5">
+                <div x-data="{ format: @js($formats[0]->value) }" class="rounded-[1.25rem] bg-surface p-4 shadow-card ring-1 ring-line sm:p-5">
                     @if (count($formats) > 1)
                         <div role="tablist" class="grid grid-cols-2 gap-1 rounded-full bg-surface-muted p-1 ring-1 ring-line">
                             @foreach ($formats as $format)
@@ -151,18 +153,15 @@
                 </div>
             @endif
 
-            <ul class="mt-4 grid gap-2 text-sm text-ink-muted sm:grid-cols-3">
+            <ul class="mt-4 grid gap-2 text-sm text-ink-muted">
                 @foreach (['truck' => 'trust_delivery', 'shield' => 'trust_payment', 'users' => 'trust_authors'] as $icon => $key)
                     <li class="flex items-center gap-2"><x-icon :name="$icon" class="size-4 shrink-0 text-brand" /> {{ __("site.book.{$key}") }}</li>
                 @endforeach
             </ul>
-        </div>
-    </section>
-
-    @if ($hasWhy)
-        <section class="container-page pb-10">
-            <h2 class="text-2xl font-bold text-ink">{{ __('site.book.why') }}</h2>
-            <div class="mt-4 grid gap-4 md:grid-cols-3">
+        </aside>
+        @if ($hasWhy)
+            <div class="grid gap-4 lg:col-span-2 xl:col-span-1 xl:col-start-2 xl:row-start-2">
+                <h2 class="text-2xl font-bold text-ink">{{ __('site.book.why') }}</h2>
                 @foreach (['highlights' => $highlights, 'learnings' => $learnings, 'audience' => $audience] as $key => $items)
                     @if ($items !== [])
                         <div class="rounded-[1.25rem] bg-surface p-5 ring-1 ring-line">
@@ -176,8 +175,9 @@
                     @endif
                 @endforeach
             </div>
-        </section>
-    @endif
+        @endif
+    </section>
+
 
     {{-- Details run full width; the pages inside the book sit beside them instead of leaving a blank column. --}}
     <div id="details" @class(['container-page grid gap-10 pb-14', 'lg:grid-cols-[1fr_21rem]' => $hasPreview])>
