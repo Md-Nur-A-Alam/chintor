@@ -31,7 +31,7 @@
                         </div>
                     </div>
                 </td>
-                <td class="px-4 py-3"><x-price :regular="$book->regular_price" :discounted="$book->discounted_price" size="sm" :show-saving="false" /></td>
+                <td class="px-4 py-3"><x-price :regular="$book->regular_price" :discounted="$book->pricesFor(\App\Enums\BookFormat::Print)['discounted']" size="sm" :show-saving="false" /></td>
                 <td class="px-4 py-3"><x-badge :tone="$book->stock_quantity > 0 ? 'success' : 'danger'">{{ $book->stock_quantity }}</x-badge></td>
                 <td class="px-4 py-3"><x-badge :tone="$book->status->tone()">{{ $book->status->label() }}</x-badge></td>
                 <td class="px-4 py-3 text-right">

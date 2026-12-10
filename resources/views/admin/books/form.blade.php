@@ -54,6 +54,10 @@
                     <x-form.field name="discounted_price" type="number" label="ডিসকাউন্টেড প্রাইস (৳)" :value="$book->discounted_price" />
                     <x-form.field name="stock_quantity" type="number" label="স্টক" :value="$book->stock_quantity" help="পেমেন্ট যাচাই হলে স্টক নিজে থেকে কমবে। সেটের ক্ষেত্রে প্রতিটি খণ্ডের স্টক কমে; সেটের নিজের স্টক লাগে না।" />
                 </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <x-form.field name="discount_starts_at" type="datetime-local" label="ছাড় শুরু (ঐচ্ছিক)" :value="$book->discount_starts_at?->format('Y-m-d\TH:i')" help="ফাঁকা থাকলে সাথে সাথে শুরু।" />
+                    <x-form.field name="discount_ends_at" type="datetime-local" label="ছাড় শেষ (ঐচ্ছিক)" :value="$book->discount_ends_at?->format('Y-m-d\TH:i')" help="দিলে ওয়েবসাইটে সেকেন্ড-গণনার কাউন্টডাউন দেখাবে, আর সময় শেষে দাম নিজে থেকে স্বাভাবিক হবে। ফাঁকা থাকলে ছাড় চলতেই থাকবে।" />
+                </div>
             </div>
         </x-card>
 
@@ -62,6 +66,8 @@
                 <div class="grid gap-4 sm:grid-cols-2">
                     <x-form.field name="ebook_regular_price" type="number" label="মেইন প্রাইস (৳)" :value="$book->ebook_regular_price" />
                     <x-form.field name="ebook_discounted_price" type="number" label="ডিসকাউন্টেড প্রাইস (৳)" :value="$book->ebook_discounted_price" />
+                    <x-form.field name="ebook_discount_starts_at" type="datetime-local" label="ছাড় শুরু (ঐচ্ছিক)" :value="$book->ebook_discount_starts_at?->format('Y-m-d\TH:i')" />
+                    <x-form.field name="ebook_discount_ends_at" type="datetime-local" label="ছাড় শেষ (ঐচ্ছিক)" :value="$book->ebook_discount_ends_at?->format('Y-m-d\TH:i')" help="দিলে কাউন্টডাউন দেখাবে; সময় শেষে দাম নিজে থেকে স্বাভাবিক হবে।" />
                 </div>
                 @unless ($book->is_bundle)
                     <div class="grid gap-4 md:grid-cols-2">

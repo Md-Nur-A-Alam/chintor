@@ -8,6 +8,7 @@ use App\Models\Book;
 use App\Models\BookFile;
 use App\Services\BookFileLibrary;
 use App\Support\TranslatableInput;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
@@ -61,9 +62,13 @@ class BookImporter extends BulkImporter
             'sale_formats' => 'print (হার্ড কপি) / ebook / both',
             'regular_price' => 'হার্ড কপির দাম (৳) — print বা both হলে বাধ্যতামূলক',
             'discounted_price' => '(ঐচ্ছিক) ছাড়ের দাম, মেইন দামের কম',
+            'discount_starts_at' => '(ঐচ্ছিক) হার্ড কপির ছাড় শুরুর সময়, যেমন 2026-12-20 10:00 — ফাঁকা থাকলে এখনই',
+            'discount_ends_at' => '(ঐচ্ছিক) হার্ড কপির ছাড় শেষের সময়, যেমন 2026-12-31 23:59 — দিলে কাউন্টডাউন দেখাবে, ফাঁকা থাকলে ছাড় চলতে থাকবে',
             'stock_quantity' => '(ঐচ্ছিক) স্টক',
             'ebook_regular_price' => 'ই-বুকের দাম (৳) — ebook বা both হলে বাধ্যতামূলক',
             'ebook_discounted_price' => '(ঐচ্ছিক) ই-বুকের ছাড়ের দাম',
+            'ebook_discount_starts_at' => '(ঐচ্ছিক) ই-বুকের ছাড় শুরুর সময়',
+            'ebook_discount_ends_at' => '(ঐচ্ছিক) ই-বুকের ছাড় শেষের সময়',
             'status' => '(ঐচ্ছিক) draft / published — ফাঁকা থাকলে draft',
             'cover_file' => '(ঐচ্ছিক) কভার ছবির ফাইলের নাম, হুবহু (যেমন vol-5.jpg)',
             'pdf_file' => '(ঐচ্ছিক) PDF ফাইলের নাম',
@@ -87,9 +92,13 @@ class BookImporter extends BulkImporter
             'sale_formats' => 'both',
             'regular_price' => '450',
             'discounted_price' => '400',
+            'discount_starts_at' => '',
+            'discount_ends_at' => '2026-12-31 23:59',
             'stock_quantity' => '30',
             'ebook_regular_price' => '250',
             'ebook_discounted_price' => '',
+            'ebook_discount_starts_at' => '',
+            'ebook_discount_ends_at' => '',
             'status' => 'draft',
             'cover_file' => 'tutul-khondo-5-cover.jpg',
             'pdf_file' => 'tutul-khondo-5.pdf',
@@ -138,6 +147,22 @@ class BookImporter extends BulkImporter
 
         if ($prices['ebook_discounted_price'] !== null && $prices['ebook_discounted_price'] >= (int) $prices['ebook_regular_price']) {
             throw new RowRejected('ebook_discounted_price: ই-বুকের মেইন দামের চেয়ে কম হতে হবে।');
+        }
+
+        $windows = [
+            'discount_starts_at' => $this->moment($row, 'discount_starts_at'),
+            'discount_ends_at' => $this->moment($row, 'discount_ends_at'),
+            'ebook_discount_starts_at' => $this->moment($row, 'ebook_discount_starts_at'),
+            'ebook_discount_ends_at' => $this->moment($row, 'ebook_discount_ends_at'),
+        ];
+
+        foreach (['discount' => 'discount_', 'ebook' => 'ebook_discount_'] as $prefix) {
+            $start = $windows[$prefix.'starts_at'];
+            $end = $windows[$prefix.'ends_at'];
+
+            if ($start !== null && $end !== null && $end->lte($start)) {
+                throw new RowRejected("{$prefix}ends_at: শেষের সময় শুরুর সময়ের পরে হতে হবে।");
+            }
         }
 
         $numbers = [];
@@ -209,6 +234,7 @@ class BookImporter extends BulkImporter
             'stock_quantity' => (int) $numbers['stock_quantity'],
             'ebook_regular_price' => $prices['ebook_regular_price'],
             'ebook_discounted_price' => $prices['ebook_discounted_price'],
+            ...$windows,
             'status' => PublishStatus::from($status),
             'published_at' => $status === 'published' ? now() : null,
         ]);
@@ -217,6 +243,26 @@ class BookImporter extends BulkImporter
 
         foreach ($files as $file) {
             $this->library->link($book, $file);
+        }
+    }
+
+    /**
+     * An optional date and time cell; a bad value rejects the row.
+     *
+     * @param  array<string, string>  $row
+     */
+    private function moment(array $row, string $column): ?Carbon
+    {
+        $value = trim($row[$column] ?? '');
+
+        if ($value === '') {
+            return null;
+        }
+
+        try {
+            return Carbon::parse($value);
+        } catch (\Throwable) {
+            throw new RowRejected("{$column}: তারিখ ও সময় ঠিক নয় (লিখুন যেমন 2026-12-31 23:59)।");
         }
     }
 

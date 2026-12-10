@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\BulkImportController;
 use App\Http\Controllers\Admin\CampaignController;
 use App\Http\Controllers\Admin\ChatButtonSettingsController;
 use App\Http\Controllers\Admin\ContactSettingsController;
+use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\CourseBatchController;
 use App\Http\Controllers\Admin\CourseController as AdminCourseController;
 use App\Http\Controllers\Admin\CourseVariationController;
@@ -110,6 +111,7 @@ $publicRoutes = function (): void {
         Route::get('/books', [BookController::class, 'index'])->name('books.index');
         Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
         Route::get('/books/{book}/order', [OrderController::class, 'create'])->name('orders.create');
+        Route::post('/books/{book}/coupon', [OrderController::class, 'checkCoupon'])->middleware('throttle:30,1')->name('orders.coupon');
         Route::post('/books/{book}/order', [OrderController::class, 'store'])
             ->middleware('throttle:public-forms')
             ->name('orders.store');
@@ -254,10 +256,6 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
         Route::middleware('can:settings.manage')->prefix('settings')->name('settings.')->group(function (): void {
             Route::get('/contact', [ContactSettingsController::class, 'edit'])->name('contact.edit');
             Route::put('/contact', [ContactSettingsController::class, 'update'])->name('contact.update');
-            Route::get('/analytics', [AnalyticsSettingsController::class, 'edit'])->name('analytics.edit');
-            Route::put('/analytics', [AnalyticsSettingsController::class, 'update'])->name('analytics.update');
-            Route::get('/chat-button', [ChatButtonSettingsController::class, 'edit'])->name('chat-button.edit');
-            Route::put('/chat-button', [ChatButtonSettingsController::class, 'update'])->name('chat-button.update');
             Route::get('/media', [MediaSettingsController::class, 'edit'])->name('media.edit');
             Route::put('/media', [MediaSettingsController::class, 'update'])->name('media.update');
             Route::post('/media/test', [MediaSettingsController::class, 'test'])->name('media.test');
@@ -266,6 +264,15 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
             Route::get('/website-sections', [WebsiteSectionsController::class, 'edit'])->name('website-sections.edit');
             Route::put('/website-sections', [WebsiteSectionsController::class, 'update'])->name('website-sections.update');
         });
+
+        Route::middleware('can:marketing.settings')->prefix('settings')->name('settings.')->group(function (): void {
+            Route::get('/analytics', [AnalyticsSettingsController::class, 'edit'])->name('analytics.edit');
+            Route::put('/analytics', [AnalyticsSettingsController::class, 'update'])->name('analytics.update');
+            Route::get('/chat-button', [ChatButtonSettingsController::class, 'edit'])->name('chat-button.edit');
+            Route::put('/chat-button', [ChatButtonSettingsController::class, 'update'])->name('chat-button.update');
+        });
+
+        Route::resource('coupons', CouponController::class)->except('show')->middleware('can:coupons.manage');
 
         Route::middleware('can:settings.manage')->group(function (): void {
             Route::resource('payment-accounts', PaymentAccountController::class)->except('show');

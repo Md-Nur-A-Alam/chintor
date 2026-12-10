@@ -61,8 +61,33 @@
                 defaultCharge: {{ $defaultZone?->charge ?? 0 }},
                 get delivery() { return ! this.ships ? 0 : (this.district === '' ? null : (this.charges[this.district] ?? this.defaultCharge)) },
                 get copies() { return this.ships ? this.quantity : 1 },
+                couponCode: @js(old('coupon_code', '')),
+                couponDiscount: 0,
+                couponMessage: '',
+                couponOk: false,
+                couponBusy: false,
+                async applyCoupon() {
+                    if (this.couponCode.trim() === '') { this.couponDiscount = 0; this.couponMessage = ''; this.couponOk = false; return; }
+                    this.couponBusy = true;
+                    try {
+                        const response = await fetch(@js(Localization::route('orders.coupon', ['book' => $book])), {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]')?.content ?? @js(csrf_token()) },
+                            body: JSON.stringify({ code: this.couponCode, format: @js($format->value), quantity: this.copies, phone: document.getElementById('field-phone')?.value ?? '' }),
+                        });
+                        const data = await response.json();
+                        this.couponOk = data.valid === true;
+                        this.couponDiscount = this.couponOk ? data.discount : 0;
+                        this.couponMessage = data.message ?? @js(__('site.coupon.invalid'));
+                    } catch (error) {
+                        this.couponOk = false; this.couponDiscount = 0; this.couponMessage = @js(__('site.coupon.try_again'));
+                    }
+                    this.couponBusy = false;
+                },
+                get total() { return Math.max(0, this.unitPrice * this.copies - this.couponDiscount) + (this.delivery ?? 0); },
                 taka(amount) { return '৳' + Number(amount).toLocaleString(@js(app()->getLocale() === 'bn' ? 'bn-BD' : 'en-IN')) },
             }"
+            x-init="$watch('quantity', () => { if (couponCode.trim() !== '') { applyCoupon(); } })"
             class="mt-8 grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start"
         >
             @csrf
@@ -126,6 +151,9 @@
                             <p class="font-semibold text-ink">{{ $book->translate('title') }}</p>
                             <p class="mt-0.5 text-xs font-semibold text-accent-ink">{{ __("site.book.formats.{$format->value}") }}</p>
                             <x-price :regular="$prices['regular']" :discounted="$prices['discounted']" size="sm" class="mt-1" />
+                            @if ($endsAt = $book->discountEndsAt($format))
+                                <x-site.countdown :ends-at="$endsAt" compact class="mt-2" />
+                            @endif
                         </div>
                     </div>
 
@@ -135,8 +163,19 @@
                         </div>
                     @endif
 
+                    <div class="mt-4 grid gap-1.5">
+                        <label for="field-coupon_code" class="text-sm font-medium text-ink">{{ __('site.coupon.label') }}</label>
+                        <div class="flex gap-2">
+                            <input id="field-coupon_code" name="coupon_code" type="text" x-model="couponCode" @keydown.enter.prevent="applyCoupon()" autocomplete="off" autocapitalize="characters" maxlength="40" class="h-11 min-w-0 flex-1 rounded-xl bg-surface px-3.5 uppercase text-ink ring-1 ring-line-strong outline-none ring-inset focus:ring-2 focus:ring-focus">
+                            <button type="button" @click="applyCoupon()" :disabled="couponBusy" class="h-11 shrink-0 rounded-xl bg-surface-muted px-4 text-sm font-semibold text-ink ring-1 ring-line hover:bg-surface-raised">{{ __('site.coupon.apply') }}</button>
+                        </div>
+                        <p x-show="couponMessage" x-text="couponMessage" :class="couponOk ? 'text-brand' : 'text-accent-ink'" class="text-sm font-medium"></p>
+                        @error('coupon_code')<p class="text-sm font-medium text-accent-ink">{{ $message }}</p>@enderror
+                    </div>
+
                     <dl class="mt-4 grid gap-2 border-t border-line pt-4 text-sm">
                         <div class="flex justify-between"><dt class="text-ink-muted">{{ __('site.checkout.subtotal') }}</dt><dd class="font-medium text-ink" x-text="taka(unitPrice * copies)">৳{{ Localization::digits($book->priceFor($format)) }}</dd></div>
+                        <div class="flex justify-between" x-show="couponDiscount > 0" x-cloak><dt class="text-ink-muted">{{ __('site.coupon.discount_line') }}</dt><dd class="font-medium text-brand" x-text="'−' + taka(couponDiscount)"></dd></div>
                         @if ($ships)
                             <div class="flex justify-between gap-3">
                                 <dt class="text-ink-muted">{{ __('site.checkout.delivery') }}</dt>
@@ -145,7 +184,7 @@
                         @endif
                         <div class="flex items-baseline justify-between border-t border-line pt-3">
                             <dt class="text-ink-muted">{{ __('site.checkout.total') }}</dt>
-                            <dd class="text-2xl font-bold text-accent-ink" x-text="taka(unitPrice * copies + (delivery ?? 0))">৳{{ Localization::digits($book->priceFor($format)) }}</dd>
+                            <dd class="text-2xl font-bold text-accent-ink" x-text="taka(total)">৳{{ Localization::digits($book->priceFor($format)) }}</dd>
                         </div>
                     </dl>
 

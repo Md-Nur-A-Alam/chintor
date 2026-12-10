@@ -604,4 +604,28 @@ return [
         'not_found_body' => 'The link may have changed. Chintu can take you home.',
         'go_home' => 'Back to home',
     ],
+
+    'countdown' => [
+        'ends_in' => 'Offer ends in',
+        'days' => 'days',
+        'hours' => 'hours',
+        'minutes' => 'min',
+        'seconds' => 'sec',
+    ],
+
+    'coupon' => [
+        'label' => 'Coupon code (if you have one)',
+        'apply' => 'Apply',
+        'applied' => 'Coupon applied.',
+        'discount_line' => 'Coupon discount',
+        'invalid' => 'This code is not valid.',
+        'not_started' => 'This code is not active yet.',
+        'expired' => 'This code has expired.',
+        'used_up' => 'This code has reached its usage limit.',
+        'used_by_you' => 'This code was already used with this phone number.',
+        'wrong_book' => 'This code does not apply to this book.',
+        'not_with_sale' => 'This code cannot be used on books already at a sale price.',
+        'min_order' => 'This code needs an order of at least :amount.',
+        'try_again' => 'Could not check the code right now. Please try again.',
+    ],
 ];

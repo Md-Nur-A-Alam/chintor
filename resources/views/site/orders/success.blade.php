@@ -15,6 +15,9 @@
                 @foreach ($order->items as $item)
                     <li class="flex justify-between gap-4"><span class="text-ink">{{ $item->title_snapshot }} × {{ Localization::digits($item->quantity) }}</span><span class="font-medium">{{ Money::taka($item->line_total) }}</span></li>
                 @endforeach
+                @if ($order->discount_amount > 0)
+                    <li class="flex justify-between gap-4"><span class="text-ink-subtle">{{ __('site.coupon.discount_line') }}</span><span class="text-brand">−{{ Money::taka($order->discount_amount) }}</span></li>
+                @endif
                 @if ($order->needsShipping())
                     <li class="flex justify-between gap-4"><span class="text-ink-subtle">{{ __('site.checkout.delivery') }}</span><span>{{ Money::taka($order->delivery_charge) }}</span></li>
                 @endif

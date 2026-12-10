@@ -8,6 +8,7 @@ use App\Models\Concerns\HasReference;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
@@ -64,6 +65,14 @@ class Order extends Model
         'locale',
         'ip_address',
     ];
+
+    /**
+     * @return HasOne<CouponRedemption, $this>
+     */
+    public function couponRedemption(): HasOne
+    {
+        return $this->hasOne(CouponRedemption::class);
+    }
 
     /**
      * @return HasMany<OrderItem, $this>

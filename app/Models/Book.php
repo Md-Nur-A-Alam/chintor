@@ -6,6 +6,7 @@ use App\Enums\BookFormat;
 use App\Enums\PublishStatus;
 use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\Publishable;
+use Carbon\CarbonInterface;
 use Database\Factories\BookFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -67,6 +68,10 @@ class Book extends Model
         'sells_ebook',
         'ebook_regular_price',
         'ebook_discounted_price',
+        'discount_starts_at',
+        'discount_ends_at',
+        'ebook_discount_starts_at',
+        'ebook_discount_ends_at',
         'ebook_pdf_path',
         'ebook_reader_path',
         'seo_title',
@@ -123,21 +128,55 @@ class Book extends Model
 
     public function priceFor(BookFormat $format): int
     {
-        [$regular, $discounted] = $format === BookFormat::Ebook
-            ? [(int) $this->ebook_regular_price, $this->ebook_discounted_price]
-            : [$this->regular_price, $this->discounted_price];
+        ['regular' => $regular, 'discounted' => $discounted] = $this->pricesFor($format);
 
         return $discounted !== null && $discounted < $regular ? $discounted : $regular;
     }
 
     /**
+     * The discounted price is null outside its start/end time, so every
+     * page and the order itself fall back to the regular price on their own.
+     *
      * @return array{regular: int, discounted: ?int}
      */
     public function pricesFor(BookFormat $format): array
     {
-        return $format === BookFormat::Ebook
-            ? ['regular' => (int) $this->ebook_regular_price, 'discounted' => $this->ebook_discounted_price]
-            : ['regular' => $this->regular_price, 'discounted' => $this->discounted_price];
+        if ($format === BookFormat::Ebook) {
+            return ['regular' => (int) $this->ebook_regular_price, 'discounted' => $this->discountIsRunning($format) ? $this->ebook_discounted_price : null];
+        }
+
+        return ['regular' => $this->regular_price, 'discounted' => $this->discountIsRunning($format) ? $this->discounted_price : null];
+    }
+
+    /**
+     * Whether the discounted price applies right now (server time).
+     */
+    public function discountIsRunning(BookFormat $format): bool
+    {
+        $isEbook = $format === BookFormat::Ebook;
+        $price = $isEbook ? $this->ebook_discounted_price : $this->discounted_price;
+        $regular = $isEbook ? (int) $this->ebook_regular_price : $this->regular_price;
+
+        if ($price === null || $price >= $regular) {
+            return false;
+        }
+
+        $starts = $isEbook ? $this->ebook_discount_starts_at : $this->discount_starts_at;
+        $ends = $isEbook ? $this->ebook_discount_ends_at : $this->discount_ends_at;
+
+        return ($starts === null || $starts->isPast()) && ($ends === null || $ends->isFuture());
+    }
+
+    /**
+     * When the running discount ends, for the countdown; null if it has no end.
+     */
+    public function discountEndsAt(BookFormat $format): ?CarbonInterface
+    {
+        if (! $this->discountIsRunning($format)) {
+            return null;
+        }
+
+        return $format === BookFormat::Ebook ? $this->ebook_discount_ends_at : $this->discount_ends_at;
     }
 
     /**
@@ -228,6 +267,10 @@ class Book extends Model
             'regular_price' => 'integer',
             'discounted_price' => 'integer',
             'stock_quantity' => 'integer',
+            'discount_starts_at' => 'datetime',
+            'discount_ends_at' => 'datetime',
+            'ebook_discount_starts_at' => 'datetime',
+            'ebook_discount_ends_at' => 'datetime',
         ];
     }
 }

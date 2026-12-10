@@ -59,6 +59,10 @@ class SaveBookRequest extends FormRequest
             'sells_ebook' => ['boolean'],
             'ebook_regular_price' => [Rule::requiredIf($this->boolean('sells_ebook')), 'nullable', 'integer', 'min:0', 'max:1000000'],
             'ebook_discounted_price' => ['nullable', 'integer', 'min:0', 'lt:ebook_regular_price'],
+            'discount_starts_at' => ['nullable', 'date'],
+            'discount_ends_at' => ['nullable', 'date', 'after:discount_starts_at'],
+            'ebook_discount_starts_at' => ['nullable', 'date'],
+            'ebook_discount_ends_at' => ['nullable', 'date', 'after:ebook_discount_starts_at'],
             'ebook_pdf_file' => ['nullable', 'file', 'extensions:pdf', 'max:102400'],
             'ebook_reader_file' => ['nullable', 'file', 'extensions:html,htm', 'max:51200'],
             'ebook_pdf_remove' => ['nullable', 'boolean'],
@@ -104,6 +108,8 @@ class SaveBookRequest extends FormRequest
             'sale_formats.required' => 'বইটি কোন ফরম্যাটে বিক্রি হবে, বাছুন।',
             'regular_price.required' => 'হার্ড কপি বিক্রি হলে হার্ড কপির দাম দিন।',
             'ebook_regular_price.required' => 'ই-বুক বিক্রি হলে ই-বুকের দাম দিন।',
+            'discount_ends_at.after' => 'ছাড় শেষের সময় শুরুর সময়ের পরে হতে হবে।',
+            'ebook_discount_ends_at.after' => 'ই-বুকের ছাড় শেষের সময় শুরুর সময়ের পরে হতে হবে।',
             'ebook_discounted_price.lt' => 'ই-বুকের ডিসকাউন্টেড প্রাইস অবশ্যই মেইন প্রাইসের চেয়ে কম হতে হবে।',
             'ebook_pdf_file.extensions' => 'ই-বুকের জন্য PDF ফাইল দিন।',
             'ebook_reader_file.extensions' => 'অনলাইন রিডারের জন্য HTML ফাইল দিন।',
@@ -118,7 +124,7 @@ class SaveBookRequest extends FormRequest
         $status = PublishStatus::from($this->validated('status'));
 
         return [
-            ...$this->safe()->only(['slug', 'program_id', 'isbn', 'pages', 'edition', 'published_year', 'class_from', 'class_to', 'discounted_price', 'is_featured', 'is_bundle', 'sells_print', 'sells_ebook', 'ebook_regular_price', 'ebook_discounted_price']),
+            ...$this->safe()->only(['slug', 'program_id', 'isbn', 'pages', 'edition', 'published_year', 'class_from', 'class_to', 'discounted_price', 'is_featured', 'is_bundle', 'sells_print', 'sells_ebook', 'ebook_regular_price', 'ebook_discounted_price', 'discount_starts_at', 'discount_ends_at', 'ebook_discount_starts_at', 'ebook_discount_ends_at']),
             'regular_price' => (int) $this->validated('regular_price'),
             'stock_quantity' => (int) $this->validated('stock_quantity'),
             'title' => TranslatableInput::text($this->validated('title')),

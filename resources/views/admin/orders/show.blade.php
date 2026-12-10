@@ -21,6 +21,9 @@
                             <span class="font-medium">{{ Money::taka($item->line_total, 'bn') }}</span>
                         </li>
                     @endforeach
+                    @if ($order->discount_amount > 0)
+                        <li class="flex justify-between gap-3 text-ink-muted"><span>কুপন ছাড় @if ($order->couponRedemption)({{ $order->couponRedemption->code_snapshot }})@endif</span><span>−{{ Money::taka($order->discount_amount, 'bn') }}</span></li>
+                    @endif
                     @if ($order->needsShipping())
                         <li class="flex justify-between gap-3 text-ink-muted"><span>ডেলিভারি ({{ $order->deliveryZone?->translate('name', 'bn') }})</span><span>{{ Money::taka($order->delivery_charge, 'bn') }}</span></li>
                     @endif

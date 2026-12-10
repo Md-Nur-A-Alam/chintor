@@ -21,6 +21,8 @@ class PermissionSeeder extends Seeder
         'media.manage' => ['label' => 'মিডিয়া লাইব্রেরি', 'roles' => [Role::Manager, Role::Marketing, Role::CourseCoordinator]],
         'catalog.manage' => ['label' => 'প্রোগ্রাম, কোর্স, ব্যাচ ও শিক্ষক', 'roles' => [Role::Manager, Role::CourseCoordinator]],
         'books.manage' => ['label' => 'বই ও লেখক', 'roles' => [Role::Manager, Role::Marketing]],
+        'coupons.manage' => ['label' => 'কুপন কোড', 'roles' => [Role::Manager, Role::Marketing]],
+        'marketing.settings' => ['label' => 'চ্যাট বাটন, অ্যানালিটিক্স ও SEO', 'roles' => [Role::Marketing]],
         'homepage.manage' => ['label' => 'হোমপেজ ও ক্যাম্পেইন', 'roles' => [Role::Marketing]],
         'learning.manage' => ['label' => 'শেখার ভিডিও, প্রশ্ন ব্যাংক ও পরীক্ষা', 'roles' => [Role::Manager, Role::Marketing, Role::CourseCoordinator]],
         'content.manage' => ['label' => 'পেজ, FAQ ও রিভিউ', 'roles' => [Role::Manager, Role::Marketing]],

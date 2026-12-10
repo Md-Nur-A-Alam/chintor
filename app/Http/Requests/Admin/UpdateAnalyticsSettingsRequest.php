@@ -9,7 +9,7 @@ class UpdateAnalyticsSettingsRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->can('settings.manage') ?? false;
+        return $this->user()?->can('marketing.settings') ?? false;
     }
 
     /**

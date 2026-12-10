@@ -37,7 +37,10 @@
         @endif
         <div class="mt-auto pt-2">
             @if ($book->sells_print)
-                <x-price :regular="$book->regular_price" :discounted="$book->discounted_price" size="sm" />
+                <x-price :regular="$book->regular_price" :discounted="$book->pricesFor(BookFormat::Print)['discounted']" size="sm" />
+                @if ($endsAt = $book->discountEndsAt(BookFormat::Print))
+                    <x-site.countdown :ends-at="$endsAt" compact class="mt-2" />
+                @endif
             @endif
             @if ($book->sellsEbook())
                 <p class="mt-1 text-xs font-semibold text-brand">{{ __('site.book.ebook_from', ['price' => Money::taka($book->priceFor(BookFormat::Ebook))]) }}</p>

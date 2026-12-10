@@ -43,6 +43,9 @@
 
                 <dl class="mt-5 grid gap-2 border-t border-line pt-4 text-sm">
                     <div class="flex justify-between"><dt class="text-ink-muted">{{ __('account.orders.subtotal') }}</dt><dd>{{ Money::taka($order->subtotal) }}</dd></div>
+                    @if ($order->discount_amount > 0)
+                        <div class="flex justify-between"><dt class="text-ink-muted">{{ __('site.coupon.discount_line') }}</dt><dd class="text-brand">−{{ Money::taka($order->discount_amount) }}</dd></div>
+                    @endif
                     @if ($order->needsShipping())
                         <div class="flex justify-between"><dt class="text-ink-muted">{{ __('account.orders.delivery') }}</dt><dd>{{ Money::taka($order->delivery_charge) }}</dd></div>
                     @endif

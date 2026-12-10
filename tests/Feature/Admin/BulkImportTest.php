@@ -191,3 +191,16 @@ test('a thumbnail can be uploaded from the video form', function () {
 
     expect(LearningVideo::sole()->thumbnail_url)->not->toBeNull();
 });
+
+test('bulk books can set when a discount runs, and reject a bad or reversed time', function () {
+    $this->actingAs($this->admin)->post('/admin/bulk-import/books', ['file' => jsonUpload([
+        bookRow(['slug' => 'sale-1', 'title_bn' => 'ছাড়ের বই', 'discounted_price' => '300', 'discount_ends_at' => '2099-12-31 23:59']),
+        bookRow(['slug' => 'sale-2', 'title_bn' => 'উল্টো সময়', 'discounted_price' => '300', 'discount_starts_at' => '2099-12-31', 'discount_ends_at' => '2099-12-01']),
+        bookRow(['slug' => 'sale-3', 'title_bn' => 'ভুল তারিখ', 'discounted_price' => '300', 'discount_ends_at' => 'কাল']),
+    ])])->assertOk()->assertSee('যোগ হয়েছে: 1', false)->assertSee('ভুল: 2', false);
+
+    $book = Book::where('slug', 'sale-1')->first();
+
+    expect($book->discount_ends_at->year)->toBe(2099)->and($book->discountEndsAt(BookFormat::Print))->not->toBeNull()
+        ->and(Book::where('slug', 'sale-2')->exists())->toBeFalse();
+});

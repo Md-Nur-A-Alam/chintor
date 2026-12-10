@@ -10,9 +10,11 @@ use App\Models\DeliveryZone;
 use App\Models\Order;
 use App\Models\PaymentAccount;
 use App\Models\User;
+use App\Services\CouponChecker;
 use App\Services\OrderPlacement;
 use App\Support\Localization;
 use App\Support\PhoneNumber;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -43,6 +45,29 @@ class OrderController extends Controller
             'format' => $format,
             'deliveryZones' => DeliveryZone::query()->active()->get(),
             'paymentAccounts' => PaymentAccount::query()->active()->get(),
+        ]);
+    }
+
+    /**
+     * Live preview of a promo code on the checkout page. The order itself
+     * re-checks the code when it is placed.
+     */
+    public function checkCoupon(Request $request, Book $book, CouponChecker $coupons): JsonResponse
+    {
+        $format = BookFormat::tryFrom($request->string('format')->toString()) ?? BookFormat::Print;
+        abort_unless($book->isPublished() && in_array($format, $book->availableFormats(), true), 404);
+
+        $quantity = $format->needsShipping() ? max(1, min(StoreOrderRequest::MAX_QUANTITY, $request->integer('quantity', 1))) : 1;
+        $phone = PhoneNumber::normalize($request->string('phone')->toString());
+        $code = $request->string('code')->toString();
+
+        $result = $coupons->check($code, $book, $format, $book->priceFor($format) * $quantity, $phone);
+
+        return response()->json([
+            'valid' => $result->isValid(),
+            'discount' => $result->discount,
+            'code' => $result->coupon?->code,
+            'message' => $result->isValid() ? __('site.coupon.applied') : $result->error,
         ]);
     }
 

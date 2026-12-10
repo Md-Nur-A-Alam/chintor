@@ -57,6 +57,7 @@ class StoreOrderRequest extends FormRequest
                 'required', 'string', 'max:50', 'alpha_num',
                 Rule::unique('payments', 'transaction_id')->where('method', $this->input('payment_method')),
             ],
+            'coupon_code' => ['nullable', 'string', 'max:40'],
             'website' => ['prohibited'],
         ];
     }

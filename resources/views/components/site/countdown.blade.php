@@ -1,46 +1,55 @@
-@use('App\Support\Localization')
-
 @props([
     'endsAt',
+    'compact' => false,
 ])
 
 {{--
-    "Ends in 3 days 4 hrs 12 min" for a campaign deadline. The server
-    renders the deadline date; Alpine replaces it with a live countdown
-    (updated every 30 s) and hides it once the deadline passes.
+    Live "time left" for a limited-time discount. It counts down against the
+    server's clock (the offset is measured on page load), so changing the
+    phone's clock does not extend the offer. When it reaches zero the page
+    reloads once, and the regular price shows.
 --}}
-@php
-    $units = __('site.home.campaign.units');
-    $banglaDigits = app()->getLocale() === 'bn';
-@endphp
-
-<span
+<div
     x-data="{
-        endsAt: {{ $endsAt->getTimestamp() * 1000 }},
-        text: '',
+        end: {{ $endsAt->getTimestampMs() }},
+        offset: {{ now()->getTimestampMs() }} - Date.now(),
+        left: 0,
+        locale: @js(app()->getLocale() === 'bn' ? 'bn-BD' : 'en-US'),
         timer: null,
-        digits(value) {
-            const text = String(value);
-            return @js($banglaDigits) ? text.replace(/[0-9]/g, (digit) => '০১২৩৪৫৬৭৮৯'[digit]) : text;
+        init() {
+            this.tick();
+            this.timer = setInterval(() => this.tick(), 1000);
         },
         tick() {
-            const minutesLeft = Math.floor((this.endsAt - Date.now()) / 60000);
-            if (minutesLeft < 0) { this.text = ''; clearInterval(this.timer); return; }
-            const days = Math.floor(minutesLeft / 1440);
-            const hours = Math.floor((minutesLeft % 1440) / 60);
-            const minutes = minutesLeft % 60;
-            const parts = [];
-            if (days > 0) parts.push(this.digits(days) + ' ' + @js($units['days']));
-            if (days > 0 || hours > 0) parts.push(this.digits(hours) + ' ' + @js($units['hours']));
-            parts.push(this.digits(minutes) + ' ' + @js($units['minutes']));
-            this.text = @js(__('site.home.campaign.ends_in')) + ' ' + parts.join(' ');
+            this.left = Math.max(0, Math.floor((this.end - (Date.now() + this.offset)) / 1000));
+            if (this.left === 0) {
+                clearInterval(this.timer);
+                const last = Number(sessionStorage.getItem('discount-reload') || 0);
+                if (Date.now() - last > 15000) {
+                    sessionStorage.setItem('discount-reload', Date.now());
+                    setTimeout(() => location.reload(), 1200);
+                }
+            }
         },
-        init() { this.tick(); this.timer = setInterval(() => this.tick(), 30000); },
-        destroy() { clearInterval(this.timer); },
+        n(value) { return value.toLocaleString(this.locale, { minimumIntegerDigits: 2, useGrouping: false }); },
+        get days() { return Math.floor(this.left / 86400); },
+        get hours() { return Math.floor((this.left % 86400) / 3600); },
+        get minutes() { return Math.floor((this.left % 3600) / 60); },
+        get seconds() { return this.left % 60; },
+        get urgent() { return this.left < 86400; },
     }"
-    x-show="text !== ''"
-    {{ $attributes->class(['inline-flex items-center gap-1.5 tabular-nums']) }}
+    role="timer"
+    aria-label="{{ __('site.countdown.ends_in') }}"
+    {{ $attributes->class(['rounded-2xl px-3 py-2 ring-1 ring-inset']) }}
+    :class="urgent ? 'bg-accent-soft text-accent-ink ring-accent-ink/30' : 'bg-surface-muted text-ink ring-line'"
 >
-    <x-icon name="clock" class="size-4" />
-    <span x-text="text">{{ __('site.home.campaign.ends_on', ['date' => Localization::digits($endsAt->translatedFormat('j F, g:i A'))]) }}</span>
-</span>
+    <p @class(['font-semibold', 'text-xs' => $compact, 'text-sm' => ! $compact])>{{ __('site.countdown.ends_in') }}</p>
+    <div @class(['mt-1 flex items-end gap-2 font-bold tabular-nums', 'text-base' => $compact, 'text-2xl' => ! $compact])>
+        <template x-for="part in [[days, @js(__('site.countdown.days'))], [hours, @js(__('site.countdown.hours'))], [minutes, @js(__('site.countdown.minutes'))], [seconds, @js(__('site.countdown.seconds'))]]" :key="part[1]">
+            <span class="flex flex-col items-center leading-none">
+                <span x-text="n(part[0])"></span>
+                <span class="mt-1 text-[0.65rem] font-medium opacity-75" x-text="part[1]"></span>
+            </span>
+        </template>
+    </div>
+</div>

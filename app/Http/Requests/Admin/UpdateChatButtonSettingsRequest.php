@@ -13,7 +13,7 @@ class UpdateChatButtonSettingsRequest extends FormRequest
 
     public function authorize(): bool
     {
-        return $this->user()?->can('settings.manage') ?? false;
+        return $this->user()?->can('marketing.settings') ?? false;
     }
 
     protected function prepareForValidation(): void
