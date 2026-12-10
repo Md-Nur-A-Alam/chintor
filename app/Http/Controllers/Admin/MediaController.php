@@ -5,11 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreMediaRequest;
 use App\Models\BookFile;
+use App\Models\LearningVideo;
 use App\Models\Media;
 use App\Services\Media\MediaStorage;
 use App\Services\Media\MediaStorageException;
 use App\Services\Media\MediaUsage;
-use App\Support\YouTube;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -20,71 +20,67 @@ class MediaController extends Controller
 {
     public function index(Request $request, MediaStorage $storage): View
     {
-        $youtubeUrl = $request->string('youtube')->trim()->toString();
-        $source = in_array($request->query('source'), ['images', 'avatars', 'books'], true) ? $request->query('source') : 'all';
+        $entries = $this->entries($request);
+        $source = in_array($request->query('source'), ['images', 'avatars', 'pdf', 'html', 'books'], true) ? $request->query('source') : 'all';
+
+        $inSource = fn (array $entry): bool => match ($source) {
+            'images' => $entry['type'] === 'image',
+            'avatars' => $entry['avatar'],
+            'pdf' => $entry['type'] === 'pdf',
+            'html' => $entry['type'] === 'html',
+            'books' => $entry['book'],
+            default => true,
+        };
+
+        $imageTypes = $entries->where('type', 'image')->countBy('extension')->all();
+        $page = LengthAwarePaginator::resolveCurrentPage();
+        $shown = $entries->filter($inSource)->sortByDesc('at')->values();
 
         return view('admin.media.index', [
-            'mediaItems' => $this->items($request, $source),
+            'mediaItems' => new LengthAwarePaginator($shown->forPage($page, 24)->values(), $shown->count(), 24, $page, ['path' => $request->url(), 'query' => $request->query()]),
             'source' => $source,
             'counts' => [
-                'all' => Media::count() + BookFile::count(),
-                'images' => Media::where(fn ($query) => $query->whereNull('collection')->orWhere('collection', '!=', 'avatars'))->count(),
-                'avatars' => Media::where('collection', 'avatars')->count(),
-                'books' => BookFile::count(),
+                'all' => $entries->count(),
+                'images' => $entries->where('type', 'image')->count(),
+                'avatars' => $entries->where('avatar', true)->count(),
+                'pdf' => $entries->where('type', 'pdf')->count(),
+                'html' => $entries->where('type', 'html')->count(),
+                'books' => $entries->where('book', true)->count(),
             ],
-            'stats' => $this->typeStats(),
+            'stats' => [
+                'size' => (int) $entries->sum('size'),
+                'imageTypes' => $imageTypes,
+                'videos' => LearningVideo::query()->whereNotNull('youtube_url')->where('youtube_url', '!=', '')->count(),
+            ],
             'activeProvider' => $storage->activeProvider(),
-            'youtubeUrl' => $youtubeUrl,
-            'youtubeIsValid' => YouTube::isValid($youtubeUrl),
         ]);
     }
 
     /**
-     * File counts by type across the whole library (images and book files).
+     * Every uploaded file on the site: images, profile pictures and the
+     * book library files, each with its type so the page can count and
+     * filter them.
      *
-     * @return array{total: int, size: int, types: array<string, int>}
+     * @return Collection<int, array<string, mixed>>
      */
-    private function typeStats(): array
+    private function entries(Request $request): Collection
     {
-        $types = ['webp' => 0, 'jpg' => 0, 'png' => 0, 'gif' => 0, 'pdf' => 0, 'html' => 0];
-        $normalize = fn (string $extension): string => match (strtolower($extension)) {
-            'jpeg', 'jpg' => 'jpg',
-            'htm', 'html' => 'html',
-            default => strtolower($extension),
+        $extensionOf = fn (string $name): string => match ($extension = strtolower(pathinfo($name, PATHINFO_EXTENSION))) {
+            'jpeg' => 'jpg',
+            'htm' => 'html',
+            default => $extension,
+        };
+        $typeOf = fn (string $extension): string => match (true) {
+            in_array($extension, ['jpg', 'png', 'webp', 'gif'], true) => 'image',
+            $extension === 'pdf' => 'pdf',
+            $extension === 'html' => 'html',
+            default => 'other',
         };
 
-        $media = Media::query()->get(['mime_type', 'original_name', 'size']);
-        $files = BookFile::query()->get(['name', 'size']);
+        $entries = Media::query()->get()->map(function (Media $item) use ($extensionOf, $typeOf): array {
+            $extension = $item->mime_type ? ($extensionOf('x.'.str_replace('image/', '', $item->mime_type))) : $extensionOf((string) $item->original_name);
 
-        foreach ($media as $item) {
-            $extension = $item->mime_type ? $normalize(str_replace('image/', '', $item->mime_type)) : $normalize(pathinfo((string) $item->original_name, PATHINFO_EXTENSION));
-            $types[$extension] = ($types[$extension] ?? 0) + 1;
-        }
-
-        foreach ($files as $file) {
-            $extension = $normalize(pathinfo($file->name, PATHINFO_EXTENSION));
-            $types[$extension] = ($types[$extension] ?? 0) + 1;
-        }
-
-        return ['total' => $media->count() + $files->count(), 'size' => (int) $media->sum('size') + (int) $files->sum('size'), 'types' => $types];
-    }
-
-    /**
-     * Everything uploaded to the site, newest first: images, profile
-     * pictures and the book library files, filtered by the chosen source.
-     *
-     * @return LengthAwarePaginator<int, array<string, mixed>>
-     */
-    private function items(Request $request, string $source): LengthAwarePaginator
-    {
-        $items = new Collection;
-
-        if ($source !== 'books') {
-            $media = Media::query()->with('uploader')->when($source === 'avatars', fn ($query) => $query->where('collection', 'avatars'))
-                ->when($source === 'images', fn ($query) => $query->where(fn ($inner) => $inner->whereNull('collection')->orWhere('collection', '!=', 'avatars')))
-                ->get();
-
-            $items = $items->concat($media->map(fn (Media $item): array => [
+            return [
                 'at' => $item->created_at,
                 'url' => $item->url,
                 'name' => $item->original_name,
@@ -93,26 +89,36 @@ class MediaController extends Controller
                 'size' => (int) $item->size,
                 'delete' => route('admin.media.destroy', $item),
                 'image' => true,
-            ]));
+                'extension' => $extension,
+                'type' => $typeOf($extension) === 'other' ? 'image' : $typeOf($extension),
+                'avatar' => $item->collection === 'avatars',
+                'book' => false,
+            ];
+        });
+
+        if ($request->user()->can('books.manage')) {
+            $entries = $entries->concat(BookFile::query()->get()->map(function (BookFile $file) use ($extensionOf, $typeOf): array {
+                $extension = $extensionOf($file->name);
+                $type = $typeOf($extension);
+
+                return [
+                    'at' => $file->created_at,
+                    'url' => $file->url,
+                    'name' => $file->name,
+                    'label' => BookFile::Kinds[$file->kind]['label'] ?? $file->kind,
+                    'badge' => 'book',
+                    'size' => (int) $file->size,
+                    'delete' => route('admin.book-files.destroy', $file),
+                    'image' => $type === 'image' && $file->url !== null,
+                    'extension' => $extension,
+                    'type' => $type,
+                    'avatar' => false,
+                    'book' => true,
+                ];
+            }));
         }
 
-        if (in_array($source, ['all', 'books'], true) && $request->user()->can('books.manage')) {
-            $items = $items->concat(BookFile::query()->get()->map(fn (BookFile $file): array => [
-                'at' => $file->created_at,
-                'url' => $file->url,
-                'name' => $file->name,
-                'label' => BookFile::Kinds[$file->kind]['label'] ?? $file->kind,
-                'badge' => 'book',
-                'size' => (int) $file->size,
-                'delete' => route('admin.book-files.destroy', $file),
-                'image' => $file->url !== null && in_array(strtolower(pathinfo($file->name, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'webp', 'gif'], true),
-            ]));
-        }
-
-        $items = $items->sortByDesc('at')->values();
-        $page = LengthAwarePaginator::resolveCurrentPage();
-
-        return new LengthAwarePaginator($items->forPage($page, 24)->values(), $items->count(), 24, $page, ['path' => $request->url(), 'query' => $request->query()]);
+        return $entries->values();
     }
 
     public function store(StoreMediaRequest $request, MediaStorage $storage): RedirectResponse

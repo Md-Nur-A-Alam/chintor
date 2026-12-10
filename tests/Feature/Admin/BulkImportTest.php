@@ -368,7 +368,7 @@ test('the media page counts files by type', function () {
     Media::forceCreate(['provider' => 'local', 'path' => 'b.jpg', 'url' => '/b.jpg', 'original_name' => 'b.jpg', 'mime_type' => 'image/jpeg', 'size' => 1]);
     BookFile::create(['kind' => 'pdf', 'name' => 'x.pdf', 'name_key' => 'x.pdf', 'disk' => 'local', 'path' => 'p/x.pdf', 'size' => 1]);
 
-    $this->actingAs($this->admin)->get(route('admin.media.index'))->assertOk()->assertSee('WebP')->assertSee('HTML ই-বুক')->assertSee('মোট ফাইল');
+    $this->actingAs($this->admin)->get(route('admin.media.index'))->assertOk()->assertSee('HTML ই-বুক')->assertSee('ভিডিও')->assertSee('মোট ফাইল')->assertSee('WebP ১')->assertSee('JPG ১');
 });
 
 test('deleting an ImgBB image tells staff it must be removed from ImgBB by hand', function () {

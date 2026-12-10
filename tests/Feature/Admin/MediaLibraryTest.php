@@ -109,12 +109,6 @@ test('deleting removes the file and the record', function () {
     expect(Media::count())->toBe(0);
 });
 
-test('the YouTube preview accepts unlisted share links', function () {
-    $this->actingAs($this->staff)
-        ->get('/admin/media?youtube='.urlencode('https://youtu.be/dQw4w9WgXcQ?si=share'))
-        ->assertSee('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg', false);
-});
-
 test('sales executives cannot manage media', function () {
     $sales = User::factory()->withRole(Role::SalesExecutive)->create();
 

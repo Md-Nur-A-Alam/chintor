@@ -1505,4 +1505,5 @@ return [
     'ক্যাশ রিফ্রেশ করবেন?' => 'Refresh the cache?',
     'সব ক্যাশ পুরো পরিষ্কার করে (optimize:clear), তারপর নতুন করে বানায় (optimize)। সার্ভারে git pull করার পর এই বাটন একবার চাপুন, তাহলে নতুন কোড সাথে সাথে চালু হবে। ডেটাবেসের মাইগ্রেশন এখান থেকে চলে না।' => 'Clears every cache completely (optimize:clear), then rebuilds it (optimize). Press it once after git pull on the server and the new code goes live at once. Database migrations do not run from here.',
     'ক্যাশ রিফ্রেশ হয়েছে — নতুন কোড এখন চালু।' => 'Cache refreshed — the new code is live.',
+    'YouTube লিংক ব্যবহৃত' => 'YouTube links in use',
 ];
