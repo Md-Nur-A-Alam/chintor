@@ -14,7 +14,7 @@
         </x-card>
 
         <x-card title="Google Search Console" description="HTML tag পদ্ধতিতে মালিকানা যাচাই। Google যে meta ট্যাগ দেয়, সেটা পুরোটাই পেস্ট করতে পারেন।">
-            <x-form.field name="search_console_token" label="যাচাইয়ের কোড" :value="$analytics['search_console_token']" placeholder='<meta name="google-site-verification" content="…" />' />
+            <x-form.field name="search_console_token" label="যাচাইয়ের কোড" :value="$analytics['search_console_token']" placeholder="Google-এর দেওয়া meta ট্যাগ এখানে পেস্ট করুন" />
         </x-card>
 
         <x-card title="Sitemap">
