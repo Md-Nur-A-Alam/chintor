@@ -11,7 +11,6 @@ use App\Models\Question;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\BookFileLibrary;
-use App\Services\CodeUpdater;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Http\UploadedFile;
@@ -329,26 +328,24 @@ test('the book list switches a book between printed copy, e-book or both', funct
     expect($noPrice->refresh()->sells_ebook)->toBeFalse();
 });
 
-test('the update button pulls the new code and refreshes the cache', function () {
-    $this->mock(CodeUpdater::class, fn ($mock) => $mock->shouldReceive('pull')->once()->andReturn(['ok' => true, 'message' => 'Already up to date.']));
+test('the refresh button clears and rebuilds the cache without touching git', function () {
     Artisan::shouldReceive('call')->with('optimize:clear')->once();
     Artisan::shouldReceive('call')->with('optimize')->once();
     Artisan::shouldReceive('call')->with('migrate:status', ['--pending' => true])->once();
     Artisan::shouldReceive('output')->once()->andReturn('INFO  No pending migrations.');
 
     $this->actingAs($this->admin)->post(route('admin.cache.refresh'))
-        ->assertSessionHas('status', fn (string $status): bool => str_contains($status, 'Already up to date.') && ! str_contains($status, 'মাইগ্রেশন বাকি'));
+        ->assertSessionHas('status', fn (string $status): bool => str_contains($status, 'ক্যাশ রিফ্রেশ হয়েছে') && ! str_contains($status, 'মাইগ্রেশন বাকি'));
 });
 
-test('the update button still refreshes the cache and warns when git or migrations need attention', function () {
-    $this->mock(CodeUpdater::class, fn ($mock) => $mock->shouldReceive('pull')->once()->andReturn(['ok' => false, 'message' => 'exec বন্ধ']));
+test('the refresh button warns when database migrations are waiting', function () {
     Artisan::shouldReceive('call')->with('optimize:clear')->once();
     Artisan::shouldReceive('call')->with('optimize')->once();
     Artisan::shouldReceive('call')->with('migrate:status', ['--pending' => true])->once();
     Artisan::shouldReceive('output')->once()->andReturn('2026_12_11_000000_x ... Pending');
 
     $this->actingAs($this->admin)->post(route('admin.cache.refresh'))
-        ->assertSessionHas('status', fn (string $status): bool => str_contains($status, 'নামানো যায়নি') && str_contains($status, 'মাইগ্রেশন বাকি'));
+        ->assertSessionHas('status', fn (string $status): bool => str_contains($status, 'মাইগ্রেশন বাকি'));
 });
 
 test('deleting a media image also clears it from the payment QR code that used it', function () {

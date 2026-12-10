@@ -1502,4 +1502,7 @@ return [
     'থেকে নতুন কোড নামায় (git pull) এবং ক্যাশ পরিষ্কার করে নতুন করে বানায়' => 'pulls the new code (git pull) and clears and rebuilds the cache',
     'নতুন কোড নামিয়ে (git pull) ক্যাশ রিফ্রেশ করবেন?' => 'Pull the new code (git pull) and refresh the cache?',
     'ImgBB নিজে থেকে ছবি মুছতে দেয় না, তাই ছবিটি ImgBB-তে এখনো আছে। পুরোপুরি মুছতে এই লিংক খুলে ডিলিট চাপুন:' => 'ImgBB does not let us delete images, so the image is still on ImgBB. Open this link and press delete to remove it for good:',
+    'ক্যাশ রিফ্রেশ করবেন?' => 'Refresh the cache?',
+    'সব ক্যাশ পুরো পরিষ্কার করে (optimize:clear), তারপর নতুন করে বানায় (optimize)। সার্ভারে git pull করার পর এই বাটন একবার চাপুন, তাহলে নতুন কোড সাথে সাথে চালু হবে। ডেটাবেসের মাইগ্রেশন এখান থেকে চলে না।' => 'Clears every cache completely (optimize:clear), then rebuilds it (optimize). Press it once after git pull on the server and the new code goes live at once. Database migrations do not run from here.',
+    'ক্যাশ রিফ্রেশ হয়েছে — নতুন কোড এখন চালু।' => 'Cache refreshed — the new code is live.',
 ];

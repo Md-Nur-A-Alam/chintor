@@ -96,13 +96,13 @@
                                 <x-icon name="help" class="size-4" /> নির্দেশিকা
                             </a>
                             @can('settings.manage')
-                                <form method="POST" action="{{ route('admin.cache.refresh') }}" class="group relative" onsubmit="return confirm('নতুন কোড নামিয়ে (git pull) ক্যাশ রিফ্রেশ করবেন?')">
+                                <form method="POST" action="{{ route('admin.cache.refresh') }}" class="group relative" onsubmit="return confirm('ক্যাশ রিফ্রেশ করবেন?')">
                                     @csrf
                                     <button type="submit" class="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-medium text-ink-muted ring-1 ring-line ring-inset hover:bg-surface-muted hover:text-ink" aria-describedby="update-hint">
-                                        <x-icon name="switch" class="size-4" /> আপডেট
+                                        <x-icon name="switch" class="size-4" /> ক্যাশ রিফ্রেশ
                                     </button>
                                     <span id="update-hint" role="tooltip" class="pointer-events-none invisible absolute top-full right-0 z-30 mt-2 w-64 rounded-xl bg-surface-raised p-3 text-xs leading-relaxed text-ink opacity-0 shadow-card ring-1 ring-line transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                                        GitHub থেকে নতুন কোড নামায় (git pull) এবং ক্যাশ পরিষ্কার করে নতুন করে বানায় (optimize:clear + optimize)। কোড পুশ করার পর এই বাটন একবার চাপুন। ডেটাবেসের মাইগ্রেশন এখান থেকে চলে না।
+                                        সব ক্যাশ পুরো পরিষ্কার করে (optimize:clear), তারপর নতুন করে বানায় (optimize)। সার্ভারে git pull করার পর এই বাটন একবার চাপুন, তাহলে নতুন কোড সাথে সাথে চালু হবে। ডেটাবেসের মাইগ্রেশন এখান থেকে চলে না।
                                     </span>
                                 </form>
                             @endcan
