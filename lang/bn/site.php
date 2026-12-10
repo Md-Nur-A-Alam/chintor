@@ -607,6 +607,8 @@ return [
     ],
 
     'countdown' => [
+        'hurry' => 'শেষ হয়ে আসছে!',
+        'after_price' => 'এরপর দাম :price হবে',
         'ends_in' => 'ছাড় শেষ হতে বাকি',
         'days' => 'দিন',
         'hours' => 'ঘণ্টা',

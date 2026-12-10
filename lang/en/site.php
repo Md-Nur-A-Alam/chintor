@@ -607,6 +607,8 @@ return [
     ],
 
     'countdown' => [
+        'hurry' => 'Ending soon!',
+        'after_price' => 'After this the price goes back to :price',
         'ends_in' => 'Offer ends in',
         'days' => 'days',
         'hours' => 'hours',

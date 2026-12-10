@@ -168,6 +168,14 @@ class Book extends Model
     }
 
     /**
+     * When the running discount began, for the countdown's progress bar.
+     */
+    public function discountStartsAt(BookFormat $format): ?CarbonInterface
+    {
+        return $format === BookFormat::Ebook ? $this->ebook_discount_starts_at : $this->discount_starts_at;
+    }
+
+    /**
      * When the running discount ends, for the countdown; null if it has no end.
      */
     public function discountEndsAt(BookFormat $format): ?CarbonInterface

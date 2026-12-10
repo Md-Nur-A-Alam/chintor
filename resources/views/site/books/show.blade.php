@@ -109,7 +109,7 @@
                             </p>
                             <x-price class="mt-3" :regular="$prices['regular']" :discounted="$prices['discounted']" size="lg" />
                             @if ($endsAt = $book->discountEndsAt($format))
-                                <x-site.countdown :ends-at="$endsAt" class="mt-3" />
+                                <x-site.countdown :ends-at="$endsAt" :starts-at="$book->discountStartsAt($format)" :after-price="$prices['regular']" class="mt-4" />
                             @endif
                             <p class="mt-3 flex-1 text-sm text-ink-muted">{{ __("site.book.format_notes.{$format->value}") }}</p>
                             <x-button :href="Localization::route('orders.create', ['book' => $book, 'format' => $format->value])" :variant="$loop->first ? 'primary' : 'brand'" class="mt-5 w-full">
