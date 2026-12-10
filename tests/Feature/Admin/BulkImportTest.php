@@ -292,3 +292,17 @@ test('the media page lists library files and profile pictures with source tabs',
     $this->actingAs($this->admin)->get(route('admin.media.index', ['source' => 'avatars']))->assertSee('me.jpg')->assertDontSee('cover-one.webp');
     $this->actingAs($this->admin)->get(route('admin.media.index', ['source' => 'books']))->assertSee('cover-one.webp')->assertDontSee('me.jpg');
 });
+
+test('the library stat squares filter the file list, including files not yet used', function () {
+    Storage::fake('uploads');
+    Storage::fake('local');
+
+    $book = Book::factory()->create();
+    $used = BookFile::create(['kind' => 'cover', 'name' => 'used-cover.webp', 'name_key' => 'used-cover.webp', 'disk' => 'uploads', 'path' => 'x/a.webp', 'size' => 10, 'book_id' => $book->id]);
+    BookFile::create(['kind' => 'pdf', 'name' => 'loose-book.pdf', 'name_key' => 'loose-book.pdf', 'disk' => 'local', 'path' => 'x/b.pdf', 'size' => 10]);
+
+    $this->actingAs($this->admin)->get(route('admin.book-files.index', ['unused' => 1]))->assertOk()
+        ->assertSee('loose-book.pdf')->assertDontSee('used-cover.webp');
+    $this->actingAs($this->admin)->get(route('admin.book-files.index', ['kind' => 'cover']))->assertSee('used-cover.webp')->assertDontSee('loose-book.pdf');
+    expect($used->exists)->toBeTrue();
+});

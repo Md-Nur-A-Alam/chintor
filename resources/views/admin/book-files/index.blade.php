@@ -19,43 +19,49 @@
     @php
         $mb = fn (int $bytes): string => Localization::digits(number_format($bytes / 1024 / 1024, $bytes > 0 && $bytes < 1048576 ? 2 : 1)).' MB';
         $extensionCounts = collect($stats['extensions'])->map(fn (int $count, string $extension): string => strtoupper($extension).': '.Localization::digits($count))->implode(' · ');
+        $shortLabels = ['cover' => 'কভার ছবি', 'pdf' => 'ই-বুক PDF', 'html' => 'HTML ই-বুক', 'sample' => 'ভেতরের পাতা', 'preview' => 'প্রিভিউ PDF'];
         $cards = [
-            ['label' => 'মোট ফাইল', 'value' => Localization::digits($stats['total']), 'hint' => $mb($stats['size'])],
-            ['label' => 'ব্যবহার হয়নি', 'value' => Localization::digits($stats['unused']), 'hint' => 'বইয়ের সাথে জোড়া হয়নি'],
-            ...collect(BookFile::Kinds)->map(fn (array $info, string $key): array => ['label' => $info['label'], 'value' => Localization::digits($stats['kinds'][$key]['count'] ?? 0), 'hint' => $mb($stats['kinds'][$key]['size'] ?? 0)])->values()->all(),
+            ['label' => 'মোট ফাইল', 'value' => Localization::digits($stats['total']), 'hint' => $mb($stats['size']), 'href' => route('admin.book-files.index'), 'active' => $kind === null && ! $unused],
+            ['label' => 'ব্যবহার হয়নি', 'value' => Localization::digits($stats['unused']), 'hint' => 'জোড়া হয়নি', 'href' => route('admin.book-files.index', ['unused' => 1]), 'active' => $unused],
+            ...collect(BookFile::Kinds)->map(fn (array $info, string $key): array => ['label' => $shortLabels[$key] ?? $info['label'], 'value' => Localization::digits($stats['kinds'][$key]['count'] ?? 0), 'hint' => $mb($stats['kinds'][$key]['size'] ?? 0), 'href' => route('admin.book-files.index', ['kind' => $key]), 'active' => $kind === $key])->values()->all(),
         ];
     @endphp
 
-    <x-admin.stats :items="$cards" class="mb-2 xl:grid-cols-7" />
+    <x-admin.stats :items="$cards" compact class="mb-2" />
     @if ($extensionCounts !== '')
-        <p class="mb-6 text-sm text-ink-muted">ফরম্যাট অনুযায়ী: {{ $extensionCounts }}</p>
+        <p class="mb-4 text-sm text-ink-muted">ফরম্যাট অনুযায়ী: {{ $extensionCounts }}</p>
     @endif
 
-    <section class="mb-6 rounded-card bg-surface p-5 shadow-card ring-1 ring-line">
-        <h2 class="text-lg font-bold text-ink">ফাইল আপলোড</h2>
-        <p class="mt-1 text-sm text-ink-muted">একই ধরনের অনেকগুলো ফাইল একসাথে বাছুন, অথবা একটি <strong>ZIP</strong> দিন (ভেতরের ফোল্ডার উপেক্ষা হয়, শুধু ফাইলের নাম ধরা হয়)। ফাইলের নাম ইংরেজি অক্ষরে, স্পেস ছাড়া রাখুন (যেমন <code>tutul-khondo-1.pdf</code>)। একই নামে আবার দিলে আগেরটি বদলে যায়।</p>
-        <form method="POST" action="{{ route('admin.book-files.store') }}" enctype="multipart/form-data" class="mt-3 grid gap-3">
+    <section class="mb-6 rounded-card bg-surface p-4 shadow-card ring-1 ring-line">
+        <form method="POST" action="{{ route('admin.book-files.store') }}" enctype="multipart/form-data" x-data="{ chosen: 0 }" class="grid items-center gap-3 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1.4fr)_auto_auto]">
             @csrf
-            <select name="kind" required class="w-full rounded-2xl border border-line bg-surface-muted p-3 text-sm md:w-80">
+            <div>
+                <h2 class="text-lg font-bold text-ink">ফাইল আপলোড</h2>
+                <p class="mt-0.5 text-sm text-ink-muted">একই ধরনের অনেকগুলো ফাইল একসাথে বাছুন, অথবা একটি <strong>ZIP</strong> দিন (ভেতরের ফোল্ডার উপেক্ষা করা হয়)।</p>
+            </div>
+            <select name="kind" required class="w-full rounded-2xl border border-line bg-surface-muted p-3 text-sm">
                 @foreach (BookFile::Kinds as $key => $info)
                     <option value="{{ $key }}" @selected(old('kind', $kind) === $key)>{{ $info['label'] }} ({{ implode(', ', $info['extensions']) }})</option>
                 @endforeach
             </select>
-            <input type="file" name="files[]" multiple required accept=".jpg,.jpeg,.png,.webp,.pdf,.html,.htm,.zip" class="block w-full rounded-2xl border border-line bg-surface-muted p-3 text-sm">
-            @error('files')<p class="text-sm font-semibold text-accent-ink">{{ $message }}</p>@enderror
-            @error('files.*')<p class="text-sm font-semibold text-accent-ink">{{ $message }}</p>@enderror
-            <div><x-button type="submit">আপলোড</x-button></div>
+            <input id="library-files" type="file" name="files[]" multiple required accept=".jpg,.jpeg,.png,.webp,.pdf,.html,.htm,.zip" class="sr-only" x-on:change="chosen = $el.files.length">
+            <label for="library-files" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-ink ring-1 ring-line-strong ring-inset hover:bg-surface-muted">
+                <x-icon name="upload" class="size-4" /> ফাইল বাছুন <span x-show="chosen" x-cloak class="text-xs text-ink-muted" x-text="chosen + ' টি'"></span>
+            </label>
+            <x-button type="submit">আপলোড</x-button>
+            @error('files')<p class="text-sm font-semibold text-accent-ink lg:col-span-4">{{ $message }}</p>@enderror
+            @error('files.*')<p class="text-sm font-semibold text-accent-ink lg:col-span-4">{{ $message }}</p>@enderror
         </form>
     </section>
 
     <div class="mb-3 flex flex-wrap gap-2 text-sm">
-        <a href="{{ route('admin.book-files.index') }}" @class(['rounded-full px-3 py-1 ring-1 ring-line', 'bg-brand text-white' => $kind === null])>সব</a>
+        <a href="{{ route('admin.book-files.index') }}" @class(['rounded-full px-3 py-1 ring-1 ring-line', 'bg-brand text-white' => $kind === null && ! $unused])>সব</a>
         @foreach (BookFile::Kinds as $key => $info)
             <a href="{{ route('admin.book-files.index', ['kind' => $key]) }}" @class(['rounded-full px-3 py-1 ring-1 ring-line', 'bg-brand text-white' => $kind === $key])>{{ $info['label'] }}</a>
         @endforeach
     </div>
 
-    @if ($files->total() > 0)
+    @if ($files->total() > 0 && ! $unused)
         <form method="POST" action="{{ route('admin.book-files.destroy-all') }}" class="mb-3 flex justify-end" onsubmit="return confirm(@js($kind ? 'এই ধরনের সব ফাইল মুছে ফেলবেন? বইয়ে ব্যবহৃত হলে বই থেকেও সরে যাবে।' : 'লাইব্রেরির সব ফাইল মুছে ফেলবেন? বইয়ে ব্যবহৃত হলে বই থেকেও সরে যাবে।'))">
             @csrf @method('DELETE')
             <input type="hidden" name="kind" value="{{ $kind }}">

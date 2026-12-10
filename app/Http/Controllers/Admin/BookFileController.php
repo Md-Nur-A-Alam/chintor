@@ -23,9 +23,12 @@ class BookFileController extends Controller
     {
         $kind = in_array($request->query('kind'), array_keys(BookFile::Kinds), true) ? $request->query('kind') : null;
 
+        $unused = $request->boolean('unused');
+
         return view('admin.book-files.index', [
-            'files' => BookFile::query()->with('book')->when($kind, fn ($query) => $query->where('kind', $kind))->latest('id')->paginate(40)->withQueryString(),
+            'files' => BookFile::query()->with('book')->when($kind, fn ($query) => $query->where('kind', $kind))->when($unused, fn ($query) => $query->whereNull('book_id'))->latest('id')->paginate(40)->withQueryString(),
             'kind' => $kind,
+            'unused' => $unused,
             'stats' => $this->stats(),
         ]);
     }

@@ -1481,4 +1481,6 @@ return [
     'ফাইলটি মুছে ফেলবেন?' => 'Delete this file?',
     'লাইব্রেরিতে' => 'In the library',
     'প্রোফাইল ছবি' => 'Profile picture',
+    'জোড়া হয়নি' => 'Not linked',
+    'ভেতরের পাতা' => 'Inside pages',
 ];
