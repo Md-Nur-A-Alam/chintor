@@ -11,9 +11,12 @@ use App\Models\Book;
 use App\Models\BookFile;
 use App\Models\Program;
 use App\Services\BookFileLibrary;
+use App\Services\Media\MediaStorage;
+use App\Services\Media\MediaStorageException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class BookController extends Controller
@@ -48,6 +51,7 @@ class BookController extends Controller
         $this->syncAuthors($book, $request->authorNames());
         $this->syncBundle($book, $request->bundleBookIds());
         $book->update($this->ebookFiles($request, $book));
+        $book->update($this->previewFiles($request, $book));
         $this->applyLibraryPicks($request, $book);
 
         return to_route('admin.books.index')->with('status', 'বই যোগ হয়েছে।');
@@ -74,6 +78,7 @@ class BookController extends Controller
         $this->syncAuthors($book, $request->authorNames());
         $this->syncBundle($book, $request->bundleBookIds());
         $book->update($this->ebookFiles($request, $book));
+        $book->update($this->previewFiles($request, $book));
         $this->applyLibraryPicks($request, $book);
 
         return back()->with('status', 'বইয়ের তথ্য আপডেট হয়েছে।');
@@ -120,6 +125,39 @@ class BookController extends Controller
         }
 
         return $paths;
+    }
+
+    /**
+     * "Look inside" material: uploaded page images are appended to the pages
+     * already listed, and the preview PDF lives under public/uploads (it is
+     * meant to be seen by anyone, unlike the e-book itself).
+     *
+     * @return array{sample_pages: list<string>, preview_pdf_path: ?string}
+     */
+    private function previewFiles(SaveBookRequest $request, Book $book): array
+    {
+        $pages = $request->samplePageUrls();
+
+        foreach ($request->file('sample_images', []) as $image) {
+            try {
+                $pages[] = app(MediaStorage::class)->upload($image, 'images', $request->user()?->id)->url;
+            } catch (MediaStorageException $exception) {
+                throw ValidationException::withMessages(['sample_images' => $exception->getMessage()]);
+            }
+        }
+
+        $path = $book->preview_pdf_path;
+
+        if ($request->boolean('preview_pdf_remove') && $path !== null) {
+            Storage::disk('uploads')->delete($path);
+            $path = null;
+        }
+
+        if ($request->hasFile('preview_pdf_file')) {
+            $path = $request->file('preview_pdf_file')->storeAs("previews/{$book->id}", 'preview-'.Str::random(6).'.pdf', 'uploads');
+        }
+
+        return ['sample_pages' => array_slice($pages, 0, 10), 'preview_pdf_path' => $path];
     }
 
     /**

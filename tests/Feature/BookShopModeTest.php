@@ -1,7 +1,10 @@
 <?php
 
+use App\Enums\OrderStatus;
 use App\Models\Book;
 use App\Models\Course;
+use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Role;
 use App\Models\Setting;
 use App\Models\User;
@@ -9,7 +12,10 @@ use App\Services\HomePageContent;
 use App\Services\SiteFeatures;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 beforeEach(function () {
     $this->seed([RoleSeeder::class, PermissionSeeder::class]);
@@ -123,4 +129,70 @@ test('a missing books setting counts as on, so older saved settings keep the sho
 
     expect(app(SiteFeatures::class)->enabled('books'))->toBeTrue();
     $this->get('/books')->assertOk();
+});
+
+test('the book list can be filtered by search, class, format and running discounts, and sorted by price', function () {
+    Storage::fake('local');
+    Storage::disk('local')->put('ebooks/test/book.pdf', '%PDF-1.4 test');
+    $maths = Book::factory()->create(['title' => ['bn' => 'গণিতের বই', 'en' => 'Maths Book'], 'class_from' => 3, 'class_to' => 5, 'regular_price' => 500, 'discounted_price' => null]);
+    $sale = Book::factory()->create(['title' => ['bn' => 'ছাড়ের বই', 'en' => 'Sale Book'], 'class_from' => 6, 'class_to' => 8, 'regular_price' => 300, 'discounted_price' => 200, 'discount_ends_at' => now()->addDay()]);
+    $ebook = Book::factory()->withEbook()->create(['title' => ['bn' => 'ই-বইটি', 'en' => 'Digital Book'], 'sells_print' => false, 'class_from' => null]);
+
+    $this->get('/books')->assertOk()->assertSee('গণিতের বই')->assertSee('ছাড়ের বই');
+    $this->get('/books?q=maths')->assertSee('গণিতের বই')->assertDontSee('ছাড়ের বই');
+    $this->get('/books?class=7')->assertSee('ছাড়ের বই')->assertDontSee('গণিতের বই')->assertDontSee('ই-বইটি');
+    $this->get('/books?discount=1')->assertSee('ছাড়ের বই')->assertDontSee('গণিতের বই');
+    $this->get('/books?format=ebook')->assertSee('ই-বইটি')->assertDontSee('গণিতের বই');
+    $this->get('/books?q=nothing-matches')->assertOk()->assertSee(__('site.book.filter.none_found'));
+
+    $ordered = $this->get('/books?sort=price_asc')->getContent();
+    expect(strpos($ordered, 'ছাড়ের বই'))->toBeLessThan(strpos($ordered, 'গণিতের বই'));
+});
+
+test('the book page shows why to buy it, and counts only real sales', function () {
+    $book = Book::factory()->create([
+        'highlights' => ['bn' => ['হাতে লেখা ডায়েরির মতো পাতা'], 'en' => []],
+        'learnings' => ['bn' => ['দ্রুত হিসাবের কৌশল'], 'en' => []],
+        'audience' => ['bn' => ['৩য়–৫ম শ্রেণির শিক্ষার্থী'], 'en' => []],
+    ]);
+
+    $this->get(route('books.show', $book))
+        ->assertOk()
+        ->assertSee(__('site.book.why'))
+        ->assertSee('হাতে লেখা ডায়েরির মতো পাতা')
+        ->assertSee('দ্রুত হিসাবের কৌশল')
+        ->assertSee('৩য়–৫ম শ্রেণির শিক্ষার্থী')
+        ->assertSee(__('site.book.rating_none'));
+
+    foreach ([[OrderStatus::Confirmed, 12], [OrderStatus::PendingVerification, 50]] as [$status, $quantity]) {
+        $order = Order::forceCreate([
+            'ulid' => (string) Str::ulid(), 'reference' => 'CH-'.Str::random(8), 'customer_name' => 'ক্রেতা', 'phone' => '01712345678',
+            'shipping_address' => 'ঢাকা', 'district' => 'ঢাকা', 'status' => $status, 'subtotal' => 100 * $quantity, 'total' => 100 * $quantity,
+        ]);
+        OrderItem::create(['order_id' => $order->id, 'book_id' => $book->id, 'format' => 'print', 'title_snapshot' => 'x', 'unit_price' => 100, 'quantity' => $quantity, 'line_total' => 100 * $quantity]);
+    }
+
+    expect($book->copiesSold())->toBe(12);
+});
+
+test('staff can upload a preview PDF and page images, and the book page offers them', function () {
+    Storage::fake('uploads');
+    $this->seed([PermissionSeeder::class, RoleSeeder::class]);
+    $admin = User::factory()->withRole(Role::SuperAdmin)->create();
+    $book = Book::factory()->create();
+
+    $payload = [
+        'slug' => $book->slug, 'title' => ['bn' => 'প্রিভিউ বই', 'en' => ''], 'sale_formats' => 'print', 'regular_price' => 300, 'stock_quantity' => 5, 'status' => 'published',
+        'preview_pdf_file' => UploadedFile::fake()->create('preview.pdf', 200, 'application/pdf'),
+    ];
+
+    $this->actingAs($admin)->put(route('admin.books.update', $book), $payload)->assertSessionHasNoErrors();
+
+    $book->refresh();
+    expect($book->preview_pdf_path)->not->toBeNull();
+    Storage::disk('uploads')->assertExists($book->preview_pdf_path);
+    $this->get(route('books.show', $book))->assertOk()->assertSee(__('site.book.preview_pdf'));
+
+    $tooMany = array_map(fn (int $n) => UploadedFile::fake()->create("p{$n}.jpg", 20, 'image/jpeg'), range(1, 11));
+    $this->actingAs($admin)->put(route('admin.books.update', $book), [...$payload, 'preview_pdf_file' => null, 'sample_images' => $tooMany])->assertSessionHasErrors('sample_images');
 });

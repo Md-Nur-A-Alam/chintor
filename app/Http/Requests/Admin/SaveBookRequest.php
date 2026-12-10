@@ -9,6 +9,7 @@ use App\Support\TranslatableInput;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class SaveBookRequest extends FormRequest
 {
@@ -43,8 +44,15 @@ class SaveBookRequest extends FormRequest
             'subtitle.*' => ['nullable', 'string', 'max:255'],
             'description.*' => ['nullable', 'string', 'max:5000'],
             'table_of_contents.*' => ['nullable', 'string', 'max:5000'],
+            'audience.*' => ['nullable', 'string', 'max:5000'],
+            'learnings.*' => ['nullable', 'string', 'max:5000'],
+            'highlights.*' => ['nullable', 'string', 'max:5000'],
             'authors' => ['nullable', 'string', 'max:500'],
             'sample_pages' => ['nullable', 'string', 'max:5000'],
+            'sample_images' => ['nullable', 'array', 'max:10'],
+            'sample_images.*' => ['file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'preview_pdf_file' => ['nullable', 'file', 'mimes:pdf', 'max:20480'],
+            'preview_pdf_remove' => ['nullable', 'boolean'],
             'isbn' => ['nullable', 'string', 'max:20'],
             'pages' => ['nullable', 'integer', 'min:1', 'max:5000'],
             'edition' => ['nullable', 'string', 'max:50'],
@@ -101,6 +109,20 @@ class SaveBookRequest extends FormRequest
     /**
      * @return array<string, string>
      */
+    /**
+     * At most ten preview pages in total, counting the ones already listed.
+     *
+     * @return array<int, callable>
+     */
+    public function after(): array
+    {
+        return [function (Validator $validator): void {
+            if (count($this->samplePageUrls()) + count($this->file('sample_images', [])) > 10) {
+                $validator->errors()->add('sample_images', 'ভেতরের পাতার ছবি সব মিলিয়ে সর্বোচ্চ ১০টি রাখা যাবে।');
+            }
+        }];
+    }
+
     public function messages(): array
     {
         return [
@@ -131,6 +153,9 @@ class SaveBookRequest extends FormRequest
             'subtitle' => TranslatableInput::text($this->validated('subtitle')),
             'description' => TranslatableInput::text($this->validated('description')),
             'table_of_contents' => TranslatableInput::lines($this->validated('table_of_contents')),
+            'audience' => TranslatableInput::lines($this->validated('audience')),
+            'learnings' => TranslatableInput::lines($this->validated('learnings')),
+            'highlights' => TranslatableInput::lines($this->validated('highlights')),
             'sample_pages' => $this->samplePageUrls(),
             'seo_title' => TranslatableInput::text($this->validated('seo_title')),
             'seo_description' => TranslatableInput::text($this->validated('seo_description')),
@@ -169,7 +194,7 @@ class SaveBookRequest extends FormRequest
     /**
      * @return list<string>
      */
-    private function samplePageUrls(): array
+    public function samplePageUrls(): array
     {
         $lines = preg_split('/\R/', (string) $this->validated('sample_pages')) ?: [];
 

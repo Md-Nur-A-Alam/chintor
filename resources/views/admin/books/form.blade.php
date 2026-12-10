@@ -24,6 +24,9 @@
                 <x-form.translatable name="subtitle" label="সাবটাইটেল" :value="$book->subtitle" />
                 <x-form.field name="authors" label="লেখক (কমা দিয়ে আলাদা করুন)" :value="$book->authors?->map->translate('name', 'bn')->join(', ')" />
                 <x-form.translatable name="description" label="বই সম্পর্কে" :value="$book->description" :multiline="true" :rows="5" />
+                <x-form.lines name="highlights" label="বইয়ের বিশেষত্ব (ক্রেতা কেন নেবে)" :value="$book->highlights" help="প্রতি লাইনে একটি করে। যেমন: হাতে লেখা ডায়েরির মতো পাতা।" />
+                <x-form.lines name="learnings" label="এই বই থেকে কী শিখবে / উদ্দেশ্য" :value="$book->learnings" />
+                <x-form.lines name="audience" label="কাদের জন্য" :value="$book->audience" help="প্রতি লাইনে একজন পাঠক। যেমন: ৩য়–৫ম শ্রেণির শিক্ষার্থী।" />
                 <x-form.lines name="table_of_contents" label="সূচিপত্র" :value="$book->table_of_contents" />
                 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <x-form.select name="program_id" label="প্রোগ্রাম (ঐচ্ছিক)" :value="$book->program_id" placeholder="—" :options="$programs->mapWithKeys(fn ($program) => [$program->id => $program->translate('name', 'bn')])->all()" />
@@ -127,7 +130,22 @@
                 <x-form.image name="cover" label="কভার" :value="$book->cover_url" />
                 <x-form.select name="library_cover_id" label="কভার — ফাইল লাইব্রেরি থেকে বাছুন" placeholder="— বাছুন —" :options="$libraryFiles['cover'] ?? []" />
                 @error('library_cover_id') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
-                <x-form.textarea name="sample_pages" label="ভেতরের পাতার ছবি (প্রতি লাইনে একটি URL)" :value="$samplePagesText" rows="4" help="মিডিয়া লাইব্রেরিতে ছবি আপলোড করে URL কপি করে এখানে দিন।" />
+                <div class="grid gap-2">
+                    <label class="text-sm font-medium text-ink" for="sample_images">ভেতরের পাতার ছবি আপলোড (সর্বোচ্চ ১০টি, একসাথে একাধিক বাছা যায়)</label>
+                    <input id="sample_images" type="file" name="sample_images[]" accept="image/jpeg,image/png,image/webp" multiple class="text-sm text-ink-muted">
+                    @error('sample_images') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
+                    @error('sample_images.*') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
+                </div>
+                <x-form.textarea name="sample_pages" label="এখন যে পাতাগুলো আছে (প্রতি লাইনে একটি URL — মুছতে লাইন কেটে দিন, ক্রম বদলাতে উপর-নিচ করুন)" :value="$samplePagesText" rows="4" />
+                <div class="grid gap-2">
+                    <label class="text-sm font-medium text-ink" for="preview_pdf_file">অথবা ভেতরের পাতার প্রিভিউ PDF (সর্বোচ্চ ২০ MB)</label>
+                    <input id="preview_pdf_file" type="file" name="preview_pdf_file" accept="application/pdf" class="text-sm text-ink-muted">
+                    @error('preview_pdf_file') <p class="text-sm text-accent-ink">{{ $message }}</p> @enderror
+                    @if ($book->preview_pdf_path)
+                        <p class="text-sm text-ink-muted"><a href="{{ $book->previewPdfUrl() }}" target="_blank" class="font-semibold text-accent-ink underline">বর্তমান প্রিভিউ PDF</a>
+                            · <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="preview_pdf_remove" value="1"> মুছে ফেলুন</label></p>
+                    @endif
+                </div>
             </div>
         </x-card>
 

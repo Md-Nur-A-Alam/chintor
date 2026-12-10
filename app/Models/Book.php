@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\BookFormat;
+use App\Enums\OrderStatus;
 use App\Enums\PublishStatus;
 use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\Publishable;
@@ -53,10 +54,14 @@ class Book extends Model
         'subtitle',
         'description',
         'table_of_contents',
+        'audience',
+        'learnings',
+        'highlights',
         'class_from',
         'class_to',
         'cover_url',
         'sample_pages',
+        'preview_pdf_path',
         'pages',
         'edition',
         'published_year',
@@ -254,6 +259,29 @@ class Book extends Model
         return 'slug';
     }
 
+    /**
+     * Copies sold in orders that went through (confirmed, packed, shipped or
+     * delivered), across both formats. Pending, cancelled and returned
+     * orders are not counted, so the number shown to customers is honest.
+     */
+    public function copiesSold(): int
+    {
+        return (int) OrderItem::query()
+            ->where('book_id', $this->getKey())
+            ->whereHas('order', fn ($query) => $query->whereIn('status', [
+                OrderStatus::Confirmed, OrderStatus::Packed, OrderStatus::Shipped, OrderStatus::Delivered,
+            ]))
+            ->sum('quantity');
+    }
+
+    /**
+     * Public URL of the "look inside" preview PDF, if one was uploaded.
+     */
+    public function previewPdfUrl(): ?string
+    {
+        return $this->preview_pdf_path ? Storage::disk('uploads')->url($this->preview_pdf_path) : null;
+    }
+
     protected function casts(): array
     {
         return [
@@ -261,6 +289,9 @@ class Book extends Model
             'subtitle' => 'array',
             'description' => 'array',
             'table_of_contents' => 'array',
+            'audience' => 'array',
+            'learnings' => 'array',
+            'highlights' => 'array',
             'sample_pages' => 'array',
             'seo_title' => 'array',
             'seo_description' => 'array',
