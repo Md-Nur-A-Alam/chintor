@@ -18,14 +18,13 @@ class UpdateProfileRequest extends FormRequest
     {
         $this->merge([
             'name' => $this->string('name')->squish()->toString(),
-            'phone' => PhoneNumber::normalize($this->string('phone')->toString()),
             'alt_phone' => PhoneNumber::normalize($this->string('alt_phone')->toString()),
             'email' => $this->string('email')->trim()->lower()->toString() ?: null,
         ]);
     }
 
     /**
-     * Phone stays required: it is the sign-in and how orders are confirmed.
+     * The phone number is the sign-in, so it is never changed here.
      * Email is only a contact detail (it does not sign in).
      *
      * @return array<string, array<int, mixed>>
@@ -36,7 +35,6 @@ class UpdateProfileRequest extends FormRequest
 
         return [
             'name' => ['required', 'string', 'max:100'],
-            'phone' => ['required', 'string', 'regex:/^\+8801[3-9]\d{8}$/', Rule::unique('users', 'phone')->ignore($userId)],
             'alt_phone' => ['nullable', 'string', 'max:20'],
             'email' => ['nullable', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($userId)],
             'date_of_birth' => ['nullable', 'date', 'before:today', 'after:1940-01-01'],
@@ -55,7 +53,7 @@ class UpdateProfileRequest extends FormRequest
      */
     public function attributes(): array
     {
-        return collect(['name', 'phone', 'alt_phone', 'email', 'date_of_birth', 'class_level', 'school_name', 'district', 'upazila', 'address', 'avatar'])
+        return collect(['name', 'alt_phone', 'email', 'date_of_birth', 'class_level', 'school_name', 'district', 'upazila', 'address', 'avatar'])
             ->mapWithKeys(fn (string $field): array => [$field => __("account.fields.{$field}")])
             ->all();
     }
@@ -66,8 +64,6 @@ class UpdateProfileRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'phone.regex' => __('validation.custom.phone.bangladeshi'),
-            'phone.unique' => __('account.profile.phone_taken'),
             'email.unique' => __('account.profile.email_taken'),
         ];
     }

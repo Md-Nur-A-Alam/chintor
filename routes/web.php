@@ -40,6 +40,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PaymentAccountController;
 use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 use App\Http\Controllers\Admin\ProgramController as AdminProgramController;
 use App\Http\Controllers\Admin\QuestionController;
 use App\Http\Controllers\Admin\SalesSettingsController;
@@ -227,6 +228,10 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
         Route::get('/guide', GuideController::class)->name('guide');
+
+        Route::get('/profile', [AdminProfileController::class, 'edit'])->name('profile.edit');
+        Route::put('/profile', [AdminProfileController::class, 'update'])->name('profile.update');
+        Route::put('/profile/password', [AdminProfileController::class, 'updatePassword'])->name('profile.password');
 
         Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
         Route::get('/notifications/summary', [NotificationController::class, 'summary'])->name('notifications.summary');

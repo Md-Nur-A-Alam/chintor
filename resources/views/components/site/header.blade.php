@@ -163,13 +163,11 @@
                     'bg-brand-soft' => $customer,
                 ])
             >
-                <span @class(['grid size-7 place-items-center rounded-full', 'bg-brand text-brand-ink' => $customer, 'bg-surface-muted text-ink-muted' => ! $customer])>
-                    @if ($customer)
-                        <span class="text-xs font-bold">{{ mb_substr($customer->name, 0, 1) }}</span>
-                    @else
-                        <x-icon name="user" class="size-4" />
-                    @endif
-                </span>
+                @if ($customer)
+                    <x-avatar :user="$customer" size="size-7" class="text-xs" />
+                @else
+                    <span class="grid size-7 place-items-center rounded-full bg-surface-muted text-ink-muted"><x-icon name="user" class="size-4" /></span>
+                @endif
                 <span class="max-w-28 truncate">{{ $accountLink['label'] }}</span>
             </a>
 

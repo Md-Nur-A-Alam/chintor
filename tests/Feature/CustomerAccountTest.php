@@ -227,6 +227,14 @@ test('the profile can be completed, and phone and email stay unique', function (
         ->and($user->fresh()->profileCompletion())->toBe(100);
 });
 
+test('the sign-in phone cannot be changed from the profile', function () {
+    $user = customerAccount();
+
+    $this->actingAs($user, 'customer')->put('/account/profile', ['name' => 'Rahim', 'phone' => '01999999999'])->assertSessionHasNoErrors();
+
+    expect($user->fresh()->phone)->toBe('+8801712345678');
+});
+
 test('changing the password needs the current one', function () {
     $user = customerAccount();
 

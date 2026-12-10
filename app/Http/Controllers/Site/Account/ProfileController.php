@@ -49,13 +49,9 @@ class ProfileController extends Controller
             $user->email_verified_at = null;
         }
 
-        $phoneChanged = $user->isDirty('phone');
         $user->save();
 
-        // A newly added phone brings in the orders placed with it.
-        $linked = $phoneChanged ? $user->linkGuestActivityByPhone() : 0;
-
-        return back()->with('status', __('account.profile.saved'))->with('linked_orders', $linked ?: null);
+        return back()->with('status', __('account.profile.saved'));
     }
 
     /**

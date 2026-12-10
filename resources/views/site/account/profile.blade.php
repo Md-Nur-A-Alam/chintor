@@ -34,7 +34,11 @@
                 </div>
                 <div class="grid gap-4 sm:grid-cols-2">
                     <x-form.field name="name" :label="__('account.fields.name')" :value="$user->name" autocomplete="name" required />
-                    <x-form.field name="phone" type="tel" :label="__('account.fields.phone')" :value="PhoneNumber::forDisplay($user->phone)" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required />
+                    <div class="grid gap-1.5">
+                        <label for="login-phone" class="text-sm font-medium text-ink">{{ __('account.fields.phone') }}</label>
+                        <input id="login-phone" type="tel" value="{{ PhoneNumber::forDisplay($user->phone) }}" readonly disabled class="h-11 w-full cursor-not-allowed rounded-xl bg-surface-muted px-3.5 text-ink-muted ring-1 ring-line ring-inset">
+                        <p class="text-xs text-ink-subtle">{{ __('account.profile.phone_locked') }}</p>
+                    </div>
                     <x-form.field name="email" type="email" :label="__('account.fields.email')" :value="$user->email" autocomplete="email" placeholder="you@example.com" :help="__('account.profile.email_help')" />
                     <x-form.field name="alt_phone" type="tel" :label="__('account.fields.alt_phone')" :value="PhoneNumber::forDisplay($user->alt_phone)" inputmode="tel" placeholder="01XXXXXXXXX" />
                 </div>

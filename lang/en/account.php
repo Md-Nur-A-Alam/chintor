@@ -173,6 +173,7 @@ return [
         'save' => 'Save profile',
         'saved' => 'Your profile was saved.',
         'phone_taken' => 'Another account uses this number.',
+        'phone_locked' => 'You log in with this number, so it cannot be changed here. Tell us if it needs to change.',
         'email_taken' => 'Another account uses this email.',
     ],
 

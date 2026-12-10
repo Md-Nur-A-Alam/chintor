@@ -25,25 +25,35 @@
         @auth
             @php($navigation = AdminNavigation::for(auth()->user()))
 
-            <div x-data="{ sidebarOpen: false }" class="lg:grid lg:grid-cols-[16rem_1fr]">
-                {{-- Sidebar --}}
+            <div
+                x-data="{ sidebarOpen: false, collapsed: localStorage.getItem('adminSidebarCollapsed') === '1' }"
+                x-init="$watch('collapsed', value => localStorage.setItem('adminSidebarCollapsed', value ? '1' : '0'))"
+                x-bind:class="collapsed ? 'lg:grid-cols-[4.5rem_1fr]' : 'lg:grid-cols-[16rem_1fr]'"
+                class="transition-[grid-template-columns] duration-200 lg:grid lg:grid-cols-[16rem_1fr]"
+            >
+                {{-- Sidebar: a drawer on phones; on large screens it folds down to an icon rail. --}}
                 <aside
                     x-bind:class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-                    class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-line bg-surface transition-transform duration-200 lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0"
+                    class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col overflow-hidden border-r border-line bg-surface transition-transform duration-200 lg:sticky lg:top-0 lg:h-dvh lg:w-auto lg:translate-x-0"
                 >
-                    <a href="{{ route('admin.dashboard') }}" class="flex h-16 shrink-0 items-center gap-3 border-b border-line px-5">
-                        <x-logo variant="icon" class="h-8 w-auto" />
-                        <span class="font-semibold text-ink">চিন্তর অ্যাডমিন</span>
+                    <a href="{{ route('admin.dashboard') }}" title="চিন্তর অ্যাডমিন" class="flex h-16 shrink-0 items-center gap-3 border-b border-line px-5" x-bind:class="collapsed && 'lg:justify-center lg:px-0'">
+                        <x-logo variant="icon" class="h-8 w-auto shrink-0" />
+                        <span class="font-semibold whitespace-nowrap text-ink" x-bind:class="collapsed && 'lg:hidden'">চিন্তর অ্যাডমিন</span>
                     </a>
 
-                    <nav aria-label="অ্যাডমিন মেনু" class="flex-1 overflow-y-auto px-3 py-4">
+                    <nav aria-label="অ্যাডমিন মেনু" class="flex-1 overflow-x-hidden overflow-y-auto px-3 py-4">
                         @foreach ($navigation as $section)
-                            <p class="mt-4 mb-1 px-3 text-xs font-semibold tracking-wide text-ink-subtle first:mt-0">{{ $section['group'] }}</p>
+                            <p class="mt-4 mb-1 px-3 text-xs font-semibold tracking-wide whitespace-nowrap text-ink-subtle first:mt-0" x-bind:class="collapsed && 'lg:hidden'">{{ $section['group'] }}</p>
+                            @unless ($loop->first)
+                                <div class="mx-3 mt-3 mb-2 hidden border-t border-line" x-bind:class="collapsed && 'lg:block'" aria-hidden="true"></div>
+                            @endunless
                             <ul class="grid gap-0.5">
                                 @foreach ($section['items'] as $item)
                                     <li>
                                         <a
                                             href="{{ $item['url'] }}"
+                                            title="{{ $item['label'] }}"
+                                            x-bind:class="collapsed && 'lg:justify-center lg:px-0'"
                                             @if ($item['active']) aria-current="page" @endif
                                             @class([
                                                 'flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
@@ -51,8 +61,8 @@
                                                 'text-ink-muted hover:bg-surface-muted hover:text-ink' => ! $item['active'],
                                             ])
                                         >
-                                            <x-icon :name="$item['icon']" class="size-4" />
-                                            {{ $item['label'] }}
+                                            <x-icon :name="$item['icon']" class="size-4 shrink-0" />
+                                            <span class="whitespace-nowrap" x-bind:class="collapsed && 'lg:hidden'">{{ $item['label'] }}</span>
                                         </a>
                                     </li>
                                 @endforeach
@@ -60,9 +70,29 @@
                         @endforeach
                     </nav>
 
-                    <div class="border-t border-line p-4">
-                        <p class="truncate text-sm font-semibold text-ink">{{ auth()->user()->name }}</p>
-                        <p class="truncate text-xs text-ink-subtle">{{ auth()->user()->roles->pluck('label')->join(', ') }}</p>
+                    <div class="grid gap-1 border-t border-line p-3">
+                        {{-- Own profile: picture (or the first letter of the name) with name and role. --}}
+                        <a
+                            href="{{ route('admin.profile.edit') }}"
+                            title="আমার প্রোফাইল দেখুন ও এডিট করুন"
+                            @class([
+                                'flex items-center gap-3 rounded-xl p-2 ring-1 transition-colors hover:bg-accent-soft',
+                                'bg-accent-soft ring-accent/40' => request()->routeIs('admin.profile.*'),
+                                'bg-surface-muted ring-line' => ! request()->routeIs('admin.profile.*'),
+                            ])
+                            x-bind:class="collapsed && 'lg:justify-center lg:p-1.5'"
+                        >
+                            <x-avatar :user="auth()->user()" size="size-10" class="text-base" />
+                            <span class="min-w-0" x-bind:class="collapsed && 'lg:hidden'">
+                                <span class="block truncate text-sm font-semibold text-ink">{{ auth()->user()->name }}</span>
+                                <span class="block truncate text-xs text-ink-subtle">{{ auth()->user()->roles->pluck('label')->join(', ') ?: 'প্রোফাইল এডিট' }}</span>
+                            </span>
+                        </a>
+
+                        <button type="button" x-on:click="collapsed = ! collapsed" class="hidden min-h-10 cursor-pointer items-center gap-3 rounded-xl px-3 text-sm font-medium text-ink-muted hover:bg-surface-muted hover:text-ink lg:flex" x-bind:class="collapsed && 'lg:justify-center lg:px-0'" x-bind:title="collapsed ? 'সাইডবার খুলুন' : 'সাইডবার ছোট করুন'" x-bind:aria-expanded="(! collapsed).toString()">
+                            <x-icon name="menu" class="size-4 shrink-0" />
+                            <span class="whitespace-nowrap" x-bind:class="collapsed && 'lg:hidden'" x-text="collapsed ? 'সাইডবার খুলুন' : 'সাইডবার ছোট করুন'">সাইডবার ছোট করুন</span>
+                        </button>
                     </div>
                 </aside>
 
@@ -106,6 +136,7 @@
                                     </span>
                                 </form>
                             @endcan
+                            <a href="{{ route('admin.profile.edit') }}" title="আমার প্রোফাইল" class="rounded-full ring-2 ring-transparent hover:ring-accent"><x-avatar :user="auth()->user()" size="size-10" class="text-base" /></a>
                             <x-admin.notification-bell />
                             <x-admin.language-switcher />
                             <div class="hidden sm:block"><x-theme-switcher /></div>

@@ -27,7 +27,7 @@
     <div class="container-page grid grid-cols-1 gap-8 py-8 lg:grid-cols-[16rem_1fr] lg:py-12">
         <aside class="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <div class="hidden items-center gap-3 px-2 pb-5 lg:flex">
-                <span class="grid size-11 place-items-center rounded-full bg-brand text-lg font-bold text-brand-ink">{{ mb_substr($customer->name, 0, 1) }}</span>
+                <a href="{{ Localization::route('account.profile.edit') }}" title="{{ __('account.nav.profile') }}" class="shrink-0"><x-avatar :user="$customer" size="size-11" class="text-lg" /></a>
                 <span class="min-w-0">
                     <span class="block truncate font-semibold text-ink">{{ $customer->name }}</span>
                     <span class="block truncate text-sm text-ink-subtle">{{ PhoneNumber::forDisplay($customer->phone) ?? $customer->email }}</span>
