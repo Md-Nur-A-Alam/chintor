@@ -12,11 +12,11 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
  * CSE Pathway: a separate website served at chintor.com/cse, kept apart
  * from Chintor in every way.
  *
- * - Code, views, routes, translations, migrations, data, assets and tests
+ * - Code, views, routes, translations, migrations, assets and tests
  *   all live in this cse/ folder; nothing in Chintor links to it.
  * - Error pages under /cse are its own, not Chintor's.
- * - It has its own database (the "cse" connection, CSE_DB_* in .env) and,
- *   for its admin panel, its own login.
+ * - It has its own MySQL database (the "cse" connection, CSE_DB_* in .env),
+ *   which holds all of its data, and its own admin login.
  *
  * Wiring into the host app, to undo if the site is ever moved out:
  * bootstrap/providers.php (this provider), composer.json autoload ("Cse\\"),

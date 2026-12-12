@@ -13,13 +13,14 @@ use Illuminate\Support\Facades\DB;
 use JsonException;
 
 /**
- * Loads CSE Pathway (chintor.com/cse) from its JSON files into the separate
- * "cse" database: universities, jobs, past posts, job sites, masters
- * programmes and the structured guides (prep maps, topic list, planner,
- * notes, materials).
+ * One-time move of CSE Pathway (chintor.com/cse) into its MySQL database
+ * from the original app's JSON files: universities, jobs, past posts, job
+ * sites, masters programmes, the structured guides (prep maps, topic list,
+ * planner, notes, materials) and profile.json if the folder has one.
  *
- * The files are in cse/database/data. The personal profile is not kept in
- * the repository: pass its file with --profile.
+ * MySQL is the only store: no JSON file is kept in this repository. Point
+ * the command at the old app's data folder, for example
+ * "CSE- Recruitment/career-hub/src/data" (kept out of git).
  *
  * Once the site has been edited in the admin panel, importing again would
  * overwrite those edits, so the command refuses unless --force is given.
@@ -27,11 +28,10 @@ use JsonException;
 class ImportCommand extends Command
 {
     protected $signature = 'cse:import
-        {source? : Folder with the JSON files (default: cse/database/data)}
-        {--profile= : Path to profile.json (personal, not in the repository)}
+        {source : Folder with the original JSON files, e.g. "CSE- Recruitment/career-hub/src/data"}
         {--force : Replace data that is already in the database}';
 
-    protected $description = 'Load CSE Pathway (chintor.com/cse) data from its JSON files into the cse database';
+    protected $description = 'Move CSE Pathway (chintor.com/cse) data from the original JSON files into its MySQL database';
 
     /**
      * JSON files kept whole as documents, by document key.
@@ -47,7 +47,7 @@ class ImportCommand extends Command
 
     public function handle(): int
     {
-        $source = rtrim((string) ($this->argument('source') ?? dirname(__DIR__, 2).'/database/data'), '/\\');
+        $source = rtrim((string) $this->argument('source'), '/\\');
 
         if (! $this->option('force') && University::query()->exists()) {
             $this->components->error('CSE Pathway already has data. Run with --force to replace it (edits made in the admin panel are lost).');
@@ -60,7 +60,7 @@ class ImportCommand extends Command
             $jobs = $this->read("{$source}/jobs.json");
             $masters = $this->read("{$source}/masters.json");
             $documents = array_map(fn (string $file): array => $this->read("{$source}/{$file}"), self::DOCUMENTS);
-            $profile = $this->option('profile') ? $this->read((string) $this->option('profile')) : null;
+            $profile = is_file("{$source}/profile.json") ? $this->read("{$source}/profile.json") : null;
         } catch (JsonException $exception) {
             $this->components->error($exception->getMessage());
 
