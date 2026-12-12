@@ -1,0 +1,182 @@
+{
+  "verifiedOn": "2026-12-03",
+  "note": "Checked on the university career pages on 3 Dec 2026. bdjobs.com was down (HTTP 502) that day, so some posts there may be missing. NSU and UIU block automated visits, so check those by hand.",
+  "jobs": [
+    {
+      "id": "uap-lecturer-cse-2026-12",
+      "universityId": "university-of-asia-pacific-bangladesh",
+      "university": "University of Asia Pacific (UAP)",
+      "title": "Lecturer (CSE)",
+      "department": "Computer Science and Engineering",
+      "relevance": "cse",
+      "employment": "Full-time, regular",
+      "posted": null,
+      "deadline": "2026-12-03",
+      "requirements": [
+        "4-year Bachelor's with CGPA >= 3.50/4.00 in a relevant discipline",
+        "Master's degree gets preference"
+      ],
+      "salary": "Not stated (reported lecturer pay ~৳68.5k/month)",
+      "url": "https://www.uap-bd.edu/vacancy.php",
+      "source": "UAP vacancy page",
+      "applicationStatus": null
+    },
+    {
+      "id": "vu-lecturer-cse-2026-12",
+      "universityId": "varendra-university",
+      "university": "Varendra University (Rajshahi)",
+      "title": "Lecturer (English / CSE / Pharmacy / Law / Economics / ...)",
+      "department": "Multiple, including CSE",
+      "relevance": "cse",
+      "employment": "Full-time",
+      "posted": null,
+      "deadline": "2026-12-03",
+      "deadlineNote": "The portal lists 3 Dec 2026 against the faculty posts in this circular.",
+      "requirements": [
+        "Apply by registering on the VU career portal",
+        "Circular is also advertised in daily newspapers and bdjobs.com"
+      ],
+      "salary": "Not stated (reported lecturer pay ~৳33.5k/month, on probation)",
+      "url": "https://career.vu.edu.bd/",
+      "source": "Varendra University career portal"
+    },
+    {
+      "id": "neub-lecturer-cse-2026",
+      "universityId": "north-east-university-bangladesh",
+      "university": "North East University Bangladesh (Sylhet)",
+      "title": "Lecturer, Department of CSE (CSE/EEE)",
+      "department": "Computer Science and Engineering",
+      "relevance": "cse",
+      "employment": "Full-time",
+      "posted": null,
+      "deadline": null,
+      "deadlineNote": "Listed under 'Current Openings'; open the post for the deadline.",
+      "requirements": [
+        "See circular on the NEUB career page"
+      ],
+      "salary": "Not stated (tier-3 estimate ৳25k–40k/month)",
+      "url": "https://neub.edu.bd/index.php/career",
+      "source": "NEUB career page"
+    },
+    {
+      "id": "neub-assoc-prof-cse-2026",
+      "universityId": "north-east-university-bangladesh",
+      "university": "North East University Bangladesh (Sylhet)",
+      "title": "Associate Professor, Department of CSE",
+      "department": "Computer Science and Engineering",
+      "relevance": "cse-senior",
+      "employment": "Full-time",
+      "posted": null,
+      "deadline": null,
+      "requirements": [
+        "Senior post; shows the department is expanding"
+      ],
+      "salary": "Not stated",
+      "url": "https://neub.edu.bd/index.php/career",
+      "source": "NEUB career page"
+    },
+    {
+      "id": "bauet-lecturer-ice-eee-2026-11",
+      "universityId": "bangladesh-army-university-of-engineering-technology",
+      "university": "Bangladesh Army University of Engineering & Technology (BAUET), Natore",
+      "title": "Lecturer: ICE (5 posts), EEE (1 post)",
+      "department": "Information & Communication Engineering / EEE",
+      "relevance": "related",
+      "employment": "Temporary, contract",
+      "posted": "2026-11-23",
+      "deadline": "2026-12-15",
+      "requirements": [
+        "4-year Bachelor's/Master's in the relevant subject",
+        "At least 3 first divisions/A grades; Bachelor's CGPA >= 3.5",
+        "M.Phil/PhD preferred",
+        "Send CV + application form to registrar@bauet.ac.bd or by post; ৳500 pay order"
+      ],
+      "salary": "৳40,500/month consolidated (official)",
+      "url": "https://bauet.ac.bd/wp-content/uploads/2026/11/Recruitment-Lecturer-Circular-2026-at-BAUET.pdf",
+      "source": "BAUET job notice (circular dated 23 Nov 2026)"
+    }
+  ],
+  "recentHistory": [
+    {
+      "university": "Notre Dame University Bangladesh",
+      "title": "Lecturer (CSE), 3 posts",
+      "posted": "2026-05-09",
+      "deadline": "2026-05-19",
+      "url": "https://ndub.edu.bd/campus-life/campus-job/"
+    },
+    {
+      "university": "State University of Bangladesh",
+      "title": "Lecturer (Master's with CGPA >= 3.5; apply to hr@sub.edu.bd)",
+      "posted": null,
+      "deadline": "2026-04-30",
+      "url": "http://119.148.8.225:8008/"
+    },
+    {
+      "university": "North East University Bangladesh",
+      "title": "Lecturer, Department of CSE (past opening)",
+      "posted": null,
+      "deadline": null,
+      "url": "https://neub.edu.bd/index.php/career"
+    },
+    {
+      "university": "Bangladesh Army International University of Science & Technology",
+      "title": "Lecturer (CSE/CE/HRM/Finance/EEE/Chemistry)",
+      "posted": "2025-06-26",
+      "deadline": null,
+      "url": "https://baiust.ac.bd/jobs-circular-for-professorcse-english-associate-professorcse-ce-law-assistant-professorcse-ce-lecturercse-ce-hrm-fin-eee-chemistry/"
+    },
+    {
+      "university": "Sylhet International University",
+      "title": "Lecturer (Business, English, Law & CSE)",
+      "posted": "2024-01",
+      "deadline": "2024-02-15",
+      "url": "https://siu.edu.bd/"
+    },
+    {
+      "university": "Green University of Bangladesh",
+      "title": "Lecturer, CSE (bdjobs listing)",
+      "posted": null,
+      "deadline": null,
+      "url": "https://bdjobs.com/h/details/1557869?ln=1"
+    },
+    {
+      "university": "Brac University",
+      "title": "No CSE post on the career portal on 3 Dec 2026 (3 non-CSE jobs open)",
+      "posted": null,
+      "deadline": null,
+      "url": "https://career.bracu.ac.bd/"
+    }
+  ],
+  "aggregators": [
+    {
+      "name": "bdjobs.com",
+      "url": "https://bdjobs.com/",
+      "tip": "Search 'Lecturer CSE' and filter by Education/Training category; set a job alert."
+    },
+    {
+      "name": "Skill.jobs (Daffodil group)",
+      "url": "https://skill.jobs/",
+      "tip": "Daffodil International University posts its circulars here."
+    },
+    {
+      "name": "Prothom Alo jobs (Chakri Bakri)",
+      "url": "https://www.prothomalo.com/chakri",
+      "tip": "Many universities print circulars in the Friday paper."
+    },
+    {
+      "name": "The Daily Star (jobs/ads)",
+      "url": "https://www.thedailystar.net/",
+      "tip": "English-medium universities (BRAC, NSU, IUB, EWU) advertise here."
+    },
+    {
+      "name": "LinkedIn Jobs",
+      "url": "https://www.linkedin.com/jobs/search/?keywords=lecturer%20computer%20science&location=Bangladesh",
+      "tip": "Tier-1 universities cross-post; follow their pages."
+    },
+    {
+      "name": "UGC Bangladesh",
+      "url": "https://ugc.gov.bd/",
+      "tip": "Official list of approved private universities."
+    }
+  ]
+}

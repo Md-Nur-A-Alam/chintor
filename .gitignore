@@ -30,3 +30,6 @@ Thumbs.db
 /public/assets/requirements/
 /public/assets/logo/*.psd
 /public/assets/logo/*.ai
+
+# CSE Recruitment source app (personal files, API keys): never pushed
+/CSE- Recruitment/

@@ -1,0 +1,2799 @@
+{
+ "title": "Lecturer test: full topic list",
+ "sourceNote": "Merged from a handwritten topic list (SPL, OOP, OS) and a private-university CSE OBE syllabus (2021) course plans. Priority is our judgment of how often each topic appears in private-university lecturer tests and vivas.",
+ "subjects": [
+  {
+   "id": "spl",
+   "name": "Structured Programming (C)",
+   "code": "CSE 1101",
+   "weight": 14,
+   "why": "Almost every written test has a C output-tracing or short-code question.",
+   "topics": [
+    {
+     "t": "Data types, sizes & format specifiers",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "size of char/int/float/double/long/pointer",
+      "%d %c %f %lf %s %u %x",
+      "signed vs unsigned",
+      "overflow"
+     ]
+    },
+    {
+     "t": "Identifiers & variable declaration rules",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "naming rules",
+      "keywords",
+      "global vs local vs static variables",
+      "scope and lifetime",
+      "storage classes auto/static/extern/register"
+     ]
+    },
+    {
+     "t": "Primitive vs non-primitive data types",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N"
+     ],
+     "a": [
+      "definitions",
+      "examples",
+      "array/struct/pointer as derived types"
+     ]
+    },
+    {
+     "t": "Language levels",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N"
+     ],
+     "a": [
+      "machine, low, assembly, mid-level (C), high-level",
+      "why C is called mid-level"
+     ]
+    },
+    {
+     "t": "Translators",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N"
+     ],
+     "a": [
+      "compiler vs interpreter vs assembler",
+      "linker and loader",
+      "translator definition"
+     ]
+    },
+    {
+     "t": "Executable, object & application files",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N"
+     ],
+     "a": [
+      ".c → .i → .o/.obj → .exe",
+      "definitions and differences"
+     ]
+    },
+    {
+     "t": "Computer system figure",
+     "p": 2,
+     "k": [
+      "d"
+     ],
+     "s": [
+      "N"
+     ],
+     "a": [
+      "block diagram: input, CPU (ALU, CU, registers), memory, output, bus"
+     ]
+    },
+    {
+     "t": "Operators & expressions",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "unary, binary, ternary",
+      "precedence & associativity",
+      "++x vs x++",
+      "bitwise operators",
+      "short-circuit"
+     ]
+    },
+    {
+     "t": "Type casting & conversion",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "implicit promotion",
+      "explicit cast",
+      "integer division traps"
+     ]
+    },
+    {
+     "t": "Control structures",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "if-else, nested if, else-if ladder, switch, break/continue/goto"
+     ]
+    },
+    {
+     "t": "Loops",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "while vs do-while vs for",
+      "nested loops",
+      "pattern printing",
+      "infinite loops"
+     ]
+    },
+    {
+     "t": "Arrays",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "1-D, 2-D arrays",
+      "matrix operations",
+      "array bounds"
+     ]
+    },
+    {
+     "t": "Strings & predefined string functions",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "char arrays",
+      "strlen, strcpy, strcat, strcmp, strrev, gets/puts",
+      "manual implementations"
+     ]
+    },
+    {
+     "t": "Functions",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "declaration vs definition",
+      "call by value vs reference",
+      "types of functions",
+      "return"
+     ]
+    },
+    {
+     "t": "Recursion",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "m"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "base case",
+      "factorial, fibonacci, GCD, power",
+      "recursion vs iteration",
+      "stack frames"
+     ]
+    },
+    {
+     "t": "Pointers",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "declaration, dereference, pointer arithmetic",
+      "pointer to array",
+      "array of pointers",
+      "pointer to pointer",
+      "NULL, void, dangling, wild pointers"
+     ]
+    },
+    {
+     "t": "Struct vs union",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "memory layout and size",
+      "nested struct",
+      "array of struct",
+      "enum",
+      "typedef"
+     ]
+    },
+    {
+     "t": "Dynamic memory allocation",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "malloc, calloc, realloc, free",
+      "differences",
+      "memory leak"
+     ]
+    },
+    {
+     "t": "File handling in C",
+     "p": 2,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "fopen modes",
+      "fprintf/fscanf",
+      "fread/fwrite",
+      "fseek/ftell",
+      "fclose"
+     ]
+    },
+    {
+     "t": "Macros & preprocessor",
+     "p": 2,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N"
+     ],
+     "a": [
+      "#define, macro with arguments, #include, #ifdef",
+      "macro vs function"
+     ]
+    },
+    {
+     "t": "Bubble sort with algorithm & pseudocode",
+     "p": 1,
+     "k": [
+      "m",
+      "c"
+     ],
+     "s": [
+      "N"
+     ],
+     "a": [
+      "algorithm steps",
+      "pseudocode (job-exam style)",
+      "best/avg/worst complexity",
+      "dry run"
+     ]
+    },
+    {
+     "t": "Classic C problems",
+     "p": 2,
+     "k": [
+      "c"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "prime, palindrome, Armstrong, reverse number, sum of digits, swap, largest of array, linear/binary search"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oop",
+   "name": "Object Oriented Programming",
+   "code": "CSE 1203 / 2107",
+   "weight": 12,
+   "why": "Board favourite in viva: pillars, overloading and friend functions.",
+   "topics": [
+    {
+     "t": "What is OOP; OOP vs structured programming",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "definitions",
+      "advantages",
+      "procedural vs object-oriented comparison table"
+     ]
+    },
+    {
+     "t": "Object, class, constructor, destructor",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "definitions",
+      "differences",
+      "when called",
+      "class vs structure vs union"
+     ]
+    },
+    {
+     "t": "Four pillars of OOP (viva ★★★)",
+     "p": 1,
+     "k": [
+      "t",
+      "v",
+      "d"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "encapsulation, abstraction, inheritance, polymorphism",
+      "tree diagram",
+      "real-life examples"
+     ]
+    },
+    {
+     "t": "Types of constructors",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "default, parameterised, copy, constructor overloading",
+      "destructor rules",
+      "constructor/destructor order in inheritance"
+     ]
+    },
+    {
+     "t": "Access modifiers (with UML signs)",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "public (+), private (-), protected (#)",
+      "access type in inheritance",
+      "table of visibility"
+     ]
+    },
+    {
+     "t": "Function overloading & default arguments",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "rules",
+      "default parameter",
+      "ambiguity in overloading"
+     ]
+    },
+    {
+     "t": "Operator overloading (★★★)",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "unary (pre/post ++), binary, relational/logical",
+      "member vs friend overload",
+      "operators that cannot be overloaded (. :: .* ?: sizeof)"
+     ]
+    },
+    {
+     "t": "Friend function (★★★)",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "definition",
+      "friend class",
+      "use cases",
+      "does it break encapsulation"
+     ]
+    },
+    {
+     "t": "Namespace & scope resolution",
+     "p": 2,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "namespace",
+      ":: operator",
+      "using directive"
+     ]
+    },
+    {
+     "t": "Inheritance types",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "d"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "single, multiple, multilevel, hierarchical, hybrid",
+      "base and derived class"
+     ]
+    },
+    {
+     "t": "Diamond problem with class diagram",
+     "p": 1,
+     "k": [
+      "t",
+      "d",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "why ambiguity arises",
+      "virtual base class solution",
+      "UML class diagram"
+     ]
+    },
+    {
+     "t": "Virtual function & pure virtual function",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "runtime polymorphism",
+      "vtable idea",
+      "early vs late binding",
+      "override"
+     ]
+    },
+    {
+     "t": "Abstraction & interface",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "abstract class",
+      "interface",
+      "abstract class vs interface"
+     ]
+    },
+    {
+     "t": "Templates (generic programming)",
+     "p": 2,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "function template",
+      "class template"
+     ]
+    },
+    {
+     "t": "Exception handling",
+     "p": 2,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "try, catch, throw",
+      "multiple catch",
+      "custom exceptions"
+     ]
+    },
+    {
+     "t": "Objects & pointers",
+     "p": 2,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "array of objects",
+      "this pointer",
+      "new/delete",
+      "static members",
+      "passing/returning objects"
+     ]
+    },
+    {
+     "t": "Super class & special operators",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "N"
+     ],
+     "a": [
+      "super class/base class",
+      "access, scope, pointer-to-member, ternary operators",
+      "which cannot be overloaded"
+     ]
+    },
+    {
+     "t": "Class diagram basics",
+     "p": 3,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "UML class notation",
+      "association, aggregation, composition"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ds",
+   "name": "Data Structures",
+   "code": "CSE 2103",
+   "weight": 12,
+   "why": "Very common in written tests: trace operations and write algorithms.",
+   "topics": [
+    {
+     "t": "Complexity & asymptotic notation",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "Big-O, Ω, Θ",
+      "best/avg/worst",
+      "space complexity"
+     ]
+    },
+    {
+     "t": "Arrays & sparse arrays",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "insertion, deletion, traversal",
+      "row/column major address formula"
+     ]
+    },
+    {
+     "t": "String pattern matching",
+     "p": 2,
+     "k": [
+      "t",
+      "c",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "naive matching",
+      "KMP failure function"
+     ]
+    },
+    {
+     "t": "Searching",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "linear search",
+      "binary search (iterative & recursive)",
+      "complexity"
+     ]
+    },
+    {
+     "t": "Elementary sorting",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "m"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "bubble, selection, insertion",
+      "dry run",
+      "stability",
+      "complexity"
+     ]
+    },
+    {
+     "t": "Linked lists",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "d"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "singly, doubly, circular",
+      "insert/delete/search",
+      "reverse",
+      "middle node",
+      "cycle detection"
+     ]
+    },
+    {
+     "t": "Stack",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "array & linked implementation",
+      "push/pop",
+      "infix→postfix",
+      "postfix evaluation",
+      "parenthesis matching"
+     ]
+    },
+    {
+     "t": "Queue",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "linear, circular queue, deque, priority queue",
+      "enqueue/dequeue"
+     ]
+    },
+    {
+     "t": "Trees & traversal",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "terminology",
+      "binary tree",
+      "preorder, inorder, postorder",
+      "construct tree from traversals"
+     ]
+    },
+    {
+     "t": "Binary search tree",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "insert, delete, search",
+      "balanced BST, AVL rotations"
+     ]
+    },
+    {
+     "t": "Heap & heap sort",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "max/min heap",
+      "heapify",
+      "build heap",
+      "heap sort"
+     ]
+    },
+    {
+     "t": "Hashing",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "hash functions",
+      "collisions",
+      "open addressing (linear/quadratic probing)",
+      "chaining",
+      "double hashing"
+     ]
+    },
+    {
+     "t": "Graph representation",
+     "p": 2,
+     "k": [
+      "t",
+      "d"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "adjacency matrix vs list",
+      "terminology"
+     ]
+    },
+    {
+     "t": "Skip list",
+     "p": 3,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "idea and search complexity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "algo",
+   "name": "Algorithms",
+   "code": "CSE 2201",
+   "weight": 12,
+   "why": "Problem-style questions: run an algorithm by hand and state complexity.",
+   "topics": [
+    {
+     "t": "Recurrences",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "substitution, recursion tree, master theorem"
+     ]
+    },
+    {
+     "t": "Divide & conquer",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "merge sort, quick sort (partition, worst case), binary search"
+     ]
+    },
+    {
+     "t": "Sorting lower bound & linear sorts",
+     "p": 2,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "Ω(n log n) proof idea",
+      "counting sort, radix sort, bucket sort"
+     ]
+    },
+    {
+     "t": "Dynamic programming",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "coin change, 0/1 knapsack, LCS, matrix chain multiplication"
+     ]
+    },
+    {
+     "t": "Greedy algorithms",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "activity selection, fractional knapsack, Huffman coding"
+     ]
+    },
+    {
+     "t": "Graph traversal",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "BFS, DFS, topological sort, strongly connected components"
+     ]
+    },
+    {
+     "t": "Minimum spanning tree",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "Kruskal, Prim",
+      "cut property"
+     ]
+    },
+    {
+     "t": "Shortest paths",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "Dijkstra, Bellman-Ford (negative cycles), Floyd-Warshall"
+     ]
+    },
+    {
+     "t": "Max flow",
+     "p": 2,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "Ford-Fulkerson, Edmonds-Karp, min-cut"
+     ]
+    },
+    {
+     "t": "P, NP, NP-complete, NP-hard",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "definitions",
+      "reductions",
+      "examples (SAT, TSP, vertex cover)"
+     ]
+    },
+    {
+     "t": "Backtracking & branch-and-bound",
+     "p": 2,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "N-Queen, permutations",
+      "0/1 knapsack B&B"
+     ]
+    },
+    {
+     "t": "String matching & approximation",
+     "p": 3,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "Rabin-Karp",
+      "vertex cover approximation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "os",
+   "name": "Operating Systems",
+   "code": "CSE 3203",
+   "weight": 12,
+   "why": "Your list rates this highly: lots of definition, figure and numerical questions.",
+   "topics": [
+    {
+     "t": "OS definition, goals & architecture figure",
+     "p": 1,
+     "k": [
+      "t",
+      "v",
+      "d"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "OS as resource allocator, governor and control program",
+      "components",
+      "with figure"
+     ]
+    },
+    {
+     "t": "Kernel",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "definition",
+      "kernel mode vs user mode",
+      "DMA, buffering, sockets"
+     ]
+    },
+    {
+     "t": "Micro kernel vs monolithic (macro) kernel",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "structure",
+      "pros and cons",
+      "examples"
+     ]
+    },
+    {
+     "t": "Types of OS",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "batch, multiprogramming, time-sharing, real-time, distributed, embedded"
+     ]
+    },
+    {
+     "t": "API & system call",
+     "p": 1,
+     "k": [
+      "t",
+      "d"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "definition",
+      "figure explanation",
+      "types of system calls"
+     ]
+    },
+    {
+     "t": "OS services & interrupts",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "10 OS services",
+      "interrupt and interrupt handling"
+     ]
+    },
+    {
+     "t": "Socket communication & virtual machine",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "N"
+     ],
+     "a": [
+      "socket basics",
+      "VM, hypervisor"
+     ]
+    },
+    {
+     "t": "Threads & multithreading",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "thread vs process",
+      "multithreading models",
+      "benefits"
+     ]
+    },
+    {
+     "t": "Process state diagram",
+     "p": 1,
+     "k": [
+      "t",
+      "d",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "5-state diagram (general and Linux)",
+      "PCB"
+     ]
+    },
+    {
+     "t": "Context switch & scheduling queues",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "context switch steps",
+      "job/ready/device queues",
+      "schedulers"
+     ]
+    },
+    {
+     "t": "Process creation (fork) & IPC",
+     "p": 1,
+     "k": [
+      "t",
+      "c"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "fork() output questions",
+      "message passing vs shared memory"
+     ]
+    },
+    {
+     "t": "CPU scheduling basics",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "dispatcher, dispatch latency",
+      "criteria (max CPU util/throughput, min waiting/turnaround/response)"
+     ]
+    },
+    {
+     "t": "Scheduling algorithms with Gantt chart",
+     "p": 1,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "FCFS, SJF (non-preemptive)",
+      "SRTF, priority, round robin (preemptive)",
+      "advantages/disadvantages",
+      "average waiting/turnaround"
+     ]
+    },
+    {
+     "t": "Deadlock conditions (★★★★) & prevention",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "mutual exclusion, hold and wait, no preemption, circular wait",
+      "prevention/avoidance/detection/recovery"
+     ]
+    },
+    {
+     "t": "Resource allocation graph & wait-for graph",
+     "p": 1,
+     "k": [
+      "t",
+      "m",
+      "d"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "draw RAG",
+      "detect cycle",
+      "convert to wait-for graph"
+     ]
+    },
+    {
+     "t": "Banker's algorithm",
+     "p": 1,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "safe state, safe sequence",
+      "resource-request algorithm",
+      "Need = Max − Allocation"
+     ]
+    },
+    {
+     "t": "Process synchronisation",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "independent vs cooperating processes",
+      "race condition"
+     ]
+    },
+    {
+     "t": "Critical section problem",
+     "p": 1,
+     "k": [
+      "t",
+      "c",
+      "v"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "3 requirements",
+      "locks, Peterson's solution, mutex, semaphores",
+      "producer-consumer"
+     ]
+    },
+    {
+     "t": "Memory management & contiguous allocation math",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "logical → physical address (base/limit)",
+      "first/best/worst fit",
+      "internal/external fragmentation"
+     ]
+    },
+    {
+     "t": "Paging math",
+     "p": 1,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "page number/offset",
+      "page table translation",
+      "TLB effective access time"
+     ]
+    },
+    {
+     "t": "Page replacement hit/miss math",
+     "p": 1,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "N",
+      "S"
+     ],
+     "a": [
+      "FIFO, LRU, Optimal, LIFO",
+      "page-fault counts",
+      "Belady's anomaly"
+     ]
+    },
+    {
+     "t": "Virtual memory & thrashing",
+     "p": 2,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "demand paging",
+      "frame allocation",
+      "thrashing"
+     ]
+    },
+    {
+     "t": "Disk scheduling",
+     "p": 2,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK head movement",
+      "RAID"
+     ]
+    },
+    {
+     "t": "File systems & protection",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "access methods",
+      "directory structure",
+      "access matrix",
+      "security threats"
+     ]
+    },
+    {
+     "t": "Virtualisation, cloud & multiprocessor systems",
+     "p": 3,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "types of virtualisation",
+      "multiprocessor vs multicomputer",
+      "distributed systems"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dbms",
+   "name": "Database Management Systems",
+   "code": "CSE 2205",
+   "weight": 11,
+   "why": "SQL writing and normalisation appear in nearly every test.",
+   "topics": [
+    {
+     "t": "DBMS overview",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "DBMS vs file system",
+      "data models",
+      "schema vs instance",
+      "3-schema architecture",
+      "DBA"
+     ]
+    },
+    {
+     "t": "Integrity constraints & keys",
+     "p": 1,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "super, candidate, primary, foreign, composite keys",
+      "entity/referential integrity"
+     ]
+    },
+    {
+     "t": "ER model",
+     "p": 1,
+     "k": [
+      "t",
+      "d"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "entities, attributes, relationships, cardinality",
+      "weak entity",
+      "EER",
+      "ER to relational schema"
+     ]
+    },
+    {
+     "t": "Relational algebra",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "select, project, union, difference, cartesian product, joins, division"
+     ]
+    },
+    {
+     "t": "SQL",
+     "p": 1,
+     "k": [
+      "c"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "DDL/DML",
+      "SELECT-WHERE-LIKE",
+      "joins",
+      "GROUP BY-HAVING",
+      "subqueries",
+      "views",
+      "triggers",
+      "stored procedures"
+     ]
+    },
+    {
+     "t": "Functional dependencies & normalisation",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "anomalies",
+      "closure",
+      "1NF, 2NF, 3NF, BCNF",
+      "decomposition"
+     ]
+    },
+    {
+     "t": "Indexing & hashing",
+     "p": 2,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "ordered/multi-level index",
+      "B+ tree insert/delete",
+      "static, dynamic, extendable hashing"
+     ]
+    },
+    {
+     "t": "Transactions",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "ACID",
+      "schedules",
+      "conflict & view serializability",
+      "precedence graph"
+     ]
+    },
+    {
+     "t": "Concurrency control",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "lock-based (2PL), timestamp, validation protocols",
+      "deadlock handling"
+     ]
+    },
+    {
+     "t": "Recovery",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "log-based recovery",
+      "shadow paging",
+      "checkpoints"
+     ]
+    },
+    {
+     "t": "Storage & RAID",
+     "p": 3,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "physical storage",
+      "RAID levels"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "net",
+   "name": "Computer Networks & Data Communication",
+   "code": "CSE 3205 / 3107",
+   "weight": 11,
+   "why": "Subnetting math and layer-wise protocols are asked often.",
+   "topics": [
+    {
+     "t": "OSI vs TCP/IP model",
+     "p": 1,
+     "k": [
+      "t",
+      "d"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "layers, functions, PDUs",
+      "protocols per layer"
+     ]
+    },
+    {
+     "t": "Network devices",
+     "p": 1,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "hub, repeater, bridge, switch, router, gateway",
+      "collision/broadcast domains"
+     ]
+    },
+    {
+     "t": "Switching",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "circuit vs packet switching",
+      "virtual circuit vs datagram"
+     ]
+    },
+    {
+     "t": "IP addressing & subnetting",
+     "p": 1,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "classful addressing",
+      "subnet mask",
+      "subnetting, VLSM, CIDR",
+      "number of hosts"
+     ]
+    },
+    {
+     "t": "ARP, RARP, IP, ICMP, NAT, DHCP",
+     "p": 1,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "purpose and working"
+     ]
+    },
+    {
+     "t": "MAC protocols",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "pure & slotted ALOHA (efficiency)",
+      "CSMA, CSMA/CD, CSMA/CA",
+      "Ethernet 802.3"
+     ]
+    },
+    {
+     "t": "Error detection & correction",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "parity, checksum, CRC, Hamming code"
+     ]
+    },
+    {
+     "t": "Flow control & ARQ",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "stop-and-wait, Go-Back-N, selective repeat",
+      "efficiency"
+     ]
+    },
+    {
+     "t": "TCP vs UDP",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "3-way handshake",
+      "connection release",
+      "congestion control",
+      "flow control"
+     ]
+    },
+    {
+     "t": "Routing",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "distance vector, link state, Dijkstra",
+      "flooding"
+     ]
+    },
+    {
+     "t": "Application layer",
+     "p": 1,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "DNS, HTTP, FTP, SMTP, Telnet, WWW"
+     ]
+    },
+    {
+     "t": "Network security basics",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "authentication, digital signature, firewall, proxy servers"
+     ]
+    },
+    {
+     "t": "Data communication fundamentals",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "analog vs digital signals",
+      "bandwidth, bit rate",
+      "Nyquist & Shannon",
+      "encoding & modulation",
+      "multiplexing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arch",
+   "name": "Computer Architecture, DLD & Microprocessors",
+   "code": "CSE 2101 / 3105 / 3103",
+   "weight": 8,
+   "why": "Number systems, K-maps and pipelining are the usual picks.",
+   "topics": [
+    {
+     "t": "Number systems & codes",
+     "p": 1,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "binary, octal, hex conversions",
+      "1's & 2's complement",
+      "BCD, Gray, ASCII"
+     ]
+    },
+    {
+     "t": "Boolean algebra & logic gates",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "De Morgan's laws",
+      "universal gates",
+      "truth tables"
+     ]
+    },
+    {
+     "t": "Minimisation",
+     "p": 1,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "canonical SOP/POS",
+      "Karnaugh map up to 4 variables",
+      "don't-cares"
+     ]
+    },
+    {
+     "t": "Combinational circuits",
+     "p": 1,
+     "k": [
+      "t",
+      "d"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "adders, subtractors, decoder, encoder, MUX, DEMUX"
+     ]
+    },
+    {
+     "t": "Sequential circuits",
+     "p": 1,
+     "k": [
+      "t",
+      "d"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "SR, JK, D, T flip-flops",
+      "race-around",
+      "counters",
+      "registers"
+     ]
+    },
+    {
+     "t": "Programmable logic",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "PLA, PAL, ROM"
+     ]
+    },
+    {
+     "t": "Performance measurement",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "CPI, MIPS, execution time, Amdahl's law"
+     ]
+    },
+    {
+     "t": "MIPS ISA & datapath",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "instruction formats",
+      "addressing modes",
+      "single-cycle datapath",
+      "control unit"
+     ]
+    },
+    {
+     "t": "Pipelining & hazards",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "stages",
+      "structural, data, control hazards",
+      "forwarding",
+      "stalls",
+      "speedup"
+     ]
+    },
+    {
+     "t": "Cache memory",
+     "p": 1,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "mapping (direct, associative, set-associative)",
+      "hit ratio",
+      "AMAT",
+      "replacement"
+     ]
+    },
+    {
+     "t": "Memory hierarchy & I/O",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "internal/external memory",
+      "interrupts",
+      "DMA"
+     ]
+    },
+    {
+     "t": "Microprocessor 8086",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "architecture",
+      "registers",
+      "addressing modes",
+      "interrupts",
+      "PPI, PIC, DMA controller"
+     ]
+    },
+    {
+     "t": "Embedded systems",
+     "p": 3,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "microcontrollers, sensors & actuators, design flow"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dm",
+   "name": "Discrete Mathematics",
+   "code": "CSE 1201",
+   "weight": 6,
+   "why": "Short proofs and counting problems.",
+   "topics": [
+    {
+     "t": "Propositional & predicate logic",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "logical equivalence",
+      "quantifiers",
+      "rules of inference"
+     ]
+    },
+    {
+     "t": "Proof techniques",
+     "p": 1,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "direct, contrapositive, contradiction, induction, structural induction"
+     ]
+    },
+    {
+     "t": "Sets, relations & functions",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "equivalence relations",
+      "partial order",
+      "closures",
+      "functions"
+     ]
+    },
+    {
+     "t": "Counting",
+     "p": 1,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "pigeonhole",
+      "permutations & combinations",
+      "binomial theorem",
+      "inclusion-exclusion"
+     ]
+    },
+    {
+     "t": "Recurrence relations",
+     "p": 1,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "solving linear recurrences",
+      "divide-and-conquer recurrences"
+     ]
+    },
+    {
+     "t": "Discrete probability",
+     "p": 2,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "Bayes' theorem",
+      "expectation & variance"
+     ]
+    },
+    {
+     "t": "Graph theory",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "Euler & Hamilton paths",
+      "colouring",
+      "trees",
+      "spanning trees"
+     ]
+    },
+    {
+     "t": "Number theory",
+     "p": 2,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "divisibility, GCD/LCM, modular arithmetic, congruences, RSA idea"
+     ]
+    },
+    {
+     "t": "Algebraic structures",
+     "p": 3,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "groups, rings, fields"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toc",
+   "name": "Theory of Computation & Compiler",
+   "code": "CSE 2203 / 3109",
+   "weight": 6,
+   "why": "Design a DFA or find FIRST/FOLLOW: classic short questions.",
+   "topics": [
+    {
+     "t": "DFA & NFA",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "design",
+      "NFA→DFA conversion",
+      "DFA minimisation",
+      "Moore & Mealy"
+     ]
+    },
+    {
+     "t": "Regular expressions",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "RE↔DFA",
+      "Arden's theorem",
+      "pumping lemma"
+     ]
+    },
+    {
+     "t": "Context-free grammar",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "derivation, parse tree, ambiguity",
+      "CNF, GNF"
+     ]
+    },
+    {
+     "t": "PDA & Turing machine",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "PDA–CFG equivalence",
+      "TM",
+      "decidability",
+      "Rice's theorem"
+     ]
+    },
+    {
+     "t": "Compiler phases",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "lexical, syntax, semantic, intermediate code, optimisation, code generation",
+      "symbol table"
+     ]
+    },
+    {
+     "t": "Parsing",
+     "p": 1,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "left recursion elimination, left factoring",
+      "FIRST & FOLLOW",
+      "LL(1) table",
+      "LR basics"
+     ]
+    },
+    {
+     "t": "Intermediate code",
+     "p": 2,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "three-address code",
+      "quadruples, triples",
+      "DAG",
+      "basic-block optimisation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "se",
+   "name": "Software Engineering & System Design",
+   "code": "CSE 3101 / 3209",
+   "weight": 5,
+   "why": "SDLC models and UML diagrams.",
+   "topics": [
+    {
+     "t": "SDLC & process models",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "waterfall, incremental, spiral, prototype, agile, Scrum"
+     ]
+    },
+    {
+     "t": "Requirements & system analysis",
+     "p": 1,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "functional vs non-functional",
+      "information gathering",
+      "feasibility study"
+     ]
+    },
+    {
+     "t": "UML diagrams",
+     "p": 1,
+     "k": [
+      "t",
+      "d"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "use case, class, sequence, activity",
+      "DFD, data dictionary, decision table"
+     ]
+    },
+    {
+     "t": "Design principles",
+     "p": 1,
+     "k": [
+      "t",
+      "v"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "cohesion & coupling",
+      "SOLID",
+      "design patterns (singleton, factory, observer)"
+     ]
+    },
+    {
+     "t": "Testing",
+     "p": 1,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "black-box vs white-box",
+      "unit, integration, system, acceptance",
+      "verification vs validation"
+     ]
+    },
+    {
+     "t": "Project management",
+     "p": 2,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "WBS, scheduling, cost estimation (COCOMO), cost-benefit analysis, risk matrix"
+     ]
+    },
+    {
+     "t": "Quality & maintenance",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "quality factors & metrics",
+      "reliability",
+      "refactoring"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "AI & Machine Learning",
+   "code": "CSE 3201 / 4139",
+   "weight": 6,
+   "why": "Your research edge: expect questions linking to your papers.",
+   "topics": [
+    {
+     "t": "Search",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "BFS, DFS, heuristics, A*, IDA*",
+      "hill climbing",
+      "simulated annealing",
+      "genetic algorithm"
+     ]
+    },
+    {
+     "t": "Knowledge & reasoning",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "propositional & first-order logic",
+      "Bayesian networks",
+      "CSP & backtracking"
+     ]
+    },
+    {
+     "t": "Regression",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "linear (gradient descent, cost function)",
+      "logistic regression",
+      "regularisation",
+      "bias-variance"
+     ]
+    },
+    {
+     "t": "Classical classifiers",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "SVM & kernels",
+      "Naive Bayes",
+      "decision tree (ID3, CART)",
+      "kNN"
+     ]
+    },
+    {
+     "t": "Evaluation",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "confusion matrix",
+      "accuracy, precision, recall, F1",
+      "cross-validation"
+     ]
+    },
+    {
+     "t": "Ensembles & unsupervised",
+     "p": 2,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "bagging, boosting (AdaBoost)",
+      "k-means, elbow",
+      "PCA"
+     ]
+    },
+    {
+     "t": "Neural networks & deep learning",
+     "p": 1,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "perceptron, MLP, activation, backpropagation",
+      "CNN",
+      "RNN, LSTM, GRU",
+      "transformer"
+     ]
+    },
+    {
+     "t": "Reinforcement learning",
+     "p": 3,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "MDP",
+      "Q-learning",
+      "recommendation systems"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "misc",
+   "name": "Graphics, Security & Statistics",
+   "code": "CSE 4103 / 4101 / 2105",
+   "weight": 3,
+   "why": "Lower weight; revise the classic algorithms.",
+   "topics": [
+    {
+     "t": "Computer graphics algorithms",
+     "p": 2,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "DDA & Bresenham line",
+      "midpoint circle",
+      "line & polygon clipping",
+      "2D/3D transformations"
+     ]
+    },
+    {
+     "t": "Graphics concepts",
+     "p": 3,
+     "k": [
+      "t"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "projections",
+      "hidden surface removal",
+      "ray tracing",
+      "colour models"
+     ]
+    },
+    {
+     "t": "Cryptography",
+     "p": 2,
+     "k": [
+      "t",
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "classical ciphers",
+      "DES, AES",
+      "RSA",
+      "SHA",
+      "digital signatures",
+      "DDoS, firewall"
+     ]
+    },
+    {
+     "t": "Applied statistics",
+     "p": 2,
+     "k": [
+      "m"
+     ],
+     "s": [
+      "S"
+     ],
+     "a": [
+      "central tendency, dispersion",
+      "probability distributions",
+      "hypothesis testing",
+      "regression"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "teach",
+   "name": "Teaching, Demo Class & Viva",
+   "code": "Interview",
+   "weight": 0,
+   "why": "Not graded in the written test but decides the final ranking.",
+   "topics": [
+    {
+     "t": "Demo class plan",
+     "p": 1,
+     "k": [
+      "v"
+     ],
+     "s": [
+      "N"
+     ],
+     "a": [
+      "10–15 min structure: hook, objective, explain, example, check, summary",
+      "board work"
+     ]
+    },
+    {
+     "t": "Self-introduction & motivation",
+     "p": 1,
+     "k": [
+      "v"
+     ],
+     "s": [
+      "N"
+     ],
+     "a": [
+      "why teaching, why this university",
+      "research plan"
+     ]
+    },
+    {
+     "t": "Course you can teach",
+     "p": 1,
+     "k": [
+      "v"
+     ],
+     "s": [
+      "N"
+     ],
+     "a": [
+      "map to syllabus: SPL, DS, Algorithms, DBMS, OOP, ML"
+     ]
+    },
+    {
+     "t": "OBE basics",
+     "p": 2,
+     "k": [
+      "v"
+     ],
+     "s": [
+      "N"
+     ],
+     "a": [
+      "CLO, PLO, Bloom's taxonomy",
+      "assessment mapping"
+     ]
+    }
+   ]
+  }
+ ]
+}

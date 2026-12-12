@@ -1,0 +1,138 @@
+{
+  "verifiedOn": "2026-12-03",
+  "universities": [
+    {
+      "id": "buet",
+      "name": "Bangladesh University of Engineering and Technology",
+      "acronym": "BUET",
+      "city": "Dhaka",
+      "lat": 23.7265, "lng": 90.3925,
+      "portal": "https://pgadmission.buet.ac.bd",
+      "deptPage": "https://cse.buet.ac.bd",
+      "program": "M.Sc. Engg. (CSE) / M. Engg. (CSE)",
+      "cseDivisions": ["Computing", "Data Science", "Cyber Security", "Artificial Intelligence & Machine Learning"],
+      "intakes": ["April semester", "October semester"],
+      "pattern": "One university-wide circular per semester. Semesters run late, so applications open about 6 months after the semester's name: the October semester is applied for in April/May of the next year, and the April semester in September.",
+      "pastCycles": [
+        { "semester": "October 2024", "applyFrom": "2025-04-09", "applyTo": "2025-04-21", "source": "CSE prospectus R-7383 (6 Apr 2025)" },
+        { "semester": "October 2025", "applyFrom": "2026-04-25", "applyTo": "2026-05-02", "feeDeadline": "2026-05-03", "source": "BUET circular PG/Admission/October2025/8190" },
+        { "semester": "April 2026", "applyFrom": "2026-09-16", "applyTo": "2026-09-22", "feeDeadline": "2026-09-21", "selectionList": "2026-10-05/08", "source": "BUET April 2026 circular; EEE/BME notices" }
+      ],
+      "nextExpected": [
+        { "semester": "October 2026", "window": "2027-04-10/2027-05-10", "confidence": "medium", "basis": "Last two October-semester circulars came out in April." },
+        { "semester": "April 2027", "window": "2027-09-01/2027-09-30", "confidence": "medium", "basis": "The April 2026 window was 16–22 Sep 2026." }
+      ],
+      "applicationFee": 500,
+      "eligibility": [
+        "SSC/HSC: GPA >= 3.50/5 in at least one, and none below 2.00",
+        "B.Sc. in CSE or a related field with >= 2.50/4.00 (university minimum; CSE shortlists far higher in practice)",
+        "Degrees from outside BUET need BUET equivalence before final selection: private-university graduates should keep transcripts and syllabus ready",
+        "Employed applicants must apply through their employer (NOC) for both full-time and part-time"
+      ],
+      "selection": "Department-level written test plus viva. CSE format has changed between years: MCQ (50 marks) + written (100 marks) in 2024, and a 1.5-hour descriptive written test in 2025. Then shortlist, viva, document check and supervisor allocation.",
+      "seats": "Not published per cycle; CSE is the most competitive department",
+      "duration": "36 credits (18 coursework + 18 thesis); about 1.5–2.5 years. Part-time is allowed and most classes are in the evening.",
+      "costEstimate": { "min": 40000, "max": 90000, "currency": "BDT", "basis": "Estimate: subsidised public fees (registration, per-credit and thesis fees) over the whole programme. BUET publishes no single M.Sc. fee figure, so confirm at admission." },
+      "funding": "A limited number of Teaching Assistantships/Fellowships for full-time students",
+      "difficulty": 5,
+      "tips": ["Contact a CSE faculty member in your target area before the viva; supervisor fit matters.", "Published papers and your thesis are strong viva material: prepare a 2-minute research pitch."]
+    },
+    {
+      "id": "kuet",
+      "name": "Khulna University of Engineering & Technology",
+      "acronym": "KUET",
+      "city": "Khulna",
+      "lat": 22.8995, "lng": 89.5020,
+      "portal": "https://www.kuet.ac.bd/pg",
+      "deptPage": "https://www.kuet.ac.bd/department/CSE",
+      "program": "M.Sc. Engg. (CSE)",
+      "intakes": ["January session", "July session"],
+      "pattern": "Two sessions a year. The January-session notice comes out in early November with a 2-week online window and an exam in early December. The July-session notice comes out in mid-May, with the exam in mid-June.",
+      "pastCycles": [
+        { "semester": "July 2026", "notice": "2026-05-17", "exam": "2026-06-14", "results": "2026-06-22/24", "source": "KUET notices" },
+        { "semester": "January 2027", "notice": "2026-11-02", "applyFrom": "2026-11-08", "applyTo": "2026-11-22", "exam": "2026-12-06", "results": "2026-12-10", "source": "KUET PG admission notice No. KUET/Edu/1666 (2 Nov 2026)" }
+      ],
+      "nextExpected": [
+        { "semester": "July 2027", "window": "2027-05-15/2027-06-05", "confidence": "high", "basis": "Same as the July 2026 cycle (notice 17 May, exam mid-June)." },
+        { "semester": "January 2028", "window": "2027-11-05/2027-11-25", "confidence": "high", "basis": "Same as the January 2027 cycle." }
+      ],
+      "applicationFee": 500,
+      "eligibility": [
+        "B.Sc. Engg. (or equivalent) with CGPA >= 2.75/4.00",
+        "SSC and HSC GPA >= 3.50/5.00 (or Diploma in Engg. >= 3.00/4.00)",
+        "2 referees (name, address, email); one must be a teacher from your last institution",
+        "State full-time or part-time on the form"
+      ],
+      "selection": "Admission test on a single day (exam time announced later), result within 4 days, then course registration.",
+      "seats": "CSE: 50 (January 2027 session)",
+      "duration": "M.Sc. Engg.: about 1.5–2 years",
+      "costEstimate": { "min": 35000, "max": 80000, "currency": "BDT", "basis": "Estimate for subsidised public fees over the programme; confirm on the KUET PG site." },
+      "funding": "Full-time students can apply for a Fellowship (৳30,000/month) or a Teaching Assistantship (৳15,000/month), per the rules",
+      "difficulty": 3,
+      "tips": ["The January 2027 window has closed (exam 6 Dec 2026), so target July 2027 and watch kuet.ac.bd/pg from early May.", "Line up 2 referees now (e.g. Prof. Dr. S. M. Jahangir Alam, your thesis supervisor)."]
+    },
+    {
+      "id": "cuet",
+      "name": "Chittagong University of Engineering & Technology",
+      "acronym": "CUET",
+      "city": "Chattogram",
+      "lat": 22.4619, "lng": 91.9711,
+      "portal": "https://webs.cuet.ac.bd/msc/msc2024/",
+      "deptPage": "https://www.cuet.ac.bd/dept/cse",
+      "program": "M.Sc. Engg. (CSE) / M. Engg. (CSE)",
+      "intakes": ["July session (confirmed)", "January session (check: not confirmed for 2027)"],
+      "pattern": "Online registration with Sonali payment gateway. The 2025-26 session (July 2026) window ran 11 Jun – 2 Jul 2026.",
+      "pastCycles": [
+        { "semester": "Session 2025-26 (July 2026)", "applyFrom": "2026-06-11", "applyTo": "2026-07-02", "source": "CUET PG admission portal" }
+      ],
+      "nextExpected": [
+        { "semester": "Session 2026-27 (July 2027)", "window": "2027-06-01/2027-07-05", "confidence": "medium", "basis": "Same as the 2026 window." }
+      ],
+      "applicationFee": null,
+      "eligibility": ["B.Sc. Engg. in CSE or related; CGPA threshold is in the detailed notice (typically >= 2.50–2.75/4.00)", "SSC/HSC thresholds similar to KUET/RUET"],
+      "selection": "Written admission test + viva (department level)",
+      "seats": "Published in the detailed notice",
+      "duration": "About 1.5–2 years",
+      "costEstimate": { "min": 35000, "max": 80000, "currency": "BDT", "basis": "Estimate for subsidised public fees; confirm in the CUET notice." },
+      "funding": "Limited fellowships/TA for full-time students (check notice)",
+      "difficulty": 3,
+      "tips": ["The portal shows 'Application closed' until the next session. Bookmark it and check from late May 2027."]
+    },
+    {
+      "id": "ruet",
+      "name": "Rajshahi University of Engineering & Technology",
+      "acronym": "RUET",
+      "city": "Rajshahi",
+      "lat": 24.3636, "lng": 88.6283,
+      "portal": "https://pg.ruet.ac.bd/",
+      "deptPage": "https://www.cse.ruet.ac.bd/",
+      "program": "M.Sc. Engg. (CSE) / M. Engg. (CSE)",
+      "intakes": ["Spring semester", "Fall semester"],
+      "pattern": "RUET rules say PG applications are advertised in April and October each year. Fall 2026 actually ran 14–26 Sep 2026, and the CSE final selected list came out on 4 Oct 2026.",
+      "pastCycles": [
+        { "semester": "Fall 2026", "applyFrom": "2026-09-14", "applyTo": "2026-09-26", "selectionList": "2026-10-04", "source": "pg.ruet.ac.bd + RUET notices" }
+      ],
+      "nextExpected": [
+        { "semester": "Spring 2027", "window": "2027-03-15/2027-04-30", "confidence": "medium", "basis": "Rule says April; Fall 2026 came about 1 month earlier than its rule month." },
+        { "semester": "Fall 2027", "window": "2027-09-01/2027-10-15", "confidence": "medium", "basis": "Same as Fall 2026." }
+      ],
+      "applicationFee": 1000,
+      "eligibility": ["B.Sc. Engg. in CSE or related from a recognised university", "Minimum CGPA and SSC/HSC GPA as per RUET PG ordinance (check circular)"],
+      "selection": "Admission test / viva, then the final selected list",
+      "seats": "Per circular",
+      "duration": "About 1.5–2 years",
+      "costEstimate": { "min": 35000, "max": 80000, "currency": "BDT", "basis": "Estimate for subsidised public fees; confirm in the RUET circular." },
+      "funding": "Limited (check circular)",
+      "difficulty": 3,
+      "tips": ["You live and work in Dhaka now, so ask whether part-time/weekend classes are possible before you apply."]
+    }
+  ],
+  "commonDocuments": [
+    "SSC, HSC and B.Sc. certificates and transcripts (originals + photocopies)",
+    "Testimonial/character certificate from your last institution",
+    "NOC from your employer, if you are employed",
+    "Passport-size photo (≤100 KB for KUET), NID",
+    "2 recommendation letters / referee contacts",
+    "Research statement / SOP (1 page) + list of publications"
+  ]
+}

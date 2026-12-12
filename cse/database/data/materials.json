@@ -1,0 +1,65 @@
+{
+ "total": 3,
+ "folders": [
+  {
+   "id": "dbms",
+   "name": {
+    "en": "Database (DBMS)",
+    "bn": "ডেটাবেস (DBMS)"
+   },
+   "files": [
+    {
+     "name": "Relational-Algebra.pdf",
+     "title": "Relational Algebra: lecture notes",
+     "url": "/materials/dbms/Relational-Algebra.pdf",
+     "bytes": 6063805,
+     "added": "2026-12-09",
+     "source": {
+      "en": "Lecture notes from Labid Bhai (10th batch)",
+      "bn": "লাবিদ ভাই (১০ম ব্যাচ) এর লেকচার নোট"
+     }
+    }
+   ]
+  },
+  {
+   "id": "digital-logic",
+   "name": {
+    "en": "Digital Logic Design (DLD)",
+    "bn": "ডিজিটাল লজিক ডিজাইন (DLD)"
+   },
+   "files": [
+    {
+     "name": "DLD.pdf",
+     "title": "Digital Logic Design: lecture notes",
+     "url": "/materials/digital-logic/DLD.pdf",
+     "bytes": 9083285,
+     "added": "2026-12-09",
+     "source": {
+      "en": "Lecture notes from Labid Bhai (10th batch)",
+      "bn": "লাবিদ ভাই (১০ম ব্যাচ) এর লেকচার নোট"
+     }
+    }
+   ]
+  },
+  {
+   "id": "os",
+   "name": {
+    "en": "Operating System (OS)",
+    "bn": "অপারেটিং সিস্টেম (OS)"
+   },
+   "files": [
+    {
+     "name": "OS.pdf",
+     "title": "Operating System: lecture notes",
+     "url": "/materials/os/OS.pdf",
+     "bytes": 6244975,
+     "added": "2026-12-09",
+     "source": {
+      "en": "Lecture notes from Labid Bhai (10th batch)",
+      "bn": "লাবিদ ভাই (১০ম ব্যাচ) এর লেকচার নোট"
+     }
+    }
+   ]
+  }
+ ]
+}

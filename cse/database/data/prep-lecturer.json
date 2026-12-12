@@ -1,0 +1,1670 @@
+{
+  "title": "Lecturer (CSE) mastery map",
+  "howToUse": "Each segment groups related subjects. A subject breaks into topics, and each topic into atomic subtopics you should be able to explain on a whiteboard in 2–3 minutes. Questions are tagged by type: 'written' (recruitment written test), 'viva' (interview board) or 'demo' (demo class prompt). Tick topics as you master them; your progress is saved in this browser.",
+  "segments": [
+    {
+      "id": "programming",
+      "name": "Programming & Data Structures",
+      "nameBn": "প্রোগ্রামিং ও ডাটা স্ট্রাকচার",
+      "subjects": [
+        {
+          "id": "c-programming",
+          "name": "Structured Programming (C)",
+          "priority": "high",
+          "topics": [
+            {
+              "name": "Data types & operators",
+              "atoms": [
+                "Integer/float representation, overflow",
+                "Type casting & promotion",
+                "Operator precedence & associativity",
+                "Bitwise operators (&, |, ^, <<, >>)",
+                "sizeof and storage classes (auto, static, extern, register)"
+              ],
+              "questions": [
+                {
+                  "q": "What is printed by: int x = 5; printf(\"%d\", x++ + ++x); and why is it undefined behaviour?",
+                  "type": "written"
+                },
+                {
+                  "q": "Swap two integers without a temporary variable using XOR. When does it fail?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Control flow & functions",
+              "atoms": [
+                "if/else, switch fall-through",
+                "Loops: for/while/do-while, break/continue",
+                "Call by value vs call by reference (pointers)",
+                "Recursion & the call stack",
+                "Scope and lifetime"
+              ],
+              "questions": [
+                {
+                  "q": "Trace a recursive factorial(4) and draw the stack frames.",
+                  "type": "demo"
+                },
+                {
+                  "q": "Why can't a C function return a pointer to a local array?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Pointers & memory",
+              "atoms": [
+                "Pointer arithmetic",
+                "Pointer to pointer",
+                "Arrays vs pointers",
+                "malloc/calloc/realloc/free",
+                "Dangling pointers, memory leaks",
+                "Function pointers"
+              ],
+              "questions": [
+                {
+                  "q": "Difference between char *s = \"abc\" and char s[] = \"abc\"?",
+                  "type": "viva"
+                },
+                {
+                  "q": "Write a function that dynamically allocates an n x m matrix and frees it correctly.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Strings, structures & files",
+              "atoms": [
+                "Null-terminated strings, strlen/strcpy/strcmp",
+                "struct, union, typedef",
+                "Structure padding & alignment",
+                "File I/O: fopen, fscanf, fprintf, binary files"
+              ],
+              "questions": [
+                {
+                  "q": "Why is sizeof(struct {char c; int i;}) usually 8, not 5?",
+                  "type": "viva"
+                },
+                {
+                  "q": "Read student records from a text file and print the topper.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Language levels, translators & files",
+              "atoms": [
+                "Machine, assembly, mid-level (C) and high-level languages",
+                "Compiler vs interpreter vs assembler",
+                "Source, object and executable files; linking",
+                "Application file vs executable file"
+              ],
+              "questions": [
+                {
+                  "q": "Compare a compiler and an interpreter with an example of each.",
+                  "type": "viva"
+                },
+                {
+                  "q": "Describe the steps from a .c file to an executable (preprocess, compile, assemble, link).",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Sizes, format specifiers & variable scope",
+              "atoms": [
+                "Size of int, char, float, double, pointers",
+                "Format specifiers %d %c %f %s and identifier rules",
+                "Global, local and static variables; lifetime and visibility",
+                "Primitive vs non-primitive data types"
+              ],
+              "questions": [
+                {
+                  "q": "What does a static local variable retain between calls?",
+                  "type": "viva"
+                },
+                {
+                  "q": "Output of a function that increments a static and a local counter called three times.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Loops & bubble sort",
+              "atoms": [
+                "while vs do-while vs for",
+                "Bubble sort algorithm and pseudocode",
+                "Best, average and worst complexity O(n), O(n^2)",
+                "Early-exit optimisation"
+              ],
+              "questions": [
+                {
+                  "q": "Write bubble sort pseudocode and derive its complexity.",
+                  "type": "written"
+                },
+                {
+                  "q": "When does do-while run once even if the condition is false?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Struct vs union, macros & type casting",
+              "atoms": [
+                "struct vs union memory layout",
+                "#define, macros with arguments and the preprocessor",
+                "Implicit and explicit type casting",
+                "Recursive functions and the call stack",
+                "malloc, calloc, realloc, free and leaks",
+                "File handling: fopen, fread, fwrite, fclose"
+              ],
+              "questions": [
+                {
+                  "q": "What is the size of a union vs a struct with the same members?",
+                  "type": "viva"
+                },
+                {
+                  "q": "Write a recursive factorial and show its stack frames for n = 4.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Computer system overview",
+              "atoms": [
+                "Block diagram: CPU, memory, I/O, buses",
+                "Hardware vs software layers"
+              ],
+              "questions": [
+                {
+                  "q": "Draw and explain a basic computer system block diagram.",
+                  "type": "viva"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "oop",
+          "name": "Object-Oriented Programming (C++/Java)",
+          "priority": "high",
+          "topics": [
+            {
+              "name": "Core OOP pillars",
+              "atoms": [
+                "Encapsulation & access specifiers",
+                "Abstraction (abstract class vs interface)",
+                "Inheritance types, diamond problem",
+                "Polymorphism: overloading vs overriding"
+              ],
+              "questions": [
+                {
+                  "q": "Explain runtime polymorphism with a Shape/Circle/Rectangle example.",
+                  "type": "demo"
+                },
+                {
+                  "q": "How does C++ solve the diamond problem? How does Java avoid it?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Constructors & memory",
+              "atoms": [
+                "Constructor types: default, parameterized, copy",
+                "Destructor & RAII",
+                "Shallow vs deep copy",
+                "this pointer / static members",
+                "Garbage collection (Java)"
+              ],
+              "questions": [
+                {
+                  "q": "When must you write your own copy constructor in C++?",
+                  "type": "viva"
+                },
+                {
+                  "q": "Write a class with a dynamic array and implement the rule of three.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Advanced features",
+              "atoms": [
+                "Virtual functions & vtable",
+                "Templates / generics",
+                "Exception handling",
+                "Operator overloading",
+                "Java collections (ArrayList, HashMap)"
+              ],
+              "questions": [
+                {
+                  "q": "What is a vtable and how is a virtual call resolved?",
+                  "type": "viva"
+                },
+                {
+                  "q": "Overload + for a Complex class.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Design basics",
+              "atoms": [
+                "SOLID principles",
+                "Composition vs inheritance",
+                "Common patterns: Singleton, Factory, Observer, Strategy",
+                "UML class diagram"
+              ],
+              "questions": [
+                {
+                  "q": "Give an example that violates the Liskov Substitution Principle.",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "OOP vs procedural & basic terms",
+              "atoms": [
+                "What is OOP; OOP vs structured programming",
+                "Object, class, constructor, destructor",
+                "Four pillars as a tree diagram: encapsulation, abstraction, inheritance, polymorphism"
+              ],
+              "questions": [
+                {
+                  "q": "Explain the four pillars of OOP with a real example for each.",
+                  "type": "viva"
+                },
+                {
+                  "q": "Constructor vs destructor: when is each called?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Constructors & access modifiers",
+              "atoms": [
+                "Default, parameterised, copy constructors",
+                "public, private, protected with UML signs (+, -, #)",
+                "Default arguments"
+              ],
+              "questions": [
+                {
+                  "q": "Write a class with all three constructor types.",
+                  "type": "written"
+                },
+                {
+                  "q": "What does protected allow that private does not?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Overloading, friend functions & namespaces",
+              "atoms": [
+                "Function overloading and ambiguity",
+                "Operator overloading: unary (pre/post), binary, ternary, logical",
+                "Operators that cannot be overloaded: . :: .* ?: sizeof",
+                "Friend function and friend class",
+                "Namespaces and name clashes"
+              ],
+              "questions": [
+                {
+                  "q": "Overload ++ for pre and post increment in a class.",
+                  "type": "written"
+                },
+                {
+                  "q": "Why can't :: and ?: be overloaded?",
+                  "type": "viva"
+                },
+                {
+                  "q": "What is a friend function and does it break encapsulation?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Inheritance & the diamond problem",
+              "atoms": [
+                "Base and derived class; single, multi-level, multiple, hierarchical, hybrid",
+                "Diamond problem class diagram",
+                "Resolving with virtual inheritance and scope resolution"
+              ],
+              "questions": [
+                {
+                  "q": "Draw the class diagram of the diamond problem and fix it with virtual inheritance.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Virtual functions, abstraction & templates",
+              "atoms": [
+                "Virtual vs actual function; pure virtual function",
+                "Abstract class vs interface",
+                "Templates (function and class)",
+                "Exception handling: try, catch, throw",
+                "Super class and the super keyword"
+              ],
+              "questions": [
+                {
+                  "q": "What is a pure virtual function and what does it make the class?",
+                  "type": "viva"
+                },
+                {
+                  "q": "Write a function template for max and a try/catch for divide by zero.",
+                  "type": "written"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "data-structures",
+          "name": "Data Structures",
+          "priority": "very-high",
+          "topics": [
+            {
+              "name": "Linear structures",
+              "atoms": [
+                "Array vs linked list trade-offs",
+                "Singly/doubly/circular linked list operations",
+                "Stack (array & list), applications: expression evaluation, balanced brackets",
+                "Queue, circular queue, deque",
+                "Infix to postfix conversion"
+              ],
+              "questions": [
+                {
+                  "q": "Reverse a singly linked list iteratively and recursively.",
+                  "type": "written"
+                },
+                {
+                  "q": "Convert A + B * (C - D) / E to postfix and evaluate with a stack.",
+                  "type": "demo"
+                }
+              ]
+            },
+            {
+              "name": "Trees",
+              "atoms": [
+                "Binary tree traversals (pre/in/post/level)",
+                "BST insert/delete/search",
+                "AVL rotations (LL, RR, LR, RL)",
+                "Red-black tree properties",
+                "B-tree / B+ tree (DB indexing)",
+                "Heap & heapify"
+              ],
+              "questions": [
+                {
+                  "q": "Insert 10, 20, 30, 25, 28 into an AVL tree and show every rotation.",
+                  "type": "written"
+                },
+                {
+                  "q": "Why do databases use B+ trees instead of BSTs?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Hashing",
+              "atoms": [
+                "Hash functions, load factor",
+                "Chaining vs open addressing",
+                "Linear/quadratic probing, double hashing",
+                "Rehashing"
+              ],
+              "questions": [
+                {
+                  "q": "Insert keys 12, 22, 32, 5 into a table of size 10 using linear probing.",
+                  "type": "written"
+                },
+                {
+                  "q": "What happens to search time as the load factor approaches 1?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Graphs",
+              "atoms": [
+                "Adjacency matrix vs list",
+                "BFS & DFS",
+                "Topological sort",
+                "Connected components, cycle detection",
+                "Disjoint set union (union by rank, path compression)"
+              ],
+              "questions": [
+                {
+                  "q": "Detect a cycle in a directed graph using DFS colours.",
+                  "type": "written"
+                },
+                {
+                  "q": "Teach BFS to first-year students in 10 minutes. What example would you use?",
+                  "type": "demo"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theory",
+      "name": "Algorithms & Theory",
+      "nameBn": "অ্যালগরিদম ও থিওরি",
+      "subjects": [
+        {
+          "id": "algorithms",
+          "name": "Design & Analysis of Algorithms",
+          "priority": "very-high",
+          "topics": [
+            {
+              "name": "Asymptotic analysis",
+              "atoms": [
+                "Big-O, Big-Ω, Big-Θ definitions",
+                "Recurrence relations",
+                "Master theorem (3 cases)",
+                "Recursion tree & substitution method",
+                "Amortized analysis"
+              ],
+              "questions": [
+                {
+                  "q": "Solve T(n) = 2T(n/2) + n log n.",
+                  "type": "written"
+                },
+                {
+                  "q": "Explain amortized O(1) for dynamic array push.",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Sorting & searching",
+              "atoms": [
+                "Merge sort, quick sort (pivot choice, worst case)",
+                "Heap sort",
+                "Counting/radix/bucket sort",
+                "Lower bound Ω(n log n) for comparison sort",
+                "Binary search & variants"
+              ],
+              "questions": [
+                {
+                  "q": "Prove the comparison-sort lower bound using a decision tree.",
+                  "type": "viva"
+                },
+                {
+                  "q": "Find the first position of x in a sorted array with duplicates.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Divide & conquer / Greedy",
+              "atoms": [
+                "Closest pair of points",
+                "Strassen (idea)",
+                "Activity selection",
+                "Huffman coding",
+                "Fractional knapsack",
+                "Greedy-choice property proof"
+              ],
+              "questions": [
+                {
+                  "q": "Build a Huffman tree for frequencies a:5, b:9, c:12, d:13, e:16, f:45.",
+                  "type": "written"
+                },
+                {
+                  "q": "Why does greedy fail for 0/1 knapsack?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Dynamic programming",
+              "atoms": [
+                "Optimal substructure, overlapping subproblems",
+                "0/1 knapsack",
+                "LCS / edit distance",
+                "Matrix chain multiplication",
+                "Coin change, LIS",
+                "Memoization vs tabulation"
+              ],
+              "questions": [
+                {
+                  "q": "Fill the LCS table for ABCBDAB and BDCABA.",
+                  "type": "written"
+                },
+                {
+                  "q": "Explain DP with coin change as a demo class for 2nd-year students.",
+                  "type": "demo"
+                }
+              ]
+            },
+            {
+              "name": "Graph algorithms",
+              "atoms": [
+                "Dijkstra (and why negative edges break it)",
+                "Bellman-Ford",
+                "Floyd-Warshall",
+                "Prim & Kruskal (MST)",
+                "Max-flow (Ford-Fulkerson idea)",
+                "Strongly connected components"
+              ],
+              "questions": [
+                {
+                  "q": "Run Dijkstra from A on a given 6-node graph and show the priority queue.",
+                  "type": "written"
+                },
+                {
+                  "q": "Prim vs Kruskal: when is each better?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Complexity classes",
+              "atoms": [
+                "P, NP, NP-complete, NP-hard",
+                "Polynomial reductions",
+                "SAT, 3-SAT, Vertex cover, TSP",
+                "Approximation algorithms (idea)"
+              ],
+              "questions": [
+                {
+                  "q": "Show that Vertex Cover is in NP.",
+                  "type": "viva"
+                },
+                {
+                  "q": "If P = NP were proven, what would change in practice?",
+                  "type": "viva"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "discrete-math",
+          "name": "Discrete Mathematics",
+          "priority": "high",
+          "topics": [
+            {
+              "name": "Logic & proofs",
+              "atoms": [
+                "Propositional logic, truth tables",
+                "Predicates & quantifiers",
+                "Proof by induction / contradiction",
+                "Normal forms (CNF/DNF)"
+              ],
+              "questions": [
+                {
+                  "q": "Prove 1 + 2 + ... + n = n(n+1)/2 by induction.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Sets, relations, functions",
+              "atoms": [
+                "Equivalence relations & partitions",
+                "Partial orders, Hasse diagrams",
+                "Injective/surjective/bijective",
+                "Pigeonhole principle"
+              ],
+              "questions": [
+                {
+                  "q": "Show that among any 5 integers, two have the same remainder mod 4.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Counting & probability",
+              "atoms": [
+                "Permutations & combinations",
+                "Inclusion–exclusion",
+                "Recurrences & generating functions",
+                "Discrete probability, expectation"
+              ],
+              "questions": [
+                {
+                  "q": "How many bit strings of length 8 contain at least three 1s?",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Graph theory",
+              "atoms": [
+                "Euler & Hamilton paths",
+                "Planarity, Euler's formula",
+                "Graph colouring",
+                "Trees & spanning trees"
+              ],
+              "questions": [
+                {
+                  "q": "State Euler's formula and use it to show K5 is not planar.",
+                  "type": "viva"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "toc",
+          "name": "Theory of Computation",
+          "priority": "medium",
+          "topics": [
+            {
+              "name": "Finite automata & regular languages",
+              "atoms": [
+                "DFA, NFA, ε-NFA",
+                "Subset construction",
+                "Regular expressions ↔ FA",
+                "DFA minimisation",
+                "Pumping lemma (regular)"
+              ],
+              "questions": [
+                {
+                  "q": "Design a DFA accepting binary strings divisible by 3.",
+                  "type": "written"
+                },
+                {
+                  "q": "Prove {aⁿbⁿ | n ≥ 0} is not regular.",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Context-free languages",
+              "atoms": [
+                "CFG, derivations, parse trees, ambiguity",
+                "Chomsky & Greibach normal forms",
+                "Pushdown automata",
+                "CYK algorithm"
+              ],
+              "questions": [
+                {
+                  "q": "Give a CFG for balanced parentheses and show it is unambiguous.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Turing machines & decidability",
+              "atoms": [
+                "TM definition, variants",
+                "Church–Turing thesis",
+                "Halting problem",
+                "Decidable vs recognisable"
+              ],
+              "questions": [
+                {
+                  "q": "Sketch why the halting problem is undecidable.",
+                  "type": "viva"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "name": "Computer Systems",
+      "nameBn": "কম্পিউটার সিস্টেম",
+      "subjects": [
+        {
+          "id": "digital-logic",
+          "name": "Digital Logic Design",
+          "priority": "medium",
+          "topics": [
+            {
+              "name": "Number systems & Boolean algebra",
+              "atoms": [
+                "Binary/octal/hex conversion",
+                "1's and 2's complement",
+                "Boolean laws, De Morgan",
+                "K-map simplification (up to 4 variables)"
+              ],
+              "questions": [
+                {
+                  "q": "Simplify F(A,B,C,D) = Σ(0,1,2,5,8,9,10) using a K-map.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Combinational & sequential circuits",
+              "atoms": [
+                "Adders, MUX, decoder, encoder",
+                "Latches & flip-flops (SR, D, JK, T)",
+                "Counters & shift registers",
+                "Finite state machines (Mealy/Moore)"
+              ],
+              "questions": [
+                {
+                  "q": "Design a 3-bit synchronous up-counter with JK flip-flops.",
+                  "type": "written"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Computer Architecture & Organization",
+          "priority": "high",
+          "topics": [
+            {
+              "name": "ISA & CPU",
+              "atoms": [
+                "Instruction formats, addressing modes",
+                "RISC vs CISC",
+                "Datapath & control unit",
+                "Performance: CPI, MIPS, Amdahl's law"
+              ],
+              "questions": [
+                {
+                  "q": "A program takes 10 s; 40% is parallelisable on 4 cores. What is the speed-up?",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Pipelining",
+              "atoms": [
+                "5-stage pipeline",
+                "Data, control, structural hazards",
+                "Forwarding & stalls",
+                "Branch prediction"
+              ],
+              "questions": [
+                {
+                  "q": "Show the stalls for a load-use hazard with and without forwarding.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Memory hierarchy",
+              "atoms": [
+                "Cache mapping: direct, associative, set-associative",
+                "Hit/miss, AMAT",
+                "Write-through vs write-back",
+                "Virtual memory, TLB"
+              ],
+              "questions": [
+                {
+                  "q": "Compute AMAT: hit time 1 ns, miss rate 5%, miss penalty 100 ns.",
+                  "type": "written"
+                },
+                {
+                  "q": "Explain cache with a library-and-desk analogy.",
+                  "type": "demo"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "os",
+          "name": "Operating Systems",
+          "priority": "very-high",
+          "topics": [
+            {
+              "name": "Processes & threads",
+              "atoms": [
+                "Process states & PCB",
+                "Context switch",
+                "Threads: user vs kernel",
+                "fork/exec"
+              ],
+              "questions": [
+                {
+                  "q": "How many processes does fork(); fork(); fork(); create?",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "CPU scheduling",
+              "atoms": [
+                "FCFS, SJF, SRTF",
+                "Priority, Round Robin (time quantum)",
+                "Gantt chart, waiting/turnaround time",
+                "Multilevel feedback queue"
+              ],
+              "questions": [
+                {
+                  "q": "Draw Gantt charts for FCFS, SJF and RR (q=2) for a given process table and compare average waiting time.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Synchronisation",
+              "atoms": [
+                "Critical section problem",
+                "Peterson's solution",
+                "Mutex & semaphores",
+                "Producer–consumer, readers–writers, dining philosophers",
+                "Monitors"
+              ],
+              "questions": [
+                {
+                  "q": "Solve producer–consumer with semaphores.",
+                  "type": "written"
+                },
+                {
+                  "q": "What is busy waiting and why avoid it?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Deadlock",
+              "atoms": [
+                "Four necessary conditions",
+                "Resource allocation graph",
+                "Banker's algorithm",
+                "Prevention vs avoidance vs detection"
+              ],
+              "questions": [
+                {
+                  "q": "Run Banker's algorithm on a 5-process, 3-resource example and give the safe sequence.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Memory management",
+              "atoms": [
+                "Paging, page table, TLB",
+                "Segmentation",
+                "Page replacement: FIFO, LRU, Optimal",
+                "Belady's anomaly",
+                "Thrashing"
+              ],
+              "questions": [
+                {
+                  "q": "Count page faults for reference string 7,0,1,2,0,3,0,4 with 3 frames under FIFO and LRU.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "File systems & I/O",
+              "atoms": [
+                "Allocation: contiguous, linked, indexed (inode)",
+                "Directory structures",
+                "Disk scheduling: FCFS, SSTF, SCAN, C-SCAN"
+              ],
+              "questions": [
+                {
+                  "q": "Compute total head movement for SCAN given a request queue.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "OS fundamentals & structure",
+              "atoms": [
+                "Define OS; governor and resource allocator; control program",
+                "Architecture figure and kernel definition",
+                "Types of OS: batch, multiprogramming, time-sharing, real-time, distributed",
+                "API, system call and OS services",
+                "Interrupts; DMA, buffering, sockets",
+                "Virtual machine; microkernel vs monolithic kernel"
+              ],
+              "questions": [
+                {
+                  "q": "Why is an OS called a resource allocator and a control program?",
+                  "type": "viva"
+                },
+                {
+                  "q": "Microkernel vs monolithic kernel: advantages and drawbacks.",
+                  "type": "viva"
+                },
+                {
+                  "q": "Explain how a system call moves from user mode to kernel mode.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Process states, creation & IPC",
+              "atoms": [
+                "Process state diagram (general and Linux)",
+                "Context switch and dispatch latency",
+                "Scheduling queues",
+                "Process creation with fork",
+                "IPC: message passing and shared memory",
+                "Multithreading"
+              ],
+              "questions": [
+                {
+                  "q": "Draw the process state diagram and label every transition.",
+                  "type": "written"
+                },
+                {
+                  "q": "What does fork() return in parent and child?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Scheduling algorithm math",
+              "atoms": [
+                "Dispatcher and scheduling criteria",
+                "FCFS and SJF (non-preemptive)",
+                "SRTF, priority and round robin (preemptive)",
+                "Gantt chart, waiting and turnaround time",
+                "Advantages and disadvantages of each"
+              ],
+              "questions": [
+                {
+                  "q": "Given burst times and arrivals, draw the Gantt chart and compute average waiting time for FCFS, SJF, SRTF and RR (q = 4).",
+                  "type": "written"
+                },
+                {
+                  "q": "Why does SJF cause starvation?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Deadlock: conditions, graphs & Banker's",
+              "atoms": [
+                "Four necessary conditions",
+                "Prevention, avoidance, detection, recovery",
+                "Resource allocation graph and wait-for graph",
+                "Banker's algorithm and safe sequence"
+              ],
+              "questions": [
+                {
+                  "q": "Run the Banker's algorithm on a 5-process table and give a safe sequence.",
+                  "type": "written"
+                },
+                {
+                  "q": "Which deadlock condition does ordering of resources break?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Synchronisation & critical section",
+              "atoms": [
+                "Independent vs cooperating processes",
+                "Critical section problem and its three requirements",
+                "Lock, Peterson's solution, semaphores"
+              ],
+              "questions": [
+                {
+                  "q": "Solve producer-consumer with semaphores.",
+                  "type": "written"
+                },
+                {
+                  "q": "State the three requirements of a critical-section solution.",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Memory math: contiguous allocation & page replacement",
+              "atoms": [
+                "Logical to physical address with base and limit",
+                "First, best, worst fit; fragmentation",
+                "Paging address translation math",
+                "Hit and miss tables: FIFO, LRU, Optimal, LIFO",
+                "Belady's anomaly"
+              ],
+              "questions": [
+                {
+                  "q": "Compute page faults for a reference string with 3 and 4 frames under FIFO and show Belady's anomaly.",
+                  "type": "written"
+                },
+                {
+                  "q": "Translate a logical address to a physical address given page size and a page table.",
+                  "type": "written"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "networks",
+          "name": "Computer Networks",
+          "priority": "very-high",
+          "topics": [
+            {
+              "name": "Models & physical/data link",
+              "atoms": [
+                "OSI vs TCP/IP layers",
+                "Framing, error detection (CRC, checksum)",
+                "Hamming code",
+                "Flow control: stop-and-wait, Go-Back-N, Selective Repeat",
+                "MAC: CSMA/CD, CSMA/CA"
+              ],
+              "questions": [
+                {
+                  "q": "Compute the CRC for message 1101011011 with generator 10011.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Network layer",
+              "atoms": [
+                "IPv4 addressing, subnetting, CIDR",
+                "IPv6 basics",
+                "Routing: distance vector vs link state",
+                "OSPF, RIP, BGP (idea)",
+                "NAT, ICMP, ARP"
+              ],
+              "questions": [
+                {
+                  "q": "Divide 192.168.10.0/24 into 6 subnets; give the mask and ranges.",
+                  "type": "written"
+                },
+                {
+                  "q": "Explain count-to-infinity in distance vector routing.",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Transport layer",
+              "atoms": [
+                "UDP vs TCP",
+                "TCP 3-way handshake & teardown",
+                "Sliding window, congestion control (slow start, AIMD)",
+                "Ports & sockets"
+              ],
+              "questions": [
+                {
+                  "q": "Draw the TCP congestion window over time with a timeout at RTT 8.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Application layer & security",
+              "atoms": [
+                "DNS resolution",
+                "HTTP/HTTPS, cookies",
+                "SMTP/POP/IMAP",
+                "TLS handshake (idea)",
+                "Symmetric vs public-key crypto"
+              ],
+              "questions": [
+                {
+                  "q": "What happens when you type a URL into a browser?",
+                  "type": "viva"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-software",
+      "name": "Data & Software Engineering",
+      "nameBn": "ডাটাবেস ও সফটওয়্যার",
+      "subjects": [
+        {
+          "id": "dbms",
+          "name": "Database Management Systems",
+          "priority": "very-high",
+          "topics": [
+            {
+              "name": "Data modelling",
+              "atoms": [
+                "ER model: entity, attribute types, relationship, cardinality",
+                "Weak entity",
+                "ER to relational mapping",
+                "Generalisation/specialisation"
+              ],
+              "questions": [
+                {
+                  "q": "Draw an ER diagram for a university course-registration system and map it to tables.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Relational model & SQL",
+              "atoms": [
+                "Keys: super, candidate, primary, foreign",
+                "Relational algebra (σ, π, ⋈, ÷)",
+                "SQL joins (inner/left/right/full)",
+                "GROUP BY / HAVING, subqueries",
+                "Views, triggers, stored procedures"
+              ],
+              "questions": [
+                {
+                  "q": "Find the second-highest salary in each department using SQL.",
+                  "type": "written"
+                },
+                {
+                  "q": "Express 'students who took all courses' using relational division.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Normalization",
+              "atoms": [
+                "Functional dependencies & Armstrong's axioms",
+                "Attribute closure & candidate keys",
+                "1NF (atomic values)",
+                "2NF (no partial dependency)",
+                "3NF (no transitive dependency)",
+                "BCNF",
+                "Lossless join & dependency preservation",
+                "4NF (multivalued dependency)"
+              ],
+              "questions": [
+                {
+                  "q": "R(A,B,C,D,E) with FDs A→B, BC→D, D→E: find candidate keys and the highest normal form.",
+                  "type": "written"
+                },
+                {
+                  "q": "Explain 1NF → 3NF using one messy student table, as a demo class.",
+                  "type": "demo"
+                },
+                {
+                  "q": "Is every BCNF relation in 3NF? Is the converse true?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Transactions & concurrency",
+              "atoms": [
+                "ACID properties",
+                "Schedules: serial, serializable, conflict serializability",
+                "Precedence graph",
+                "2-phase locking, deadlock",
+                "Timestamp ordering",
+                "Recovery: log-based, checkpoints"
+              ],
+              "questions": [
+                {
+                  "q": "Check whether a given schedule is conflict-serializable using a precedence graph.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Storage & indexing",
+              "atoms": [
+                "Primary vs secondary index",
+                "B+ tree index",
+                "Hash index",
+                "Query optimisation basics"
+              ],
+              "questions": [
+                {
+                  "q": "Why does an index speed up SELECT but slow down INSERT?",
+                  "type": "viva"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "software-eng",
+          "name": "Software Engineering",
+          "priority": "medium",
+          "topics": [
+            {
+              "name": "Process models",
+              "atoms": [
+                "Waterfall, V-model",
+                "Incremental & spiral",
+                "Agile, Scrum (roles, sprint, backlog)",
+                "DevOps & CI/CD"
+              ],
+              "questions": [
+                {
+                  "q": "Which model suits a university LMS with changing requirements, and why?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Requirements & design",
+              "atoms": [
+                "Functional vs non-functional requirements",
+                "Use-case diagram",
+                "Class/sequence diagrams",
+                "Coupling & cohesion"
+              ],
+              "questions": [
+                {
+                  "q": "Draw a use-case diagram for an online exam system.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Testing & quality",
+              "atoms": [
+                "Black-box vs white-box",
+                "Equivalence partitioning, boundary value analysis",
+                "Unit/integration/system testing",
+                "Cyclomatic complexity"
+              ],
+              "questions": [
+                {
+                  "q": "Compute the cyclomatic complexity of a function with 3 if-statements and 1 loop.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Estimation & management",
+              "atoms": [
+                "COCOMO",
+                "Function points",
+                "Risk management",
+                "Version control workflows (Git)"
+              ],
+              "questions": [
+                {
+                  "q": "Explain Git branching to students who only know 'save as final_v2'.",
+                  "type": "demo"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "web",
+          "name": "Web Technologies",
+          "priority": "medium",
+          "topics": [
+            {
+              "name": "Frontend",
+              "atoms": [
+                "HTML semantics, CSS box model, flex/grid",
+                "JavaScript event loop, closures, promises",
+                "React: components, state, hooks"
+              ],
+              "questions": [
+                {
+                  "q": "Explain the JavaScript event loop with setTimeout(0) and a Promise.",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Backend",
+              "atoms": [
+                "HTTP methods & status codes",
+                "REST API design",
+                "Auth: sessions vs JWT",
+                "MVC (Laravel/Express)"
+              ],
+              "questions": [
+                {
+                  "q": "Design REST endpoints for a course-enrolment service.",
+                  "type": "written"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI, Machine Learning & Data Science",
+      "nameBn": "এআই, মেশিন লার্নিং ও ডাটা সায়েন্স",
+      "subjects": [
+        {
+          "id": "ai",
+          "name": "Artificial Intelligence",
+          "priority": "high",
+          "topics": [
+            {
+              "name": "Search",
+              "atoms": [
+                "BFS/DFS/UCS as AI search",
+                "Heuristics, admissibility, consistency",
+                "A* search",
+                "Minimax & alpha-beta pruning"
+              ],
+              "questions": [
+                {
+                  "q": "Prove A* is optimal with an admissible heuristic (sketch).",
+                  "type": "viva"
+                },
+                {
+                  "q": "Apply alpha-beta pruning to a given game tree.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "Knowledge & reasoning",
+              "atoms": [
+                "Propositional & first-order logic",
+                "Resolution",
+                "Bayesian networks",
+                "CSP & backtracking"
+              ],
+              "questions": [
+                {
+                  "q": "Model map colouring as a CSP.",
+                  "type": "written"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ml",
+          "name": "Machine Learning",
+          "priority": "very-high",
+          "topics": [
+            {
+              "name": "Foundations",
+              "atoms": [
+                "Supervised vs unsupervised vs reinforcement",
+                "Bias–variance trade-off",
+                "Overfitting, regularisation (L1/L2)",
+                "Train/validation/test, k-fold CV"
+              ],
+              "questions": [
+                {
+                  "q": "Your model has 99% train and 70% test accuracy. What do you do?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Classical models",
+              "atoms": [
+                "Linear & logistic regression, gradient descent",
+                "Decision trees (entropy, Gini)",
+                "k-NN",
+                "Naive Bayes",
+                "SVM & kernels",
+                "Ensembles: bagging, random forest, boosting"
+              ],
+              "questions": [
+                {
+                  "q": "Compute information gain for a small play-tennis table.",
+                  "type": "written"
+                },
+                {
+                  "q": "Why does bagging reduce variance? (You used bagging in BnLiteBait.)",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Evaluation",
+              "atoms": [
+                "Confusion matrix",
+                "Precision, recall, F1, macro vs micro",
+                "ROC-AUC",
+                "Class imbalance handling"
+              ],
+              "questions": [
+                {
+                  "q": "Why did you report macro-F1 for CornNetLite instead of accuracy alone?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Unsupervised",
+              "atoms": [
+                "k-means & elbow method",
+                "Hierarchical clustering",
+                "PCA",
+                "t-SNE (visualisation)"
+              ],
+              "questions": [
+                {
+                  "q": "Run two iterations of k-means on 6 given points.",
+                  "type": "written"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dl",
+          "name": "Deep Learning & CV/NLP",
+          "priority": "very-high",
+          "topics": [
+            {
+              "name": "Neural network basics",
+              "atoms": [
+                "Perceptron, MLP",
+                "Activation functions (ReLU, sigmoid, softmax)",
+                "Backpropagation & chain rule",
+                "Optimisers: SGD, momentum, Adam",
+                "Batch norm, dropout"
+              ],
+              "questions": [
+                {
+                  "q": "Derive the gradient of the cross-entropy loss with softmax.",
+                  "type": "written"
+                }
+              ]
+            },
+            {
+              "name": "CNNs (your research area)",
+              "atoms": [
+                "Convolution, padding, stride, output size",
+                "Pooling",
+                "Depthwise separable convolution",
+                "Inverted residual blocks (MobileNetV2)",
+                "Channel attention (SE blocks)",
+                "Parameter count & model size",
+                "Transfer learning vs training from scratch"
+              ],
+              "questions": [
+                {
+                  "q": "Compute the parameters of a 3x3 conv with 64 input and 128 output channels, standard vs depthwise separable.",
+                  "type": "written"
+                },
+                {
+                  "q": "Explain how CornNetLite reached 118 KB while keeping 98.9% accuracy.",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Sequence models & NLP",
+              "atoms": [
+                "Tokenisation, embeddings",
+                "RNN, LSTM, GRU",
+                "Attention & Transformer",
+                "BERT-style pre-training",
+                "Bangla NLP challenges"
+              ],
+              "questions": [
+                {
+                  "q": "Explain self-attention with Q, K, V on a 3-word sentence.",
+                  "type": "demo"
+                },
+                {
+                  "q": "What makes Bangla NLP 'low-resource'?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Generative & modern AI",
+              "atoms": [
+                "Autoencoders, GANs (idea)",
+                "LLMs & RAG",
+                "Edge AI / model compression (pruning, quantisation)"
+              ],
+              "questions": [
+                {
+                  "q": "How would you deploy a CNN on a Raspberry Pi with limited RAM?",
+                  "type": "viva"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teaching",
+      "name": "Teaching, Research & Interview",
+      "nameBn": "টিচিং, রিসার্চ ও ইন্টারভিউ",
+      "subjects": [
+        {
+          "id": "pedagogy",
+          "name": "Teaching practice (demo class)",
+          "priority": "very-high",
+          "topics": [
+            {
+              "name": "Demo class structure",
+              "atoms": [
+                "Hook (real-world example) in the first 2 minutes",
+                "Learning objectives on the board",
+                "Whiteboard layout & handwriting",
+                "Check understanding with 1–2 questions",
+                "Summary + next-class link",
+                "Time control (10–15 min)"
+              ],
+              "questions": [
+                {
+                  "q": "Prepare 3 demo topics you can teach any time: Normalization, Dijkstra, TCP handshake.",
+                  "type": "demo"
+                }
+              ]
+            },
+            {
+              "name": "Outcome-Based Education (OBE)",
+              "atoms": [
+                "CLO, PLO, PEO",
+                "Bloom's taxonomy levels",
+                "CO–PO mapping",
+                "Rubrics & assessment design",
+                "BAETE accreditation basics"
+              ],
+              "questions": [
+                {
+                  "q": "Write 3 CLOs for a DBMS course at different Bloom's levels.",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Classroom & lab management",
+              "atoms": [
+                "Handling large classes",
+                "Lab assessment",
+                "Academic integrity & plagiarism",
+                "Mentoring weak students"
+              ],
+              "questions": [
+                {
+                  "q": "A student copies code in the lab final. What do you do?",
+                  "type": "viva"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "research",
+          "name": "Research profile",
+          "priority": "high",
+          "topics": [
+            {
+              "name": "Your papers",
+              "atoms": [
+                "CornNetLite: problem, dataset (15k images, 6 classes), architecture, 118 KB, 98.93% accuracy",
+                "BnLiteBait: attention + bagging, F1 82.65%/95.23%",
+                "MediNet-XG thesis: 342 KB, 98.82% accuracy",
+                "i-COSTE 2026 accepted paper",
+                "Limitations & future work for each"
+              ],
+              "questions": [
+                {
+                  "q": "Give a 2-minute pitch of your research line (lightweight models for low-resource settings).",
+                  "type": "viva"
+                },
+                {
+                  "q": "What would you do differently in CornNetLite with more compute?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Research plan",
+              "atoms": [
+                "3-year research agenda",
+                "Target venues (IEEE conferences, Q1/Q2 journals)",
+                "Supervising undergraduate theses",
+                "Grant/funding ideas (UGC, ICT Division)"
+              ],
+              "questions": [
+                {
+                  "q": "Which undergraduate thesis topics would you offer next semester?",
+                  "type": "viva"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "interview",
+          "name": "Interview board",
+          "priority": "high",
+          "topics": [
+            {
+              "name": "Common board questions",
+              "atoms": [
+                "Why teaching instead of industry?",
+                "Why this university?",
+                "Plan for higher studies (MS/PhD)",
+                "How long will you stay?",
+                "Expected salary"
+              ],
+              "questions": [
+                {
+                  "q": "You are a private-university graduate applying to us. Why should we pick you over a public-university graduate?",
+                  "type": "viva"
+                },
+                {
+                  "q": "How does your industry experience help your teaching?",
+                  "type": "viva"
+                }
+              ]
+            },
+            {
+              "name": "Your edge",
+              "atoms": [
+                "CGPA 3.96, 1st in batch, Gold Medal nominee",
+                "ICPC regionalist (Preliminary rank 41/1700)",
+                "Club president (BCC, BMC, CSE Society)",
+                "Math Olympiad instructor (Mojaru)",
+                "3 papers incl. IEEE"
+              ],
+              "questions": [
+                {
+                  "q": "How would you start a competitive-programming culture in our department?",
+                  "type": "viva"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

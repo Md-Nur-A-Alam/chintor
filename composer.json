@@ -30,12 +30,15 @@
         "psr-4": {
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/"
+            "Database\\Seeders\\": "database/seeders/",
+            "Cse\\": "cse/src/",
+            "Cse\\Database\\Factories\\": "cse/database/factories/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Tests\\": "tests/"
+            "Tests\\": "tests/",
+            "Cse\\Tests\\": "cse/tests/"
         }
     },
     "scripts": {

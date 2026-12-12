@@ -1,0 +1,168 @@
+{
+  "title": "Masters admission prep map (BUET / KUET / CUET / RUET – CSE)",
+  "howToUse": "The written tests are department-set and test undergraduate core CSE plus some mathematics. BUET has used MCQ + written in some years and a fully descriptive paper in others, so practise both. Weights are estimates from past formats and candidate reports. Tick topics as you finish them; progress is saved in this browser.",
+  "examFormats": [
+    { "university": "BUET", "format": "Department written test: MCQ (≈50) + written (≈100) in 2024; a 1.5-hour descriptive paper in 2025. Then viva for shortlisted candidates.", "focus": "Algorithms, data structures, discrete math, theory of computation, OS, networks, DBMS; problem-solving depth over recall." },
+    { "university": "KUET", "format": "Single admission test on one day (MCQ/written mix), result in about 4 days.", "focus": "Core CSE undergraduate subjects, plus engineering mathematics." },
+    { "university": "CUET", "format": "Written admission test + viva (department level).", "focus": "Core CSE subjects; viva on your undergraduate project or thesis." },
+    { "university": "RUET", "format": "Admission test and/or viva, then the final selected list.", "focus": "Core CSE subjects; research interest and supervisor fit in the viva." }
+  ],
+  "segments": [
+    {
+      "id": "math",
+      "name": "Mathematics foundation",
+      "nameBn": "গণিতের ভিত্তি",
+      "weight": 15,
+      "subjects": [
+        { "id": "discrete", "name": "Discrete Mathematics", "priority": "very-high",
+          "topics": [
+            { "name": "Logic & proofs", "atoms": ["Propositional equivalences", "Quantifiers & negation", "Induction (weak/strong)", "Proof by contradiction"], "questions": [{ "q": "Prove that √2 is irrational.", "type": "written" }] },
+            { "name": "Counting", "atoms": ["Permutation/combination with repetition", "Inclusion–exclusion", "Pigeonhole", "Stars and bars"], "questions": [{ "q": "How many integer solutions does x1 + x2 + x3 = 10 have with xi ≥ 0?", "type": "mcq" }] },
+            { "name": "Recurrences", "atoms": ["Linear homogeneous recurrences", "Characteristic equation", "Divide-and-conquer recurrences"], "questions": [{ "q": "Solve aₙ = 5aₙ₋₁ − 6aₙ₋₂ with a₀ = 1, a₁ = 0.", "type": "written" }] },
+            { "name": "Graph theory", "atoms": ["Degree sum, handshake lemma", "Euler/Hamilton", "Trees (n−1 edges)", "Bipartite graphs, colouring"], "questions": [{ "q": "Can a simple graph have degree sequence 3,3,3,1? Why?", "type": "mcq" }] }
+          ] },
+        { "id": "lin-alg-prob", "name": "Linear Algebra, Probability & Statistics", "priority": "high",
+          "topics": [
+            { "name": "Linear algebra", "atoms": ["Matrix operations, rank", "Determinant & inverse", "Eigenvalues/eigenvectors", "Systems of linear equations"], "questions": [{ "q": "Find the eigenvalues of [[2,1],[1,2]].", "type": "written" }] },
+            { "name": "Probability", "atoms": ["Conditional probability, Bayes' theorem", "Random variables, expectation, variance", "Binomial, Poisson, Normal distributions"], "questions": [{ "q": "A test is 99% accurate for a disease with 1% prevalence. P(disease | positive)?", "type": "written" }] },
+            { "name": "Statistics (Data Science division)", "atoms": ["Mean/median/variance", "Hypothesis testing, p-value", "Correlation & regression"], "questions": [{ "q": "What does a p-value of 0.03 mean, in plain words?", "type": "viva" }] }
+          ] }
+      ]
+    },
+    {
+      "id": "core-theory",
+      "name": "Algorithms & theory",
+      "nameBn": "অ্যালগরিদম ও থিওরি",
+      "weight": 30,
+      "subjects": [
+        { "id": "ds-algo", "name": "Data Structures & Algorithms", "priority": "very-high",
+          "topics": [
+            { "name": "Complexity", "atoms": ["Asymptotic notation", "Master theorem", "Amortised analysis"], "questions": [{ "q": "T(n) = 3T(n/4) + n log n. Which master-theorem case applies?", "type": "mcq" }] },
+            { "name": "Data structures", "atoms": ["Heaps", "BST/AVL", "Hashing", "Union-find", "Segment tree (idea)"], "questions": [{ "q": "Minimum number of nodes in an AVL tree of height 4?", "type": "mcq" }] },
+            { "name": "Sorting & searching", "atoms": ["Quick/merge/heap sort analysis", "Linear-time sorts", "Order statistics (quickselect)"], "questions": [{ "q": "Give the recurrence and the worst case of quicksort.", "type": "written" }] },
+            { "name": "Graph algorithms", "atoms": ["BFS/DFS & applications", "Shortest paths (Dijkstra, Bellman-Ford, Floyd-Warshall)", "MST (Prim/Kruskal)", "Topological sort, SCC", "Max-flow min-cut"], "questions": [{ "q": "Prove the cut property of MSTs.", "type": "written" }] },
+            { "name": "Paradigms", "atoms": ["Greedy proofs (exchange argument)", "Dynamic programming", "Backtracking / branch and bound"], "questions": [{ "q": "Give a DP for the longest palindromic subsequence and its complexity.", "type": "written" }] },
+            { "name": "NP-completeness", "atoms": ["P vs NP", "Reductions", "Classic NP-complete problems"], "questions": [{ "q": "Reduce 3-SAT to Independent Set (sketch).", "type": "written" }] }
+          ] },
+        { "id": "toc-m", "name": "Theory of Computation", "priority": "high",
+          "topics": [
+            { "name": "Regular languages", "atoms": ["DFA/NFA design", "Regex", "Pumping lemma", "Closure properties"], "questions": [{ "q": "Is {w | w has equal numbers of 01 and 10} regular?", "type": "written" }] },
+            { "name": "Context-free languages", "atoms": ["CFG design", "PDA", "CNF", "Pumping lemma for CFLs"], "questions": [{ "q": "Show {aⁿbⁿcⁿ} is not context-free.", "type": "written" }] },
+            { "name": "Decidability", "atoms": ["Turing machines", "Halting problem", "Reductions for undecidability"], "questions": [{ "q": "Is it decidable whether a DFA accepts any string?", "type": "mcq" }] }
+          ] }
+      ]
+    },
+    {
+      "id": "core-systems",
+      "name": "Systems",
+      "nameBn": "সিস্টেম",
+      "weight": 25,
+      "subjects": [
+        { "id": "os-m", "name": "Operating Systems", "priority": "very-high",
+          "topics": [
+            { "name": "Scheduling & processes", "atoms": ["Scheduling algorithms & metrics", "Context switch", "Threads"], "questions": [{ "q": "Compute average turnaround time for SRTF on a given table.", "type": "written" }] },
+            { "name": "Synchronisation & deadlock", "atoms": ["Semaphores", "Classic problems", "Banker's algorithm"], "questions": [{ "q": "Show a deadlock in a naive dining-philosophers solution.", "type": "written" }] },
+            { "name": "Memory", "atoms": ["Paging & multi-level page tables", "TLB effective access time", "Page replacement"], "questions": [{ "q": "32-bit address, 4 KB pages, 4-byte entries: size of a single-level page table?", "type": "mcq" }] }
+          ] },
+        { "id": "net-m", "name": "Computer Networks", "priority": "very-high",
+          "topics": [
+            { "name": "Addressing & routing", "atoms": ["Subnetting & CIDR", "Distance vector / link state", "IP fragmentation"], "questions": [{ "q": "How many hosts does a /27 subnet allow?", "type": "mcq" }] },
+            { "name": "Transport", "atoms": ["TCP reliability & congestion control", "Throughput & delay calculations"], "questions": [{ "q": "Link 10 Mbps, RTT 40 ms, window 64 KB: maximum throughput?", "type": "written" }] },
+            { "name": "Link layer", "atoms": ["CRC", "Sliding window efficiency", "Ethernet/CSMA"], "questions": [{ "q": "Efficiency of stop-and-wait with propagation delay a = 2?", "type": "mcq" }] }
+          ] },
+        { "id": "arch-m", "name": "Computer Architecture", "priority": "high",
+          "topics": [
+            { "name": "Performance & pipelining", "atoms": ["CPI, Amdahl", "Pipeline hazards", "Speed-up"], "questions": [{ "q": "A 5-stage pipeline with 20% branch instructions and a 2-cycle penalty: effective CPI?", "type": "written" }] },
+            { "name": "Memory hierarchy", "atoms": ["Cache address breakdown (tag/index/offset)", "AMAT", "Virtual memory"], "questions": [{ "q": "64 KB direct-mapped cache, 32 B blocks, 32-bit address: tag bits?", "type": "mcq" }] }
+          ] }
+      ]
+    },
+    {
+      "id": "core-data",
+      "name": "Data & software",
+      "nameBn": "ডাটাবেস ও সফটওয়্যার",
+      "weight": 15,
+      "subjects": [
+        { "id": "db-m", "name": "Database Systems", "priority": "very-high",
+          "topics": [
+            { "name": "Relational design", "atoms": ["Keys & FDs", "Closure, candidate keys", "1NF→BCNF decomposition", "Lossless join test"], "questions": [{ "q": "Decompose R(ABCDE), F={AB→C, C→D, D→E} into BCNF.", "type": "written" }] },
+            { "name": "Queries", "atoms": ["Relational algebra", "SQL aggregates/joins/subqueries", "Tuple relational calculus (basic)"], "questions": [{ "q": "Write SQL for employees earning more than their department average.", "type": "written" }] },
+            { "name": "Transactions", "atoms": ["Serializability", "2PL", "Recovery"], "questions": [{ "q": "Is the schedule r1(A) w2(A) w1(A) conflict-serializable?", "type": "mcq" }] }
+          ] },
+        { "id": "se-m", "name": "Software Engineering & Programming", "priority": "medium",
+          "topics": [
+            { "name": "Programming concepts", "atoms": ["OOP principles", "Recursion output tracing", "C pointers"], "questions": [{ "q": "Predict the output of a short recursive C function.", "type": "mcq" }] },
+            { "name": "SE basics", "atoms": ["SDLC models", "Testing techniques", "UML"], "questions": [{ "q": "Black-box vs white-box testing, with one example each.", "type": "written" }] }
+          ] }
+      ]
+    },
+    {
+      "id": "specialisation",
+      "name": "Division / specialisation",
+      "nameBn": "স্পেশালাইজেশন",
+      "weight": 10,
+      "subjects": [
+        { "id": "aiml-m", "name": "AI & Machine Learning (your track)", "priority": "very-high",
+          "topics": [
+            { "name": "ML fundamentals", "atoms": ["Bias–variance", "Regularisation", "Cross-validation", "Evaluation metrics"], "questions": [{ "q": "Why can accuracy mislead on an imbalanced dataset?", "type": "viva" }] },
+            { "name": "Deep learning", "atoms": ["Backprop", "CNN architectures (ResNet, MobileNet, EfficientNet)", "Attention & transformers", "Model compression"], "questions": [{ "q": "Why are depthwise separable convolutions cheaper?", "type": "viva" }] },
+            { "name": "AI search & reasoning", "atoms": ["A*", "Minimax", "Bayes nets"], "questions": [{ "q": "When is A* with h = 0 the same as Dijkstra?", "type": "mcq" }] }
+          ] },
+        { "id": "ds-m", "name": "Data Science (BUET division)", "priority": "medium",
+          "topics": [
+            { "name": "Data pipeline", "atoms": ["Data cleaning", "Feature engineering", "EDA & visualisation", "SQL for analytics"], "questions": [{ "q": "How do you handle 30% missing values in one feature?", "type": "viva" }] }
+          ] },
+        { "id": "sec-m", "name": "Cyber Security (BUET division)", "priority": "low",
+          "topics": [
+            { "name": "Security basics", "atoms": ["Symmetric/asymmetric crypto", "Hashing, digital signatures", "Common attacks (SQLi, XSS)"], "questions": [{ "q": "How does a digital signature give non-repudiation?", "type": "viva" }] }
+          ] }
+      ]
+    },
+    {
+      "id": "viva",
+      "name": "Viva, SOP & supervisor",
+      "nameBn": "ভাইভা, এসওপি ও সুপারভাইজার",
+      "weight": 5,
+      "subjects": [
+        { "id": "viva-prep", "name": "Viva & research fit", "priority": "very-high",
+          "topics": [
+            { "name": "Your research story", "atoms": ["2-minute pitch: lightweight models for low-resource settings", "CornNetLite, BnLiteBait, MediNet-XG: one line each", "What you want to do in the M.Sc. thesis", "Why this university/department"], "questions": [{ "q": "What is your proposed M.Sc. thesis topic and why?", "type": "viva" }, { "q": "Why should we choose you as a private-university graduate?", "type": "viva" }] },
+            { "name": "Supervisor contact", "atoms": ["List 3–5 faculty in your area per university", "Read 2 recent papers of each", "Short, specific email with CV + papers", "Follow up once after 7–10 days"], "questions": [{ "q": "Draft a 120-word email to a BUET CSE professor working on efficient deep learning.", "type": "written" }] },
+            { "name": "Documents", "atoms": ["1-page SOP/research statement", "Academic CV (publications first)", "Referee contacts", "NOC from employer", "Equivalence papers (BUET)"], "questions": [{ "q": "Write the first paragraph of your SOP.", "type": "written" }] }
+          ] }
+      ]
+    }
+  ],
+  "studyPlan": {
+    "note": "16-week plan from 7 Dec 2026, aimed at RUET Spring 2027 (~Mar–Apr), BUET October-2026 semester (~Apr–May 2027) and KUET July 2027 (~mid-May notice, mid-June exam). About 12–15 hours a week alongside your job.",
+    "weeks": [
+      { "week": 1, "from": "2026-12-07", "focus": "Diagnostic + Discrete Math (logic, counting)", "tasks": ["Take one past-style mixed test cold, note weak areas", "Rosen chapters 1, 6", "Build your error log"] },
+      { "week": 2, "from": "2026-12-14", "focus": "Discrete Math (recurrences, graphs) + Complexity", "tasks": ["Rosen 8, 10", "CLRS 3–4 (master theorem)", "30 MCQs"] },
+      { "week": 3, "from": "2026-12-21", "focus": "Data structures", "tasks": ["Heaps, BST/AVL, hashing, DSU", "Implement AVL + DSU", "40 MCQs"] },
+      { "week": 4, "from": "2026-12-28", "focus": "Sorting + Paradigms (greedy, DP)", "tasks": ["CLRS 7, 8, 15, 16", "10 DP problems written out fully"] },
+      { "week": 5, "from": "2027-01-04", "focus": "Graph algorithms", "tasks": ["BFS/DFS, shortest paths, MST, flow", "Hand-trace each algorithm once on paper"] },
+      { "week": 6, "from": "2027-01-11", "focus": "Theory of Computation I", "tasks": ["DFA/NFA/regex, pumping lemma", "Sipser 1"] },
+      { "week": 7, "from": "2027-01-18", "focus": "Theory of Computation II + NP", "tasks": ["CFG/PDA, decidability, reductions", "Sipser 2–5, 7"] },
+      { "week": 8, "from": "2027-01-25", "focus": "Mock test 1 + review", "tasks": ["Full 2-hour mixed mock (MCQ + written)", "Update error log; re-do wrong ones"] },
+      { "week": 9, "from": "2027-02-01", "focus": "Operating Systems", "tasks": ["Galvin: scheduling, sync, deadlock, memory", "Numerical problems on every topic"] },
+      { "week": 10, "from": "2027-02-08", "focus": "Computer Networks", "tasks": ["Kurose/Forouzan: subnetting, TCP, routing, link layer", "20 numerical problems"] },
+      { "week": 11, "from": "2027-02-15", "focus": "Architecture + Linear Algebra/Probability", "tasks": ["Pipeline & cache numericals", "Eigenvalues, Bayes, distributions"] },
+      { "week": 12, "from": "2027-02-22", "focus": "DBMS", "tasks": ["Normalization drills (10 relations)", "SQL + relational algebra", "Serializability"] },
+      { "week": 13, "from": "2027-03-01", "focus": "AI/ML specialisation + supervisor emails", "tasks": ["ML/DL revision tied to your papers", "Email 3 faculty each at BUET/RUET/KUET"] },
+      { "week": 14, "from": "2027-03-08", "focus": "Mock test 2 + SOP/CV", "tasks": ["Full mock (descriptive BUET-style)", "Finish SOP + academic CV; collect documents"] },
+      { "week": 15, "from": "2027-03-15", "focus": "Weak-area sprint (RUET window may open)", "tasks": ["Error-log topics only", "Watch pg.ruet.ac.bd daily"] },
+      { "week": 16, "from": "2027-03-22", "focus": "Mock test 3 + viva rehearsal", "tasks": ["Timed mock", "3 recorded mock vivas (research pitch, thesis plan, why us)"] }
+    ],
+    "afterWeek16": "Keep 2 mixed mocks a week until the BUET (Apr–May) and KUET (May–Jun) windows. Revise the error log every Sunday."
+  },
+  "resources": [
+    { "subject": "Algorithms", "items": ["CLRS (Introduction to Algorithms)", "Kleinberg & Tardos (problem sets)", "MIT 6.006 / 6.046 lectures (OCW)"] },
+    { "subject": "Discrete Math", "items": ["Kenneth Rosen, Discrete Mathematics and Its Applications", "MIT 6.042J (Mathematics for CS)"] },
+    { "subject": "Theory of Computation", "items": ["Michael Sipser, Introduction to the Theory of Computation"] },
+    { "subject": "Operating Systems", "items": ["Silberschatz (Galvin), Operating System Concepts", "OSTEP (free online)"] },
+    { "subject": "Networks", "items": ["Kurose & Ross, Computer Networking", "Forouzan, Data Communications and Networking"] },
+    { "subject": "DBMS", "items": ["Silberschatz, Korth & Sudarshan, Database System Concepts", "CMU 15-445 lectures"] },
+    { "subject": "Architecture", "items": ["Patterson & Hennessy, Computer Organization and Design"] },
+    { "subject": "Practice", "items": ["GATE CSE previous papers (closest public MCQ bank to these tests)", "Your own university's semester-final question papers"] }
+  ]
+}

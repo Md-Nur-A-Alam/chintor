@@ -1,0 +1,8 @@
+/*
+ * CSE Pathway styles: Chintor's design system (colours, type, surfaces)
+ * plus this site's views as Tailwind sources.
+ */
+@import '../../../resources/css/app.css';
+
+@source '../views';
+@source '../js';

@@ -1,0 +1,4390 @@
+[
+ {
+  "id": "international-university-of-business-agriculture-and-technology",
+  "name": "International University of Business Agriculture and Technology",
+  "acronym": "IUBAT",
+  "established": "1992",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.iubat.edu/",
+  "lat": 23.8883,
+  "lng": 90.3909,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://iubat.edu/career/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 72000,
+   "reportedUpdated": "2025-07",
+   "note": "Basic 45k; 2 bonuses (full basic)",
+   "estimatedRange": [
+    65000,
+    83000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 1,
+  "notes": null
+ },
+ {
+  "id": "north-south-university",
+  "name": "North South University",
+  "acronym": "NSU",
+  "established": "1992",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.northsouth.edu/",
+  "lat": 23.8152,
+  "lng": 90.4257,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 1,
+  "careerPortal": "https://www.northsouth.edu/career/",
+  "websiteReachable": false,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page",
+   "LinkedIn"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 105000,
+   "reportedUpdated": "2024-08",
+   "note": "Basic ~59k + allowances ~46k; 2 festival bonuses (full basic)",
+   "estimatedRange": [
+    94500,
+    120500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": "Very competitive; site blocks automated visits, so check it by hand. Often asks for MS/PhD from abroad for permanent posts; lecturer posts open for top grads."
+ },
+ {
+  "id": "independent-university-bangladesh",
+  "name": "Independent University, Bangladesh",
+  "acronym": "IUB",
+  "established": "1993",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.iub.edu.bd/",
+  "lat": 23.8156,
+  "lng": 90.4276,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 1,
+  "careerPortal": "https://iub.ac.bd/news-and-events/jobs-at-iub",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page",
+   "LinkedIn"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    60000,
+    95000
+   ],
+   "note": "Estimate from tier 1 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "american-international-university-bangladesh",
+  "name": "American International University-Bangladesh",
+  "acronym": "AIUB",
+  "established": "1994",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "https://www.aiub.edu/",
+  "lat": 23.822138,
+  "lng": 90.427406,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 1,
+  "careerPortal": "https://www.aiub.edu/about/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page",
+   "LinkedIn"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    60000,
+    95000
+   ],
+   "note": "Estimate from tier 1 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "dhaka-international-university",
+  "name": "Dhaka International University",
+  "acronym": "DIU",
+  "established": "1995",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://diu.ac/",
+  "lat": 23.7938,
+  "lng": 90.4471,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://hotjobs.com.bd/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 50000,
+   "reportedUpdated": "2025-02",
+   "note": "",
+   "estimatedRange": [
+    45000,
+    57500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "international-islamic-university-chittagong",
+  "name": "International Islamic University, Chittagong",
+  "acronym": "IIUC",
+  "established": "1995",
+  "city": "Chittagong",
+  "division": "Chattogram",
+  "type": "General",
+  "website": "http://www.iiuc.ac.bd/",
+  "lat": 22.3561,
+  "lng": 91.8372,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://www.iiuc.ac.bd/home/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 40000,
+   "reportedUpdated": "2024-08",
+   "note": "Assistant Lecturer; basic 22.5k",
+   "estimatedRange": [
+    36000,
+    46000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 1,
+  "notes": null
+ },
+ {
+  "id": "asian-university-of-bangladesh",
+  "name": "Asian University of Bangladesh",
+  "acronym": "AUB",
+  "established": "1996",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.aub.edu.bd/",
+  "lat": 23.8692,
+  "lng": 90.3996,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 25000,
+   "reportedUpdated": "2025-05",
+   "note": "",
+   "estimatedRange": [
+    22500,
+    28500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "east-west-university",
+  "name": "East West University",
+  "acronym": "EWU",
+  "established": "1996",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.ewubd.edu/",
+  "lat": 23.7687,
+  "lng": 90.4256,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 1,
+  "careerPortal": "http://www.ewubd.edu/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page",
+   "LinkedIn"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 79000,
+   "reportedUpdated": "2025-02",
+   "note": "Basic 50k + house 25k + medical 4k",
+   "estimatedRange": [
+    71000,
+    91000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "gono-bishwabidyalay",
+  "name": "Gono Bishwabidyalay",
+  "acronym": "GB",
+  "established": "1996",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "https://www.gonouniversity.edu.bd/",
+  "lat": 23.9287,
+  "lng": 90.2447,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://gonouniversity.edu.bd/category/job-notice/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "people-s-university-of-bangladesh",
+  "name": "People's University of Bangladesh",
+  "acronym": "PUB",
+  "established": "1996",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://pub.ac.bd/",
+  "lat": 23.7602,
+  "lng": 90.3703,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "queens-university",
+  "name": "Queens University",
+  "acronym": "QU",
+  "established": "1996",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://queensuniversity.edu.bd/",
+  "lat": 23.8091,
+  "lng": 90.4041,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "university-of-asia-pacific-bangladesh",
+  "name": "University of Asia Pacific (Bangladesh)",
+  "acronym": "UAP",
+  "established": "1996",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.uap-bd.edu/",
+  "lat": 23.7548,
+  "lng": 90.3894,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 1,
+  "careerPortal": "https://www.uap-bd.edu/vacancy.php",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page",
+   "LinkedIn"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 68500,
+   "reportedUpdated": "2025-01",
+   "note": "Basic 38k + house 23k + medical 5k + conveyance 2.5k",
+   "estimatedRange": [
+    61500,
+    79000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 6,
+  "notes": "Lecturer (CSE) circular open until 3 Dec 2026: needs 4-yr Bachelor CGPA >= 3.50; Master preferred."
+ },
+ {
+  "id": "chittagong-independent-university-ciu",
+  "name": "Chittagong Independent University (CIU)",
+  "acronym": "CIU",
+  "established": "2013",
+  "city": "Chittagong",
+  "division": "Chattogram",
+  "type": "General",
+  "website": "http://ciu.edu.bd/",
+  "lat": 22.3461,
+  "lng": 91.834,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://ciu.ac.bd/career-ciu/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    38000,
+    58000
+   ],
+   "note": "Estimate from tier 2 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "bangladesh-university",
+  "name": "Bangladesh University",
+  "acronym": "BU",
+  "established": "2001",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://bu.edu.bd/",
+  "lat": 23.7672,
+  "lng": 90.3447,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://bu.edu.bd/projectnami/career/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    38000,
+    58000
+   ],
+   "note": "Estimate from tier 2 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 1,
+  "notes": null
+ },
+ {
+  "id": "bgc-trust-university-bangladesh",
+  "name": "BGC Trust University Bangladesh",
+  "acronym": "BGCTUB",
+  "established": "2001",
+  "city": "Chittagong",
+  "division": "Chattogram",
+  "type": "General",
+  "website": "http://bgctub.ac.bd/",
+  "lat": 22.2478,
+  "lng": 92.0178,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "http://bgctub.ac.bd/php_files/contents/contents.php?cmd=career&contid=13",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "brac-university",
+  "name": "Brac University",
+  "acronym": "BracU",
+  "established": "2001",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.bracu.ac.bd/",
+  "lat": 23.7725,
+  "lng": 90.4254,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 1,
+  "careerPortal": "https://career.bracu.ac.bd/",
+  "websiteReachable": false,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page",
+   "LinkedIn"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 85500,
+   "reportedUpdated": "2025-01",
+   "note": "Permanent lecturer; contractual ~234k per semester after tax",
+   "estimatedRange": [
+    77000,
+    98500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": "Very competitive. CSE dept keeps an 'Academic positions, CSE' page (bracu.ac.bd/academic-positions-cse). Strong publications + high CGPA expected."
+ },
+ {
+  "id": "manarat-international-university",
+  "name": "Manarat International University",
+  "acronym": "MIU",
+  "established": "2001",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.manarat.ac.bd/",
+  "lat": 23.8777,
+  "lng": 90.3122,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://manarat.ac.bd/career-at-miu/",
+  "websiteReachable": false,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    38000,
+    58000
+   ],
+   "note": "Estimate from tier 2 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "premier-university-chittagong",
+  "name": "Premier University, Chittagong",
+  "acronym": "PU",
+  "established": "2001",
+  "city": "Chittagong",
+  "division": "Chattogram",
+  "type": "General",
+  "website": "http://puc.ac.bd/",
+  "lat": 22.3606,
+  "lng": 91.8288,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 39000,
+   "reportedUpdated": "2025-01",
+   "note": "Basic 22k; exam bills 10k-15k/semester",
+   "estimatedRange": [
+    35000,
+    45000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "southern-university-bangladesh",
+  "name": "Southern University, Bangladesh",
+  "acronym": "SUB",
+  "established": "2001",
+  "city": "Chittagong",
+  "division": "Chattogram",
+  "type": "General",
+  "website": "http://www.southern.edu.bd/",
+  "lat": 22.38527778,
+  "lng": 91.80166667,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 30000,
+   "reportedUpdated": "2025-11",
+   "note": "25k-35k",
+   "estimatedRange": [
+    27000,
+    34500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "sylhet-international-university",
+  "name": "Sylhet International University",
+  "acronym": "SIU",
+  "established": "2001",
+  "city": "Sylhet",
+  "division": "Sylhet",
+  "type": "General",
+  "website": "http://siu.edu.bd/",
+  "lat": 24.901425,
+  "lng": 91.84311111,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://siu.edu.bd/notices/Circular+for+Associate+Professor+-+Department+of+English/ODI=",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 32500,
+   "reportedUpdated": "2025-02",
+   "note": "30k-35k",
+   "estimatedRange": [
+    29000,
+    37500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 1,
+  "notes": null
+ },
+ {
+  "id": "university-of-development-alternative",
+  "name": "University of Development Alternative",
+  "acronym": "UODA",
+  "established": "2002",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://uoda.edu.bd/",
+  "lat": 23.7523,
+  "lng": 90.3694,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "city-university-bangladesh",
+  "name": "City University, Bangladesh",
+  "acronym": "CUB",
+  "established": "2002",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://cityuniversity.edu.bd/",
+  "lat": 23.8728,
+  "lng": 90.30951,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 35000,
+   "reportedUpdated": "2025-02",
+   "note": "Bonus 22k twice a year",
+   "estimatedRange": [
+    31500,
+    40000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "daffodil-international-university",
+  "name": "Daffodil International University",
+  "acronym": "DIU",
+  "established": "2002",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://daffodilvarsity.edu.bd/",
+  "lat": 23.8786,
+  "lng": 90.3214,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 1,
+  "careerPortal": "https://daffodilvarsity.edu.bd/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page",
+   "LinkedIn"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 50000,
+   "reportedUpdated": "2024-08",
+   "note": "Basic 23k + allowances; Savar campus",
+   "estimatedRange": [
+    45000,
+    57500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "green-university-of-bangladesh",
+  "name": "Green University of Bangladesh",
+  "acronym": "GUB",
+  "established": "2002",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://green.edu.bd/",
+  "lat": 23.8295015,
+  "lng": 90.5663123,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "http://career.green.edu.bd/current-circular/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 56000,
+   "reportedUpdated": "2024-08",
+   "note": "55k-57k; basic 28k",
+   "estimatedRange": [
+    50500,
+    64500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 12,
+  "notes": null
+ },
+ {
+  "id": "ibais-university",
+  "name": "IBAIS University",
+  "acronym": "IU",
+  "established": "2002",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.ibaisuniv.edu.bd/",
+  "lat": 23.7544,
+  "lng": 90.3726,
+  "locationApprox": false,
+  "hasCSE": false,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "leading-university",
+  "name": "Leading University",
+  "acronym": "LU",
+  "established": "2002",
+  "city": "Sylhet",
+  "division": "Sylhet",
+  "type": "General",
+  "website": "http://lus.ac.bd/",
+  "lat": 24.8697,
+  "lng": 91.8048,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://lus.ac.bd/career/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    38000,
+    58000
+   ],
+   "note": "Estimate from tier 2 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "northern-university-bangladesh",
+  "name": "Northern University, Bangladesh",
+  "acronym": "NUB",
+  "established": "2002",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://nub.ac.bd/",
+  "lat": 23.8494,
+  "lng": 90.4242,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 50000,
+   "reportedUpdated": "2025-04",
+   "note": "Bonus 75% of basic x2; extra credit 8k/credit after 1 yr",
+   "estimatedRange": [
+    45000,
+    57500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "prime-university",
+  "name": "Prime University",
+  "acronym": "PU",
+  "established": "2002",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "https://www.primeuniversity.edu.bd/",
+  "lat": 23.791,
+  "lng": 90.3482,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://primeuniversity.ac.bd/jobs.php",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 30000,
+   "reportedUpdated": "2024-08",
+   "note": "Extra course 27k per 3-credit",
+   "estimatedRange": [
+    27000,
+    34500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "southeast-university",
+  "name": "Southeast University",
+  "acronym": "SEU",
+  "established": "2002",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.seu.edu.bd/",
+  "lat": 23.8231,
+  "lng": 90.4221,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://seu.edu.bd/career.php",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 67500,
+   "reportedUpdated": "2025-02",
+   "note": "65k-70k for 6 courses; 2 bonuses (100% basic)",
+   "estimatedRange": [
+    61000,
+    77500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "stamford-university-bangladesh",
+  "name": "Stamford University Bangladesh",
+  "acronym": "SU",
+  "established": "2002",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "https://stamforduniversity.edu.bd/",
+  "lat": 23.745,
+  "lng": 90.4083,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://stamforduniversity.edu.bd/index.php/stamford/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    38000,
+    58000
+   ],
+   "note": "Estimate from tier 2 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "state-university-of-bangladesh",
+  "name": "State University of Bangladesh",
+  "acronym": "SUB",
+  "established": "2002",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://sub.edu.bd/",
+  "lat": 23.8391,
+  "lng": 90.5506,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://sub.ac.bd/page/job-circular",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    38000,
+    58000
+   ],
+   "note": "Estimate from tier 2 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 1,
+  "notes": null
+ },
+ {
+  "id": "eastern-university-bangladesh",
+  "name": "Eastern University, Bangladesh",
+  "acronym": "EU",
+  "established": "2003",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.easternuni.edu.bd/",
+  "lat": 23.7428,
+  "lng": 90.3806,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://www.easternuni.edu.bd/campus/career-services",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 37000,
+   "reportedUpdated": "2024-10",
+   "note": "5% yearly increment",
+   "estimatedRange": [
+    33500,
+    42500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "metropolitan-university",
+  "name": "Metropolitan University",
+  "acronym": "MU",
+  "established": "2003",
+  "city": "Sylhet",
+  "division": "Sylhet",
+  "type": "General",
+  "website": "http://metrouni.edu.bd/",
+  "lat": 24.8749,
+  "lng": 91.8487,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 35900,
+   "reportedUpdated": "2024-12",
+   "note": "Basic 22k; 10% increment; 2 Eid bonuses",
+   "estimatedRange": [
+    32500,
+    41500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "millennium-university",
+  "name": "Millennium University",
+  "acronym": "MU",
+  "established": "2003",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.themillenniumuniversity.edu.bd/",
+  "lat": 23.7421,
+  "lng": 90.4185,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    38000,
+    58000
+   ],
+   "note": "Estimate from tier 2 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "primeasia-university",
+  "name": "Primeasia University",
+  "acronym": "PAU",
+  "established": "2003",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://primeasia.edu.bd/",
+  "lat": 23.7934,
+  "lng": 90.4025,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://primeasia.edu.bd/academic/academic-committee/faculty-recruitment-committee/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 30000,
+   "reportedUpdated": "2024-07",
+   "note": "Basic 14k",
+   "estimatedRange": [
+    27000,
+    34500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "royal-university-of-dhaka",
+  "name": "Royal University of Dhaka",
+  "acronym": "RUD",
+  "established": "2003",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.royal.edu.bd",
+  "lat": 23.76051,
+  "lng": 90.39919,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://www.royal.edu.bd/career/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "united-international-university",
+  "name": "United International University",
+  "acronym": "UIU",
+  "established": "2003",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://uiu.ac.bd/",
+  "lat": 23.798038,
+  "lng": 90.449842,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 1,
+  "careerPortal": "https://www.uiu.ac.bd/job-circular/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page",
+   "LinkedIn"
+  ],
+  "likelyWindows": [
+   "Nov–Dec (Spring trimester)",
+   "Mar–Apr (Summer trimester)",
+   "Jul–Aug (Fall trimester)"
+  ],
+  "salary": {
+   "reported": 78000,
+   "reportedUpdated": "2024-08",
+   "note": "4 courses/trimester; overload ~57,750 per 3-credit theory",
+   "estimatedRange": [
+    70000,
+    89500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": "Trimester system (Spring/Summer/Fall); hires several times a year. Written test + demo class common."
+ },
+ {
+  "id": "university-of-information-technology-and-sciences",
+  "name": "University of Information Technology and Sciences",
+  "acronym": "UITS",
+  "established": "2003",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://uits.edu.bd/",
+  "lat": 23.7945,
+  "lng": 90.4243,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 40000,
+   "reportedUpdated": "2024-08",
+   "note": "Bonus 6x/year 16k each; extra credit ~20k",
+   "estimatedRange": [
+    36000,
+    46000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "university-of-south-asia-bangladesh",
+  "name": "University of South Asia, Bangladesh",
+  "acronym": "USAB",
+  "established": "2003",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://southasiauni.edu.bd/",
+  "lat": 23.793252,
+  "lng": 90.316189,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "presidency-university",
+  "name": "Presidency University",
+  "acronym": "PU",
+  "established": "2003",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://presidency.edu.bd/",
+  "lat": 23.8175,
+  "lng": 90.4229,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://pu.edu.bd/careers",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 53500,
+   "reportedUpdated": "2024-09",
+   "note": "50k-57k; basic 35k",
+   "estimatedRange": [
+    48000,
+    61500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 5,
+  "notes": null
+ },
+ {
+  "id": "uttara-university",
+  "name": "Uttara University",
+  "acronym": "UU",
+  "established": "2003",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://uttarauniversity.edu.bd/",
+  "lat": 23.8839,
+  "lng": 90.36132,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://www.uttara.ac.bd/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 45000,
+   "reportedUpdated": "2024-08",
+   "note": "Extra credit 13k; bonus 30%",
+   "estimatedRange": [
+    40500,
+    51500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 1,
+  "notes": null
+ },
+ {
+  "id": "victoria-university-of-bangladesh",
+  "name": "Victoria University of Bangladesh",
+  "acronym": "VUB",
+  "established": "2003",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://vub.edu.bd/",
+  "lat": 23.7506,
+  "lng": 90.3884,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "http://vub.edu.bd/career/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "world-university-of-bangladesh",
+  "name": "World University of Bangladesh",
+  "acronym": "WUB",
+  "established": "2003",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.wub.edu.bd/",
+  "lat": 23.7422,
+  "lng": 90.3825,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://jobs.wub.edu.bd/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 32750,
+   "reportedUpdated": "2025-08",
+   "note": "30.5k without M.Sc., 35k with M.Sc.",
+   "estimatedRange": [
+    29500,
+    37500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "asa-university-bangladesh",
+  "name": "Asa University Bangladesh",
+  "acronym": "ASAUB",
+  "established": "2006",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.asaub.edu.bd/",
+  "lat": 23.7738,
+  "lng": 90.3663,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "http://www.asaub.edu.bd/jobs25.php",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "bangladesh-islami-university",
+  "name": "Bangladesh Islami University",
+  "acronym": "BIU",
+  "established": "2006",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.biu.ac.bd/",
+  "lat": 23.7212,
+  "lng": 90.4287,
+  "locationApprox": false,
+  "hasCSE": false,
+  "tier": 3,
+  "careerPortal": "https://biu.ac.bd/wp-content/uploads/2026/09/biu-circular.jpeg",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "east-delta-university",
+  "name": "East Delta University",
+  "acronym": "EDU",
+  "established": "2006",
+  "city": "Chittagong",
+  "division": "Chattogram",
+  "type": "General",
+  "website": "https://www.eastdelta.edu.bd/",
+  "lat": 22.3726,
+  "lng": 91.8076,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://www.eastdelta.edu.bd/career-opportunities",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 35000,
+   "reportedUpdated": "2024-08",
+   "note": "Basic 20k",
+   "estimatedRange": [
+    31500,
+    40000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "northern-university-of-business-and-technology-khulna",
+  "name": "Northern University of Business and Technology Khulna",
+  "acronym": "NUB",
+  "established": "2010",
+  "city": "Khulna",
+  "division": "Khulna",
+  "type": "General",
+  "website": "https://nubtkhulna.ac.bd/",
+  "lat": 22.8221,
+  "lng": 89.5523,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://nubtkhulna.ac.bd/assets/images/media/Vacancy_of_Post_Architect.pdf ",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    38000,
+    58000
+   ],
+   "note": "Estimate from tier 2 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "britannia-university",
+  "name": "Britannia University",
+  "acronym": "BU",
+  "established": "2010",
+  "city": "Comilla",
+  "division": "Chattogram",
+  "type": "General",
+  "website": "http://britannia.edu.bd/",
+  "lat": 23.4199,
+  "lng": 91.1719,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    38000,
+    58000
+   ],
+   "note": "Estimate from tier 2 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "feni-university",
+  "name": "Feni University",
+  "acronym": "FU",
+  "established": "2010",
+  "city": "Feni",
+  "division": "Chattogram",
+  "type": "General",
+  "website": "http://feniuniversity.edu.bd/",
+  "lat": 23.0221,
+  "lng": 91.3851,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "khwaja-yunus-ali-university",
+  "name": "Khwaja Yunus Ali University",
+  "acronym": "KYAU",
+  "established": "2010",
+  "city": "Sirajgonj",
+  "division": "Rajshahi",
+  "type": "General",
+  "website": "http://www.kyau.edu.bd/",
+  "lat": 24.2243,
+  "lng": 89.7057,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "european-university-of-bangladesh",
+  "name": "European University of Bangladesh",
+  "acronym": "EUB",
+  "established": "2012",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://eub.edu.bd/",
+  "lat": 23.7739,
+  "lng": 90.3661,
+  "locationApprox": false,
+  "hasCSE": false,
+  "tier": 2,
+  "careerPortal": "http://eub.edu.bd/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 37500,
+   "reportedUpdated": "2024-10",
+   "note": "30k-45k; 10% increment",
+   "estimatedRange": [
+    34000,
+    43000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 2,
+  "notes": null
+ },
+ {
+  "id": "first-capital-university-of-bangladesh",
+  "name": "First Capital University Of Bangladesh",
+  "acronym": "FCUB",
+  "established": "2012",
+  "city": "Chuadanga",
+  "division": "Khulna",
+  "type": "General",
+  "website": "http://fcub.edu.bd/",
+  "lat": 23.6592,
+  "lng": 88.8624,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "bgmea-university-of-fashion-technology",
+  "name": "BGMEA University of Fashion & Technology",
+  "acronym": "BUFT",
+  "established": "2012",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "https://buft.edu.bd/",
+  "lat": 23.874,
+  "lng": 90.4,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://buft.edu.bd/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "hamdard-university-bangladesh",
+  "name": "Hamdard University Bangladesh",
+  "acronym": "HUB",
+  "established": "2012",
+  "city": "Munshiganj",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://hamdarduniversity.edu.bd/",
+  "lat": 23.6152,
+  "lng": 90.6102,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "http://hamdarduniversity.edu.bd/careers",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 35000,
+   "reportedUpdated": "2024-08",
+   "note": "Bonus 22k twice a year",
+   "estimatedRange": [
+    31500,
+    40000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "ishakha-international-university",
+  "name": "Ishakha International University",
+  "acronym": "IIUB",
+  "established": "2012",
+  "city": "Kishoreganj",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "https://buft.edu.bd/",
+  "lat": 24.4325,
+  "lng": 90.7698,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://buft.edu.bd/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "north-east-university-bangladesh",
+  "name": "North East University Bangladesh",
+  "acronym": "NEUB",
+  "established": "2012",
+  "city": "Sylhet",
+  "division": "Sylhet",
+  "type": "General",
+  "website": "http://neub.edu.bd/",
+  "lat": 24.8902,
+  "lng": 91.8608,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://neub.edu.bd/index.php/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 5,
+  "notes": null
+ },
+ {
+  "id": "north-western-university-bangladesh",
+  "name": "North Western University, Bangladesh",
+  "acronym": "NWU",
+  "established": "2012",
+  "city": "Khulna",
+  "division": "Khulna",
+  "type": "General",
+  "website": "http://nwu.edu.bd/",
+  "lat": 22.8155,
+  "lng": 89.5433,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 32000,
+   "reportedUpdated": "2025-04",
+   "note": "",
+   "estimatedRange": [
+    29000,
+    37000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "port-city-international-university",
+  "name": "Port City International University",
+  "acronym": "PCIU",
+  "established": "2012",
+  "city": "Chittagong",
+  "division": "Chattogram",
+  "type": "General",
+  "website": "https://www.portcity.edu.bd/",
+  "lat": 22.35944444,
+  "lng": 91.80972222,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://www.portcity.edu.bd/HomePage/SubPageDetailsPara/62/Page/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 28000,
+   "reportedUpdated": "2025-08",
+   "note": "Contractual; extra credit 12k per course",
+   "estimatedRange": [
+    25000,
+    32000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "varendra-university",
+  "name": "Varendra University",
+  "acronym": "VU",
+  "established": "2012",
+  "city": "Rajshahi",
+  "division": "Rajshahi",
+  "type": "General",
+  "website": "http://vu.edu.bd/",
+  "lat": 24.3993,
+  "lng": 88.6452,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://career.vu.edu.bd/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 33500,
+   "reportedUpdated": "2024-04",
+   "note": "On probation",
+   "estimatedRange": [
+    30000,
+    38500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 2,
+  "notes": null
+ },
+ {
+  "id": "sonargaon-university",
+  "name": "Sonargaon University",
+  "acronym": "SU",
+  "established": "2012",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://su.edu.bd/",
+  "lat": 23.7526,
+  "lng": 90.3872,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://su.edu.bd/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 34900,
+   "reportedUpdated": "2024-08",
+   "note": "On probation; extra credit 20k per 3 credit",
+   "estimatedRange": [
+    31500,
+    40000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 3,
+  "notes": null
+ },
+ {
+  "id": "cox-s-bazar-international-university",
+  "name": "Cox's Bazar International University",
+  "acronym": "CBIU",
+  "established": "2013",
+  "city": "Cox's Bazar",
+  "division": "Chattogram",
+  "type": "General",
+  "website": "http://www.cbiu.ac.bd/",
+  "lat": 21.4159,
+  "lng": 91.9844,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://career.cbiu.ac.bd",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "fareast-international-university",
+  "name": "Fareast International University",
+  "acronym": "FIU",
+  "established": "2013",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.fiu.edu.bd/",
+  "lat": 23.792044,
+  "lng": 90.402846,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://fiu.edu.bd/career/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "german-university-bangladesh",
+  "name": "German University Bangladesh",
+  "acronym": "GUB",
+  "established": "2013",
+  "city": "Gazipur",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "https://gub.edu.bd/",
+  "lat": 24.0027,
+  "lng": 90.4399,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://gub.edu.bd/category/career-at-gub/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 25000,
+   "reportedUpdated": "2024-08",
+   "note": "Part-time",
+   "estimatedRange": [
+    22500,
+    28500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "north-bengal-international-university",
+  "name": "North Bengal International University",
+  "acronym": "NBIU",
+  "established": "2013",
+  "city": "Rajshahi",
+  "division": "Rajshahi",
+  "type": "General",
+  "website": "https://www.nbiu.edu.bd/",
+  "lat": 24.3631,
+  "lng": 88.6047,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://www.nbiu.edu.bd/vacancy/career.html",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 1,
+  "notes": null
+ },
+ {
+  "id": "notre-dame-university-bangladesh",
+  "name": "Notre Dame University Bangladesh",
+  "acronym": "NDUB",
+  "established": "2013",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://ndub.edu.bd/",
+  "lat": 23.7296,
+  "lng": 90.4211,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://ndub.edu.bd/campus-life/campus-job/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    38000,
+    58000
+   ],
+   "note": "Estimate from tier 2 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "ranada-prasad-shaha-university",
+  "name": "Ranada Prasad Shaha University",
+  "acronym": "RPSU",
+  "established": "2013",
+  "city": "Narayanganj",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.rpsu.edu.bd/",
+  "lat": 23.6015,
+  "lng": 90.4972,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://rpsu.ac.bd/career-at-rpsu",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "brahmaputra-international-university",
+  "name": "Brahmaputra International University",
+  "acronym": "BIU",
+  "established": "2013",
+  "city": "Jamalpur",
+  "division": "Mymensingh",
+  "type": "General",
+  "website": "http://www.sfmuniversity.org",
+  "lat": 24.9375,
+  "lng": 89.94083333,
+  "locationApprox": false,
+  "hasCSE": null,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 26000,
+   "reportedUpdated": "2025-05",
+   "note": "25k-27k",
+   "estimatedRange": [
+    23500,
+    30000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "times-university-bangladesh",
+  "name": "Times University Bangladesh",
+  "acronym": "TMUB",
+  "established": "2013",
+  "city": "Faridpur",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://timesuniversitybd.com/",
+  "lat": 23.5892,
+  "lng": 89.833,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "canadian-university-of-bangladesh",
+  "name": "Canadian University of Bangladesh",
+  "acronym": "CUB",
+  "established": "2015",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://cub.edu.bd/",
+  "lat": 23.774701,
+  "lng": 90.425681,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://cub.edu.bd/career.php",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 40000,
+   "reportedUpdated": "2025-02",
+   "note": "",
+   "estimatedRange": [
+    36000,
+    46000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "global-university-bangladesh",
+  "name": "Global University Bangladesh",
+  "acronym": "GUB",
+  "established": "2015",
+  "city": "Barisal",
+  "division": "Barishal",
+  "type": "General",
+  "website": "http://globaluniversity.edu.bd/",
+  "lat": 22.7131,
+  "lng": 90.3489,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    38000,
+    58000
+   ],
+   "note": "Estimate from tier 2 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "npi-university-of-bangladesh",
+  "name": "NPI University of Bangladesh",
+  "acronym": "NPIUB",
+  "established": "2015",
+  "city": "Manikganj",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "https://www.npiub.edu.bd",
+  "lat": 23.872,
+  "lng": 90.0027,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "rabindra-maitree-university",
+  "name": "Rabindra Maitree University",
+  "acronym": "RMU",
+  "established": "2015",
+  "city": "Kushtia",
+  "division": "Khulna",
+  "type": "General",
+  "website": "https://rmu.ac.bd/",
+  "lat": 23.903,
+  "lng": 89.1263,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "university-of-scholars",
+  "name": "University of Scholars",
+  "acronym": "IUS",
+  "established": "2015",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "https://ius.edu.bd/",
+  "lat": 23.7937,
+  "lng": 90.4055,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://ius.edu.bd/career-opportunities-at-scholars",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 30000,
+   "reportedUpdated": "2025-11",
+   "note": "",
+   "estimatedRange": [
+    27000,
+    34500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "university-of-creative-technology-chittagong",
+  "name": "University of Creative Technology Chittagong",
+  "acronym": "UCTC",
+  "established": "2015",
+  "city": "Chittagong",
+  "division": "Chattogram",
+  "type": "General",
+  "website": "http://www.uctc.edu.bd/",
+  "lat": 22.3685,
+  "lng": 91.8479,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "anwer-khan-modern-university",
+  "name": "Anwer Khan Modern University",
+  "acronym": "AKMU",
+  "established": "2016",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "https://akmu.edu.bd",
+  "lat": 23.8279,
+  "lng": 90.4157,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://akmu.edu.bd/category/job-notice/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 40000,
+   "reportedUpdated": "2025-10",
+   "note": "",
+   "estimatedRange": [
+    36000,
+    46000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "university-of-global-village",
+  "name": "University of Global Village",
+  "acronym": "UIGV",
+  "established": "2016",
+  "city": "Barisal",
+  "division": "Barishal",
+  "type": "General",
+  "website": "http://ugv.edu.bd/",
+  "lat": 22.7072,
+  "lng": 90.3523,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://ugv.edu.bd/job-corner",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "khulna-khan-bahadur-ahsanullah-university",
+  "name": "Khulna Khan Bahadur Ahsanullah University",
+  "acronym": "KKBAU",
+  "established": "2018",
+  "city": "Khulna",
+  "division": "Khulna",
+  "type": "General",
+  "website": "https://www.kkbau.ac.bd/",
+  "lat": 22.8396,
+  "lng": 89.5383,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://www.kkbau.ac.bd/career/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 32000,
+   "reportedUpdated": "2024-08",
+   "note": "Basic 22k",
+   "estimatedRange": [
+    29000,
+    37000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "trust-university-barishal",
+  "name": "Trust University, Barishal",
+  "acronym": "TUB",
+  "established": "2018",
+  "city": "Barisal",
+  "division": "Barishal",
+  "type": "General",
+  "website": "https://trustuniversity.edu.bd",
+  "lat": 22.701,
+  "lng": 90.3535,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "university-of-brahmanbaria",
+  "name": "University of Brahmanbaria",
+  "acronym": "UOB",
+  "established": "2018",
+  "city": "Brahamanbaria",
+  "division": "Chattogram",
+  "type": "General",
+  "website": "https://uob.edu.bd/",
+  "lat": 23.9671,
+  "lng": 91.1019,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://uob.edu.bd/category/job-notice/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 6,
+  "notes": null
+ },
+ {
+  "id": "university-of-skill-enrichment-and-technology",
+  "name": "University of Skill Enrichment and Technology",
+  "acronym": "USET",
+  "established": "2018",
+  "city": "Narayanganj",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://uset.edu.bd",
+  "lat": 23.6318,
+  "lng": 90.516,
+  "locationApprox": true,
+  "hasCSE": null,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 25000,
+   "reportedUpdated": "2025-04",
+   "note": "",
+   "estimatedRange": [
+    22500,
+    28500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "international-standard-university",
+  "name": "International Standard University",
+  "acronym": "ISU",
+  "established": "2018",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.isu.ac.bd",
+  "lat": 23.780103,
+  "lng": 90.406558,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://www.isu.ac.bd/jobs",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 40000,
+   "reportedUpdated": "2025-02",
+   "note": "Basic 22k; 2 bonuses",
+   "estimatedRange": [
+    36000,
+    46000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "znrf-university-of-management-sciences",
+  "name": "ZNRF University of Management Sciences",
+  "acronym": "ZUMS",
+  "established": "2018",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "http://www.zums.edu.bd",
+  "lat": 23.8243,
+  "lng": 90.4305,
+  "locationApprox": true,
+  "hasCSE": false,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "bandarban-university",
+  "name": "Bandarban University",
+  "acronym": "BdU",
+  "established": "2019",
+  "city": "Bandarban",
+  "division": "Chattogram",
+  "type": "General",
+  "website": "https://bubban.edu.bd",
+  "lat": 22.132,
+  "lng": 92.1703,
+  "locationApprox": false,
+  "hasCSE": null,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "rtm-al-kabir-technical-university",
+  "name": "RTM Al-Kabir Technical University",
+  "acronym": "RTM-AKTU",
+  "established": "2020",
+  "city": "Sylhet",
+  "division": "Sylhet",
+  "type": "General",
+  "website": "http://www.rtm-aktu.edu.bd/",
+  "lat": 24.8921,
+  "lng": 91.8491,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://www.rtm-aktu.ac.bd/pages/job-circular.html",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "international-islami-university-of-science-and-technology-bangladesh",
+  "name": "International Islami University of Science and Technology Bangladesh",
+  "acronym": "IIUSTB",
+  "established": "2023",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "Science and Technology",
+  "website": "https://www.iiustb.ac.bd/",
+  "lat": 23.8143,
+  "lng": 90.4005,
+  "locationApprox": true,
+  "hasCSE": null,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "microland-university-of-science-and-technology",
+  "name": "Microland University of Science and Technology",
+  "acronym": "MUST",
+  "established": "2014",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "Science and Technology",
+  "website": "https://www.microlanduniversity.org/",
+  "lat": 23.8067,
+  "lng": 90.4273,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "lalon-university-of-science-arts",
+  "name": "Lalon University of Science & Arts",
+  "acronym": "LUSA",
+  "established": "2023",
+  "city": "Kushtia",
+  "division": "Khulna",
+  "type": "Science and Arts",
+  "website": "https://www.lusa.ac.bd/",
+  "lat": 23.8857,
+  "lng": 89.1313,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://lusa.ac.bd/category/job-notice/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "grameen-university",
+  "name": "Grameen University",
+  "acronym": "GU",
+  "established": "2025",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "General",
+  "website": "https://grameenu.ac/",
+  "lat": 23.8003,
+  "lng": 90.4225,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://career.grameenu.ac/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "university-of-science-technology-chittagong",
+  "name": "University of Science & Technology Chittagong",
+  "acronym": "USTC",
+  "established": "1992",
+  "city": "Chittagong",
+  "division": "Chattogram",
+  "type": "STEM",
+  "website": "http://ustc.ac.bd/",
+  "lat": 22.3615,
+  "lng": 91.7973,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 32500,
+   "reportedUpdated": "2023-06",
+   "note": "30k-35k; exam bills 20k-30k/semester",
+   "estimatedRange": [
+    29000,
+    37500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "ahsanullah-university-of-science-and-technology",
+  "name": "Ahsanullah University of Science and Technology",
+  "acronym": "AUST",
+  "established": "1995",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "STEM",
+  "website": "http://www.aust.edu/",
+  "lat": 23.76361111,
+  "lng": 90.40694444,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 1,
+  "careerPortal": "https://www.aust.edu/notice",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page",
+   "LinkedIn"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 61000,
+   "reportedUpdated": "2025-11",
+   "note": "Basic 33k + others 28k; 7% increment; Sr. Lecturer after 2 yrs",
+   "estimatedRange": [
+    55000,
+    70000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "pundra-university-of-science-and-technology",
+  "name": "Pundra University of Science and Technology",
+  "acronym": "PDUST",
+  "established": "2001",
+  "city": "Bogra",
+  "division": "Rajshahi",
+  "type": "STEM",
+  "website": "http://www.pundrouniversity.edu.bd/",
+  "lat": 24.933,
+  "lng": 89.3473,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "bangladesh-university-of-business-and-technology",
+  "name": "Bangladesh University of Business and Technology",
+  "acronym": "BUBT",
+  "established": "2003",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "STEM",
+  "website": "http://www.bubt.edu.bd/",
+  "lat": 23.8065,
+  "lng": 90.3522,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://www.bubt.edu.bd/Home/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 57000,
+   "reportedUpdated": "2025-04",
+   "note": "Basic 34.5k; house 55% of basic",
+   "estimatedRange": [
+    51500,
+    65500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "atish-dipankar-university-of-science-and-technology",
+  "name": "Atish Dipankar University of Science and Technology",
+  "acronym": "ADUST",
+  "established": "2004",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "STEM",
+  "website": "http://www.adust.edu.bd/",
+  "lat": 23.867019,
+  "lng": 90.377283,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 30000,
+   "reportedUpdated": "2024-01",
+   "note": "5% increment; 2 bonuses (60%)",
+   "estimatedRange": [
+    27000,
+    34500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "zh-sikder-university-of-science-technology",
+  "name": "ZH Sikder University of Science & Technology",
+  "acronym": "ZHSUST",
+  "established": "2012",
+  "city": "Shariatpur",
+  "division": "Dhaka",
+  "type": "STEM",
+  "website": "https://zhsust.edu.bd/",
+  "lat": 23.2443,
+  "lng": 90.4488,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://zhsust.ac.bd/job-vacancy/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 1,
+  "notes": null
+ },
+ {
+  "id": "rajshahi-science-technology-university",
+  "name": "Rajshahi Science & Technology University",
+  "acronym": "RSTU",
+  "established": "2013",
+  "city": "Natore",
+  "division": "Rajshahi",
+  "type": "STEM",
+  "website": "http://rstu.edu.bd/",
+  "lat": 24.4118,
+  "lng": 89.0028,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "bangladesh-army-international-university-of-science-technology",
+  "name": "Bangladesh Army International University of Science & Technology",
+  "acronym": "BAIUST",
+  "established": "2015",
+  "city": "Comilla",
+  "division": "Chattogram",
+  "type": "STEM",
+  "website": "http://www.baiust.edu.bd/",
+  "lat": 23.46606,
+  "lng": 91.09678,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    38000,
+    58000
+   ],
+   "note": "Estimate from tier 2 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "bangladesh-army-university-of-science-technology-khulna",
+  "name": "Bangladesh Army University of Science & Technology, Khulna",
+  "acronym": "BAUST, Khulna",
+  "established": "2021",
+  "city": "Khulna",
+  "division": "Khulna",
+  "type": "STEM",
+  "website": "https://baustkhulna.ac.bd/",
+  "lat": 22.91824,
+  "lng": 89.50144,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    38000,
+    58000
+   ],
+   "note": "Estimate from tier 2 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "bangladesh-army-university-of-science-and-technology-saidpur",
+  "name": "Bangladesh Army University of Science and Technology, Saidpur",
+  "acronym": "BAUST, Saidpur",
+  "established": "2015",
+  "city": "Saidpur",
+  "division": "Rangpur",
+  "type": "STEM",
+  "website": "http://baust.edu.bd/",
+  "lat": 25.7631,
+  "lng": 88.9175,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://baust.edu.bd/archive/notices?category=job-notice",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 41000,
+   "reportedUpdated": "2024-08",
+   "note": "Basic 22k + house 8.8k + others; exam bills 5k-10k/semester",
+   "estimatedRange": [
+    37000,
+    47000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": "Your alma mater: Army-run universities often value their own toppers; a direct approach to the CSE head is realistic."
+ },
+ {
+  "id": "ccn-university-of-science-technology",
+  "name": "CCN University of Science & Technology",
+  "acronym": "CCNUST",
+  "established": "2015",
+  "city": "Comilla",
+  "division": "Chattogram",
+  "type": "STEM",
+  "website": "https://ccnust.ac.bd/",
+  "lat": 23.4163,
+  "lng": 91.1254,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "central-university-of-science-and-technology",
+  "name": "Central University of Science and Technology",
+  "acronym": "CUST",
+  "established": "2016",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "STEM",
+  "website": "http://cust.edu.bd/",
+  "lat": 23.8039,
+  "lng": 90.3875,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://cust.ac.bd/page/employee-recruitment-committee",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "dr-momtaz-begum-university-of-science-and-technology",
+  "name": "Dr. Momtaz Begum University of Science and Technology",
+  "acronym": "MUST",
+  "established": "2021",
+  "city": "Kishoreganj",
+  "division": "Dhaka",
+  "type": "STEM",
+  "website": "http://must.ac.bd/",
+  "lat": 24.4409,
+  "lng": 90.7886,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://must.ac.bd/career/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "central-women-s-university",
+  "name": "Central Women's University",
+  "acronym": "CWU",
+  "established": "1993",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "Women's studies",
+  "website": "http://www.cwu.edu.bd/",
+  "lat": 23.7201,
+  "lng": 90.4242,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "http://www.cwu.edu.bd/career",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "shanto-mariam-university-of-creative-technology",
+  "name": "Shanto-Mariam University of Creative Technology",
+  "acronym": "SMUCT",
+  "established": "2003",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "Creative technology",
+  "website": "http://smuct.edu.bd/",
+  "lat": 23.874,
+  "lng": 90.3905,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 37900,
+   "reportedUpdated": "2024-08",
+   "note": "Basic 20k",
+   "estimatedRange": [
+    34000,
+    43500
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "university-of-liberal-arts-bangladesh",
+  "name": "University of Liberal Arts Bangladesh",
+  "acronym": "ULAB",
+  "established": "2004",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "Media studies and journalism",
+  "website": "http://ulab.edu.bd/",
+  "lat": 23.7411,
+  "lng": 90.3744,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 1,
+  "careerPortal": "https://hr.ulab.edu.bd/jobs-ulab",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page",
+   "LinkedIn"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    60000,
+    95000
+   ],
+   "note": "Estimate from tier 1 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "bangladesh-university-of-health-sciences",
+  "name": "Bangladesh University of Health Sciences",
+  "acronym": "BUHS",
+  "established": "2012",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "Health Sciences",
+  "website": "http://buhs.ac.bd/",
+  "lat": 23.7832,
+  "lng": 90.3532,
+  "locationApprox": false,
+  "hasCSE": false,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": true,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "exim-bank-agricultural-university-bangladesh",
+  "name": "Exim Bank Agricultural University Bangladesh",
+  "acronym": "EBAUB",
+  "established": "2013",
+  "city": "Chapainawabganj",
+  "division": "Rajshahi",
+  "type": "Agricultural Science",
+  "website": "http://www.ebaub.edu.bd/",
+  "lat": 24.5969,
+  "lng": 88.2702,
+  "locationApprox": false,
+  "hasCSE": null,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": false,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 35000,
+   "reportedUpdated": "2025-02",
+   "note": "Eid bonus 21k x2",
+   "estimatedRange": [
+    31500,
+    40000
+   ],
+   "source": "Crowd-sourced lecturer salary reports (BD Faculty Salaries tracker, Salary-by-faculty blog)"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "bangladesh-army-university-of-engineering-technology",
+  "name": "Bangladesh Army University of Engineering & Technology",
+  "acronym": "BAUET",
+  "established": "2015",
+  "city": "Natore",
+  "division": "Rajshahi",
+  "type": "Engineering and Technology",
+  "website": "http://bauet.ac.bd/",
+  "lat": 24.2771,
+  "lng": 89.0133,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 2,
+  "careerPortal": "https://bauet.ac.bd/category/job-notice/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": 40500,
+   "reportedUpdated": "2026-11",
+   "note": "Official: consolidated 40,500 (Lecturer EEE/ICE circular, Nov 2026)",
+   "estimatedRange": [
+    36500,
+    46500
+   ],
+   "source": "Official circular"
+  },
+  "lecturerMentionsOnPortal": 6,
+  "notes": null
+ },
+ {
+  "id": "tagore-university-of-creative-arts",
+  "name": "Tagore University of Creative Arts",
+  "acronym": "TUCA",
+  "established": "2016",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "Creative",
+  "website": "https://www.tuca.edu.bd/",
+  "lat": 23.874,
+  "lng": 90.3836,
+  "locationApprox": false,
+  "hasCSE": false,
+  "tier": 3,
+  "careerPortal": "https://tuca.edu.bd/career/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 1,
+  "notes": null
+ },
+ {
+  "id": "islamic-university-of-technology",
+  "name": "Islamic University of Technology",
+  "acronym": "IUT",
+  "established": "style=\"text-align:center; width:5%;\"|1978",
+  "city": "Gazipur",
+  "division": "Dhaka",
+  "type": "style=\"text-align:center;\"|Yes",
+  "website": "http://www.iutoic-dhaka.edu/",
+  "lat": 23.94805556,
+  "lng": 90.37888889,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 1,
+  "careerPortal": "https://www.iutoic-dhaka.edu/jobs",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (Prothom Alo, The Daily Star, Bangladesh Pratidin)",
+   "University Facebook page",
+   "LinkedIn"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    60000,
+    95000
+   ],
+   "note": "Estimate from tier 1 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "asian-university-for-women",
+  "name": "Asian University for Women",
+  "acronym": "AUW",
+  "established": "style=\"text-align:center; width:5%;\"|2008",
+  "city": "Chittagong",
+  "division": "Chattogram",
+  "type": "style=\"text-align:center;\"|No",
+  "website": "https://asian-university.org/",
+  "lat": 22.358,
+  "lng": 91.824,
+  "locationApprox": false,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": "https://asian-university.org/career-opportunities/",
+  "websiteReachable": true,
+  "circularChannels": [
+   "University career page",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ },
+ {
+  "id": "ahsania-mission-university-of-science-and-technology",
+  "name": "Ahsania Mission University of Science and Technology",
+  "acronym": "AMUST",
+  "established": "2021",
+  "city": "Dhaka",
+  "division": "Dhaka",
+  "type": "STEM",
+  "website": "https://amust.edu.bd/",
+  "lat": 23.8235,
+  "lng": 90.4249,
+  "locationApprox": true,
+  "hasCSE": true,
+  "tier": 3,
+  "careerPortal": null,
+  "websiteReachable": null,
+  "circularChannels": [
+   "University notice board / website",
+   "bdjobs.com",
+   "Daily newspapers (national/local)",
+   "University Facebook page"
+  ],
+  "likelyWindows": [
+   "Oct–Dec (for Spring intake)",
+   "Mar–May (for Summer/Fall)",
+   "Jul–Aug (for Fall)"
+  ],
+  "salary": {
+   "reported": null,
+   "estimatedRange": [
+    25000,
+    40000
+   ],
+   "note": "Estimate from tier 3 peers (no report found)",
+   "source": "Estimate"
+  },
+  "lecturerMentionsOnPortal": 0,
+  "notes": null
+ }
+]

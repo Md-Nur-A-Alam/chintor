@@ -18,6 +18,11 @@ pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
     ->in('Feature');
 
+// CSE Pathway (chintor.com/cse), a separate site in cse/
+pest()->extend(Cse\Tests\TestCase::class)
+    ->use(RefreshDatabase::class)
+    ->in('../cse/tests/Feature');
+
 /*
 |--------------------------------------------------------------------------
 | Expectations

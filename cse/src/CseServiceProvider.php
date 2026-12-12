@@ -1,0 +1,61 @@
+<?php
+
+namespace Cse;
+
+use Cse\Console\ImportCommand;
+use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Http\Request;
+use Illuminate\Support\ServiceProvider;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+
+/**
+ * CSE Pathway: a separate website served at chintor.com/cse, kept apart
+ * from Chintor in every way.
+ *
+ * - Code, views, routes, translations, migrations, data, assets and tests
+ *   all live in this cse/ folder; nothing in Chintor links to it.
+ * - Error pages under /cse are its own, not Chintor's.
+ * - It has its own database (the "cse" connection, CSE_DB_* in .env) and,
+ *   for its admin panel, its own login.
+ *
+ * Wiring into the host app, to undo if the site is ever moved out:
+ * bootstrap/providers.php (this provider), composer.json autoload ("Cse\\"),
+ * vite.config.js (cse/resources entries), phpunit.xml (CSE_DB_* and the
+ * cse/tests suite), tests/Pest.php and .env (CSE_DB_*).
+ */
+class CseServiceProvider extends ServiceProvider
+{
+    /**
+     * The URL prefix: chintor.com/{PREFIX}.
+     */
+    public const PREFIX = 'cse';
+
+    public function register(): void
+    {
+        $this->mergeConfigFrom(dirname(__DIR__).'/config/database.php', 'database.connections.cse');
+    }
+
+    public function boot(): void
+    {
+        $base = dirname(__DIR__);
+
+        $this->loadRoutesFrom("{$base}/routes/web.php");
+        $this->loadViewsFrom("{$base}/resources/views", 'cse');
+        $this->loadTranslationsFrom("{$base}/resources/lang", 'cse');
+        $this->loadMigrationsFrom("{$base}/database/migrations");
+
+        $this->callAfterResolving(ExceptionHandler::class, function (ExceptionHandler $handler): void {
+            $handler->renderable(function (HttpExceptionInterface $exception, Request $request) {
+                if (! $request->is(self::PREFIX, self::PREFIX.'/*') || $request->expectsJson()) {
+                    return null;
+                }
+
+                return response()->view('cse::errors.http', ['status' => $exception->getStatusCode()], $exception->getStatusCode(), $exception->getHeaders());
+            });
+        });
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([ImportCommand::class]);
+        }
+    }
+}
