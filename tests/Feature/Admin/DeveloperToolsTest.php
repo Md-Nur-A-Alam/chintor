@@ -18,7 +18,7 @@ beforeEach(function () {
 test('only developers and admins can open the developer tools', function () {
     $this->actingAs($this->manager)->get('/admin/developer')->assertForbidden();
 
-    foreach (['/admin/developer', '/admin/developer/guide', '/admin/developer/database', '/admin/developer/schema', '/admin/developer/errors', '/admin/developer/staff'] as $url) {
+    foreach (['/admin/developer', '/admin/developer/guide', '/admin/developer/guide/git-hostinger', '/admin/developer/database', '/admin/developer/schema', '/admin/developer/errors', '/admin/developer/staff'] as $url) {
         $this->actingAs($this->developer)->get($url)->assertOk();
     }
 });
@@ -119,6 +119,14 @@ test('the developer guide ends with the project structure map', function () {
         ->get('/admin/developer/guide')
         ->assertSee('প্রজেক্ট কাঠামো — কোন ফাইল/ফোল্ডার কী কাজে')
         ->assertSee('olympiad-solutions/{সাল}.json');
+});
+
+test('the GitHub and Hostinger guide links its sections to their headings', function () {
+    $this->actingAs($this->developer)
+        ->get('/admin/developer/guide/git-hostinger')
+        ->assertSee('GitHub ও Hostinger')
+        ->assertSee('id="৫-ব্রাঞ্চ-কোনটার-কী-দায়িত্ব"', false)
+        ->assertSee('href="#৫-ব্রাঞ্চ-কোনটার-কী-দায়িত্ব"', false);
 });
 
 test('the README carries the same project structure map as the guide', function () {

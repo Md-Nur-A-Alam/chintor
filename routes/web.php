@@ -247,6 +247,7 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
         Route::middleware('can:developer.tools')->prefix('developer')->name('developer.')->group(function (): void {
             Route::get('/', [DeveloperController::class, 'index'])->name('index');
             Route::get('/guide', [DeveloperController::class, 'guide'])->name('guide');
+            Route::get('/guide/git-hostinger', [DeveloperController::class, 'gitGuide'])->name('git-guide');
             Route::get('/database', [DatabaseConsoleController::class, 'show'])->name('database');
             Route::post('/database', [DatabaseConsoleController::class, 'run'])->name('database.run');
             Route::get('/schema', [SchemaController::class, 'show'])->name('schema');

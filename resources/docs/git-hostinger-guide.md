@@ -458,7 +458,7 @@ cd ~/domains/chintor.com/chintor
 ```
 git status
 ```
-→ `On branch main` আর `nothing to commit, working tree clean` দেখতে চান। অন্য কিছু দেখলে দেখুন [১৬.৩](#১৬৩-git-pull-এ-error-your-local-changes-would-be-overwritten)।
+→ `On branch main` আর `nothing to commit, working tree clean` দেখতে চান। অন্য কিছু দেখলে দেখুন [১৬.৩](#১৬৩-git-pull-এ-error-your-local-changes--would-be-overwritten)।
 
 ```
 git pull

@@ -398,6 +398,78 @@
         }
     }
 
+    /*
+     * Long step-by-step guides (developer → GitHub ও Hostinger): numbered
+     * sections with dividers, warning call-outs, command boxes and tables
+     * that scroll on their own on phones.
+     */
+    .prose-guide {
+        & h2,
+        & h3 {
+            @apply scroll-mt-24;
+        }
+
+        & h1 {
+            @apply text-2xl sm:text-3xl;
+        }
+
+        & h2 {
+            @apply mt-14 border-t border-line pt-8 first:mt-0;
+        }
+
+        & h3 {
+            @apply mt-10 rounded-xl bg-surface-muted px-4 py-2.5 text-lg;
+        }
+
+        & .heading-anchor {
+            @apply ms-2 font-normal text-ink-subtle no-underline opacity-0 transition-opacity;
+        }
+
+        & h2:hover .heading-anchor,
+        & h3:hover .heading-anchor,
+        & .heading-anchor:focus-visible {
+            @apply opacity-100;
+        }
+
+        & blockquote {
+            @apply mb-5 rounded-xl border-l-4 border-accent bg-accent-soft/60 px-4 py-3 text-sm text-ink;
+
+            & p:last-child {
+                @apply mb-0;
+            }
+        }
+
+        & pre {
+            @apply bg-teal-950 text-sm leading-relaxed text-teal-50 ring-1 ring-line;
+
+            & code {
+                @apply text-inherit;
+            }
+        }
+
+        & li > ul,
+        & li > ol {
+            @apply mt-1 mb-1;
+        }
+
+        & li + li {
+            @apply mt-1;
+        }
+
+        & table {
+            @apply block max-w-full overflow-x-auto rounded-xl ring-1 ring-line;
+        }
+
+        & th,
+        & td {
+            @apply min-w-32;
+        }
+
+        & hr {
+            @apply my-8 border-line;
+        }
+    }
+
     /* Ambient brand light behind hero sections (CSS only — no image requests). */
     .bg-aurora {
         background:
