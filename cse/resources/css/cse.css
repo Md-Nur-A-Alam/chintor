@@ -235,3 +235,98 @@
         }
     }
 }
+
+
+/* Lecture and question text rendered from Markdown. */
+@layer components {
+    .cse-prose {
+        overflow-wrap: anywhere;
+        line-height: 1.7;
+    }
+
+    .cse-prose > * + * {
+        margin-top: 0.75rem;
+    }
+
+    .cse-prose h2 {
+        margin-top: 1.5rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--ink);
+    }
+
+    .cse-prose h3 {
+        margin-top: 1.25rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--ink);
+    }
+
+    .cse-prose ul,
+    .cse-prose ol {
+        padding-inline-start: 1.4rem;
+    }
+
+    .cse-prose ul {
+        list-style: disc;
+    }
+
+    .cse-prose ol {
+        list-style: decimal;
+    }
+
+    .cse-prose a {
+        color: var(--accent);
+        text-decoration: underline;
+    }
+
+    .cse-prose code {
+        border-radius: 0.375rem;
+        background: var(--surface-muted);
+        padding: 0.1rem 0.35rem;
+        font-size: 0.875em;
+    }
+
+    .cse-prose pre {
+        overflow-x: auto;
+        border-radius: 0.75rem;
+        background: var(--surface-muted);
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .cse-prose pre code {
+        background: transparent;
+        padding: 0;
+    }
+
+    .cse-prose table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+
+    .cse-prose th,
+    .cse-prose td {
+        border: 1px solid var(--line);
+        padding: 0.4rem 0.7rem;
+        text-align: start;
+    }
+
+    .cse-prose th {
+        background: var(--surface-muted);
+    }
+
+    .cse-prose img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .cse-prose blockquote {
+        border-inline-start: 4px solid var(--line-strong);
+        padding-inline-start: 1rem;
+        color: var(--ink-muted);
+    }
+}

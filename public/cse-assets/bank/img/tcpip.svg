@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="TCP/IP four layers and the OSI layers they map to">
+<rect width="640" height="280" rx="14" fill="#f4f8fd" stroke="#b3cbe9"/>
+<text x="320" y="26" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#0a2d5c">TCP/IP model (4 layers) vs OSI (7 layers)</text>
+<g font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">
+<rect x="40" y="48" width="260" height="96" rx="8" fill="#134a8c"/><text x="170" y="86">Application</text><text x="170" y="108" font-size="12" font-weight="400">HTTP · SMTP · DNS · FTP</text>
+<rect x="40" y="148" width="260" height="30" rx="8" fill="#1f5aa3"/><text x="170" y="168">Transport  (TCP · UDP)</text>
+<rect x="40" y="182" width="260" height="30" rx="8" fill="#4a7cbd"/><text x="170" y="202">Internet  (IP · ICMP · ARP)</text>
+<rect x="40" y="216" width="260" height="46" rx="8" fill="#ff6a00"/><text x="170" y="244">Network Access</text>
+<g fill="#0a2d5c">
+<rect x="340" y="48" width="260" height="30" rx="6" fill="#9db9dd"/><text x="470" y="68" fill="#0a2d5c">7 Application</text>
+<rect x="340" y="80" width="260" height="30" rx="6" fill="#9db9dd"/><text x="470" y="100" fill="#0a2d5c">6 Presentation</text>
+<rect x="340" y="112" width="260" height="32" rx="6" fill="#9db9dd"/><text x="470" y="133" fill="#0a2d5c">5 Session</text>
+<rect x="340" y="148" width="260" height="30" rx="6" fill="#b3cbe9"/><text x="470" y="168" fill="#0a2d5c">4 Transport</text>
+<rect x="340" y="182" width="260" height="30" rx="6" fill="#cfe0f2"/><text x="470" y="202" fill="#0a2d5c">3 Network</text>
+<rect x="340" y="216" width="260" height="22" rx="6" fill="#ffc6a0"/><text x="470" y="232" fill="#0a2d5c" font-size="12">2 Data link</text>
+<rect x="340" y="240" width="260" height="22" rx="6" fill="#ffc6a0"/><text x="470" y="256" fill="#0a2d5c" font-size="12">1 Physical</text></g>
+</g>
+<circle r="6" fill="#ff6a00"><animate attributeName="cx" values="20;20" dur="1s" repeatCount="indefinite"/><animate attributeName="cy" values="52;258;52" dur="5s" repeatCount="indefinite"/></circle>
+</svg>
