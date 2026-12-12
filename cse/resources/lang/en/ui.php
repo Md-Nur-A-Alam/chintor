@@ -258,7 +258,7 @@ return [
     ],
 
     'guide' => [
-        'planner' => ['title' => 'Study planner', 'subtitle' => ':from to :to. Subjects run in order; each has day-by-day topics with the questions to practise.', 'days' => ':count days', 'day' => 'Day :number', 'today' => 'today', 'topics' => ':count topics', 'back' => 'All subjects', 'questions' => ':count questions to practise', 'cover' => 'Cover'],
+        'planner' => ['progress' => 'Plan progress', 'day_of' => 'Day :day of :total', 'states' => ['past' => 'Done', 'now' => 'Now', 'next' => 'Coming'], 'answered' => ':count answered', 'accuracy' => ':percent% right', 'not_started' => 'Not practised yet', 'title' => 'Study planner', 'subtitle' => ':from to :to. Subjects run in order; each has day-by-day topics with the questions to practise.', 'days' => ':count days', 'day' => 'Day :number', 'today' => 'today', 'topics' => ':count topics', 'back' => 'All subjects', 'questions' => ':count questions to practise', 'cover' => 'Cover'],
         'question_types' => ['w' => 'Written', 'm' => 'Math / problem', 'c' => 'Code', 'v' => 'Viva', 'q' => 'MCQ fact'],
         'priority' => [1 => 'Must', 2 => 'Should', 3 => 'Good to know'],
         'kinds' => ['t' => 'Theory', 'm' => 'Math', 'c' => 'Code', 'd' => 'Diagram', 'v' => 'Viva'],

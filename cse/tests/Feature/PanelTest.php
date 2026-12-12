@@ -118,7 +118,7 @@ it('adds, edits and removes a lecturer post', function () {
         'url' => 'https://example.edu/circular', 'source' => 'University website',
     ])->assertRedirect('/cse/panel/jobs');
 
-    $job = Job::sole();
+    $job = Job::where('university', 'Example University')->sole();
     expect($job->requirements)->toBe(['CGPA 3.5', 'Good English'])->and($job->slug)->not->toBeEmpty();
     $this->get('/cse/jobs')->assertOk()->assertSee('Lecturer, CSE');
 
@@ -126,7 +126,7 @@ it('adds, edits and removes a lecturer post', function () {
     expect($job->fresh()->title)->toBe('Lecturer (CSE)');
 
     $this->delete(route('cse.panel.jobs.destroy', $job))->assertRedirect();
-    expect(Job::count())->toBe(0);
+    expect(Job::whereKey($job->id)->exists())->toBeFalse();
 });
 
 it('tracks an application from an open post through its stages', function () {

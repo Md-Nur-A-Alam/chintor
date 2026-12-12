@@ -8,6 +8,7 @@ use Cse\Models\Material;
 use Cse\Models\Topic;
 use Cse\Support\Study;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -23,12 +24,50 @@ class GuideController
 {
     private const PREP = ['lecturer' => 'prep-lecturer', 'masters' => 'prep-masters'];
 
-    public function planner(): View
+    /**
+     * The planner as a roadmap: subjects in their study order on a timeline,
+     * each with how much of its question bank the owner has practised and
+     * how well.
+     */
+    public function planner(Request $request): View
     {
         $planner = Document::read('planner');
         abort_if($planner === [], 404);
 
-        return view('cse::guide.planner', ['planner' => $planner, 'today' => today()->toDateString()]);
+        $today = today()->toDateString();
+        $accuracy = Study::topicAccuracy($request->user('cse'));
+        $topics = Topic::query()->withCount('questions')->get()->keyBy('slug');
+
+        $subjects = collect($planner['subjects'] ?? [])->map(function (array $subject) use ($accuracy, $topics, $today): array {
+            $slugs = collect($subject['links'] ?? [])
+                ->merge(collect($subject['topics'] ?? [])->flatMap(fn (array $topic): array => $topic['links'] ?? []))
+                ->map(fn (array $link): ?string => preg_match('#^/bank/qbank\?topic=([a-z0-9-]+)#', (string) ($link['href'] ?? ''), $match) ? $match[1] : null)
+                ->filter(fn (?string $slug): bool => $slug !== null && $topics->has($slug))->unique()->values();
+            $answered = $slugs->sum(fn (string $slug): int => $accuracy[$slug]['total'] ?? 0);
+            $correct = $slugs->sum(fn (string $slug): int => $accuracy[$slug]['correct'] ?? 0);
+
+            return $subject + [
+                'state' => match (true) {
+                    $subject['end'] < $today => 'past',
+                    $subject['start'] <= $today => 'now',
+                    default => 'next',
+                },
+                'bank' => $slugs->map(fn (string $slug): Topic => $topics[$slug])->all(),
+                'answered' => $answered,
+                'accuracy' => $answered > 0 ? (int) round($correct / $answered * 100) : null,
+            ];
+        });
+
+        $total = max(1, (int) $subjects->sum('days'));
+        $elapsed = min($total, max(0, (int) Carbon::parse($planner['start'])->diffInDays(today(), false) + 1));
+
+        return view('cse::guide.planner', [
+            'planner' => $planner,
+            'subjects' => $subjects,
+            'today' => $today,
+            'elapsed' => $elapsed,
+            'total' => $total,
+        ]);
     }
 
     public function plannerSubject(string $subject): View
