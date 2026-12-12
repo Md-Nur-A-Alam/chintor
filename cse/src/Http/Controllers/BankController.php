@@ -53,10 +53,12 @@ class BankController
         $level = in_array((int) $request->query('level'), [1, 2, 3], true) ? (int) $request->query('level') : null;
         $kind = in_array($request->query('kind'), Question::KINDS, true) ? $request->query('kind') : null;
         $status = in_array($request->query('status'), self::STATUSES, true) ? $request->query('status') : null;
+        $single = $request->integer('question') ?: null;
 
         Study::visited($admin, $topic->displayName(), 'practice');
 
         $questions = $topic->questions()
+            ->when($single, fn ($query, int $id) => $query->whereKey($id))
             ->when($level, fn ($query, int $level) => $query->where('level', $level))
             ->when($kind, fn ($query, string $kind) => $query->where('kind', $kind))
             ->when($status === 'new', fn ($query) => $query->whereNotIn('id', $admin->attempts()->where('question_type', 'bank')->select('question_id')))
@@ -72,6 +74,7 @@ class BankController
             'level' => $level,
             'kind' => $kind,
             'status' => $status,
+            'single' => $single,
             'topics' => Topic::query()->orderBy('position')->get(),
             'record' => Study::topicAccuracy($admin)[$topic->slug] ?? null,
             'answered' => $admin->attempts()->where('question_type', 'bank')->where('topic_slug', $topic->slug)->distinct()->count('question_id'),

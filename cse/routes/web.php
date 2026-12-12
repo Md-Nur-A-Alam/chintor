@@ -13,6 +13,7 @@ use Cse\Http\Controllers\Panel\MaterialController;
 use Cse\Http\Controllers\Panel\QuestionController;
 use Cse\Http\Controllers\PracticeController;
 use Cse\Http\Controllers\ProgressController;
+use Cse\Http\Controllers\SearchController;
 use Cse\Http\Controllers\SiteController;
 use Cse\Http\Controllers\StudyController;
 use Cse\Http\Middleware\Authenticate;
@@ -55,6 +56,8 @@ Route::middleware(['web', SetLocale::class])
             Route::get('/notes/{note?}', [GuideController::class, 'notes'])->name('notes');
             Route::get('/materials', [GuideController::class, 'materials'])->name('materials');
             Route::get('/materials/{folder}/{file}', [GuideController::class, 'material'])->where(['folder' => '[a-z0-9-]+', 'file' => '[A-Za-z0-9._-]+\.pdf'])->name('materials.file');
+            Route::get('/materials/{folder}/{file}/view', [GuideController::class, 'materialView'])->where(['folder' => '[a-z0-9-]+', 'file' => '[A-Za-z0-9._-]+\.pdf'])->name('materials.view');
+            Route::get('/search', SearchController::class)->middleware('throttle:120,1')->name('search');
             Route::get('/archive', [BankController::class, 'archive'])->name('archive');
             Route::get('/review', [PracticeController::class, 'review'])->name('review');
             Route::get('/flashcards', [PracticeController::class, 'flashcards'])->name('flashcards');

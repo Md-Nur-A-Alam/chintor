@@ -6,6 +6,8 @@ use Cse\Models\Document;
 use Cse\Models\Lesson;
 use Cse\Models\Material;
 use Cse\Models\Topic;
+use Cse\Support\Study;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -88,6 +90,21 @@ class GuideController
     {
         return view('cse::guide.materials', [
             'folders' => Material::query()->orderBy('folder_name')->orderByDesc('added_on')->orderBy('title')->get()->groupBy('folder'),
+        ]);
+    }
+
+    /**
+     * A study file shown inside the site, with the other files of its folder
+     * beside it.
+     */
+    public function materialView(Request $request, string $folder, string $file): View
+    {
+        $material = Material::query()->where('folder', $folder)->where('file_name', $file)->firstOrFail();
+        Study::visited($request->user('cse'), $material->title, 'material');
+
+        return view('cse::guide.material', [
+            'material' => $material,
+            'siblings' => Material::query()->where('folder', $folder)->orderBy('title')->get(),
         ]);
     }
 

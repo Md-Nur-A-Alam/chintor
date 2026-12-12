@@ -70,7 +70,14 @@
         </aside>
 
         <div class="min-w-0">
-            <p class="mb-3 text-sm font-semibold text-ink-muted">{{ __('cse::ui.bank.questions', ['count' => number_format($questions->total())]) }}</p>
+            @if ($single)
+                <p class="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-brand-soft px-4 py-2 text-sm text-ink">
+                    {{ __('cse::ui.bank.single') }}
+                    <a href="{{ route('cse.bank.practice', $topic) }}" class="font-semibold text-brand underline dark:text-teal-200">{{ __('cse::ui.bank.show_all') }}</a>
+                </p>
+            @else
+                <p class="mb-3 text-sm font-semibold text-ink-muted">{{ __('cse::ui.bank.questions', ['count' => number_format($questions->total())]) }}</p>
+            @endif
             <div class="columns-1 gap-4 md:columns-3 lg:columns-2 xl:columns-3 2xl:columns-4 [&>*]:mb-4 [&>*]:break-inside-avoid">
                 @forelse ($questions as $question)
                     <x-cse::question-card :question="$question" :number="$questions->firstItem() + $loop->index" />

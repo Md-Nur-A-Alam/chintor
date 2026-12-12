@@ -179,6 +179,8 @@ return [
     ],
 
     'bank' => [
+        'single' => 'Showing the question you searched for.',
+        'show_all' => 'Show all questions',
         'bookmark' => 'Bookmark',
         'coverage' => 'Answered',
         'this_page' => 'This visit',
@@ -226,6 +228,7 @@ return [
 
     'learn' => [
         'title' => 'Lessons',
+        'position' => 'Lesson :number of :count',
         'subtitle' => 'A lecture, teaching slides and practice questions for every topic. Answers you pick are saved in this browser.',
         'subjects' => ['os' => 'Operating System'],
         'lessons' => ':count lessons',
@@ -274,7 +277,7 @@ return [
             'resources' => 'Books and courses',
         ],
         'notes' => ['title' => 'Lecture notes', 'subtitle' => 'Notes typed from lecture handouts, page by page.', 'contents' => 'Contents', 'page' => 'Page :number', 'source' => 'Source: :source'],
-        'materials' => ['title' => 'Materials', 'subtitle' => 'PDF notes and slides to download.', 'download' => 'Download', 'added' => 'added :date', 'empty' => 'No files yet.'],
+        'materials' => ['title' => 'Materials', 'subtitle' => 'PDF notes and slides to download.', 'download' => 'Download', 'added' => 'added :date', 'empty' => 'No files yet.', 'read' => 'Read', 'new_tab' => 'New tab', 'open' => 'Open the PDF', 'phone_hint' => 'Phones open PDFs in their own viewer.'],
     ],
 
     'auth' => [
@@ -319,7 +322,7 @@ return [
         'last_30' => 'Last 30 days: :value',
         'continue' => 'Continue where you left',
         'nothing_yet' => 'Open a topic or a lesson and it will wait for you here.',
-        'kinds' => ['topic' => 'Topic', 'practice' => 'Practice', 'lesson' => 'Lesson'],
+        'kinds' => ['topic' => 'Topic', 'practice' => 'Practice', 'lesson' => 'Lesson', 'material' => 'PDF'],
         'quick' => 'Quick start',
         'mock_exam' => 'Mock exam',
         'past_questions' => 'Past questions',
@@ -538,5 +541,21 @@ return [
         ],
         'notes' => 'Notes',
         'empty' => 'Empty',
+    ],
+    'search' => [
+        'button' => 'Search',
+        'placeholder' => 'Search topics, lessons, questions, posts…',
+        'hint' => 'Type at least 2 letters.',
+        'empty' => 'Nothing found for ":term".',
+        'loading' => 'Searching…',
+        'keys' => '↑↓ to move · Enter to open · Esc to close',
+        'questions' => ':count questions',
+        'pages' => 'Pages',
+        'groups' => ['topics' => 'Topics', 'lessons' => 'Lessons', 'questions' => 'Questions', 'jobs' => 'Lecturer posts', 'universities' => 'Universities', 'masters' => 'Masters', 'materials' => 'PDFs', 'notes' => 'Lecture notes'],
+    ],
+    'reading' => [
+        'contents' => 'On this page',
+        'lessons' => 'Lessons',
+        'top' => 'Back to top',
     ],
 ];

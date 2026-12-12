@@ -18,7 +18,11 @@
                             <p class="truncate font-semibold text-ink" title="{{ $file->title }}">{{ $file->title }}</p>
                             <p class="truncate text-sm text-ink-subtle">{{ collect([$file->source, number_format($file->bytes / 1048576, 1).' MB', $file->added_on ? __('cse::ui.guide.materials.added', ['date' => $file->added_on->translatedFormat('j M Y')]) : null])->filter()->implode(' · ') }}</p>
                         </div>
-                        <a href="{{ route('cse.materials.file', [$file->folder, $file->file_name]) }}" target="_blank" rel="noopener" class="inline-flex min-h-10 shrink-0 items-center rounded-xl bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover">{{ __('cse::ui.guide.materials.download') }}</a>
+                        <a href="{{ route('cse.materials.view', [$file->folder, $file->file_name]) }}" class="inline-flex min-h-10 shrink-0 items-center rounded-xl bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover">{{ __('cse::ui.guide.materials.read') }}</a>
+                        <a href="{{ route('cse.materials.file', [$file->folder, $file->file_name]) }}" download title="{{ __('cse::ui.guide.materials.download') }}" class="grid size-10 shrink-0 place-items-center rounded-xl border border-line text-ink-muted hover:bg-surface-muted hover:text-ink">
+                            <span class="sr-only">{{ __('cse::ui.guide.materials.download') }}</span>
+                            <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+                        </a>
                     </article>
                 @endforeach
             </div>

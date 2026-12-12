@@ -155,7 +155,56 @@
                     <img src="{{ asset('cse-assets/mark.png') }}" alt="" class="size-8 rounded-lg" width="32" height="32">
                     <span class="font-bold text-ink">{{ __('cse::ui.brand') }}</span>
                 </a>
-                <div class="ms-auto flex items-center gap-2">
+                @php($searchPages = collect($navigation)->flatten(1)->map(fn (array $item): array => ['title' => __("cse::ui.nav.{$item[1]}"), 'detail' => '', 'url' => route($item[0], $item[3] ?? [])])->values()->all())
+                <div x-data="cseSearch({ url: @js(route('cse.search')), pages: @js($searchPages), pagesLabel: @js(__('cse::ui.search.pages')) })" class="contents">
+                    <button type="button" x-on:click="show()" aria-haspopup="dialog"
+                            class="ms-auto inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-line px-2.5 text-sm text-ink-subtle hover:bg-surface-muted hover:text-ink lg:ms-0 lg:w-72 lg:px-3 xl:w-96">
+                        <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                        <span class="sr-only lg:not-sr-only lg:flex-1 lg:text-start">{{ __('cse::ui.search.button') }}</span>
+                        <kbd class="hidden rounded-md border border-line bg-surface-muted px-1.5 text-[11px] font-semibold lg:inline">Ctrl K</kbd>
+                    </button>
+
+                    <template x-teleport="body">
+                        <div x-show="open" x-cloak x-on:keydown.escape.window="close()" class="fixed inset-0 z-50 flex items-start justify-center p-3 pt-[8vh] sm:p-6 sm:pt-[12vh]" role="dialog" aria-modal="true" aria-label="{{ __('cse::ui.search.button') }}">
+                            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" x-on:click="close()" x-transition.opacity></div>
+                            <div class="relative flex max-h-[80vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl" x-transition>
+                                <div class="flex items-center gap-3 border-b border-line px-4">
+                                    <svg class="size-5 shrink-0 text-ink-subtle" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                                    <input x-ref="input" x-model="term" type="search" autocomplete="off" spellcheck="false"
+                                           x-on:keydown.down.prevent="move(1)" x-on:keydown.up.prevent="move(-1)" x-on:keydown.enter.prevent="go()"
+                                           placeholder="{{ __('cse::ui.search.placeholder') }}" aria-label="{{ __('cse::ui.search.placeholder') }}"
+                                           class="h-14 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-ink-subtle focus:outline-none">
+                                    <span x-show="loading" class="size-4 shrink-0 animate-spin rounded-full border-2 border-line border-t-accent" aria-hidden="true"></span>
+                                    <button type="button" x-on:click="close()" class="rounded-md border border-line px-1.5 text-[11px] font-semibold text-ink-subtle">Esc</button>
+                                </div>
+                                <div class="overflow-y-auto overscroll-contain p-2" aria-live="polite">
+                                    <template x-for="section in sections" :key="section.key">
+                                        <section class="mb-2">
+                                            <p class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-ink-subtle" x-text="section.label"></p>
+                                            <ul>
+                                                <template x-for="hit in section.hits" :key="hit.url">
+                                                    <li>
+                                                        <a x-bind:href="hit.url" x-on:mouseenter="active = indexOf(hit)" x-bind:data-active="(indexOf(hit) === active).toString()"
+                                                           class="flex min-h-11 flex-col justify-center rounded-xl px-3 py-2"
+                                                           x-bind:class="indexOf(hit) === active ? 'bg-brand text-brand-ink' : 'text-ink'">
+                                                            <span class="line-clamp-1 text-sm font-semibold" x-text="hit.title"></span>
+                                                            <span x-show="hit.detail" class="line-clamp-1 text-xs opacity-75" x-text="hit.detail"></span>
+                                                        </a>
+                                                    </li>
+                                                </template>
+                                            </ul>
+                                        </section>
+                                    </template>
+                                    <p x-show="term.trim().length >= 2 && ! loading && sections.length === 0" class="px-3 py-8 text-center text-sm text-ink-muted"
+                                       x-text="@js(__('cse::ui.search.empty', ['term' => '__TERM__'])).replace('__TERM__', term.trim())"></p>
+                                </div>
+                                <p class="hidden border-t border-line px-4 py-2 text-xs text-ink-subtle sm:block">{{ __('cse::ui.search.keys') }}</p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="flex items-center gap-2 lg:ms-auto">
                     @if ($header['deadline'])
                         <a href="{{ $header['deadline']['url'] }}" title="{{ $header['deadline']['who'] }}: {{ $header['deadline']['what'] }}"
                            class="hidden h-10 max-w-72 items-center gap-2 rounded-xl border border-line px-3 text-sm hover:bg-surface-muted md:inline-flex">

@@ -32,6 +32,7 @@ class LearnController
             'lesson' => $current,
             'slides' => $current->slideList(),
             'questions' => $current->questions->groupBy('type')->sortBy(fn ($group, string $type): int => (int) array_search($type, LessonQuestion::TYPES, true)),
+            'siblings' => $siblings,
             'previous' => $position > 0 ? $siblings[$position - 1] : null,
             'next' => $siblings[$position + 1] ?? null,
         ]);
