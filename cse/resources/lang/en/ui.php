@@ -259,6 +259,17 @@ return [
         'materials' => ['title' => 'Materials', 'subtitle' => 'PDF notes and slides to download.', 'download' => 'Download', 'added' => 'added :date', 'empty' => 'No files yet.'],
     ],
 
+    'auth' => [
+        'title' => 'Sign in',
+        'subtitle' => 'CSE Pathway is private.',
+        'email' => 'Email',
+        'password' => 'Password',
+        'remember' => 'Keep me signed in on this device',
+        'submit' => 'Sign in',
+        'logout' => 'Sign out',
+        'failed' => 'These details do not match.',
+    ],
+
     'months' => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     'errors' => [
         'home' => 'Back to the dashboard',

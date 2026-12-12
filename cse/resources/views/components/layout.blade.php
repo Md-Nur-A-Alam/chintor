@@ -35,6 +35,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ? $title.' · ' : '' }}{{ __('cse::ui.brand') }}</title>
     <link rel="icon" type="image/png" href="{{ asset('cse-assets/icon.png') }}">
     <script>
@@ -47,6 +48,12 @@
             document.documentElement.dataset.theme = theme;
         })();
     </script>
+    @auth('cse')
+        <script>
+            window.cseProgressUrl = @js(url('/cse/progress'));
+            window.cseProgress = @js(auth('cse')->user()->progress()->pluck('data', 'key'));
+        </script>
+    @endauth
     @vite(['cse/resources/css/cse.css', 'cse/resources/js/cse.js'])
 </head>
 <body class="min-h-screen bg-canvas font-sans text-ink antialiased" x-data="{ menuOpen: false }">
@@ -54,7 +61,7 @@
 
     <header class="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
         <div class="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
-            <button type="button" class="grid size-11 place-items-center rounded-xl text-ink-muted hover:bg-surface-muted lg:hidden"
+            <button type="button" class="grid size-11 place-items-center rounded-xl text-ink-muted hover:bg-surface-muted lg:hidden {{ auth('cse')->check() ? '' : 'hidden' }}"
                     x-on:click="menuOpen = ! menuOpen" x-bind:aria-expanded="menuOpen" aria-controls="cse-nav">
                 <span class="sr-only">{{ __('cse::ui.menu') }}</span>
                 <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -69,6 +76,12 @@
             </a>
 
             <div class="ms-auto flex items-center gap-2">
+                @auth('cse')
+                    <form method="POST" action="{{ route('cse.logout') }}">
+                        @csrf
+                        <button type="submit" class="inline-flex h-10 items-center rounded-xl border border-line px-3 text-sm font-semibold text-ink-muted hover:bg-surface-muted">{{ __('cse::ui.auth.logout') }}</button>
+                    </form>
+                @endauth
                 <a href="{{ route('cse.language', $otherLocale) }}" class="inline-flex h-10 items-center rounded-xl border border-line px-3 text-sm font-semibold text-ink-muted hover:bg-surface-muted" aria-label="{{ __('cse::ui.language_label') }}">
                     {{ __('cse::ui.language') }}
                 </a>
@@ -82,6 +95,7 @@
     </header>
 
     <div class="mx-auto flex max-w-7xl gap-6 px-4 sm:px-6">
+        @auth('cse')
         <nav id="cse-nav" aria-label="{{ __('cse::ui.nav.label') }}"
              class="fixed inset-y-16 left-0 z-20 w-64 shrink-0 overflow-y-auto border-e border-line bg-surface p-4 lg:static lg:block lg:border-0 lg:bg-transparent lg:px-0 lg:py-6"
              x-bind:class="menuOpen ? 'block' : 'hidden lg:block'">
@@ -103,6 +117,7 @@
                 </ul>
             @endforeach
         </nav>
+        @endauth
 
         <main id="main" class="min-w-0 flex-1 py-6 sm:py-8">
             {{ $slot }}

@@ -1,7 +1,9 @@
 /*
- * CSE Pathway scripts: Alpine, the light/dark switch and the university
- * watchlist. Kept apart from Chintor's app.js; browser storage uses its own
- * "cse-" keys.
+ * CSE Pathway scripts: Alpine, the light/dark switch and the owner's
+ * progress (answers, topics ticked, universities starred). Progress is kept
+ * on the server (window.cseProgress, saved through PUT /cse/progress/{key})
+ * so it follows the owner to any device; the browser copy is a cache and a
+ * one-time import of what was saved here before sign-in existed.
  */
 import Alpine from 'alpinejs';
 
@@ -28,8 +30,45 @@ function write(key, value) {
     }
 }
 
+const saveTimers = {};
+
+/**
+ * Saves a progress value on the server shortly after the last change.
+ */
+function save(key, value) {
+    clearTimeout(saveTimers[key]);
+    saveTimers[key] = setTimeout(() => {
+        const token = document.querySelector('meta[name="csrf-token"]')?.content;
+
+        fetch(`${window.cseProgressUrl}/${key}`, {
+            method: 'PUT',
+            keepalive: true,
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': token ?? '' },
+            body: JSON.stringify({ data: value }),
+        }).catch(() => {});
+    }, 600);
+}
+
+/**
+ * The saved value of a progress key: the server's copy, or, when the server
+ * has none yet, what this browser saved earlier (which is then uploaded).
+ */
+function progress(key, localKey, fallback) {
+    const server = window.cseProgress?.[key];
+    const isEmpty = (value) => value === undefined || value === null || (Array.isArray(value) ? value.length === 0 : Object.keys(value).length === 0);
+    const local = read(localKey, fallback);
+
+    if (isEmpty(server) && !isEmpty(local)) {
+        save(key, local);
+
+        return local;
+    }
+
+    return Array.isArray(fallback) ? (Array.isArray(server) ? server : fallback) : (Array.isArray(server) || !server ? fallback : server);
+}
+
 Alpine.store('watchlist', {
-    ids: read(WATCH_KEY, []),
+    ids: progress('watchlist', WATCH_KEY, []),
 
     has(id) {
         return this.ids.includes(id);
@@ -38,15 +77,17 @@ Alpine.store('watchlist', {
     toggle(id) {
         this.ids = this.has(id) ? this.ids.filter((item) => item !== id) : [...this.ids, id];
         write(WATCH_KEY, this.ids);
+        save('watchlist', this.ids);
     },
 });
 
 Alpine.store('progress', {
-    answers: read(ANSWERS_KEY, {}),
+    answers: progress('answers', ANSWERS_KEY, {}),
 
     record(id, choice) {
         this.answers = { ...this.answers, [id]: choice };
         write(ANSWERS_KEY, this.answers);
+        save('answers', this.answers);
     },
 
     forget(id) {
@@ -54,11 +95,12 @@ Alpine.store('progress', {
 
         this.answers = rest;
         write(ANSWERS_KEY, this.answers);
+        save('answers', this.answers);
     },
 });
 
 Alpine.store('done', {
-    items: read(DONE_KEY, {}),
+    items: progress('done', DONE_KEY, {}),
 
     has(key) {
         return Boolean(this.items[key]);
@@ -69,6 +111,7 @@ Alpine.store('done', {
 
         this.items = removed ? rest : { ...this.items, [key]: true };
         write(DONE_KEY, this.items);
+        save('done', this.items);
     },
 });
 

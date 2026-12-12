@@ -2,6 +2,7 @@
 
 namespace Cse;
 
+use Cse\Console\CreateAdminCommand;
 use Cse\Console\ImportBankCommand;
 use Cse\Console\ImportCommand;
 use Cse\Console\ImportLearnCommand;
@@ -17,6 +18,7 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
  * - Code, views, routes, translations, migrations, assets and tests
  *   all live in this cse/ folder; nothing in Chintor links to it.
  * - Error pages under /cse are its own, not Chintor's.
+ * - Everything sits behind its own sign-in (guard "cse", table cse_admins).
  * - It has its own MySQL database (the "cse" connection, CSE_DB_* in .env),
  *   which holds all of its data, and its own admin login.
  *
@@ -35,6 +37,8 @@ class CseServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(dirname(__DIR__).'/config/database.php', 'database.connections.cse');
+        $this->mergeConfigFrom(dirname(__DIR__).'/config/auth-guard.php', 'auth.guards.cse');
+        $this->mergeConfigFrom(dirname(__DIR__).'/config/auth-provider.php', 'auth.providers.cse_admins');
     }
 
     public function boot(): void
@@ -57,7 +61,7 @@ class CseServiceProvider extends ServiceProvider
         });
 
         if ($this->app->runningInConsole()) {
-            $this->commands([ImportCommand::class, ImportBankCommand::class, ImportLearnCommand::class]);
+            $this->commands([ImportCommand::class, ImportBankCommand::class, ImportLearnCommand::class, CreateAdminCommand::class]);
         }
     }
 }
