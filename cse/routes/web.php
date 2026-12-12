@@ -2,6 +2,7 @@
 
 use Cse\CseServiceProvider;
 use Cse\Http\Controllers\BankController;
+use Cse\Http\Controllers\LearnController;
 use Cse\Http\Controllers\SiteController;
 use Cse\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +29,8 @@ Route::middleware(['web', SetLocale::class])
         Route::get('/bank', [BankController::class, 'index'])->name('bank');
         Route::get('/bank/{topic:slug}', [BankController::class, 'topic'])->name('bank.topic');
         Route::get('/bank/{topic:slug}/practice', [BankController::class, 'practice'])->name('bank.practice');
+        Route::get('/learn', [LearnController::class, 'index'])->name('learn');
+        Route::get('/learn/{subject}/{lesson}', [LearnController::class, 'show'])->name('learn.show');
         Route::get('/archive', [BankController::class, 'archive'])->name('archive');
 
         Route::get('/language/{locale}', [SiteController::class, 'language'])

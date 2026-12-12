@@ -12,6 +12,7 @@
         ],
         'higher' => [['cse.masters', 'masters', 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5']],
         'practice' => [
+            ['cse.learn', 'learn', 'M3 6l9-3 9 3-9 3zM7 9v6c2 2 8 2 10 0V9M21 6v6'],
             ['cse.bank', 'bank', 'M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h12M9 7h6'],
             ['cse.archive', 'archive', 'M4 7h16v13H4zM3 4h18v3H3zM10 12h4'],
         ],
