@@ -50,7 +50,7 @@
                 </p>
                 <p class="mt-3 line-clamp-2 font-semibold">{{ $next['label'] }}</p>
                 <p class="mt-1 text-sm text-brand-ink/75">
-                    {{ $next['kind'] === 'job' ? __('cse::ui.dashboard.job_deadline') : __('cse::ui.dashboard.msc_window') }}
+                    {{ match ($next['kind']) { 'job' => __('cse::ui.dashboard.job_deadline'), 'event' => __('cse::ui.panel.events.kinds.'.$next['type']), default => __('cse::ui.dashboard.msc_window') } }}
                     · {{ $next['date']->translatedFormat('j M Y') }}
                     @if ($next['confidence']) · {{ __('cse::ui.dashboard.expected') }} @endif
                 </p>
@@ -159,7 +159,7 @@
                             <div class="text-lg font-bold tabular-nums text-ink">{{ $event['date']->day }}</div>
                         </div>
                         <div class="min-w-0 flex-1">
-                            <p class="text-xs font-semibold {{ $event['kind'] === 'job' ? 'text-accent-ink' : 'text-brand dark:text-teal-300' }}">{{ $event['kind'] === 'job' ? __('cse::ui.dashboard.job_deadline') : __('cse::ui.dashboard.msc_window') }}@if ($event['confidence']) · {{ __('cse::ui.dashboard.expected') }}@endif</p>
+                            <p class="text-xs font-semibold {{ $event['kind'] === 'masters' ? 'text-brand dark:text-teal-300' : 'text-accent-ink' }}">{{ match ($event['kind']) { 'job' => __('cse::ui.dashboard.job_deadline'), 'event' => __('cse::ui.panel.events.kinds.'.$event['type']), default => __('cse::ui.dashboard.msc_window') } }}@if ($event['confidence']) · {{ __('cse::ui.dashboard.expected') }}@endif</p>
                             @if ($event['url'])
                                 <a href="{{ $event['url'] }}" target="_blank" rel="noopener" class="block truncate text-sm font-semibold text-ink hover:underline">{{ $event['label'] }}</a>
                             @else

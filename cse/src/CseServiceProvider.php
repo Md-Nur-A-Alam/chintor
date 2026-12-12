@@ -6,10 +6,12 @@ use Cse\Console\CreateAdminCommand;
 use Cse\Console\ImportBankCommand;
 use Cse\Console\ImportCommand;
 use Cse\Console\ImportLearnCommand;
+use Cse\Models\Event;
 use Cse\Models\Job;
 use Cse\Support\Study;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -56,9 +58,7 @@ class CseServiceProvider extends ServiceProvider
         View::composer('cse::components.layout', function ($view): void {
             $admin = auth('cse')->user();
 
-            $view->with('header', $admin ? Study::header($admin) + [
-                'deadline' => Job::query()->whereDate('deadline', '>=', today())->orderBy('deadline')->first(['university', 'title', 'deadline']),
-            ] : null);
+            $view->with('header', $admin ? Study::header($admin) + ['deadline' => self::nextDate()] : null);
         });
 
         $this->callAfterResolving(ExceptionHandler::class, function (ExceptionHandler $handler): void {
@@ -74,5 +74,22 @@ class CseServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([ImportCommand::class, ImportBankCommand::class, ImportLearnCommand::class, CreateAdminCommand::class]);
         }
+    }
+
+    /**
+     * The nearest job deadline or own date, for the header chip.
+     *
+     * @return array{who: string, what: string, date: Carbon, url: string}|null
+     */
+    private static function nextDate(): ?array
+    {
+        $job = Job::query()->whereDate('deadline', '>=', today()->toDateString())->orderBy('deadline')->first(['university', 'title', 'deadline']);
+        $event = Event::query()->whereDate('date', '>=', today()->toDateString())->orderBy('date')->first(['university', 'title', 'date']);
+
+        if ($event && (! $job || $event->date->lt($job->deadline))) {
+            return ['who' => $event->university ?: $event->title, 'what' => $event->title, 'date' => $event->date, 'url' => route('cse.panel.events')];
+        }
+
+        return $job ? ['who' => $job->university, 'what' => $job->title, 'date' => $job->deadline, 'url' => route('cse.jobs')] : null;
     }
 }

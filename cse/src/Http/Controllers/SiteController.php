@@ -5,6 +5,7 @@ namespace Cse\Http\Controllers;
 use Cse\Http\Middleware\SetLocale;
 use Cse\Models\Aggregator;
 use Cse\Models\Document;
+use Cse\Models\Event;
 use Cse\Models\Job;
 use Cse\Models\JobHistory;
 use Cse\Models\MastersProgram;
@@ -34,7 +35,7 @@ class SiteController
         $today = today();
         $universities = University::query()->where('has_cse', true)->get();
         $jobs = Job::query()->orderBy('deadline')->get();
-        $timeline = $this->timeline($jobs, MastersProgram::query()->orderBy('position')->get(), $today);
+        $timeline = $this->timeline($jobs, MastersProgram::query()->orderBy('position')->get(), Event::query()->whereDate('date', '>=', $today->copy()->subDay()->toDateString())->get(), $today);
 
         return view('cse::site.dashboard', [
             'today' => $today,
@@ -134,13 +135,15 @@ class SiteController
     }
 
     /**
-     * Job deadlines and expected masters windows still ahead, soonest first.
+     * Job deadlines, the owner's own dates and expected masters windows still
+     * ahead, soonest first.
      *
      * @param  Collection<int, Job>  $jobs
      * @param  Collection<int, MastersProgram>  $masters
+     * @param  Collection<int, Event>  $dates
      * @return list<array{kind: string, date: Carbon, end: ?Carbon, label: string, url: ?string, confidence: ?string, days: int}>
      */
-    private function timeline(Collection $jobs, Collection $masters, Carbon $today): array
+    private function timeline(Collection $jobs, Collection $masters, Collection $dates, Carbon $today): array
     {
         $events = [];
 
@@ -148,6 +151,10 @@ class SiteController
             if ($job->deadline) {
                 $events[] = ['kind' => 'job', 'date' => $job->deadline, 'end' => null, 'label' => "{$job->university}: {$job->title}", 'url' => $job->url, 'confidence' => null];
             }
+        }
+
+        foreach ($dates as $date) {
+            $events[] = ['kind' => 'event', 'date' => $date->date, 'end' => null, 'label' => trim(($date->university ? "{$date->university}: " : '').$date->title), 'url' => $date->url, 'confidence' => null, 'type' => $date->kind];
         }
 
         foreach ($masters as $programme) {

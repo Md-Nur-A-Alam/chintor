@@ -4,6 +4,7 @@ namespace Cse\Http\Controllers;
 
 use Cse\Models\Document;
 use Cse\Models\Lesson;
+use Cse\Models\Material;
 use Cse\Models\Topic;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
@@ -85,22 +86,22 @@ class GuideController
 
     public function materials(): View
     {
-        $materials = Document::read('materials');
-        abort_if($materials === [], 404);
-
-        return view('cse::guide.materials', ['folders' => $materials['folders'] ?? []]);
+        return view('cse::guide.materials', [
+            'folders' => Material::query()->orderBy('folder_name')->orderByDesc('added_on')->orderBy('title')->get()->groupBy('folder'),
+        ]);
     }
 
     /**
      * A study file. Files live in storage/app/private/cse/materials, never
-     * in public/, so they are only reachable through this route.
+     * in public/, so they are only reachable through this route, and only
+     * when they are on the list.
      */
     public function material(string $folder, string $file): StreamedResponse
     {
-        $path = "cse/materials/{$folder}/{$file}";
-        abort_unless(Storage::disk('local')->exists($path), 404);
+        $material = Material::query()->where('folder', $folder)->where('file_name', $file)->firstOrFail();
+        abort_unless(Storage::disk('local')->exists($material->path()), 404);
 
-        return Storage::disk('local')->response($path);
+        return Storage::disk('local')->response($material->path());
     }
 
     /**

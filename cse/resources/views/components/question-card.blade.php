@@ -28,6 +28,13 @@
                 <svg class="size-4" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"
                      x-bind:fill="$store.bookmarks.has({{ $question->id }}) ? 'currentColor' : 'none'" fill="none"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
             </button>
+            @if ($mode !== 'exam')
+                <a href="{{ route('cse.panel.questions.edit', $question) }}" title="{{ __('cse::ui.panel.question.title') }}"
+                   class="grid size-8 place-items-center rounded-lg text-ink-subtle hover:bg-surface-muted hover:text-ink">
+                    <span class="sr-only">{{ __('cse::ui.panel.question.title') }}</span>
+                    <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>
+                </a>
+            @endif
         </span>
     </div>
 

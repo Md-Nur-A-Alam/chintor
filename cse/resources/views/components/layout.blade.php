@@ -23,11 +23,15 @@
         ],
         'lecturer' => [
             ['cse.jobs', 'jobs', 'M4 7h16v12H4zM9 7V5h6v2'],
+            ['cse.applications', 'applications', 'M9 4h6v3H9zM6 6h12v15H6zM9 12l2 2 4-4'],
             ['cse.universities', 'universities', 'M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18'],
         ],
         'higher' => [
             ['cse.masters', 'masters', 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5'],
             ['cse.prep', 'prep_masters', 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z', ['masters']],
+        ],
+        'owner' => [
+            ['cse.panel.index', 'owner', 'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-2.9-1.2l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00-1.2-2.9H3a2 2 0 110-4h.1a1.7 1.7 0 001.2-2.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 002.9-1.2V3a2 2 0 114 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 001.2 2.9H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z'],
         ],
     ];
     $tabs = [
@@ -100,7 +104,7 @@
                         @foreach ($items as $item)
                             @php([$route, $label, $icon] = $item)
                             @php($params = $item[3] ?? [])
-                            @php($active = request()->routeIs($route, $route.'.*') && ($params === [] || request()->route('track') === $params[0]))
+                            @php($active = request()->routeIs($route, preg_replace('/\.index$/', '', $route).'.*') && ($params === [] || request()->route('track') === $params[0]))
                             <li>
                                 <a href="{{ route($route, $params) }}" title="{{ __("cse::ui.nav.$label") }}" @if ($active) aria-current="page" @endif
                                    x-bind:class="collapsed && 'lg:justify-center lg:px-0'"
@@ -153,11 +157,11 @@
                 </a>
                 <div class="ms-auto flex items-center gap-2">
                     @if ($header['deadline'])
-                        <a href="{{ route('cse.jobs') }}" title="{{ $header['deadline']->university }}: {{ $header['deadline']->title }}"
+                        <a href="{{ $header['deadline']['url'] }}" title="{{ $header['deadline']['who'] }}: {{ $header['deadline']['what'] }}"
                            class="hidden h-10 max-w-72 items-center gap-2 rounded-xl border border-line px-3 text-sm hover:bg-surface-muted md:inline-flex">
                             <svg class="size-4 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg>
-                            <span class="truncate font-semibold text-ink">{{ $header['deadline']->university }}</span>
-                            <span class="shrink-0 font-bold tabular-nums text-accent-ink">{{ __('cse::ui.common.days_short', ['count' => (int) today()->diffInDays($header['deadline']->deadline, false)]) }}</span>
+                            <span class="truncate font-semibold text-ink">{{ $header['deadline']['who'] }}</span>
+                            <span class="shrink-0 font-bold tabular-nums text-accent-ink">{{ __('cse::ui.common.days_short', ['count' => (int) today()->diffInDays($header['deadline']['date'], false)]) }}</span>
                         </a>
                     @endif
                     <a href="{{ route('cse.dashboard') }}" class="inline-flex h-10 items-center gap-2 rounded-xl border border-line px-2.5 text-sm hover:bg-surface-muted" title="{{ __('cse::ui.today.goal') }}">

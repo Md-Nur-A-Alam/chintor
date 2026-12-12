@@ -2,6 +2,7 @@
 
 use Cse\Models\Document;
 use Cse\Models\Lesson;
+use Cse\Models\Material;
 use Cse\Models\Topic;
 use Illuminate\Support\Facades\Storage;
 
@@ -33,7 +34,7 @@ beforeEach(function () {
 
     Document::create(['key' => 'notes', 'data' => ['dld' => ['id' => 'dld', 'title' => 'Digital Logic', 'toc' => [['title' => 'Logic gates', 'id' => 'logic-gates', 'page' => 410]], 'pages' => [['page' => 410, 'md' => "## Logic gates\n\nAND, OR, NOT."]]]]]);
     Document::create(['key' => 'prep-lecturer', 'data' => ['title' => 'Lecturer map', 'howToUse' => 'Read it', 'segments' => [['id' => 'p', 'name' => 'Programming', 'subjects' => [['id' => 'c', 'name' => 'Structured C', 'priority' => 'high', 'topics' => [['name' => 'Pointers', 'atoms' => ['arrays'], 'questions' => [['q' => 'Swap with XOR?', 'type' => 'viva']]]]]]]]]]);
-    Document::create(['key' => 'materials', 'data' => ['total' => 1, 'folders' => [['id' => 'os', 'name' => ['en' => 'Operating System', 'bn' => 'অপারেটিং সিস্টেম'], 'files' => [['name' => 'OS.pdf', 'title' => 'OS notes', 'url' => '/materials/os/OS.pdf', 'bytes' => 1048576, 'added' => '2026-12-09', 'source' => ['en' => 'Lecture notes']]]]]]]);
+    Material::create(['folder' => 'os', 'folder_name' => 'Operating System', 'folder_name_bn' => 'অপারেটিং সিস্টেম', 'title' => 'OS notes', 'file_name' => 'OS.pdf', 'bytes' => 1048576, 'added_on' => '2026-12-09', 'source' => 'Lecture notes']);
 });
 
 it('shows the planner and a subject with only the links that exist on this site', function () {
