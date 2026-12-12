@@ -10,7 +10,17 @@
             ['cse.jobs', 'jobs', 'M4 7h16v12H4zM9 7V5h6v2'],
             ['cse.universities', 'universities', 'M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18'],
         ],
-        'higher' => [['cse.masters', 'masters', 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5']],
+        'prepare' => [
+            ['cse.planner', 'planner', 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],
+            ['cse.topics', 'topics', 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'],
+            ['cse.prep', 'prep_lecturer', 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z', ['lecturer']],
+            ['cse.notes', 'notes', 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6'],
+            ['cse.materials', 'materials', 'M12 3v12m0 0l-4-4m4 4l4-4M5 20h14'],
+        ],
+        'higher' => [
+            ['cse.masters', 'masters', 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5'],
+            ['cse.prep', 'prep_masters', 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z', ['masters']],
+        ],
         'practice' => [
             ['cse.learn', 'learn', 'M3 6l9-3 9 3-9 3zM7 9v6c2 2 8 2 10 0V9M21 6v6'],
             ['cse.bank', 'bank', 'M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h12M9 7h6'],
@@ -78,10 +88,12 @@
             @foreach ($navigation as $group => $items)
                 <p class="mb-1 mt-4 px-3 text-xs font-semibold uppercase tracking-wide text-ink-subtle first:mt-0">{{ __("cse::ui.nav.groups.$group") }}</p>
                 <ul class="space-y-1">
-                    @foreach ($items as [$route, $label, $icon])
-                        @php($active = request()->routeIs($route, $route.'.*'))
+                    @foreach ($items as $item)
+                        @php([$route, $label, $icon] = $item)
+                        @php($params = $item[3] ?? [])
+                        @php($active = request()->routeIs($route, $route.'.*') && ($params === [] || request()->route('track') === $params[0]))
                         <li>
-                            <a href="{{ route($route) }}" @if ($active) aria-current="page" @endif
+                            <a href="{{ route($route, $params) }}" @if ($active) aria-current="page" @endif
                                class="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors {{ $active ? 'bg-brand text-brand-ink' : 'text-ink-muted hover:bg-surface-muted hover:text-ink' }}">
                                 <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icon }}"/></svg>
                                 {{ __("cse::ui.nav.$label") }}

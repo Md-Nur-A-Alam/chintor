@@ -8,6 +8,7 @@ import Alpine from 'alpinejs';
 const THEME_KEY = 'cse-theme';
 const WATCH_KEY = 'cse-watchlist';
 const ANSWERS_KEY = 'cse-answers';
+const DONE_KEY = 'cse-done';
 
 function read(key, fallback) {
     try {
@@ -53,6 +54,21 @@ Alpine.store('progress', {
 
         this.answers = rest;
         write(ANSWERS_KEY, this.answers);
+    },
+});
+
+Alpine.store('done', {
+    items: read(DONE_KEY, {}),
+
+    has(key) {
+        return Boolean(this.items[key]);
+    },
+
+    toggle(key) {
+        const { [key]: removed, ...rest } = this.items;
+
+        this.items = removed ? rest : { ...this.items, [key]: true };
+        write(DONE_KEY, this.items);
     },
 });
 
