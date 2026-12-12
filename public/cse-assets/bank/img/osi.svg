@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="OSI model seven layers with TCP/IP mapping and example protocols">
+<style>text{font-family:system-ui,sans-serif}.l{font-size:15px;font-weight:700;fill:#fff}.p{font-size:12px;fill:#0f172a}.h{font-size:13px;font-weight:700;fill:#0f172a}</style>
+<rect width="640" height="380" fill="#f8fafc" rx="14"/>
+<text x="20" y="28" class="h">OSI model (7 layers)</text><text x="400" y="28" class="h">TCP/IP · examples</text>
+<g><rect x="20" y="40" width="340" height="40" rx="8" fill="#be123c"/><text x="34" y="65" class="l">7 Application</text><text x="380" y="65" class="p">HTTP, FTP, SMTP, DNS, DHCP</text>
+<rect x="20" y="86" width="340" height="40" rx="8" fill="#c2410c"/><text x="34" y="111" class="l">6 Presentation</text><text x="380" y="111" class="p">Encryption, compression, JPEG, SSL/TLS</text>
+<rect x="20" y="132" width="340" height="40" rx="8" fill="#b45309"/><text x="34" y="157" class="l">5 Session</text><text x="380" y="157" class="p">Sessions, dialogue control, NetBIOS</text>
+<rect x="20" y="178" width="340" height="40" rx="8" fill="#15803d"/><text x="34" y="203" class="l">4 Transport</text><text x="380" y="203" class="p">TCP, UDP · segments · ports</text>
+<rect x="20" y="224" width="340" height="40" rx="8" fill="#0e7490"/><text x="34" y="249" class="l">3 Network</text><text x="380" y="249" class="p">IP, ICMP, routers · packets</text>
+<rect x="20" y="270" width="340" height="40" rx="8" fill="#1d4ed8"/><text x="34" y="295" class="l">2 Data Link</text><text x="380" y="295" class="p">Ethernet, switch, MAC · frames</text>
+<rect x="20" y="316" width="340" height="40" rx="8" fill="#6d28d9"/><text x="34" y="341" class="l">1 Physical</text><text x="380" y="341" class="p">Cables, hub, repeater · bits</text></g>
+</svg>

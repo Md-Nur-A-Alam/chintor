@@ -1,6 +1,7 @@
 <?php
 
 use Cse\CseServiceProvider;
+use Cse\Http\Controllers\BankController;
 use Cse\Http\Controllers\SiteController;
 use Cse\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,11 @@ Route::middleware(['web', SetLocale::class])
         Route::get('/universities', [SiteController::class, 'universities'])->name('universities');
         Route::get('/jobs', [SiteController::class, 'jobs'])->name('jobs');
         Route::get('/masters', [SiteController::class, 'masters'])->name('masters');
+
+        Route::get('/bank', [BankController::class, 'index'])->name('bank');
+        Route::get('/bank/{topic:slug}', [BankController::class, 'topic'])->name('bank.topic');
+        Route::get('/bank/{topic:slug}/practice', [BankController::class, 'practice'])->name('bank.practice');
+        Route::get('/archive', [BankController::class, 'archive'])->name('archive');
 
         Route::get('/language/{locale}', [SiteController::class, 'language'])
             ->whereIn('locale', SetLocale::LOCALES)

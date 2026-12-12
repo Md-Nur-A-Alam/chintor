@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="Animated stack: push 1, 2, 3 then pop (LIFO)">
+<rect width="640" height="260" rx="14" fill="#f4f8fd" stroke="#b3cbe9"/>
+<text x="320" y="26" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#0a2d5c">Stack: Last In, First Out (LIFO)</text>
+<path d="M250 60 V220 H390 V60" fill="none" stroke="#0a2d5c" stroke-width="4"/>
+<g font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">
+<g><rect x="258" y="178" width="124" height="34" rx="6" fill="#134a8c"/><text x="320" y="202">1</text>
+<animate attributeName="opacity" values="0;0;1;1;1;1;0" keyTimes="0;0.05;0.1;0.5;0.7;0.9;1" dur="10s" repeatCount="indefinite"/></g>
+<g><rect x="258" y="140" width="124" height="34" rx="6" fill="#1f5aa3"/><text x="320" y="164">2</text>
+<animate attributeName="opacity" values="0;0;1;1;1;0;0" keyTimes="0;0.2;0.25;0.5;0.6;0.65;1" dur="10s" repeatCount="indefinite"/></g>
+<g><rect x="258" y="102" width="124" height="34" rx="6" fill="#ff6a00"/><text x="320" y="126">3</text>
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.35;0.4;0.5;0.55;1" dur="10s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="translate" values="0 -60;0 -60;0 0;0 0;0 -70;0 -70" keyTimes="0;0.35;0.4;0.5;0.55;1" dur="10s" repeatCount="indefinite"/></g>
+</g>
+<g font-family="sans-serif" font-size="14" fill="#0a2d5c">
+<text x="40" y="100">push(1) → push(2) → push(3)</text>
+<text x="40" y="130">pop() removes 3 first</text>
+<text x="450" y="130">top →</text>
+<text x="40" y="160" font-weight="700">Last pushed = first popped</text></g>
+</svg>

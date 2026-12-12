@@ -2,6 +2,7 @@
 
 namespace Cse;
 
+use Cse\Console\ImportBankCommand;
 use Cse\Console\ImportCommand;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Http\Request;
@@ -55,7 +56,7 @@ class CseServiceProvider extends ServiceProvider
         });
 
         if ($this->app->runningInConsole()) {
-            $this->commands([ImportCommand::class]);
+            $this->commands([ImportCommand::class, ImportBankCommand::class]);
         }
     }
 }

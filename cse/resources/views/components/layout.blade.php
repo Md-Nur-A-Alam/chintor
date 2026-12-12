@@ -11,6 +11,10 @@
             ['cse.universities', 'universities', 'M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18'],
         ],
         'higher' => [['cse.masters', 'masters', 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5']],
+        'practice' => [
+            ['cse.bank', 'bank', 'M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h12M9 7h6'],
+            ['cse.archive', 'archive', 'M4 7h16v13H4zM3 4h18v3H3zM10 12h4'],
+        ],
     ];
     $otherLocale = app()->getLocale() === 'bn' ? 'en' : 'bn';
 @endphp
@@ -74,7 +78,7 @@
                 <p class="mb-1 mt-4 px-3 text-xs font-semibold uppercase tracking-wide text-ink-subtle first:mt-0">{{ __("cse::ui.nav.groups.$group") }}</p>
                 <ul class="space-y-1">
                     @foreach ($items as [$route, $label, $icon])
-                        @php($active = request()->routeIs($route))
+                        @php($active = request()->routeIs($route, $route.'.*'))
                         <li>
                             <a href="{{ route($route) }}" @if ($active) aria-current="page" @endif
                                class="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors {{ $active ? 'bg-brand text-brand-ink' : 'text-ink-muted hover:bg-surface-muted hover:text-ink' }}">
