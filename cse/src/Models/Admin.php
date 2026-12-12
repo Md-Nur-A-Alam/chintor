@@ -19,7 +19,7 @@ class Admin extends Authenticatable
 
     protected $table = 'cse_admins';
 
-    protected $fillable = ['name', 'email', 'password'];
+    protected $fillable = ['name', 'email', 'password', 'daily_goal', 'last_study'];
 
     protected $hidden = ['password', 'remember_token'];
 
@@ -32,6 +32,8 @@ class Admin extends Authenticatable
     {
         return [
             'password' => 'hashed',
+            'daily_goal' => 'integer',
+            'last_study' => 'array',
         ];
     }
 
@@ -41,5 +43,21 @@ class Admin extends Authenticatable
     public function progress(): HasMany
     {
         return $this->hasMany(Progress::class, 'admin_id');
+    }
+
+    /**
+     * @return HasMany<Attempt, $this>
+     */
+    public function attempts(): HasMany
+    {
+        return $this->hasMany(Attempt::class, 'admin_id');
+    }
+
+    /**
+     * @return HasMany<Review, $this>
+     */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class, 'admin_id');
     }
 }

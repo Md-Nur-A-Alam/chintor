@@ -2,6 +2,8 @@
 
 use Cse\Models\Document;
 use Cse\Models\Lesson;
+use Cse\Models\Material;
+use Cse\Models\Question;
 use Cse\Models\Topic;
 use Illuminate\Support\Facades\Storage;
 
@@ -33,7 +35,20 @@ beforeEach(function () {
 
     Document::create(['key' => 'notes', 'data' => ['dld' => ['id' => 'dld', 'title' => 'Digital Logic', 'toc' => [['title' => 'Logic gates', 'id' => 'logic-gates', 'page' => 410]], 'pages' => [['page' => 410, 'md' => "## Logic gates\n\nAND, OR, NOT."]]]]]);
     Document::create(['key' => 'prep-lecturer', 'data' => ['title' => 'Lecturer map', 'howToUse' => 'Read it', 'segments' => [['id' => 'p', 'name' => 'Programming', 'subjects' => [['id' => 'c', 'name' => 'Structured C', 'priority' => 'high', 'topics' => [['name' => 'Pointers', 'atoms' => ['arrays'], 'questions' => [['q' => 'Swap with XOR?', 'type' => 'viva']]]]]]]]]]);
-    Document::create(['key' => 'materials', 'data' => ['total' => 1, 'folders' => [['id' => 'os', 'name' => ['en' => 'Operating System', 'bn' => 'অপারেটিং সিস্টেম'], 'files' => [['name' => 'OS.pdf', 'title' => 'OS notes', 'url' => '/materials/os/OS.pdf', 'bytes' => 1048576, 'added' => '2026-12-09', 'source' => ['en' => 'Lecture notes']]]]]]]);
+    Material::create(['folder' => 'os', 'folder_name' => 'Operating System', 'folder_name_bn' => 'অপারেটিং সিস্টেম', 'title' => 'OS notes', 'file_name' => 'OS.pdf', 'bytes' => 1048576, 'added_on' => '2026-12-09', 'source' => 'Lecture notes']);
+});
+
+it('shows the roadmap with practice results per subject', function () {
+    $this->travelTo('2026-12-12 10:00');
+    $question = Question::create(['topic_slug' => 'operating-system', 'kind' => 'curated', 'level' => 1, 'question' => 'Q?', 'options' => ['A', 'B'], 'answer' => 1]);
+    $this->postJson('/cse/attempts', ['type' => 'bank', 'id' => $question->id, 'choice' => 1])->assertOk();
+    $this->postJson('/cse/attempts', ['type' => 'bank', 'id' => $question->id, 'choice' => 0])->assertOk();
+
+    $this->get('/cse/planner')->assertOk()
+        ->assertSee('Day 1 of 1')
+        ->assertSee('2 answered')
+        ->assertSee('50% right')
+        ->assertSee(route('cse.bank.practice', 'operating-system'));
 });
 
 it('shows the planner and a subject with only the links that exist on this site', function () {

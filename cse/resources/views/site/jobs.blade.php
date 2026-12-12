@@ -12,7 +12,7 @@
             <x-cse::card :title="__('cse::ui.jobs.open')">
                 <div class="space-y-4">
                     @forelse ($jobs as $job)
-                        <article class="rounded-xl border border-line p-4 {{ $job->isOpen($today) ? '' : 'opacity-70' }}">
+                        <article id="job-{{ $job->id }}" class="scroll-mt-24 rounded-xl border border-line p-4 target:ring-2 target:ring-accent {{ $job->isOpen($today) ? '' : 'opacity-70' }}">
                             <div class="flex flex-wrap items-start justify-between gap-2">
                                 <div class="min-w-0">
                                     <p class="text-sm font-semibold text-ink-muted">{{ $job->university }}</p>
