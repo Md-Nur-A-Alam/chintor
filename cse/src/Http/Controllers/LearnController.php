@@ -4,6 +4,8 @@ namespace Cse\Http\Controllers;
 
 use Cse\Models\Lesson;
 use Cse\Models\LessonQuestion;
+use Cse\Support\Study;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
@@ -19,9 +21,10 @@ class LearnController
         ]);
     }
 
-    public function show(string $subject, string $lesson): View
+    public function show(Request $request, string $subject, string $lesson): View
     {
         $current = Lesson::query()->where('subject', $subject)->where('slug', $lesson)->firstOrFail();
+        Study::visited($request->user('cse'), $current->title, 'lesson');
         $siblings = Lesson::query()->where('subject', $subject)->orderBy('position')->get(['id', 'slug', 'title']);
         $position = $siblings->search(fn (Lesson $item): bool => $item->id === $current->id);
 

@@ -8,7 +8,9 @@ use Cse\Models\Document;
 use Cse\Models\Job;
 use Cse\Models\JobHistory;
 use Cse\Models\MastersProgram;
+use Cse\Models\Question;
 use Cse\Models\University;
+use Cse\Support\Study;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,38 +29,24 @@ class SiteController
 
     private const MIN_SALARIES = [30000, 40000, 50000, 60000, 80000];
 
-    public function dashboard(): View
+    public function dashboard(Request $request): View
     {
         $today = today();
         $universities = University::query()->where('has_cse', true)->get();
         $jobs = Job::query()->orderBy('deadline')->get();
-        $masters = MastersProgram::query()->orderBy('position')->get();
-        $timeline = $this->timeline($jobs, $masters, $today);
-
-        $hiringMonths = array_fill(1, 12, 0);
-        foreach ($universities as $university) {
-            foreach ($university->hiringMonths() as $month) {
-                $hiringMonths[$month]++;
-            }
-        }
+        $timeline = $this->timeline($jobs, MastersProgram::query()->orderBy('position')->get(), $today);
 
         return view('cse::site.dashboard', [
             'today' => $today,
-            'meta' => Document::read('jobs-meta'),
+            'study' => Study::summary($request->user('cse'), $today),
             'stats' => [
                 'universities' => $universities->count(),
-                'listed' => University::query()->count(),
                 'portals' => $universities->whereNotNull('career_portal')->count(),
                 'open_jobs' => $jobs->filter(fn (Job $job): bool => $job->isOpen($today))->count(),
-                'salary_reports' => $universities->whereNotNull('salary_reported')->count(),
+                'past_questions' => Question::query()->where('kind', 'past')->count(),
             ],
-            'nextMasters' => collect($timeline)->firstWhere('kind', 'masters'),
-            'timeline' => $timeline,
-            'hiringMonths' => $hiringMonths,
-            'salaryByTier' => collect(University::TIERS)->mapWithKeys(fn (int $tier): array => [
-                $tier => $this->median($universities->where('tier', $tier)->map->typicalSalary()->filter()->all()),
-            ])->all(),
-            'byDivision' => $universities->countBy(fn (University $university): string => $university->division ?: 'Other')->sortDesc()->all(),
+            'next' => collect($timeline)->first(fn (array $event): bool => $event['days'] >= 0),
+            'timeline' => array_slice($timeline, 0, 6),
         ]);
     }
 
@@ -97,6 +85,7 @@ class SiteController
         };
 
         return view('cse::site.universities', [
+            'insights' => $this->insights(University::query()->where('has_cse', true)->get()),
             'universities' => $universities->values(),
             'filters' => $filters,
             'divisions' => University::query()->whereNotNull('division')->distinct()->orderBy('division')->pluck('division'),
@@ -173,6 +162,31 @@ class SiteController
         usort($events, fn (array $a, array $b): int => $a['date'] <=> $b['date']);
 
         return array_values(array_map(fn (array $event): array => $event + ['days' => (int) $today->diffInDays($event['date'], false)], $events));
+    }
+
+    /**
+     * The lecturer market at a glance: hiring months, typical salary by tier
+     * and universities by division.
+     *
+     * @param  Collection<int, University>  $universities
+     * @return array{hiringMonths: array<int, int>, salaryByTier: array<int, int>, byDivision: array<string, int>}
+     */
+    private function insights(Collection $universities): array
+    {
+        $hiringMonths = array_fill(1, 12, 0);
+        foreach ($universities as $university) {
+            foreach ($university->hiringMonths() as $month) {
+                $hiringMonths[$month]++;
+            }
+        }
+
+        return [
+            'hiringMonths' => $hiringMonths,
+            'salaryByTier' => collect(University::TIERS)->mapWithKeys(fn (int $tier): array => [
+                $tier => $this->median($universities->where('tier', $tier)->map->typicalSalary()->filter()->all()),
+            ])->all(),
+            'byDivision' => $universities->countBy(fn (University $university): string => $university->division ?: 'Other')->sortDesc()->all(),
+        ];
     }
 
     /**

@@ -1,18 +1,34 @@
 {{--
-    One MCQ. The picked option is kept in this browser (Alpine store
-    "progress"); after picking, the right answer and the explanation show.
+    One question-bank MCQ. In practice the picked option is kept in the
+    owner's progress (it stays answered on any device); with "fresh" (the
+    revision queue) every visit starts unanswered. Each answer is also sent
+    to the server as an attempt. Keys 1–4 answer while the card has focus.
 --}}
-@props(['question', 'number'])
-<article class="rounded-card border border-line bg-surface p-4 shadow-card sm:p-5"
-         x-data="{ id: {{ $question->id }}, answer: {{ $question->answer }}, get choice() { return $store.progress.answers[this.id] ?? null }, pick(index) { if (this.choice === null) { $store.progress.record(this.id, index) } } }">
-    <div class="flex flex-wrap items-center gap-2 text-xs">
+@props(['question', 'number', 'fresh' => false, 'mode' => 'practice', 'showTopic' => false])
+<article class="rounded-card border border-line bg-surface p-4 shadow-card outline-none focus-within:ring-2 focus-within:ring-focus/30 sm:p-5"
+         x-data="cseQuestion({ type: 'bank', id: {{ $question->id }}, answer: {{ $question->answer }}, fresh: @js($fresh), mode: @js($mode) })"
+         x-on:keydown="keys($event)">
+    <div class="flex flex-wrap items-center gap-1.5 text-xs">
         <span class="grid h-6 min-w-6 place-items-center rounded-md bg-brand px-1.5 font-bold text-brand-ink">{{ $number }}</span>
+        @if ($showTopic && $question->topic)
+            <span class="rounded-full bg-brand-soft px-2 py-0.5 font-semibold text-brand dark:text-teal-200">{{ $question->topic->displayName() }}</span>
+        @endif
         <span class="rounded-full bg-surface-muted px-2 py-0.5 font-semibold text-ink-muted">{{ __('cse::ui.bank.levels.'.$question->level) }}</span>
         @if ($question->kind === 'past')
-            <span class="rounded-full bg-accent-soft px-2 py-0.5 font-semibold text-accent-ink">{{ collect([$question->year, $question->exam])->filter()->implode(' · ') }}</span>
+            <span class="rounded-full bg-accent-soft px-2 py-0.5 font-semibold text-accent-ink">{{ collect([$question->year, $question->exam])->filter()->implode(' · ') ?: __('cse::ui.bank.kinds.past') }}</span>
         @endif
-        <button type="button" x-show="choice !== null" x-cloak x-on:click="$store.progress.forget(id)"
-                class="ms-auto inline-flex min-h-8 items-center rounded-lg px-2 font-semibold text-ink-muted hover:bg-surface-muted">{{ __('cse::ui.bank.try_again') }}</button>
+        <span class="ms-auto flex items-center">
+            <button type="button" x-show="choice !== null" x-cloak x-on:click="retry()"
+                    class="inline-flex min-h-8 cursor-pointer items-center rounded-lg px-2 font-semibold text-ink-muted hover:bg-surface-muted">{{ __('cse::ui.bank.try_again') }}</button>
+            <button type="button" x-on:click="$store.bookmarks.toggle({{ $question->id }})"
+                    x-bind:aria-pressed="$store.bookmarks.has({{ $question->id }}).toString()"
+                    class="grid size-8 cursor-pointer place-items-center rounded-lg text-ink-subtle hover:bg-surface-muted hover:text-ink"
+                    x-bind:class="$store.bookmarks.has({{ $question->id }}) && 'text-accent'">
+                <span class="sr-only">{{ __('cse::ui.bank.bookmark') }}</span>
+                <svg class="size-4" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"
+                     x-bind:fill="$store.bookmarks.has({{ $question->id }}) ? 'currentColor' : 'none'" fill="none"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+            </button>
+        </span>
     </div>
 
     <div class="cse-prose mt-3 font-semibold text-ink">{!! $question->questionHtml() !!}</div>
@@ -21,12 +37,8 @@
         @foreach ($question->options as $index => $option)
             <li>
                 <button type="button" x-on:click="pick({{ $index }})" x-bind:disabled="choice !== null"
-                        class="flex min-h-11 w-full items-center gap-2.5 rounded-xl border px-3 py-2 text-start text-sm transition-colors disabled:cursor-default"
-                        x-bind:class="choice === null
-                            ? 'border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-muted'
-                            : (answer === {{ $index }}
-                                ? 'border-emerald-500 bg-emerald-500/10 text-ink'
-                                : (choice === {{ $index }} ? 'border-rose-500 bg-rose-500/10 text-ink' : 'border-line bg-surface text-ink-muted'))">
+                        class="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 text-start text-sm transition-colors disabled:cursor-default"
+                        x-bind:class="optionClass({{ $index }})">
                     <span class="grid size-6 shrink-0 place-items-center rounded-full bg-surface-muted text-xs font-bold text-ink-muted">{{ chr(65 + $index) }}</span>
                     <span class="min-w-0 break-words">{!! $question->optionHtml($index) !!}</span>
                 </button>

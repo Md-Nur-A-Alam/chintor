@@ -3,6 +3,7 @@
 namespace Cse\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
 /**
@@ -29,6 +30,14 @@ class Question extends Model
             'answer' => 'integer',
             'options' => 'array',
         ];
+    }
+
+    /**
+     * @return BelongsTo<Topic, $this>
+     */
+    public function topic(): BelongsTo
+    {
+        return $this->belongsTo(Topic::class, 'topic_slug', 'slug');
     }
 
     public function questionHtml(): string

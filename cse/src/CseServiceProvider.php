@@ -6,8 +6,11 @@ use Cse\Console\CreateAdminCommand;
 use Cse\Console\ImportBankCommand;
 use Cse\Console\ImportCommand;
 use Cse\Console\ImportLearnCommand;
+use Cse\Models\Job;
+use Cse\Support\Study;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
@@ -49,6 +52,14 @@ class CseServiceProvider extends ServiceProvider
         $this->loadViewsFrom("{$base}/resources/views", 'cse');
         $this->loadTranslationsFrom("{$base}/resources/lang", 'cse');
         $this->loadMigrationsFrom("{$base}/database/migrations");
+
+        View::composer('cse::components.layout', function ($view): void {
+            $admin = auth('cse')->user();
+
+            $view->with('header', $admin ? Study::header($admin) + [
+                'deadline' => Job::query()->whereDate('deadline', '>=', today())->orderBy('deadline')->first(['university', 'title', 'deadline']),
+            ] : null);
+        });
 
         $this->callAfterResolving(ExceptionHandler::class, function (ExceptionHandler $handler): void {
             $handler->renderable(function (HttpExceptionInterface $exception, Request $request) {

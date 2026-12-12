@@ -3,10 +3,13 @@
 use Cse\CseServiceProvider;
 use Cse\Http\Controllers\AuthController;
 use Cse\Http\Controllers\BankController;
+use Cse\Http\Controllers\ExamController;
 use Cse\Http\Controllers\GuideController;
 use Cse\Http\Controllers\LearnController;
+use Cse\Http\Controllers\PracticeController;
 use Cse\Http\Controllers\ProgressController;
 use Cse\Http\Controllers\SiteController;
+use Cse\Http\Controllers\StudyController;
 use Cse\Http\Middleware\Authenticate;
 use Cse\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
@@ -48,9 +51,18 @@ Route::middleware(['web', SetLocale::class])
             Route::get('/materials', [GuideController::class, 'materials'])->name('materials');
             Route::get('/materials/{folder}/{file}', [GuideController::class, 'material'])->where(['folder' => '[a-z0-9-]+', 'file' => '[A-Za-z0-9._-]+\.pdf'])->name('materials.file');
             Route::get('/archive', [BankController::class, 'archive'])->name('archive');
+            Route::get('/review', [PracticeController::class, 'review'])->name('review');
+            Route::get('/flashcards', [PracticeController::class, 'flashcards'])->name('flashcards');
+            Route::get('/exam', [ExamController::class, 'index'])->name('exam');
+            Route::post('/exam', [ExamController::class, 'store'])->name('exam.store');
+            Route::get('/exam/{exam}', [ExamController::class, 'show'])->whereNumber('exam')->name('exam.show');
+            Route::post('/exam/{exam}', [ExamController::class, 'submit'])->whereNumber('exam')->name('exam.submit');
+            Route::get('/exam/{exam}/result', [ExamController::class, 'result'])->whereNumber('exam')->name('exam.result');
 
             Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
             Route::put('/progress/{key}', [ProgressController::class, 'update'])->name('progress');
+            Route::post('/attempts', [StudyController::class, 'attempt'])->middleware('throttle:120,1')->name('attempts');
+            Route::put('/settings/goal', [StudyController::class, 'goal'])->name('settings.goal');
         });
 
         Route::get('/language/{locale}', [SiteController::class, 'language'])

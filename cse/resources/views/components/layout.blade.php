@@ -6,9 +6,13 @@
 @php
     $navigation = [
         'overview' => [['cse.dashboard', 'dashboard', 'M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10']],
-        'lecturer' => [
-            ['cse.jobs', 'jobs', 'M4 7h16v12H4zM9 7V5h6v2'],
-            ['cse.universities', 'universities', 'M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18'],
+        'practice' => [
+            ['cse.review', 'review', 'M4 4v6h6M20 20v-6h-6M5 15a8 8 0 0014 3M19 9A8 8 0 005 6', [], 'due'],
+            ['cse.exam', 'exam', 'M12 8v4l3 2M12 3a9 9 0 100 18 9 9 0 000-18z'],
+            ['cse.flashcards', 'flashcards', 'M3 7h13v13H3zM8 4h13v13'],
+            ['cse.bank', 'bank', 'M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h12M9 7h6'],
+            ['cse.archive', 'archive', 'M4 7h16v13H4zM3 4h18v3H3zM10 12h4'],
+            ['cse.learn', 'learn', 'M3 6l9-3 9 3-9 3zM7 9v6c2 2 8 2 10 0V9M21 6v6'],
         ],
         'prepare' => [
             ['cse.planner', 'planner', 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],
@@ -17,17 +21,21 @@
             ['cse.notes', 'notes', 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6'],
             ['cse.materials', 'materials', 'M12 3v12m0 0l-4-4m4 4l4-4M5 20h14'],
         ],
+        'lecturer' => [
+            ['cse.jobs', 'jobs', 'M4 7h16v12H4zM9 7V5h6v2'],
+            ['cse.universities', 'universities', 'M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18'],
+        ],
         'higher' => [
             ['cse.masters', 'masters', 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5'],
             ['cse.prep', 'prep_masters', 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z', ['masters']],
         ],
-        'practice' => [
-            ['cse.learn', 'learn', 'M3 6l9-3 9 3-9 3zM7 9v6c2 2 8 2 10 0V9M21 6v6'],
-            ['cse.bank', 'bank', 'M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h12M9 7h6'],
-            ['cse.archive', 'archive', 'M4 7h16v13H4zM3 4h18v3H3zM10 12h4'],
-        ],
     ];
-    
+    $tabs = [
+        ['cse.dashboard', 'dashboard', 'M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10'],
+        ['cse.review', 'review', 'M4 4v6h6M20 20v-6h-6M5 15a8 8 0 0014 3M19 9A8 8 0 005 6'],
+        ['cse.bank', 'bank', 'M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h12M9 7h6'],
+        ['cse.jobs', 'jobs', 'M4 7h16v12H4zM9 7V5h6v2'],
+    ];
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -52,6 +60,8 @@
         <script>
             window.cseProgressUrl = @js(url('/cse/progress'));
             window.cseProgress = @js(auth('cse')->user()->progress()->pluck('data', 'key'));
+            window.cseAttemptUrl = @js(route('cse.attempts'));
+            window.cseStudy = @js($header);
         </script>
     @endauth
     @vite(['cse/resources/css/cse.css', 'cse/resources/js/cse.js'])
@@ -97,6 +107,10 @@
                                    class="flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors {{ $active ? 'bg-brand text-brand-ink' : 'text-ink-muted hover:bg-surface-muted hover:text-ink' }}">
                                     <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icon }}"/></svg>
                                     <span class="whitespace-nowrap" x-bind:class="collapsed && 'lg:hidden'">{{ __("cse::ui.nav.$label") }}</span>
+                                    @if (($item[4] ?? null) === 'due')
+                                        <span x-show="$store.study.due > 0" x-text="$store.study.due" x-bind:class="collapsed && 'lg:hidden'"
+                                              class="ms-auto rounded-full bg-accent px-1.5 text-xs font-bold tabular-nums text-on-accent">{{ $header['due'] ?: '' }}</span>
+                                    @endif
                                 </a>
                             </li>
                         @endforeach
@@ -138,17 +152,58 @@
                     <span class="font-bold text-ink">{{ __('cse::ui.brand') }}</span>
                 </a>
                 <div class="ms-auto flex items-center gap-2">
+                    @if ($header['deadline'])
+                        <a href="{{ route('cse.jobs') }}" title="{{ $header['deadline']->university }}: {{ $header['deadline']->title }}"
+                           class="hidden h-10 max-w-72 items-center gap-2 rounded-xl border border-line px-3 text-sm hover:bg-surface-muted md:inline-flex">
+                            <svg class="size-4 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg>
+                            <span class="truncate font-semibold text-ink">{{ $header['deadline']->university }}</span>
+                            <span class="shrink-0 font-bold tabular-nums text-accent-ink">{{ __('cse::ui.common.days_short', ['count' => (int) today()->diffInDays($header['deadline']->deadline, false)]) }}</span>
+                        </a>
+                    @endif
+                    <a href="{{ route('cse.dashboard') }}" class="inline-flex h-10 items-center gap-2 rounded-xl border border-line px-2.5 text-sm hover:bg-surface-muted" title="{{ __('cse::ui.today.goal') }}">
+                        <span class="relative size-6" aria-hidden="true">
+                            <svg viewBox="0 0 36 36" class="size-6 -rotate-90"><circle cx="18" cy="18" r="15" fill="none" stroke-width="5" class="stroke-surface-muted"/><circle cx="18" cy="18" r="15" fill="none" stroke-width="5" stroke-linecap="round" class="stroke-accent" stroke-dasharray="94.25" x-bind:stroke-dashoffset="94.25 * (1 - $store.study.percent / 100)" stroke-dashoffset="{{ 94.25 * (1 - min(1, $header['today'] / $header['goal'])) }}"/></svg>
+                        </span>
+                        <span class="font-semibold tabular-nums text-ink"><span x-text="$store.study.today">{{ $header['today'] }}</span><span class="hidden text-ink-subtle sm:inline">/{{ $header['goal'] }}</span></span>
+                        <span class="sr-only">{{ __('cse::ui.today.goal') }}</span>
+                    </a>
+                    @if ($header['streak'] > 0)
+                        <span class="hidden h-10 items-center gap-1 rounded-xl border border-line px-2.5 text-sm font-semibold tabular-nums text-ink sm:inline-flex" title="{{ __('cse::ui.today.streak') }}">
+                            <svg class="size-4 text-accent" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/></svg>
+                            {{ $header['streak'] }}
+                            <span class="sr-only">{{ __('cse::ui.today.streak') }}</span>
+                        </span>
+                    @endif
                     @include('cse::components.partials.header-controls')
                 </div>
             </header>
 
-            <main id="main" class="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8 2xl:px-10">
+            <main id="main" class="min-w-0 flex-1 px-4 pt-6 pb-24 sm:px-6 sm:pt-8 lg:pb-8 2xl:px-10">
                 {{ $slot }}
             </main>
 
-            <footer class="border-t border-line px-4 py-5 text-sm text-ink-subtle sm:px-6 2xl:px-10">
+            <footer class="hidden border-t border-line px-4 py-5 text-sm text-ink-subtle sm:px-6 lg:block 2xl:px-10">
                 <p>{{ __('cse::ui.footer_note') }} · © {{ date('Y') }} {{ __('cse::ui.brand') }}</p>
             </footer>
+
+            {{-- Phones: the four most used places, one thumb away. --}}
+            <nav aria-label="{{ __('cse::ui.nav.quick') }}" class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+                @foreach ($tabs as [$route, $label, $icon])
+                    @php($active = request()->routeIs($route, $route.'.*'))
+                    <a href="{{ route($route) }}" @if ($active) aria-current="page" @endif
+                       class="relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold {{ $active ? 'text-accent-ink' : 'text-ink-muted' }}">
+                        <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icon }}"/></svg>
+                        {{ __("cse::ui.nav.$label") }}
+                        @if ($route === 'cse.review')
+                            <span x-show="$store.study.due > 0" x-text="$store.study.due" class="absolute top-1.5 left-1/2 ms-2 rounded-full bg-accent px-1 text-[10px] font-bold text-on-accent">{{ $header['due'] ?: '' }}</span>
+                        @endif
+                    </a>
+                @endforeach
+                <button type="button" x-on:click="sidebarOpen = true" class="flex min-h-14 cursor-pointer flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-ink-muted">
+                    <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    {{ __('cse::ui.menu') }}
+                </button>
+            </nav>
         </div>
     </div>
     @else
