@@ -5,6 +5,7 @@ return [
     'tagline' => 'Learn · Prepare · Grow',
     'skip' => 'Skip to content',
     'menu' => 'Menu',
+    'sidebar_toggle' => 'Fold or open the sidebar',
     'language' => 'বাংলা',
     'language_label' => 'Switch to Bangla',
     'theme' => 'Switch light or dark theme',

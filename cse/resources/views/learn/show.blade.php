@@ -42,7 +42,7 @@
             @forelse ($questions as $type => $group)
                 <section>
                     <h2 class="mb-3 text-lg font-bold text-ink">{{ __("cse::ui.learn.types.$type") }} <span class="text-sm font-normal text-ink-subtle">({{ $group->count() }})</span></h2>
-                    <div class="space-y-4">
+                    <div class="columns-1 gap-4 md:columns-3 xl:columns-4 [&>*]:mb-4 [&>*]:break-inside-avoid">
                         @foreach ($group as $question)
                             <x-cse::lesson-question :question="$question" :number="$loop->iteration" />
                         @endforeach

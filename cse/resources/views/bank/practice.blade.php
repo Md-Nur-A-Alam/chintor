@@ -21,7 +21,7 @@
         <span class="ms-auto text-sm font-semibold text-ink-muted">{{ __('cse::ui.bank.questions', ['count' => number_format($questions->total())]) }}</span>
     </form>
 
-    <div class="mt-5 space-y-4">
+    <div class="mt-5 columns-1 gap-4 md:columns-3 xl:columns-4 [&>*]:mb-4 [&>*]:break-inside-avoid">
         @forelse ($questions as $question)
             <x-cse::question-card :question="$question" :number="$questions->firstItem() + $loop->index" />
         @empty

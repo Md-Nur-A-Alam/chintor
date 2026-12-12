@@ -27,7 +27,7 @@
             ['cse.archive', 'archive', 'M4 7h16v13H4zM3 4h18v3H3zM10 12h4'],
         ],
     ];
-    $otherLocale = app()->getLocale() === 'bn' ? 'en' : 'bn';
+    
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -56,79 +56,116 @@
     @endauth
     @vite(['cse/resources/css/cse.css', 'cse/resources/js/cse.js'])
 </head>
-<body class="min-h-screen bg-canvas font-sans text-ink antialiased" x-data="{ menuOpen: false }">
+<body class="min-h-screen bg-canvas font-sans text-ink antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:shadow-card">{{ __('cse::ui.skip') }}</a>
 
-    <header class="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
-        <div class="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
-            <button type="button" class="grid size-11 place-items-center rounded-xl text-ink-muted hover:bg-surface-muted lg:hidden {{ auth('cse')->check() ? '' : 'hidden' }}"
-                    x-on:click="menuOpen = ! menuOpen" x-bind:aria-expanded="menuOpen" aria-controls="cse-nav">
-                <span class="sr-only">{{ __('cse::ui.menu') }}</span>
-                <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-            </button>
-
-            <a href="{{ route('cse.dashboard') }}" class="flex items-center gap-2.5">
-                <img src="{{ asset('cse-assets/mark.png') }}" alt="" class="size-9 rounded-lg" width="36" height="36">
-                <span class="leading-tight">
-                    <span class="block text-base font-bold text-ink">{{ __('cse::ui.brand') }}</span>
-                    <span class="block text-xs text-ink-subtle">{{ __('cse::ui.tagline') }}</span>
+    @auth('cse')
+    {{-- Full-width shell: a drawer on phones; on large screens the sidebar folds down to an icon rail. --}}
+    <div
+        x-data="{ sidebarOpen: false, collapsed: localStorage.getItem('cse-sidebar-collapsed') === '1' }"
+        x-init="$watch('collapsed', value => localStorage.setItem('cse-sidebar-collapsed', value ? '1' : '0'))"
+        x-bind:style="{ gridTemplateColumns: collapsed ? '4.5rem minmax(0, 1fr)' : '16rem minmax(0, 1fr)' }"
+        style="grid-template-columns: 16rem minmax(0, 1fr)"
+        class="min-h-screen transition-[grid-template-columns] duration-200 lg:grid"
+    >
+        <aside
+            x-bind:class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+            class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col overflow-hidden border-e border-line bg-surface transition-transform duration-200 lg:sticky lg:top-0 lg:h-dvh lg:w-auto lg:translate-x-0"
+        >
+            <a href="{{ route('cse.dashboard') }}" title="{{ __('cse::ui.brand') }}" class="flex h-16 shrink-0 items-center gap-2.5 border-b border-line px-4" x-bind:class="collapsed && 'lg:justify-center lg:px-0'">
+                <img src="{{ asset('cse-assets/mark.png') }}" alt="" class="size-9 shrink-0 rounded-lg" width="36" height="36">
+                <span class="min-w-0 leading-tight" x-bind:class="collapsed && 'lg:hidden'">
+                    <span class="block truncate text-base font-bold text-ink">{{ __('cse::ui.brand') }}</span>
+                    <span class="block truncate text-xs text-ink-subtle">{{ __('cse::ui.tagline') }}</span>
                 </span>
             </a>
 
-            <div class="ms-auto flex items-center gap-2">
-                @auth('cse')
-                    <form method="POST" action="{{ route('cse.logout') }}">
-                        @csrf
-                        <button type="submit" class="inline-flex h-10 items-center rounded-xl border border-line px-3 text-sm font-semibold text-ink-muted hover:bg-surface-muted">{{ __('cse::ui.auth.logout') }}</button>
-                    </form>
-                @endauth
-                <a href="{{ route('cse.language', $otherLocale) }}" class="inline-flex h-10 items-center rounded-xl border border-line px-3 text-sm font-semibold text-ink-muted hover:bg-surface-muted" aria-label="{{ __('cse::ui.language_label') }}">
-                    {{ __('cse::ui.language') }}
-                </a>
-                <button type="button" x-data="cseTheme" x-on:click="toggle()" class="grid size-10 place-items-center rounded-xl border border-line text-ink-muted hover:bg-surface-muted">
-                    <span class="sr-only">{{ __('cse::ui.theme') }}</span>
-                    <svg class="size-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
-                    <svg class="hidden size-5 dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <nav id="cse-nav" aria-label="{{ __('cse::ui.nav.label') }}" class="flex-1 overflow-x-hidden overflow-y-auto px-3 py-4">
+                @foreach ($navigation as $group => $items)
+                    <p class="mb-1 mt-4 px-3 text-xs font-semibold uppercase tracking-wide whitespace-nowrap text-ink-subtle first:mt-0" x-bind:class="collapsed && 'lg:hidden'">{{ __("cse::ui.nav.groups.$group") }}</p>
+                    @unless ($loop->first)
+                        <div class="mx-3 mt-3 mb-2 hidden border-t border-line" x-bind:class="collapsed && 'lg:block'" aria-hidden="true"></div>
+                    @endunless
+                    <ul class="grid gap-0.5">
+                        @foreach ($items as $item)
+                            @php([$route, $label, $icon] = $item)
+                            @php($params = $item[3] ?? [])
+                            @php($active = request()->routeIs($route, $route.'.*') && ($params === [] || request()->route('track') === $params[0]))
+                            <li>
+                                <a href="{{ route($route, $params) }}" title="{{ __("cse::ui.nav.$label") }}" @if ($active) aria-current="page" @endif
+                                   x-bind:class="collapsed && 'lg:justify-center lg:px-0'"
+                                   class="flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors {{ $active ? 'bg-brand text-brand-ink' : 'text-ink-muted hover:bg-surface-muted hover:text-ink' }}">
+                                    <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icon }}"/></svg>
+                                    <span class="whitespace-nowrap" x-bind:class="collapsed && 'lg:hidden'">{{ __("cse::ui.nav.$label") }}</span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endforeach
+            </nav>
+
+            <form method="POST" action="{{ route('cse.logout') }}" class="border-t border-line p-3">
+                @csrf
+                <button type="submit" title="{{ __('cse::ui.auth.logout') }}" x-bind:class="collapsed && 'lg:justify-center lg:px-0'"
+                        class="flex min-h-10 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-sm font-semibold text-ink-muted hover:bg-surface-muted hover:text-ink">
+                    <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>
+                    <span class="whitespace-nowrap" x-bind:class="collapsed && 'lg:hidden'">{{ __('cse::ui.auth.logout') }}</span>
                 </button>
+            </form>
+        </aside>
+
+        {{-- Fold / unfold arrow on the sidebar's edge (large screens). --}}
+        <button type="button" x-on:click="collapsed = ! collapsed"
+                x-bind:style="collapsed ? 'left: 3.625rem' : 'left: 15.125rem'"
+                x-bind:aria-expanded="(! collapsed).toString()" aria-controls="cse-nav"
+                class="fixed top-[1.125rem] z-50 hidden size-7 cursor-pointer place-items-center rounded-full border border-line bg-surface text-ink-muted shadow-card transition-[left] duration-200 hover:bg-surface-muted hover:text-ink lg:grid"
+                style="left: 15.125rem">
+            <svg class="size-4 transition-transform" x-bind:class="collapsed && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            <span class="sr-only">{{ __('cse::ui.sidebar_toggle') }}</span>
+        </button>
+
+        <div x-show="sidebarOpen" x-cloak x-on:click="sidebarOpen = false" class="fixed inset-0 z-30 bg-black/40 lg:hidden"></div>
+
+        <div class="flex min-w-0 flex-col">
+            <header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-surface/90 px-4 backdrop-blur sm:px-6">
+                <button type="button" class="grid size-11 place-items-center rounded-xl text-ink-muted hover:bg-surface-muted lg:hidden"
+                        x-on:click="sidebarOpen = true" x-bind:aria-expanded="sidebarOpen.toString()" aria-controls="cse-nav">
+                    <span class="sr-only">{{ __('cse::ui.menu') }}</span>
+                    <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+                <a href="{{ route('cse.dashboard') }}" class="flex items-center gap-2 lg:hidden">
+                    <img src="{{ asset('cse-assets/mark.png') }}" alt="" class="size-8 rounded-lg" width="32" height="32">
+                    <span class="font-bold text-ink">{{ __('cse::ui.brand') }}</span>
+                </a>
+                <div class="ms-auto flex items-center gap-2">
+                    @include('cse::components.partials.header-controls')
+                </div>
+            </header>
+
+            <main id="main" class="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8 2xl:px-10">
+                {{ $slot }}
+            </main>
+
+            <footer class="border-t border-line px-4 py-5 text-sm text-ink-subtle sm:px-6 2xl:px-10">
+                <p>{{ __('cse::ui.footer_note') }} · © {{ date('Y') }} {{ __('cse::ui.brand') }}</p>
+            </footer>
+        </div>
+    </div>
+    @else
+    <header class="border-b border-line bg-surface/90">
+        <div class="flex h-16 items-center gap-3 px-4 sm:px-6">
+            <a href="{{ route('cse.login') }}" class="flex items-center gap-2.5">
+                <img src="{{ asset('cse-assets/mark.png') }}" alt="" class="size-9 rounded-lg" width="36" height="36">
+                <span class="font-bold text-ink">{{ __('cse::ui.brand') }}</span>
+            </a>
+            <div class="ms-auto flex items-center gap-2">
+                @include('cse::components.partials.header-controls')
             </div>
         </div>
     </header>
-
-    <div class="mx-auto flex max-w-7xl gap-6 px-4 sm:px-6">
-        @auth('cse')
-        <nav id="cse-nav" aria-label="{{ __('cse::ui.nav.label') }}"
-             class="fixed inset-y-16 left-0 z-20 w-64 shrink-0 overflow-y-auto border-e border-line bg-surface p-4 lg:static lg:block lg:border-0 lg:bg-transparent lg:px-0 lg:py-6"
-             x-bind:class="menuOpen ? 'block' : 'hidden lg:block'">
-            @foreach ($navigation as $group => $items)
-                <p class="mb-1 mt-4 px-3 text-xs font-semibold uppercase tracking-wide text-ink-subtle first:mt-0">{{ __("cse::ui.nav.groups.$group") }}</p>
-                <ul class="space-y-1">
-                    @foreach ($items as $item)
-                        @php([$route, $label, $icon] = $item)
-                        @php($params = $item[3] ?? [])
-                        @php($active = request()->routeIs($route, $route.'.*') && ($params === [] || request()->route('track') === $params[0]))
-                        <li>
-                            <a href="{{ route($route, $params) }}" @if ($active) aria-current="page" @endif
-                               class="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors {{ $active ? 'bg-brand text-brand-ink' : 'text-ink-muted hover:bg-surface-muted hover:text-ink' }}">
-                                <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icon }}"/></svg>
-                                {{ __("cse::ui.nav.$label") }}
-                            </a>
-                        </li>
-                    @endforeach
-                </ul>
-            @endforeach
-        </nav>
-        @endauth
-
-        <main id="main" class="min-w-0 flex-1 py-6 sm:py-8">
-            {{ $slot }}
-        </main>
-    </div>
-
-    <footer class="border-t border-line">
-        <div class="mx-auto max-w-7xl px-4 py-6 text-sm text-ink-subtle sm:px-6">
-            <p>{{ __('cse::ui.footer_note') }}</p>
-            <p class="mt-2">© {{ date('Y') }} {{ __('cse::ui.brand') }}</p>
-        </div>
-    </footer>
+    <main id="main" class="px-4 py-10 sm:px-6">
+        {{ $slot }}
+    </main>
+    @endauth
 </body>
 </html>
