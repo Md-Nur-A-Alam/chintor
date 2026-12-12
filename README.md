@@ -24,7 +24,7 @@ composer run dev                            # সার্ভার + Vite এ�
 
 টেস্ট: `php artisan test --compact` · ফরম্যাট: `vendor/bin/pint --dirty`
 
-সার্ভারে (Hostinger) চালানো, আপডেট, ব্যাকআপ ও ডিবাগ: নিচের **Hostinger-এ চালানো — ডেভেলপার গাইড**। কোড লেখার নিয়ম ও কারিগরি বিস্তারিত: [resources/docs/developer-guide.md](resources/docs/developer-guide.md)। প্রোডাক্টের সিদ্ধান্ত: [public/assets/requirements/](public/assets/requirements/)।
+**GitHub-এর ব্রাঞ্চ (`main` / `chintor-website` / `cse-pathway`), মার্জ, push/pull আর Hostinger-এ লাইভ করার পূর্ণ ধাপ, সাথে প্রতিটি সমস্যার সমাধান:** [resources/docs/git-hostinger-guide.md](resources/docs/git-hostinger-guide.md)। সার্ভারে (Hostinger) চালানো, আপডেট, ব্যাকআপ ও ডিবাগ: নিচের **Hostinger-এ চালানো — ডেভেলপার গাইড**। কোড লেখার নিয়ম ও কারিগরি বিস্তারিত: [resources/docs/developer-guide.md](resources/docs/developer-guide.md)। প্রোডাক্টের সিদ্ধান্ত: [public/assets/requirements/](public/assets/requirements/)।
 
 <!-- hostinger-guide:start -->
 ## Hostinger-এ চালানো — ডেভেলপার গাইড (সেটআপ থেকে ডিবাগ পর্যন্ত)
@@ -51,7 +51,7 @@ composer run dev                            # সার্ভার + Vite এ�
 | নিষিদ্ধ ফাংশন | `proc_open` ও `exec` বন্ধ। ফলে ইন্টারেক্টিভ প্রশ্ন-করা কমান্ড, `php artisan storage:link` ও `composer`-এর post-script কাজ করে না (সমাধান নিচে) |
 | Node/npm | নেই। `npm run build` নিজের কম্পিউটারে চালিয়ে `public/build` আপলোড করতে হয় |
 | ডেটাবেস | hPanel → Databases → MySQL Databases থেকে বানানো; নাম ও ইউজার দুটোতেই `u…_` প্রিফিক্স থাকে |
-| গিটের শাখা | `feature/full-website` (সার্ভারে এই শাখাই `git pull` হয়) |
+| গিটের শাখা | `main` (সার্ভারে এই শাখাই `git pull` হয়)। কাজ হয় `chintor-website` ও `cse-pathway`-এ, লাইভের সময় `main`-এ মার্জ। বিস্তারিত: [git-hostinger-guide.md](resources/docs/git-hostinger-guide.md) |
 
 ### ২. সার্ভারে ঢোকা
 
@@ -76,7 +76,7 @@ cd ~/domains/chintor.com/chintor
 
 ```bash
 cd ~/domains/chintor.com
-git clone -b feature/full-website https://github.com/Md-Nur-A-Alam/chintor.git chintor
+git clone -b main https://github.com/Md-Nur-A-Alam/chintor.git chintor
 cd chintor
 ```
 
@@ -238,7 +238,7 @@ php artisan chintor:import-tutul-books "private-upload/Final books"
 
 ### ৫. আপডেট দেওয়া (সবচেয়ে বেশি কাজে লাগবে)
 
-নিজের কম্পিউটারে কাজ শেষ → টেস্ট পাস → `git push` → তারপর সার্ভারে:
+নিজের কম্পিউটারে কাজ শেষ → টেস্ট পাস → কাজের ব্রাঞ্চ `main`-এ মার্জ করে `git push` → তারপর সার্ভারে:
 
 ```bash
 ssh -p 65002 <ssh-user>@<server-ip>
@@ -247,6 +247,7 @@ php artisan down --secret="maintenance-key"      # ঐচ্ছিক: বড়
 git pull
 composer install --no-dev --optimize-autoloader  # শুধু composer.json / composer.lock বদলালে
 php artisan migrate --force                       # শুধু নতুন migration থাকলে
+php artisan optimize:clear                        # পুরোনো রাউট/কনফিগ ক্যাশ মোছা (বাদ দিলে নতুন রাউট কাজ করে না)
 php artisan optimize
 php artisan up
 ```
@@ -378,7 +379,7 @@ php artisan up
 ```
 
 - আপডেটে **migration** চলে থাকলে কোড ফেরালেই ডেটাবেস ফেরে না — ব্যাকআপ থেকে ফেরাতে হতে পারে (§৯)। তাই migration-সহ আপডেটের আগে ব্যাকআপ জরুরি।
-- ঠিক হলে আবার সর্বশেষে ফিরতে: `git checkout feature/full-website && git pull`।
+- ঠিক হলে আবার সর্বশেষে ফিরতে: `git switch main && git pull`।
 
 ### ১১. সমস্যা কীভাবে খুঁজে বের করবেন (ডিবাগ করার ধাপ)
 
