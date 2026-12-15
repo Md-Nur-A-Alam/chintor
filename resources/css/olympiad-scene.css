@@ -40,6 +40,20 @@ svg.scene .grid-dark { fill: none; stroke: var(--teal-700); stroke-width: 1.2; o
 svg.scene .shade { fill: var(--teal-800); stroke: none; }
 svg.scene .tile { fill: #9fd8d2; stroke: #fff; stroke-width: 1.5; }
 svg.scene .tile-hot { fill: #ffe08f; stroke: #fff; stroke-width: 1.5; }
+svg.scene .box { fill: #fff; stroke: var(--teal-700); stroke-width: 2; }
+svg.scene .box-hot { fill: var(--sun-400); stroke: var(--sun-500); stroke-width: 2; }
+svg.scene .box-new { fill: var(--coral-100); stroke: var(--coral-600); stroke-width: 2.5; }
+svg.scene .box-soft { fill: var(--teal-50); stroke: var(--teal-200); stroke-width: 2; }
+svg.scene .num { fill: var(--teal-900); font-weight: 700; font-size: 20px; }
+svg.scene .num-muted { fill: var(--muted); font-weight: 600; font-size: 15px; }
+svg.scene .tick { fill: none; stroke: var(--teal-800); stroke-width: 2; }
+svg.scene .axis { fill: none; stroke: var(--teal-800); stroke-width: 3; stroke-linecap: round; }
+svg.scene .bar-zone { fill: var(--teal-100); stroke: none; }
+svg.scene .dot-a { fill: var(--teal-500); }
+svg.scene .dot-b { fill: var(--coral-500); }
+svg.scene .dot-c { fill: var(--sun-400); }
+svg.scene .stick { fill: none; stroke: #c9a46a; stroke-width: 7; stroke-linecap: round; }
+svg.scene .stick-new { fill: none; stroke: var(--coral-500); stroke-width: 7; stroke-linecap: round; }
 svg.scene .bar { stroke: #fff; stroke-width: 3; }
 svg.scene .bar-l { fill: var(--teal-500); }
 svg.scene .bar-w { fill: var(--sun-400); }
