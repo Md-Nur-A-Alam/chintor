@@ -1,0 +1,327 @@
+{
+    "code": "2024-primary-regional-chattogram-q04",
+    "number": "৯০",
+    "topic": "রেখা ও কোণ",
+    "tier": "অবশ্যই পারতে হবে",
+    "source": {
+        "year": "২০২৪",
+        "level": "প্রাইমারি",
+        "stage": "আঞ্চলিক পর্ব",
+        "region": "চট্টগ্রাম",
+        "no": "৪"
+    },
+    "question": "ΔABC এ AB = BC,∠ABC = 40°,∠GAC = 40°. ∠DGC এর মান নির্ণয় করো।",
+    "answer": 110,
+    "answer_text": "∠DGC = 110°",
+    "hint": "AB = BC হলে কোন দুটো কোণ সমান? তারপর △AGC-তে তৃতীয় কোণ, শেষে সরলরেখা।",
+    "key_idea": "সমদ্বিবাহু ত্রিভুজের ভূমিকোণ সমান; তারপর ছোট ত্রিভুজে কোণের যোগফল আর সরলকোণ।",
+    "trick": "∠DGC হলো △AGC-এর বহিঃস্থ কোণ = 40° + 70° = 110°।",
+    "check": "যাচাই: △AGC: 40° + 70° + 70° = 180° ✓; 70° + 110° = 180° ✓।",
+    "poster": [
+        {
+            "caption": "AB = BC",
+            "upTo": 0
+        }
+    ],
+    "scene": {
+        "w": 480,
+        "h": 290,
+        "views": {
+            "main": [
+                {
+                    "id": "abc",
+                    "type": "poly",
+                    "pts": [
+                        [
+                            140,
+                            275
+                        ],
+                        [
+                            230,
+                            27.7
+                        ],
+                        [
+                            320,
+                            275
+                        ]
+                    ],
+                    "cls": "paper"
+                },
+                {
+                    "id": "agc",
+                    "type": "poly",
+                    "pts": [
+                        [
+                            140,
+                            275
+                        ],
+                        [
+                            277.9,
+                            159.3
+                        ],
+                        [
+                            320,
+                            275
+                        ]
+                    ],
+                    "cls": "tri-a",
+                    "hidden": true
+                },
+                {
+                    "id": "fr",
+                    "type": "poly",
+                    "pts": [
+                        [
+                            140,
+                            275
+                        ],
+                        [
+                            230,
+                            27.7
+                        ],
+                        [
+                            320,
+                            275
+                        ]
+                    ],
+                    "cls": "outline"
+                },
+                {
+                    "id": "ad",
+                    "type": "line",
+                    "pts": [
+                        [
+                            140,
+                            275
+                        ],
+                        [
+                            339.9,
+                            122.3
+                        ]
+                    ],
+                    "cls": "axis"
+                },
+                {
+                    "id": "dc",
+                    "type": "line",
+                    "pts": [
+                        [
+                            339.9,
+                            122.3
+                        ],
+                        [
+                            320,
+                            275
+                        ]
+                    ],
+                    "cls": "axis"
+                },
+                {
+                    "id": "lA",
+                    "type": "text",
+                    "pts": [
+                        [
+                            126,
+                            287
+                        ]
+                    ],
+                    "text": "A",
+                    "cls": "label"
+                },
+                {
+                    "id": "lB",
+                    "type": "text",
+                    "pts": [
+                        [
+                            230,
+                            15.7
+                        ]
+                    ],
+                    "text": "B",
+                    "cls": "label"
+                },
+                {
+                    "id": "lC",
+                    "type": "text",
+                    "pts": [
+                        [
+                            334,
+                            287
+                        ]
+                    ],
+                    "text": "C",
+                    "cls": "label"
+                },
+                {
+                    "id": "lG",
+                    "type": "text",
+                    "pts": [
+                        [
+                            273.9,
+                            143.3
+                        ]
+                    ],
+                    "text": "G",
+                    "cls": "label"
+                },
+                {
+                    "id": "lD",
+                    "type": "text",
+                    "pts": [
+                        [
+                            349.9,
+                            114.3
+                        ]
+                    ],
+                    "text": "D",
+                    "cls": "label"
+                },
+                {
+                    "id": "aB",
+                    "type": "text",
+                    "pts": [
+                        [
+                            230,
+                            59.7
+                        ]
+                    ],
+                    "text": "40°",
+                    "cls": "measure",
+                    "size": 14
+                },
+                {
+                    "id": "aA",
+                    "type": "text",
+                    "pts": [
+                        [
+                            210,
+                            263
+                        ]
+                    ],
+                    "text": "40°",
+                    "cls": "measure",
+                    "size": 14
+                },
+                {
+                    "id": "aBAC",
+                    "type": "text",
+                    "pts": [
+                        [
+                            180,
+                            235
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "measure accent",
+                    "hidden": true,
+                    "size": 13
+                },
+                {
+                    "id": "aC",
+                    "type": "text",
+                    "pts": [
+                        [
+                            280,
+                            261
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "measure accent",
+                    "hidden": true,
+                    "size": 14
+                },
+                {
+                    "id": "aG",
+                    "type": "text",
+                    "pts": [
+                        [
+                            251.9,
+                            181.3
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "measure accent",
+                    "hidden": true,
+                    "size": 14
+                },
+                {
+                    "id": "aDG",
+                    "type": "text",
+                    "pts": [
+                        [
+                            303.9,
+                            161.3
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "measure accent",
+                    "hidden": true,
+                    "size": 15
+                },
+                {
+                    "id": "res",
+                    "type": "text",
+                    "pts": [
+                        [
+                            400,
+                            200
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "per-label",
+                    "hidden": true
+                }
+            ]
+        },
+        "steps": [
+            {
+                "title": "প্রশ্নটা দেখি",
+                "say": "△ABC-তে AB = BC, ∠B = 40°। A থেকে একটা রেখা BC-কে G-তে কেটে D পর্যন্ত গেছে, ∠GAC = 40°। ∠DGC চাই।"
+            },
+            {
+                "title": "ভূমির কোণ",
+                "say": "AB = BC, তাই ∠BAC = ∠BCA। বাকি 180° − 40° = 140°, দুই ভাগে 70° করে।",
+                "eq": "∠BCA = 70°",
+                "show": [
+                    "aC"
+                ],
+                "set": {
+                    "aC": {
+                        "text": "70°"
+                    }
+                }
+            },
+            {
+                "title": "△AGC",
+                "say": "△AGC-তে ∠GAC = 40°, ∠GCA = 70°। তাই ∠AGC = 180° − 40° − 70° = 70°।",
+                "eq": "∠AGC = 70°",
+                "show": [
+                    "agc",
+                    "aG"
+                ],
+                "set": {
+                    "aG": {
+                        "text": "70°"
+                    }
+                }
+            },
+            {
+                "title": "সরলরেখা",
+                "say": "A, G, D একই সরলরেখায়, তাই ∠DGC = 180° − 70° = 110°।",
+                "eq": "∠DGC = 110°",
+                "show": [
+                    "aDG",
+                    "res"
+                ],
+                "set": {
+                    "aDG": {
+                        "text": "110°"
+                    },
+                    "res": {
+                        "text": "∠DGC = 110°"
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -1,4 +1,5 @@
 @use('App\Support\Localization')
+@use('App\Support\OlympiadAnimations')
 @use('App\Support\OlympiadConcepts')
 @use('App\Support\OlympiadSolutions')
 
@@ -6,11 +7,13 @@
     One past BdMO question: where it is from, the text (Bangla, with the
     English version folded below), figures and its topics (main idea first,
     each linking to its topic page). The papers print no answers, so the
-    folded solution is Chintor's own (see OlympiadSolutions).
+    folded solution is Chintor's own (see OlympiadSolutions); some also have
+    an animated solution page (see OlympiadAnimations).
 --}}
 @php
     $concepts = $question->concepts();
     $solution = OlympiadSolutions::for($question);
+    $animation = OlympiadAnimations::for($question);
     $setName = $question->set_name ? $question->translate('set_name') : null;
 @endphp
 
@@ -69,6 +72,13 @@
 
     @if (count($question->same_as ?? []) > 0)
         <p class="mt-3 text-xs text-ink-subtle">{{ __('site.olympiad.same_as', ['count' => Localization::digits(count($question->same_as))]) }}</p>
+    @endif
+
+    @if ($animation)
+        <a href="{{ Localization::route('olympiad.solutions.show', ['code' => $animation['code']]) }}" class="mt-4 flex min-h-11 items-center justify-between gap-3 rounded-2xl bg-accent-soft px-4 font-semibold text-accent-ink ring-1 ring-accent/30 transition hover:ring-accent">
+            <span class="inline-flex items-center gap-2"><x-icon name="play" class="size-4" /> {{ __('site.olympiad.animated.link') }}</span>
+            <x-icon name="arrow-right" class="size-4" />
+        </a>
     @endif
 
     @if ($solution)

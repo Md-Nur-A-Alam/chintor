@@ -174,6 +174,7 @@ $publicRoutes = function (): void {
     Route::get('/math-olympiad/report', [OlympiadController::class, 'report'])->name('olympiad.report');
     Route::get('/math-olympiad/roadmap', [OlympiadController::class, 'roadmap'])->name('olympiad.roadmap');
     Route::get('/math-olympiad/topics/{concept}', [OlympiadController::class, 'topic'])->name('olympiad.topics.show');
+    Route::get('/math-olympiad/solutions/{code}', [OlympiadController::class, 'solution'])->name('olympiad.solutions.show');
 
     // Free learning: video library and Exam Arena (MCQ practice, no login)
     Route::get('/learn', [LearnController::class, 'index'])->middleware('feature:videos')->name('learn.index');
@@ -247,6 +248,7 @@ Route::prefix('admin')->name('admin.')->middleware(['locale:bn', AdminLanguage::
         Route::middleware('can:developer.tools')->prefix('developer')->name('developer.')->group(function (): void {
             Route::get('/', [DeveloperController::class, 'index'])->name('index');
             Route::get('/guide', [DeveloperController::class, 'guide'])->name('guide');
+            Route::get('/guide/git-hostinger', [DeveloperController::class, 'gitGuide'])->name('git-guide');
             Route::get('/database', [DatabaseConsoleController::class, 'show'])->name('database');
             Route::post('/database', [DatabaseConsoleController::class, 'run'])->name('database.run');
             Route::get('/schema', [SchemaController::class, 'show'])->name('schema');

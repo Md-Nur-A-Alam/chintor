@@ -7,9 +7,11 @@ use App\Support\LogReader;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
 
 /**
- * Developer hub: system facts at a glance and the developer guide.
+ * Developer hub: system facts at a glance, the developer guide and the
+ * GitHub + Hostinger guide.
  */
 class DeveloperController extends Controller
 {
@@ -38,5 +40,56 @@ class DeveloperController extends Controller
         return view('admin.developer.guide', [
             'html' => Str::markdown($markdown, ['html_input' => 'escape', 'allow_unsafe_links' => false]),
         ]);
+    }
+
+    /**
+     * The GitHub branches and Hostinger deployment guide
+     * (resources/docs/git-hostinger-guide.md). Headings get ids matching
+     * GitHub's anchors, so the guide's own links work on both sites.
+     */
+    public function gitGuide(): View
+    {
+        $markdown = (string) file_get_contents(resource_path('docs/git-hostinger-guide.md'));
+
+        $html = Str::markdown($markdown, [
+            'html_input' => 'escape',
+            'allow_unsafe_links' => false,
+            'heading_permalink' => [
+                'apply_id_to_heading' => true,
+                'id_prefix' => '',
+                'fragment_prefix' => '',
+                'insert' => 'after',
+                'symbol' => '#',
+                'title' => 'এই অংশের লিংক',
+                'html_class' => 'heading-anchor',
+                'min_heading_level' => 2,
+                'max_heading_level' => 3,
+            ],
+        ], [new HeadingPermalinkExtension]);
+
+        return view('admin.developer.git-guide', [
+            'html' => $html,
+            'sections' => self::sectionsOf($html),
+        ]);
+    }
+
+    /**
+     * The guide's top-level sections (h2) as id and title pairs, for the
+     * side table of contents.
+     *
+     * @return list<array{id: string, title: string}>
+     */
+    private static function sectionsOf(string $html): array
+    {
+        preg_match_all('/<h2 id="([^"]+)">(.*?)<\/h2>/su', $html, $matches, PREG_SET_ORDER);
+
+        return collect($matches)
+            ->map(fn (array $match): array => [
+                'id' => $match[1],
+                'title' => trim(html_entity_decode(strip_tags(preg_replace('/<a [^>]*class="heading-anchor"[^>]*>.*?<\/a>/su', '', $match[2])))),
+            ])
+            ->reject(fn (array $section): bool => $section['title'] === 'সূচিপত্র')
+            ->values()
+            ->all();
     }
 }
