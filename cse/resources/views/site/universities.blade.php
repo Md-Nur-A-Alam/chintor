@@ -6,6 +6,8 @@
     <h1 class="text-2xl font-bold text-ink sm:text-3xl">{{ __('cse::ui.universities.title') }}</h1>
     <p class="mt-2 max-w-3xl text-ink-muted">{{ __('cse::ui.universities.subtitle') }}</p>
 
+    @include('cse::site._market')
+
     <form method="GET" action="{{ route('cse.universities') }}" class="mt-6 rounded-card border border-line bg-surface p-4 shadow-card">
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <label class="lg:col-span-2">

@@ -2,8 +2,10 @@
 
 namespace Cse\Http\Controllers;
 
+use Cse\Models\Admin;
 use Cse\Models\Question;
 use Cse\Models\Topic;
+use Cse\Support\Study;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
@@ -14,6 +16,8 @@ use Illuminate\View\View;
  */
 class BankController
 {
+    private const STATUSES = ['new', 'wrong', 'saved'];
+
     private const PER_PAGE = 20;
 
     public function index(): View
@@ -32,8 +36,10 @@ class BankController
         ]);
     }
 
-    public function topic(Topic $topic): View
+    public function topic(Request $request, Topic $topic): View
     {
+        Study::visited($request->user('cse'), $topic->displayName(), 'topic');
+
         return view('cse::bank.topic', [
             'topic' => $topic,
             'kinds' => $topic->questions()->select('kind', DB::raw('count(*) as total'))->groupBy('kind')->pluck('total', 'kind')->map(fn ($total): int => (int) $total)->all(),
@@ -43,12 +49,21 @@ class BankController
 
     public function practice(Request $request, Topic $topic): View
     {
+        $admin = $request->user('cse');
         $level = in_array((int) $request->query('level'), [1, 2, 3], true) ? (int) $request->query('level') : null;
         $kind = in_array($request->query('kind'), Question::KINDS, true) ? $request->query('kind') : null;
+        $status = in_array($request->query('status'), self::STATUSES, true) ? $request->query('status') : null;
+        $single = $request->integer('question') ?: null;
+
+        Study::visited($admin, $topic->displayName(), 'practice');
 
         $questions = $topic->questions()
+            ->when($single, fn ($query, int $id) => $query->whereKey($id))
             ->when($level, fn ($query, int $level) => $query->where('level', $level))
             ->when($kind, fn ($query, string $kind) => $query->where('kind', $kind))
+            ->when($status === 'new', fn ($query) => $query->whereNotIn('id', $admin->attempts()->where('question_type', 'bank')->select('question_id')))
+            ->when($status === 'wrong', fn ($query) => $query->whereIn('id', $admin->reviews()->where('question_type', 'bank')->select('question_id')))
+            ->when($status === 'saved', fn ($query) => $query->whereIn('id', $this->bookmarks($admin)))
             ->orderBy('id')
             ->paginate(self::PER_PAGE)
             ->withQueryString();
@@ -58,7 +73,23 @@ class BankController
             'questions' => $questions,
             'level' => $level,
             'kind' => $kind,
+            'status' => $status,
+            'single' => $single,
+            'topics' => Topic::query()->orderBy('position')->get(),
+            'record' => Study::topicAccuracy($admin)[$topic->slug] ?? null,
+            'answered' => $admin->attempts()->where('question_type', 'bank')->where('topic_slug', $topic->slug)->distinct()->count('question_id'),
+            'topicTotal' => $topic->questions()->count(),
         ]);
+    }
+
+    /**
+     * Question ids the owner bookmarked.
+     *
+     * @return list<int>
+     */
+    private function bookmarks(Admin $admin): array
+    {
+        return array_map('intval', (array) ($admin->progress()->where('key', 'bookmarks')->first()?->data ?? []));
     }
 
     public function archive(Request $request): View

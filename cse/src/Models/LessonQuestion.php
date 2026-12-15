@@ -3,6 +3,7 @@
 namespace Cse\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
 /**
@@ -29,6 +30,14 @@ class LessonQuestion extends Model
             'options' => 'array',
             'answer' => 'json',
         ];
+    }
+
+    /**
+     * @return BelongsTo<Lesson, $this>
+     */
+    public function lesson(): BelongsTo
+    {
+        return $this->belongsTo(Lesson::class);
     }
 
     public function isChoice(): bool

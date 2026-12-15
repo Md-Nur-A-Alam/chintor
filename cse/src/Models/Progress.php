@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Progress extends Model
 {
-    public const KEYS = ['answers', 'done', 'watchlist'];
+    public const KEYS = ['answers', 'done', 'watchlist', 'bookmarks'];
 
     public $timestamps = false;
 

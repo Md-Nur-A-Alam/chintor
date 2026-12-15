@@ -19,7 +19,7 @@
         </aside>
         <div class="space-y-4 xl:col-span-3">
             @foreach ($pages as $page)
-                <x-cse::card>
+                <x-cse::card id="page-{{ $page['page'] }}" class="scroll-mt-24">
                     <p class="mb-2 text-xs font-semibold text-ink-subtle">{{ __('cse::ui.guide.notes.page', ['number' => $page['page']]) }}</p>
                     <div class="cse-prose">{!! $page['html'] !!}</div>
                 </x-cse::card>

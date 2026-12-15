@@ -3,11 +3,12 @@
     <h1 class="mt-2 text-2xl font-bold text-ink sm:text-3xl">{{ $topic->displayName() }}</h1>
     @if ($topic->summary)<p class="mt-2 max-w-3xl text-ink-muted">{{ $topic->summary }}</p>@endif
 
-    <div class="mt-5 grid gap-6 xl:grid-cols-3">
+    <div x-data="cseReading" class="mt-5 grid gap-6 xl:grid-cols-3">
+        @include('cse::components.partials.reading-progress')
         <div class="xl:col-span-2">
             <x-cse::card :title="__('cse::ui.bank.lecture')">
                 @if ($topic->lecture)
-                    <div class="cse-prose">{!! $topic->lectureHtml() !!}</div>
+                    <div class="cse-prose" x-ref="article">{!! $topic->lectureHtml() !!}</div>
                 @else
                     <p class="text-ink-muted">{{ __('cse::ui.bank.no_lecture') }}</p>
                 @endif
@@ -35,6 +36,9 @@
                 </ul>
                 @if (! empty($kinds['generated']))<p class="mt-3 text-xs text-ink-subtle">{{ __('cse::ui.bank.drills_note') }}</p>@endif
             </x-cse::card>
+            <div class="hidden max-h-[calc(100dvh-30rem)] overflow-y-auto xl:block">
+                @include('cse::components.partials.reading-toc')
+            </div>
         </aside>
     </div>
 </x-cse::layout>
