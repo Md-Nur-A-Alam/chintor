@@ -264,7 +264,7 @@ php artisan up
 | নতুন প্যাকেজ বা বাল্ক আপলোডের মতো ফিচার (নতুন টেবিল + প্যাকেজ) | `composer install --no-dev --optimize-autoloader` → `php artisan migrate --force` → `php artisan optimize` |
 | নতুন রোল/পারমিশন (`PermissionSeeder`/`RoleSeeder`) | `php artisan db:seed --force` |
 | অলিম্পিয়াড প্রশ্নের JSON | `php artisan chintor:import-olympiad` |
-| সমাধানের JSON (`olympiad-solutions`) | শুধু `git pull` (ফাইল সরাসরি পড়ে; ক্যাশ ফাইলের সময় দেখে নিজেই নতুন হয়) |
+| সমাধানের JSON (`olympiad-solutions`, `olympiad-animations`) | শুধু `git pull` (ফাইল সরাসরি পড়ে; ক্যাশ ফাইলের সময় দেখে নিজেই নতুন হয়)। নতুন অ্যানিমেশন JS বদলালে `public/build` আপলোড |
 
 **অ্যাডমিন প্যানেলের "ক্যাশ রিফ্রেশ" বাটন:** হেডারে আছে। এটা `php artisan optimize:clear` তারপর `php artisan optimize` চালায় (সাথে PHP opcache রিসেট) এবং নতুন মাইগ্রেশন বাকি থাকলে সতর্ক করে। `git pull` **করে না** (সব স্টাফের হাতে কোড বদলানোর ক্ষমতা থাকা ঠিক নয়, আর রিপো প্রাইভেট হলে সার্ভারে প্রমাণ ছাড়া pull চলে না)। তাই নিয়ম: সার্ভারে `git pull` → অ্যাডমিনে "ক্যাশ রিফ্রেশ"। মাইগ্রেশন ও `composer` এখনো টার্মিনালে।
 
@@ -557,7 +557,7 @@ chintor/
 | `app/Http/Controllers/Admin/Developer` | ডেটাবেস কনসোল, ER ডায়াগ্রাম, এরর লগ, স্টাফ অ্যাক্সেস, ডেভেলপার গাইড। |
 | `app/Http/Requests` | ফর্মের নিয়ম ও ইনপুট → মডেলে রূপান্তর। |
 | `app/Services` | `OrderPlacement`, `PaymentVerification`, `LeadCapture`, `EnrollmentRequests`, `CustomerDevices` (৩-ডিভাইস সীমা), `SiteSettings`, `SiteFeatures` (ফিচার সুইচ), `HomePageContent`, `Media/*` (ছবি আপলোড: R2 / ImgBB / লোকাল)। |
-| `app/Support` | `Localization` (ভাষা ও বাংলা অঙ্ক), `Money`, `PhoneNumber`, `Districts`/`Upazilas`, `AdminNavigation` (অ্যাডমিন মেনু), `OlympiadConcepts` (৬৫টি টপিক), `OlympiadGuide`, `OlympiadQuestionSearch`, `OlympiadSolutions`, `OlympiadAnalysis`। |
+| `app/Support` | `Localization` (ভাষা ও বাংলা অঙ্ক), `Money`, `PhoneNumber`, `Districts`/`Upazilas`, `AdminNavigation` (অ্যাডমিন মেনু), `OlympiadConcepts` (৬৫টি টপিক), `OlympiadGuide`, `OlympiadQuestionSearch`, `OlympiadSolutions`, `OlympiadAnimations` (অ্যানিমেটেড সমাধান), `OlympiadAnalysis`। |
 | `app/Console/Commands` | `chintor:import-olympiad`, `chintor:import-tutul-books`, `chintor:create-super-admin`। |
 | `app/Services/Media/MediaUsage.php` | মিডিয়া থেকে ছবি মুছলে ওই ছবির ঠিকানা যেসব টেবিলে (QR, কভার, প্রোফাইল ছবি…) বসানো আছে সেখান থেকেও সরায়। |
 | `app/Services/BulkImport` | ভিডিও, প্রশ্ন ও বইয়ের JSON/Excel ইম্পোর্ট (`BulkImportRunner` + প্রতিটির `*Importer`)। |
@@ -584,6 +584,7 @@ chintor/
 | `bdmo-questions.json` | BdMO ২০১৯–২০২৬-এর সব প্রশ্ন (বাংলা + ইংরেজি, চিত্রের পথ, টপিক)। | `php artisan chintor:import-olympiad` → `olympiad_questions` টেবিল। |
 | `olympiad-guide.json` | টপিক ম্যাপ, লার্নিং পাথ, পরিসংখ্যান, রোডম্যাপ। | `App\Support\OlympiadGuide` (সরাসরি পড়ে, ডেটাবেসে যায় না)। |
 | `olympiad-solutions/{সাল}.json` | প্রতিটি প্রশ্নের সমাধান: `answer`, `steps[]`, `figure` (SVG), `topics[]`, `theorems[]`, `tricks[]` — প্রশ্নের কোড দিয়ে চাবি। | `App\Support\OlympiadSolutions` → প্রশ্ন কার্ডের "সমাধান ও উত্তর"। |
+| `olympiad-animations/{কোড}.json` | একটি প্রশ্নের অ্যানিমেটেড সমাধান: উত্তর, ইঙ্গিত, মূল ভাবনা, চিত্রের দৃশ্য (`scene`: আকৃতি ও ধাপ)। পোস্টার: `public/images/olympiad/posters/{কোড}.png`। | `App\Support\OlympiadAnimations` → `/math-olympiad/solutions/{কোড}` (`resources/js/olympiad-scene.js`)। |
 
 JSON বদলালে ক্যাশ নিজে নতুন হয় (ফাইলের সময় দেখে)। প্রশ্নের JSON বদলালে আবার ইমপোর্ট চালান।
 

@@ -1,0 +1,59 @@
+/*
+ * Figure scenes of the animated olympiad solutions (resources/js/olympiad-scene.js).
+ * The figure always sits on white, so these colours hold in both themes.
+ */
+svg.scene {
+    --teal-50: #e8f3f2; --teal-100: #cfe6e4; --teal-200: #a3cfcb; --teal-500: #1f7471; --teal-700: #075050;
+    --teal-800: #044647; --teal-900: #033838; --coral-100: #ffe4db; --coral-500: #fe704d; --coral-600: #e25439;
+    --sun-400: #ffc145; --sun-500: #f5a623; --muted: #5b6b6a; --paper: #fffaf0; --paper-back: #ffe3b3;
+}
+
+/* ---------- figure scene ---------- */
+svg.scene { width: 100%; height: auto; display: block; overflow: visible; }
+svg.scene .view { opacity: 0; transition: opacity .5s ease, transform .5s ease; transform: scale(.97); transform-origin: center; transform-box: fill-box; }
+svg.scene .view.on { opacity: 1; transform: none; }
+svg.scene .shape { transition: opacity .45s ease, fill .45s ease, stroke .45s ease; }
+svg.scene .shape.is-hidden { opacity: 0; }
+
+svg.scene .paper { fill: var(--paper); stroke: none; }
+svg.scene .outline { fill: none; stroke: var(--teal-800); stroke-width: 3; stroke-linejoin: round; }
+svg.scene .flap { fill: var(--paper); stroke: none; }
+svg.scene .flap-back { fill: var(--paper-back); stroke: var(--sun-500); stroke-width: 2; stroke-linejoin: round; }
+svg.scene .crease { fill: none; stroke: var(--coral-600); stroke-width: 2.2; stroke-dasharray: 8 6; }
+svg.scene .tri-a { fill: #9fd8d2; stroke: #fff; stroke-width: 2; }
+svg.scene .tri-b { fill: #ffc9b8; stroke: #fff; stroke-width: 2; }
+svg.scene .tri-c { fill: #ffe08f; stroke: #fff; stroke-width: 2; }
+svg.scene .tri-d { fill: #c9c2f2; stroke: #fff; stroke-width: 2; }
+svg.scene .dim { opacity: .35; }
+svg.scene .answer-shape { fill: none; stroke: var(--coral-600); stroke-width: 5; stroke-linejoin: round; }
+svg.scene .hint-arrow { fill: none; stroke: var(--coral-500); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 8; }
+svg.scene .arrowhead { fill: var(--coral-500); }
+svg.scene .point { fill: var(--teal-800); }
+svg.scene .label { fill: var(--teal-800); font-weight: 700; font-size: 20px; }
+svg.scene .measure { fill: var(--teal-700); font-weight: 600; font-size: 20px; }
+svg.scene .measure.accent { fill: var(--coral-600); font-weight: 700; }
+svg.scene .big-label { fill: var(--teal-800); font-weight: 700; }
+svg.scene .result-label { fill: var(--coral-600); font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 6px; }
+svg.scene .per-label { fill: var(--coral-600); font-weight: 700; font-size: 24px; }
+svg.scene .grid { fill: none; stroke: var(--teal-200); stroke-width: 1.5; }
+svg.scene .bar { stroke: #fff; stroke-width: 3; }
+svg.scene .bar-l { fill: var(--teal-500); }
+svg.scene .bar-w { fill: var(--sun-400); }
+svg.scene .bar-focus { fill: var(--coral-500); }
+svg.scene .bar-label { fill: #fff; font-weight: 700; font-size: 20px; }
+svg.scene .bar-w + .bar-label { fill: var(--teal-900); }
+svg.scene .bar-focus + .bar-label { fill: #fff; }
+svg.scene .bar-caption { fill: var(--muted); font-size: 16px; font-weight: 600; }
+svg.scene .bar-sum { fill: var(--teal-800); font-size: 22px; font-weight: 800; }
+svg.scene .red-top { fill: #ff8a6b; stroke: #c8432b; stroke-width: 1.5; stroke-linejoin: round; }
+svg.scene .red-right { fill: #e25439; stroke: #a8331f; stroke-width: 1.5; stroke-linejoin: round; }
+svg.scene .red-left { fill: #c2412a; stroke: #8f2a19; stroke-width: 1.5; stroke-linejoin: round; }
+svg.scene .cube-grid { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1; }
+svg.scene .unit-big { stroke: #7a2c1c; stroke-width: 2; }
+svg.scene .seg { fill: #f3e2c4; stroke: #fff; stroke-width: 3; }
+svg.scene .seg-red { fill: var(--coral-600); }
+svg.scene .seg-new { fill: var(--sun-400); }
+svg.scene .seg-label { fill: var(--teal-900); font-weight: 700; font-size: 17px; }
+svg.scene .seg-label.on-red { fill: #fff; }
+svg.scene .seg-new + .seg-label { fill: var(--teal-900); }
+svg.scene .flap-next { fill: var(--coral-100); stroke: none; }

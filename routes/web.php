@@ -174,6 +174,7 @@ $publicRoutes = function (): void {
     Route::get('/math-olympiad/report', [OlympiadController::class, 'report'])->name('olympiad.report');
     Route::get('/math-olympiad/roadmap', [OlympiadController::class, 'roadmap'])->name('olympiad.roadmap');
     Route::get('/math-olympiad/topics/{concept}', [OlympiadController::class, 'topic'])->name('olympiad.topics.show');
+    Route::get('/math-olympiad/solutions/{code}', [OlympiadController::class, 'solution'])->name('olympiad.solutions.show');
 
     // Free learning: video library and Exam Arena (MCQ practice, no login)
     Route::get('/learn', [LearnController::class, 'index'])->middleware('feature:videos')->name('learn.index');

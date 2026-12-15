@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Book;
 use App\Models\OlympiadQuestion;
 use App\Support\OlympiadAnalysis;
+use App\Support\OlympiadAnimations;
 use App\Support\OlympiadConcepts;
 use App\Support\OlympiadGuide;
 use App\Support\OlympiadQuestionSearch;
@@ -115,6 +116,23 @@ class OlympiadController extends Controller
         return view('site.olympiad.roadmap', [
             'roadmap' => OlympiadGuide::roadmap(),
             'topicNames' => collect(OlympiadConcepts::CONCEPTS)->keys()->mapWithKeys(fn (string $key): array => [$key => OlympiadConcepts::name($key)])->all(),
+        ]);
+    }
+
+    /**
+     * The animated, step-by-step solution of one question: the page the
+     * pinned comment of a "প্রতিদিনের অঙ্ক" Facebook post links to.
+     */
+    public function solution(string $code): View
+    {
+        $question = OlympiadQuestion::query()->where('code', $code)->firstOrFail();
+        $animation = OlympiadAnimations::for($question);
+        abort_unless($animation !== null, 404);
+
+        return view('site.olympiad.solution', [
+            'question' => $question,
+            'animation' => $animation,
+            'poster' => OlympiadAnimations::posterUrl($animation['code']),
         ]);
     }
 

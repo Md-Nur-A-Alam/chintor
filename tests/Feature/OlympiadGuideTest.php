@@ -2,6 +2,7 @@
 
 use App\Models\Book;
 use App\Models\OlympiadQuestion;
+use App\Support\OlympiadAnimations;
 use App\Support\OlympiadSolutions;
 
 /**
@@ -133,4 +134,39 @@ test('a twin question shares the solution written for its original', function ()
 
     expect(OlympiadSolutions::for($twin->fresh())['answer'])->toBe('c = 5/36')
         ->and(OlympiadSolutions::for(OlympiadQuestion::firstWhere('code', '2024-primary-regional-dhaka-q01')->fill(['code' => '1999-primary-national-q01'])))->toBeNull();
+});
+
+test('a question with an animated solution has its own page and is linked from the question card', function () {
+    OlympiadQuestion::firstWhere('code', '2024-primary-regional-dhaka-q01')
+        ->update(['code' => '2026-primary-regional-dhaka-q02', 'year' => 2026]);
+
+    $this->get('/math-olympiad/solutions/2026-primary-regional-dhaka-q02')
+        ->assertOk()
+        ->assertSee('আগে নিজে চেষ্টা করো')
+        ->assertSee('32 বর্গ সেমি')
+        ->assertSee('images/olympiad/posters/2026-primary-regional-dhaka-q02.png', false)
+        ->assertSee('"answer":32', false);
+
+    $this->get('/en/math-olympiad/solutions/2026-primary-regional-dhaka-q02')->assertOk()->assertSee('Try it yourself first');
+
+    $this->get('/math-olympiad/questions')->assertSee('/math-olympiad/solutions/2026-primary-regional-dhaka-q02', false);
+});
+
+test('a question without an animated solution, or an unknown code, has no solution page', function () {
+    $this->get('/math-olympiad/solutions/2024-primary-national-q02')->assertNotFound();
+    $this->get('/math-olympiad/solutions/1999-primary-national-q99')->assertNotFound();
+});
+
+test('every animated solution file is complete and its answer matches the written solution', function () {
+    foreach (glob(OlympiadAnimations::directory().'/*.json') as $file) {
+        $code = basename($file, '.json');
+        $animation = OlympiadAnimations::find($code);
+        $written = OlympiadSolutions::year((int) substr($code, 0, 4))[$code] ?? null;
+
+        expect($animation)->not->toBeNull()
+            ->and($animation['code'])->toBe($code)
+            ->and($animation['scene']['steps'])->not->toBeEmpty()
+            ->and($written)->not->toBeNull()
+            ->and((string) $written['answer'])->toContain((string) $animation['answer']);
+    }
 });

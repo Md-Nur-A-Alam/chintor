@@ -1,0 +1,990 @@
+{
+ "code": "2026-primary-regional-khulna-sirajganj-q07",
+ "number": "০২",
+ "topic": "অজানা রাশি ও সরল সমীকরণ",
+ "tier": "অবশ্যই পারতে হবে",
+ "answer": 40,
+ "answer_text": "40 বর্গ একক",
+ "hint": "দুটো ভাঁজ থেকে দৈর্ঘ্য আর প্রস্থ দিয়ে দুটো সম্পর্ক লেখো।",
+ "key_idea": "দুটো অজানার দুটো শর্ত থাকলে, শর্ত দুটো যোগ বা বিয়োগ করে একটা করে অজানা বের করা যায়।",
+ "trick": "বার মডেল: অজানাগুলোকে বাক্স বানিয়ে পাশাপাশি সাজালে যোগ-বিয়োগ চোখে দেখা যায়।",
+ "check": "যাচাই: দৈর্ঘ্য অর্ধেক করলে 5 × 4, পরিসীমা 2(5 + 4) = 18 ✓। প্রস্থ অর্ধেক করলে 10 × 2, পরিসীমা 2(10 + 2) = 24 ✓।",
+ "poster": [
+  {
+   "caption": "দৈর্ঘ্য অর্ধেক করে ভাঁজ",
+   "upTo": 1
+  },
+  {
+   "caption": "প্রস্থ অর্ধেক করে ভাঁজ",
+   "upTo": 2
+  }
+ ],
+ "scene": {
+  "w": 480,
+  "h": 360,
+  "views": {
+   "paper": [
+    {
+     "id": "sheet",
+     "type": "poly",
+     "pts": [
+      [
+       60,
+       110
+      ],
+      [
+       420,
+       110
+      ],
+      [
+       420,
+       254
+      ],
+      [
+       60,
+       254
+      ]
+     ],
+     "cls": "paper"
+    },
+    {
+     "id": "gv1",
+     "type": "line",
+     "pts": [
+      [
+       96,
+       110
+      ],
+      [
+       96,
+       254
+      ]
+     ],
+     "cls": "grid",
+     "hidden": true
+    },
+    {
+     "id": "gv2",
+     "type": "line",
+     "pts": [
+      [
+       132,
+       110
+      ],
+      [
+       132,
+       254
+      ]
+     ],
+     "cls": "grid",
+     "hidden": true
+    },
+    {
+     "id": "gv3",
+     "type": "line",
+     "pts": [
+      [
+       168,
+       110
+      ],
+      [
+       168,
+       254
+      ]
+     ],
+     "cls": "grid",
+     "hidden": true
+    },
+    {
+     "id": "gv4",
+     "type": "line",
+     "pts": [
+      [
+       204,
+       110
+      ],
+      [
+       204,
+       254
+      ]
+     ],
+     "cls": "grid",
+     "hidden": true
+    },
+    {
+     "id": "gv5",
+     "type": "line",
+     "pts": [
+      [
+       240,
+       110
+      ],
+      [
+       240,
+       254
+      ]
+     ],
+     "cls": "grid",
+     "hidden": true
+    },
+    {
+     "id": "gv6",
+     "type": "line",
+     "pts": [
+      [
+       276,
+       110
+      ],
+      [
+       276,
+       254
+      ]
+     ],
+     "cls": "grid",
+     "hidden": true
+    },
+    {
+     "id": "gv7",
+     "type": "line",
+     "pts": [
+      [
+       312,
+       110
+      ],
+      [
+       312,
+       254
+      ]
+     ],
+     "cls": "grid",
+     "hidden": true
+    },
+    {
+     "id": "gv8",
+     "type": "line",
+     "pts": [
+      [
+       348,
+       110
+      ],
+      [
+       348,
+       254
+      ]
+     ],
+     "cls": "grid",
+     "hidden": true
+    },
+    {
+     "id": "gv9",
+     "type": "line",
+     "pts": [
+      [
+       384,
+       110
+      ],
+      [
+       384,
+       254
+      ]
+     ],
+     "cls": "grid",
+     "hidden": true
+    },
+    {
+     "id": "gh1",
+     "type": "line",
+     "pts": [
+      [
+       60,
+       146
+      ],
+      [
+       420,
+       146
+      ]
+     ],
+     "cls": "grid",
+     "hidden": true
+    },
+    {
+     "id": "gh2",
+     "type": "line",
+     "pts": [
+      [
+       60,
+       182
+      ],
+      [
+       420,
+       182
+      ]
+     ],
+     "cls": "grid",
+     "hidden": true
+    },
+    {
+     "id": "gh3",
+     "type": "line",
+     "pts": [
+      [
+       60,
+       218
+      ],
+      [
+       420,
+       218
+      ]
+     ],
+     "cls": "grid",
+     "hidden": true
+    },
+    {
+     "id": "halfR",
+     "type": "poly",
+     "pts": [
+      [
+       240,
+       110
+      ],
+      [
+       420,
+       110
+      ],
+      [
+       420,
+       254
+      ],
+      [
+       240,
+       254
+      ]
+     ],
+     "cls": "flap",
+     "hidden": true
+    },
+    {
+     "id": "halfT",
+     "type": "poly",
+     "pts": [
+      [
+       60,
+       182
+      ],
+      [
+       60,
+       110
+      ],
+      [
+       420,
+       110
+      ],
+      [
+       420,
+       182
+      ]
+     ],
+     "cls": "flap",
+     "hidden": true
+    },
+    {
+     "id": "border",
+     "type": "poly",
+     "pts": [
+      [
+       60,
+       110
+      ],
+      [
+       420,
+       110
+      ],
+      [
+       420,
+       254
+      ],
+      [
+       60,
+       254
+      ]
+     ],
+     "cls": "outline"
+    },
+    {
+     "id": "foldV",
+     "type": "line",
+     "pts": [
+      [
+       240,
+       96
+      ],
+      [
+       240,
+       268
+      ]
+     ],
+     "cls": "crease",
+     "hidden": true
+    },
+    {
+     "id": "foldH",
+     "type": "line",
+     "pts": [
+      [
+       46,
+       182
+      ],
+      [
+       434,
+       182
+      ]
+     ],
+     "cls": "crease",
+     "hidden": true
+    },
+    {
+     "id": "labL",
+     "type": "text",
+     "pts": [
+      [
+       240,
+       284
+      ]
+     ],
+     "text": "দৈর্ঘ্য L",
+     "cls": "measure"
+    },
+    {
+     "id": "labW",
+     "type": "text",
+     "pts": [
+      [
+       28,
+       182
+      ]
+     ],
+     "text": "W",
+     "cls": "measure"
+    },
+    {
+     "id": "labL2",
+     "type": "text",
+     "pts": [
+      [
+       150,
+       284
+      ]
+     ],
+     "text": "L/2",
+     "cls": "measure accent",
+     "hidden": true
+    },
+    {
+     "id": "labW2",
+     "type": "text",
+     "pts": [
+      [
+       28,
+       218
+      ]
+     ],
+     "text": "W/2",
+     "cls": "measure accent",
+     "hidden": true
+    },
+    {
+     "id": "qmark",
+     "type": "text",
+     "pts": [
+      [
+       240,
+       182
+      ]
+     ],
+     "text": "ক্ষেত্রফল = ?",
+     "cls": "big-label",
+     "size": 30
+    },
+    {
+     "id": "per",
+     "type": "text",
+     "pts": [
+      [
+       240,
+       60
+      ]
+     ],
+     "text": "",
+     "cls": "per-label",
+     "hidden": true
+    },
+    {
+     "id": "ans10",
+     "type": "text",
+     "pts": [
+      [
+       240,
+       284
+      ]
+     ],
+     "text": "10",
+     "cls": "measure accent",
+     "hidden": true
+    },
+    {
+     "id": "ans4",
+     "type": "text",
+     "pts": [
+      [
+       34,
+       182
+      ]
+     ],
+     "text": "4",
+     "cls": "measure accent",
+     "hidden": true
+    },
+    {
+     "id": "result",
+     "type": "text",
+     "pts": [
+      [
+       240,
+       60
+      ]
+     ],
+     "text": "10 × 4 = 40",
+     "cls": "result-label",
+     "size": 40,
+     "hidden": true
+    }
+   ],
+   "bars": [
+    {
+     "id": "b1lab",
+     "type": "text",
+     "pts": [
+      [
+       30,
+       42
+      ]
+     ],
+     "text": "দৈর্ঘ্য অর্ধেক করলে",
+     "cls": "bar-caption",
+     "anchor": "start"
+    },
+    {
+     "id": "b1L",
+     "type": "poly",
+     "pts": [
+      [
+       30,
+       60
+      ],
+      [
+       180,
+       60
+      ],
+      [
+       180,
+       106
+      ],
+      [
+       30,
+       106
+      ]
+     ],
+     "cls": "bar bar-l"
+    },
+    {
+     "id": "b1Lt",
+     "type": "text",
+     "pts": [
+      [
+       105,
+       83
+      ]
+     ],
+     "text": "L",
+     "cls": "bar-label"
+    },
+    {
+     "id": "b1W1",
+     "type": "poly",
+     "pts": [
+      [
+       180,
+       60
+      ],
+      [
+       240,
+       60
+      ],
+      [
+       240,
+       106
+      ],
+      [
+       180,
+       106
+      ]
+     ],
+     "cls": "bar bar-w"
+    },
+    {
+     "id": "b1W1t",
+     "type": "text",
+     "pts": [
+      [
+       210,
+       83
+      ]
+     ],
+     "text": "W",
+     "cls": "bar-label"
+    },
+    {
+     "id": "b1W2",
+     "type": "poly",
+     "pts": [
+      [
+       240,
+       60
+      ],
+      [
+       300,
+       60
+      ],
+      [
+       300,
+       106
+      ],
+      [
+       240,
+       106
+      ]
+     ],
+     "cls": "bar bar-w"
+    },
+    {
+     "id": "b1W2t",
+     "type": "text",
+     "pts": [
+      [
+       270,
+       83
+      ]
+     ],
+     "text": "W",
+     "cls": "bar-label"
+    },
+    {
+     "id": "b1sum",
+     "type": "text",
+     "pts": [
+      [
+       314,
+       83
+      ]
+     ],
+     "text": "= 18",
+     "cls": "bar-sum",
+     "anchor": "start"
+    },
+    {
+     "id": "b2lab",
+     "type": "text",
+     "pts": [
+      [
+       30,
+       132
+      ]
+     ],
+     "text": "প্রস্থ অর্ধেক করলে",
+     "cls": "bar-caption",
+     "anchor": "start"
+    },
+    {
+     "id": "b2L1",
+     "type": "poly",
+     "pts": [
+      [
+       30,
+       150
+      ],
+      [
+       180,
+       150
+      ],
+      [
+       180,
+       196
+      ],
+      [
+       30,
+       196
+      ]
+     ],
+     "cls": "bar bar-l"
+    },
+    {
+     "id": "b2L1t",
+     "type": "text",
+     "pts": [
+      [
+       105,
+       173
+      ]
+     ],
+     "text": "L",
+     "cls": "bar-label"
+    },
+    {
+     "id": "b2L2",
+     "type": "poly",
+     "pts": [
+      [
+       180,
+       150
+      ],
+      [
+       330,
+       150
+      ],
+      [
+       330,
+       196
+      ],
+      [
+       180,
+       196
+      ]
+     ],
+     "cls": "bar bar-l"
+    },
+    {
+     "id": "b2L2t",
+     "type": "text",
+     "pts": [
+      [
+       255,
+       173
+      ]
+     ],
+     "text": "L",
+     "cls": "bar-label"
+    },
+    {
+     "id": "b2W",
+     "type": "poly",
+     "pts": [
+      [
+       330,
+       150
+      ],
+      [
+       390,
+       150
+      ],
+      [
+       390,
+       196
+      ],
+      [
+       330,
+       196
+      ]
+     ],
+     "cls": "bar bar-w"
+    },
+    {
+     "id": "b2Wt",
+     "type": "text",
+     "pts": [
+      [
+       360,
+       173
+      ]
+     ],
+     "text": "W",
+     "cls": "bar-label"
+    },
+    {
+     "id": "b2sum",
+     "type": "text",
+     "pts": [
+      [
+       404,
+       173
+      ]
+     ],
+     "text": "= 24",
+     "cls": "bar-sum",
+     "anchor": "start"
+    },
+    {
+     "id": "b3lab",
+     "type": "text",
+     "pts": [
+      [
+       30,
+       252
+      ]
+     ],
+     "text": "একটা L + একটা W",
+     "cls": "bar-caption",
+     "anchor": "start",
+     "hidden": true
+    },
+    {
+     "id": "b3L",
+     "type": "poly",
+     "pts": [
+      [
+       30,
+       270
+      ],
+      [
+       180,
+       270
+      ],
+      [
+       180,
+       316
+      ],
+      [
+       30,
+       316
+      ]
+     ],
+     "cls": "bar bar-l",
+     "hidden": true
+    },
+    {
+     "id": "b3Lt",
+     "type": "text",
+     "pts": [
+      [
+       105,
+       293
+      ]
+     ],
+     "text": "L",
+     "cls": "bar-label",
+     "hidden": true
+    },
+    {
+     "id": "b3W",
+     "type": "poly",
+     "pts": [
+      [
+       180,
+       270
+      ],
+      [
+       240,
+       270
+      ],
+      [
+       240,
+       316
+      ],
+      [
+       180,
+       316
+      ]
+     ],
+     "cls": "bar bar-w",
+     "hidden": true
+    },
+    {
+     "id": "b3Wt",
+     "type": "text",
+     "pts": [
+      [
+       210,
+       293
+      ]
+     ],
+     "text": "W",
+     "cls": "bar-label",
+     "hidden": true
+    },
+    {
+     "id": "b3sum",
+     "type": "text",
+     "pts": [
+      [
+       254,
+       293
+      ]
+     ],
+     "text": "= 42 ÷ 3 = 14",
+     "cls": "bar-sum",
+     "anchor": "start",
+     "hidden": true
+    }
+   ]
+  },
+  "steps": [
+   {
+    "title": "প্রশ্নটা দেখি",
+    "say": "আয়তাকার কাগজের দৈর্ঘ্য L আর প্রস্থ W ধরি। দুইভাবে ভাঁজ করে দুটো পরিসীমা জানা আছে।"
+   },
+   {
+    "title": "প্রথম ভাঁজ: দৈর্ঘ্য অর্ধেক",
+    "say": "ডান অর্ধেক বাম দিকে ভাঁজ করি। নতুন আয়তের দৈর্ঘ্য L/2, প্রস্থ আগের মতোই W। পরিসীমা = 2 × (L/2 + W) = L + 2W।",
+    "eq": "L + 2W = 18",
+    "hide": [
+     "qmark",
+     "labL"
+    ],
+    "show": [
+     "halfR",
+     "foldV",
+     "labL2",
+     "per"
+    ],
+    "set": {
+     "halfR": {
+      "pts": [
+       [
+        240,
+        110
+       ],
+       [
+        60,
+        110
+       ],
+       [
+        60,
+        254
+       ],
+       [
+        240,
+        254
+       ]
+      ],
+      "cls": "flap-back"
+     },
+     "per": {
+      "text": "পরিসীমা = 18"
+     }
+    }
+   },
+   {
+    "title": "দ্বিতীয় ভাঁজ: প্রস্থ অর্ধেক",
+    "say": "কাগজ খুলে এবার ওপরের অর্ধেক নিচে ভাঁজ করি। নতুন আয়তের দৈর্ঘ্য L, প্রস্থ W/2। পরিসীমা = 2 × (L + W/2) = 2L + W।",
+    "eq": "2L + W = 24",
+    "reset": [
+     "halfR"
+    ],
+    "hide": [
+     "foldV",
+     "labL2",
+     "labW",
+     "halfR"
+    ],
+    "show": [
+     "halfT",
+     "foldH",
+     "labL",
+     "labW2"
+    ],
+    "set": {
+     "halfT": {
+      "pts": [
+       [
+        60,
+        182
+       ],
+       [
+        60,
+        254
+       ],
+       [
+        420,
+        254
+       ],
+       [
+        420,
+        182
+       ]
+      ],
+      "cls": "flap-back"
+     },
+     "per": {
+      "text": "পরিসীমা = 24"
+     }
+    }
+   },
+   {
+    "title": "বার মডেলে সাজাই",
+    "say": "দুটো তথ্যকে বাক্স দিয়ে আঁকি। প্রথমটায় একটা L আর দুটো W মিলে 18। দ্বিতীয়টায় দুটো L আর একটা W মিলে 24।",
+    "view": "bars"
+   },
+   {
+    "title": "দুটো যোগ করি",
+    "say": "দুই বার মিলিয়ে মোট 3টা L আর 3টা W, যোগফল 18 + 24 = 42। তাহলে একটা L আর একটা W মিলে 42 ÷ 3 = 14।",
+    "eq": "L + W = 14",
+    "show": [
+     "b3lab",
+     "b3L",
+     "b3Lt",
+     "b3W",
+     "b3Wt",
+     "b3sum"
+    ]
+   },
+   {
+    "title": "বাড়তি W খুঁজি",
+    "say": "প্রথম বার (L + W + W = 18) আর নতুন বার (L + W = 14) তুলনা করো। পার্থক্য শুধু একটা W। তাই W = 18 − 14 = 4, আর L = 14 − 4 = 10।",
+    "eq": "W = 4,  L = 10",
+    "set": {
+     "b1W2": {
+      "cls": "bar bar-w bar-focus"
+     },
+     "b1W2t": {
+      "text": "4"
+     },
+     "b3sum": {
+      "text": "= 14"
+     }
+    }
+   },
+   {
+    "title": "উত্তর",
+    "say": "আসল কাগজ 10 একক লম্বা, 4 একক চওড়া। গুনে দেখো: 40টা একক বর্গ।",
+    "eq": "ক্ষেত্রফল = 10 × 4 = 40",
+    "view": "paper",
+    "reset": [
+     "halfT"
+    ],
+    "hide": [
+     "halfT",
+     "foldH",
+     "labW2",
+     "labL",
+     "per"
+    ],
+    "show": [
+     "ans10",
+     "ans4",
+     "result",
+     "gv1",
+     "gv2",
+     "gv3",
+     "gv4",
+     "gv5",
+     "gv6",
+     "gv7",
+     "gv8",
+     "gv9",
+     "gh1",
+     "gh2",
+     "gh3"
+    ]
+   }
+  ]
+ }
+}
