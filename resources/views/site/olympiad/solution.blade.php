@@ -9,7 +9,7 @@
     Step texts are written in Bangla.
 --}}
 @php
-    $region = $question->set_name ? $question->translate('set_name') : __("site.olympiad.rounds.{$question->round}.name");
+    $region = app()->getLocale() === 'bn' && isset($animation['source']['region']) ? $animation['source']['region'] : ($question->set_name ? $question->translate('set_name') : __("site.olympiad.rounds.{$question->round}.name"));
     $category = __("site.olympiad.categories.{$question->category}.name");
     $round = __("site.olympiad.rounds.{$question->round}.name");
     $number = Localization::digits($question->number);

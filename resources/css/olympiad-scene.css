@@ -36,6 +36,10 @@ svg.scene .big-label { fill: var(--teal-800); font-weight: 700; }
 svg.scene .result-label { fill: var(--coral-600); font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 6px; }
 svg.scene .per-label { fill: var(--coral-600); font-weight: 700; font-size: 24px; }
 svg.scene .grid { fill: none; stroke: var(--teal-200); stroke-width: 1.5; }
+svg.scene .grid-dark { fill: none; stroke: var(--teal-700); stroke-width: 1.2; opacity: .45; }
+svg.scene .shade { fill: var(--teal-800); stroke: none; }
+svg.scene .tile { fill: #9fd8d2; stroke: #fff; stroke-width: 1.5; }
+svg.scene .tile-hot { fill: #ffe08f; stroke: #fff; stroke-width: 1.5; }
 svg.scene .bar { stroke: #fff; stroke-width: 3; }
 svg.scene .bar-l { fill: var(--teal-500); }
 svg.scene .bar-w { fill: var(--sun-400); }
