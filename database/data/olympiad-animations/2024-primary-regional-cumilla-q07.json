@@ -1,0 +1,5204 @@
+{
+    "code": "2024-primary-regional-cumilla-q07",
+    "number": "৭৯",
+    "topic": "গুণনীয়ক, গুণিতক ও মৌলিক সংখ্যা",
+    "tier": "অবশ্যই পারতে হবে",
+    "source": {
+        "year": "২০২৪",
+        "level": "প্রাইমারি",
+        "stage": "আঞ্চলিক পর্ব",
+        "region": "কুমিল্লা",
+        "no": "৭"
+    },
+    "question": "একটি ক্লাসরুমে কিছু শিক্ষার্থী আছে। প্রতিটা শিক্ষার্থীর কাছে সমান সংখ্যক একাধিক চকলেট আছে। ক্লাসরুমে মোট চকলেটের সংখ্যা 300 হতে 400 এর মাঝে। তোমাকে যদি মোট চকলেটের সংখ্যা বলে দেয়া হয়, তাহলে তুমি কতজন শিক্ষার্থী আছে এটা বের করতে পারবে এবং সবার কাছে কতটি করে চকলেট আছে এটাও নিশ্চিতভাবে বলতে পারবে। রুমে কতজন শিক্ষার্থী আছে?",
+    "answer": 19,
+    "answer_text": "19 জন",
+    "hint": "মোটকে দুটো 1-এর বড় সংখ্যার গুণফল হিসেবে যদি দুইভাবে লেখা যায়, তাহলে উত্তর নিশ্চিত হয় না। ঠিক একভাবে লেখা যায় কোন সংখ্যা?",
+    "key_idea": "a × b আর b × a দুটো আলাদা উত্তর দেয়, যদি না a = b। তাই একমাত্র ভাঙন হতে হলে সংখ্যাটা মৌলিকের বর্গ।",
+    "trick": "300 আর 400-এর মাঝে মৌলিকের বর্গ: 17² = 289 কম, 19² = 361 ✓, 23² = 529 বেশি।",
+    "check": "যাচাই: 361-এর ভাজক 1, 19, 361; 1-এর বড় দুটো সংখ্যার গুণফল শুধু 19 × 19 ✓।",
+    "poster": [
+        {
+            "caption": "মোট জানলেই নিশ্চিত",
+            "upTo": 0
+        }
+    ],
+    "scene": {
+        "w": 480,
+        "h": 300,
+        "views": {
+            "main": [
+                {
+                    "id": "q",
+                    "type": "text",
+                    "pts": [
+                        [
+                            365,
+                            50
+                        ]
+                    ],
+                    "text": "মোট = ছাত্র × চকলেট",
+                    "cls": "num",
+                    "size": 17
+                },
+                {
+                    "id": "s1",
+                    "type": "text",
+                    "pts": [
+                        [
+                            365,
+                            96
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "measure",
+                    "hidden": true,
+                    "size": 15
+                },
+                {
+                    "id": "s2",
+                    "type": "text",
+                    "pts": [
+                        [
+                            365,
+                            122
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "measure",
+                    "hidden": true,
+                    "size": 15
+                },
+                {
+                    "id": "s3",
+                    "type": "text",
+                    "pts": [
+                        [
+                            365,
+                            160
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "measure accent",
+                    "hidden": true,
+                    "size": 14
+                },
+                {
+                    "id": "g0_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g0_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            40
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g1_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            51
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g2_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            62
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g3_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            73
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g4_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            84
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g5_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            95
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g6_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            106
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g7_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            117
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g8_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            128
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g9_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            139
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g10_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            150
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g11_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            161
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g12_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            172
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g13_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            183
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g14_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            194
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g15_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            205
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g16_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            216
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g17_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            227
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_0",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            40,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_1",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            51,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_2",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            62,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_3",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            73,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_4",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            84,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_5",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            95,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_6",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            106,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_7",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            117,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_8",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            128,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_9",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            139,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_10",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            150,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_11",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            161,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_12",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            172,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_13",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            183,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_14",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            194,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_15",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            205,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_16",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            216,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_17",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            227,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "g18_18",
+                    "type": "dot",
+                    "pts": [
+                        [
+                            238,
+                            238
+                        ]
+                    ],
+                    "cls": "dot-a",
+                    "r": 4,
+                    "hidden": true
+                },
+                {
+                    "id": "res",
+                    "type": "text",
+                    "pts": [
+                        [
+                            365,
+                            260
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "per-label",
+                    "hidden": true
+                }
+            ]
+        },
+        "steps": [
+            {
+                "title": "প্রশ্নটা দেখি",
+                "say": "প্রত্যেক ছাত্রের কাছে সমান, একাধিক চকলেট। মোট 300 থেকে 400-এর মধ্যে। মোটটা জানলেই ছাত্রসংখ্যা আর প্রত্যেকের চকলেট নিশ্চিতভাবে বলা যায়। ছাত্র কয়জন?"
+            },
+            {
+                "title": "দুই উত্তর হয় কখন",
+                "say": "যেমন মোট 350 = 14 × 25 হলে 14 জন 25টা করে, নাকি 25 জন 14টা করে? দুটোই চলে, তাই নিশ্চিত নয়। দুটো আলাদা সংখ্যার গুণফল হলেই উল্টো উত্তরও থাকে।",
+                "show": [
+                    "s1",
+                    "s2"
+                ],
+                "set": {
+                    "s1": {
+                        "text": "14 × 25 = 350 → দুই উত্তর"
+                    },
+                    "s2": {
+                        "text": "a ≠ b হলে a × b আর b × a"
+                    }
+                }
+            },
+            {
+                "title": "মৌলিকের বর্গ",
+                "say": "একমাত্র ভাঙন থাকতে হলে সংখ্যাটা হবে p × p, আর p মৌলিক (না হলে আরও ভাঙা যায়)। 300 থেকে 400-এর মধ্যে শুধু 19² = 361।",
+                "eq": "19 × 19 = 361",
+                "show": [
+                    "s3",
+                    "g0_0",
+                    "g0_1",
+                    "g0_2",
+                    "g0_3",
+                    "g0_4",
+                    "g0_5",
+                    "g0_6",
+                    "g0_7",
+                    "g0_8",
+                    "g0_9",
+                    "g0_10",
+                    "g0_11",
+                    "g0_12",
+                    "g0_13",
+                    "g0_14",
+                    "g0_15",
+                    "g0_16",
+                    "g0_17",
+                    "g0_18",
+                    "g1_0",
+                    "g1_1",
+                    "g1_2",
+                    "g1_3",
+                    "g1_4",
+                    "g1_5",
+                    "g1_6",
+                    "g1_7",
+                    "g1_8",
+                    "g1_9",
+                    "g1_10",
+                    "g1_11",
+                    "g1_12",
+                    "g1_13",
+                    "g1_14",
+                    "g1_15",
+                    "g1_16",
+                    "g1_17",
+                    "g1_18",
+                    "g2_0",
+                    "g2_1",
+                    "g2_2",
+                    "g2_3",
+                    "g2_4",
+                    "g2_5",
+                    "g2_6",
+                    "g2_7",
+                    "g2_8",
+                    "g2_9",
+                    "g2_10",
+                    "g2_11",
+                    "g2_12",
+                    "g2_13",
+                    "g2_14",
+                    "g2_15",
+                    "g2_16",
+                    "g2_17",
+                    "g2_18",
+                    "g3_0",
+                    "g3_1",
+                    "g3_2",
+                    "g3_3",
+                    "g3_4",
+                    "g3_5",
+                    "g3_6",
+                    "g3_7",
+                    "g3_8",
+                    "g3_9",
+                    "g3_10",
+                    "g3_11",
+                    "g3_12",
+                    "g3_13",
+                    "g3_14",
+                    "g3_15",
+                    "g3_16",
+                    "g3_17",
+                    "g3_18",
+                    "g4_0",
+                    "g4_1",
+                    "g4_2",
+                    "g4_3",
+                    "g4_4",
+                    "g4_5",
+                    "g4_6",
+                    "g4_7",
+                    "g4_8",
+                    "g4_9",
+                    "g4_10",
+                    "g4_11",
+                    "g4_12",
+                    "g4_13",
+                    "g4_14",
+                    "g4_15",
+                    "g4_16",
+                    "g4_17",
+                    "g4_18",
+                    "g5_0",
+                    "g5_1",
+                    "g5_2",
+                    "g5_3",
+                    "g5_4",
+                    "g5_5",
+                    "g5_6",
+                    "g5_7",
+                    "g5_8",
+                    "g5_9",
+                    "g5_10",
+                    "g5_11",
+                    "g5_12",
+                    "g5_13",
+                    "g5_14",
+                    "g5_15",
+                    "g5_16",
+                    "g5_17",
+                    "g5_18",
+                    "g6_0",
+                    "g6_1",
+                    "g6_2",
+                    "g6_3",
+                    "g6_4",
+                    "g6_5",
+                    "g6_6",
+                    "g6_7",
+                    "g6_8",
+                    "g6_9",
+                    "g6_10",
+                    "g6_11",
+                    "g6_12",
+                    "g6_13",
+                    "g6_14",
+                    "g6_15",
+                    "g6_16",
+                    "g6_17",
+                    "g6_18",
+                    "g7_0",
+                    "g7_1",
+                    "g7_2",
+                    "g7_3",
+                    "g7_4",
+                    "g7_5",
+                    "g7_6",
+                    "g7_7",
+                    "g7_8",
+                    "g7_9",
+                    "g7_10",
+                    "g7_11",
+                    "g7_12",
+                    "g7_13",
+                    "g7_14",
+                    "g7_15",
+                    "g7_16",
+                    "g7_17",
+                    "g7_18",
+                    "g8_0",
+                    "g8_1",
+                    "g8_2",
+                    "g8_3",
+                    "g8_4",
+                    "g8_5",
+                    "g8_6",
+                    "g8_7",
+                    "g8_8",
+                    "g8_9",
+                    "g8_10",
+                    "g8_11",
+                    "g8_12",
+                    "g8_13",
+                    "g8_14",
+                    "g8_15",
+                    "g8_16",
+                    "g8_17",
+                    "g8_18",
+                    "g9_0",
+                    "g9_1",
+                    "g9_2",
+                    "g9_3",
+                    "g9_4",
+                    "g9_5",
+                    "g9_6",
+                    "g9_7",
+                    "g9_8",
+                    "g9_9",
+                    "g9_10",
+                    "g9_11",
+                    "g9_12",
+                    "g9_13",
+                    "g9_14",
+                    "g9_15",
+                    "g9_16",
+                    "g9_17",
+                    "g9_18",
+                    "g10_0",
+                    "g10_1",
+                    "g10_2",
+                    "g10_3",
+                    "g10_4",
+                    "g10_5",
+                    "g10_6",
+                    "g10_7",
+                    "g10_8",
+                    "g10_9",
+                    "g10_10",
+                    "g10_11",
+                    "g10_12",
+                    "g10_13",
+                    "g10_14",
+                    "g10_15",
+                    "g10_16",
+                    "g10_17",
+                    "g10_18",
+                    "g11_0",
+                    "g11_1",
+                    "g11_2",
+                    "g11_3",
+                    "g11_4",
+                    "g11_5",
+                    "g11_6",
+                    "g11_7",
+                    "g11_8",
+                    "g11_9",
+                    "g11_10",
+                    "g11_11",
+                    "g11_12",
+                    "g11_13",
+                    "g11_14",
+                    "g11_15",
+                    "g11_16",
+                    "g11_17",
+                    "g11_18",
+                    "g12_0",
+                    "g12_1",
+                    "g12_2",
+                    "g12_3",
+                    "g12_4",
+                    "g12_5",
+                    "g12_6",
+                    "g12_7",
+                    "g12_8",
+                    "g12_9",
+                    "g12_10",
+                    "g12_11",
+                    "g12_12",
+                    "g12_13",
+                    "g12_14",
+                    "g12_15",
+                    "g12_16",
+                    "g12_17",
+                    "g12_18",
+                    "g13_0",
+                    "g13_1",
+                    "g13_2",
+                    "g13_3",
+                    "g13_4",
+                    "g13_5",
+                    "g13_6",
+                    "g13_7",
+                    "g13_8",
+                    "g13_9",
+                    "g13_10",
+                    "g13_11",
+                    "g13_12",
+                    "g13_13",
+                    "g13_14",
+                    "g13_15",
+                    "g13_16",
+                    "g13_17",
+                    "g13_18",
+                    "g14_0",
+                    "g14_1",
+                    "g14_2",
+                    "g14_3",
+                    "g14_4",
+                    "g14_5",
+                    "g14_6",
+                    "g14_7",
+                    "g14_8",
+                    "g14_9",
+                    "g14_10",
+                    "g14_11",
+                    "g14_12",
+                    "g14_13",
+                    "g14_14",
+                    "g14_15",
+                    "g14_16",
+                    "g14_17",
+                    "g14_18",
+                    "g15_0",
+                    "g15_1",
+                    "g15_2",
+                    "g15_3",
+                    "g15_4",
+                    "g15_5",
+                    "g15_6",
+                    "g15_7",
+                    "g15_8",
+                    "g15_9",
+                    "g15_10",
+                    "g15_11",
+                    "g15_12",
+                    "g15_13",
+                    "g15_14",
+                    "g15_15",
+                    "g15_16",
+                    "g15_17",
+                    "g15_18",
+                    "g16_0",
+                    "g16_1",
+                    "g16_2",
+                    "g16_3",
+                    "g16_4",
+                    "g16_5",
+                    "g16_6",
+                    "g16_7",
+                    "g16_8",
+                    "g16_9",
+                    "g16_10",
+                    "g16_11",
+                    "g16_12",
+                    "g16_13",
+                    "g16_14",
+                    "g16_15",
+                    "g16_16",
+                    "g16_17",
+                    "g16_18",
+                    "g17_0",
+                    "g17_1",
+                    "g17_2",
+                    "g17_3",
+                    "g17_4",
+                    "g17_5",
+                    "g17_6",
+                    "g17_7",
+                    "g17_8",
+                    "g17_9",
+                    "g17_10",
+                    "g17_11",
+                    "g17_12",
+                    "g17_13",
+                    "g17_14",
+                    "g17_15",
+                    "g17_16",
+                    "g17_17",
+                    "g17_18",
+                    "g18_0",
+                    "g18_1",
+                    "g18_2",
+                    "g18_3",
+                    "g18_4",
+                    "g18_5",
+                    "g18_6",
+                    "g18_7",
+                    "g18_8",
+                    "g18_9",
+                    "g18_10",
+                    "g18_11",
+                    "g18_12",
+                    "g18_13",
+                    "g18_14",
+                    "g18_15",
+                    "g18_16",
+                    "g18_17",
+                    "g18_18"
+                ],
+                "set": {
+                    "s3": {
+                        "text": "17² = 289,  19² = 361,  23² = 529"
+                    }
+                }
+            },
+            {
+                "title": "উত্তর",
+                "say": "মোট 361টা চকলেট: 19 জন ছাত্র, প্রত্যেকে 19টা।",
+                "eq": "19 জন",
+                "show": [
+                    "res"
+                ],
+                "set": {
+                    "res": {
+                        "text": "19 জন ছাত্র"
+                    }
+                }
+            }
+        ]
+    }
+}

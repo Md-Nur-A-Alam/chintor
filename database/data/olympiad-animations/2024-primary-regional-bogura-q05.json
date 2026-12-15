@@ -87,7 +87,7 @@
                             70
                         ]
                     ],
-                    "cls": "seg-red",
+                    "cls": "crease",
                     "hidden": true
                 },
                 {
@@ -103,7 +103,7 @@
                             30
                         ]
                     ],
-                    "cls": "seg-red",
+                    "cls": "crease",
                     "hidden": true
                 },
                 {

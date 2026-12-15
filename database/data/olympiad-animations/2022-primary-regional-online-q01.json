@@ -1,0 +1,337 @@
+{
+    "code": "2022-primary-regional-online-q01",
+    "number": "৮৬",
+    "topic": "রেখা ও কোণ",
+    "tier": "অবশ্যই পারতে হবে",
+    "source": {
+        "year": "২০২২",
+        "level": "প্রাইমারি",
+        "stage": "আঞ্চলিক পর্ব",
+        "region": "অনলাইন",
+        "no": "১"
+    },
+    "question": "সামান্তরিক ABCD এর AC কর্ণ আঁকা হলো। △ ABC সমদ্বিবাহু, ∠ACB > ∠ACD,∠ACD = x° এবং ∠BCD = 110° হলে x =?",
+    "answer": 40,
+    "answer_text": "40",
+    "hint": "∠ABC কত? AB ∥ CD হলে ∠BAC কোন কোণের সমান? তারপর △ABC-তে কোন দুটো কোণ সমান হতে পারে, তিনটা সম্ভাবনা পরীক্ষা করো।",
+    "key_idea": "সমদ্বিবাহু কিন্তু কোন দুটো বাহু সমান বলা নেই: তিনটা সম্ভাবনাই পরীক্ষা করে শর্ত দিয়ে বাছাই।",
+    "trick": "একান্তর কোণ: AB ∥ CD, তাই ∠BAC = ∠ACD = x।",
+    "check": "যাচাই: x = 40: △ABC-এর কোণ 40°, 70°, 70° (সমদ্বিবাহু ✓), ∠ACB = 70° > 40° ✓।",
+    "poster": [
+        {
+            "caption": "সামান্তরিক ABCD",
+            "upTo": 0
+        }
+    ],
+    "scene": {
+        "w": 480,
+        "h": 290,
+        "views": {
+            "main": [
+                {
+                    "id": "par",
+                    "type": "poly",
+                    "pts": [
+                        [
+                            90,
+                            240
+                        ],
+                        [
+                            310,
+                            240
+                        ],
+                        [
+                            258.5,
+                            98.6
+                        ],
+                        [
+                            38.5,
+                            98.6
+                        ]
+                    ],
+                    "cls": "paper"
+                },
+                {
+                    "id": "tri",
+                    "type": "poly",
+                    "pts": [
+                        [
+                            90,
+                            240
+                        ],
+                        [
+                            310,
+                            240
+                        ],
+                        [
+                            258.5,
+                            98.6
+                        ]
+                    ],
+                    "cls": "tri-a",
+                    "hidden": true
+                },
+                {
+                    "id": "frame",
+                    "type": "poly",
+                    "pts": [
+                        [
+                            90,
+                            240
+                        ],
+                        [
+                            310,
+                            240
+                        ],
+                        [
+                            258.5,
+                            98.6
+                        ],
+                        [
+                            38.5,
+                            98.6
+                        ]
+                    ],
+                    "cls": "outline"
+                },
+                {
+                    "id": "diag",
+                    "type": "line",
+                    "pts": [
+                        [
+                            90,
+                            240
+                        ],
+                        [
+                            258.5,
+                            98.6
+                        ]
+                    ],
+                    "cls": "axis"
+                },
+                {
+                    "id": "lA",
+                    "type": "text",
+                    "pts": [
+                        [
+                            78,
+                            256
+                        ]
+                    ],
+                    "text": "A",
+                    "cls": "label"
+                },
+                {
+                    "id": "lB",
+                    "type": "text",
+                    "pts": [
+                        [
+                            320,
+                            256
+                        ]
+                    ],
+                    "text": "B",
+                    "cls": "label"
+                },
+                {
+                    "id": "lC",
+                    "type": "text",
+                    "pts": [
+                        [
+                            270.5,
+                            92.6
+                        ]
+                    ],
+                    "text": "C",
+                    "cls": "label"
+                },
+                {
+                    "id": "lD",
+                    "type": "text",
+                    "pts": [
+                        [
+                            26.5,
+                            92.6
+                        ]
+                    ],
+                    "text": "D",
+                    "cls": "label"
+                },
+                {
+                    "id": "aB",
+                    "type": "text",
+                    "pts": [
+                        [
+                            298,
+                            222
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "measure accent",
+                    "hidden": true,
+                    "size": 15
+                },
+                {
+                    "id": "aA",
+                    "type": "text",
+                    "pts": [
+                        [
+                            146,
+                            230
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "measure accent",
+                    "hidden": true,
+                    "size": 15
+                },
+                {
+                    "id": "aD",
+                    "type": "text",
+                    "pts": [
+                        [
+                            208.5,
+                            112.6
+                        ]
+                    ],
+                    "text": "x",
+                    "cls": "measure",
+                    "size": 15
+                },
+                {
+                    "id": "aCB",
+                    "type": "text",
+                    "pts": [
+                        [
+                            252.5,
+                            142.6
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "measure accent",
+                    "hidden": true,
+                    "size": 14
+                },
+                {
+                    "id": "s1",
+                    "type": "text",
+                    "pts": [
+                        [
+                            380,
+                            120
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "measure",
+                    "hidden": true,
+                    "size": 14,
+                    "anchor": "start"
+                },
+                {
+                    "id": "s2",
+                    "type": "text",
+                    "pts": [
+                        [
+                            380,
+                            146
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "measure",
+                    "hidden": true,
+                    "size": 14,
+                    "anchor": "start"
+                },
+                {
+                    "id": "s3",
+                    "type": "text",
+                    "pts": [
+                        [
+                            380,
+                            172
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "measure",
+                    "hidden": true,
+                    "size": 14,
+                    "anchor": "start"
+                },
+                {
+                    "id": "res",
+                    "type": "text",
+                    "pts": [
+                        [
+                            420,
+                            240
+                        ]
+                    ],
+                    "text": "",
+                    "cls": "per-label",
+                    "hidden": true
+                }
+            ]
+        },
+        "steps": [
+            {
+                "title": "প্রশ্নটা দেখি",
+                "say": "সামান্তরিক ABCD, কর্ণ AC। ∠BCD = 110°, ∠ACD = x। △ABC সমদ্বিবাহু, আর ∠ACB, x-এর চেয়ে বড়। x চাই।"
+            },
+            {
+                "title": "জানা কোণগুলো",
+                "say": "সামান্তরিকে পাশাপাশি কোণের যোগফল 180°, তাই ∠ABC = 70°। AB ∥ CD, তাই একান্তর কোণ ∠BAC = ∠ACD = x। আর ∠ACB = 110° − x।",
+                "eq": "△ABC: x, 70°, 110° − x",
+                "show": [
+                    "tri",
+                    "aB",
+                    "aA",
+                    "aCB"
+                ],
+                "set": {
+                    "aB": {
+                        "text": "70°"
+                    },
+                    "aA": {
+                        "text": "x"
+                    },
+                    "aCB": {
+                        "text": "110° − x"
+                    }
+                }
+            },
+            {
+                "title": "তিন সম্ভাবনা",
+                "say": "কোন দুটো কোণ সমান? x = 110° − x হলে x = 55°, কিন্তু তখন ∠ACB = 55°, বড় নয় ✗। x = 70° হলে ∠ACB = 40°, ছোট ✗। 110° − x = 70° হলে x = 40°, ∠ACB = 70° > 40° ✓।",
+                "show": [
+                    "s1",
+                    "s2",
+                    "s3"
+                ],
+                "set": {
+                    "s1": {
+                        "text": "x = 110 − x → 55 ✗"
+                    },
+                    "s2": {
+                        "text": "x = 70 → ✗"
+                    },
+                    "s3": {
+                        "text": "110 − x = 70 → 40 ✓"
+                    }
+                }
+            },
+            {
+                "title": "উত্তর",
+                "say": "তাই x = 40।",
+                "eq": "x = 40",
+                "show": [
+                    "res"
+                ],
+                "set": {
+                    "res": {
+                        "text": "x = 40"
+                    }
+                }
+            }
+        ]
+    }
+}
